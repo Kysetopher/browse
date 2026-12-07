@@ -116,33 +116,41 @@
 }
 
 /* Scrollbar styling for Tokyo Night theme */
-.xp-scrollbar::-webkit-scrollbar {
+.xp-scrollbar::-webkit-scrollbar,
+.overflow-auto::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
-.xp-scrollbar::-webkit-scrollbar-track {
+.xp-scrollbar::-webkit-scrollbar-track,
+.overflow-auto::-webkit-scrollbar-track,
+.overflow-y-auto::-webkit-scrollbar-track,
+.overflow-x-auto::-webkit-scrollbar-track {
   background: var(--xp-surface);
 }
 
-.xp-scrollbar::-webkit-scrollbar-thumb {
+.xp-scrollbar::-webkit-scrollbar-thumb,
+.overflow-auto::-webkit-scrollbar-thumb,
+.overflow-y-auto::-webkit-scrollbar-thumb,
+.overflow-x-auto::-webkit-scrollbar-thumb {
   background: var(--xp-border);
   border-radius: 4px;
 }
 
-.xp-scrollbar::-webkit-scrollbar-thumb:hover {
+.xp-scrollbar::-webkit-scrollbar-thumb:hover,
+.overflow-auto::-webkit-scrollbar-thumb:hover,
+.overflow-y-auto::-webkit-scrollbar-thumb:hover,
+.overflow-x-auto::-webkit-scrollbar-thumb:hover {
   background: var(--xp-border-light);
 }
 
-.xp-scrollbar::-webkit-scrollbar-corner {
+.xp-scrollbar::-webkit-scrollbar-corner,
+.overflow-auto::-webkit-scrollbar-corner,
+.overflow-y-auto::-webkit-scrollbar-corner,
+.overflow-x-auto::-webkit-scrollbar-corner {
   background: var(--xp-surface);
-}
-
-/* Apply scrollbar styling to scrollable areas */
-.overflow-auto,
-.overflow-y-auto,
-.overflow-x-auto {
-  @apply xp-scrollbar;
 }
 
 /* Transition utilities */

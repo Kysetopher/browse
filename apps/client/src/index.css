@@ -1,9 +1,8 @@
 @import "./styles/tokyo-night.css";
 @import "./styles/system.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../../tailwind.config.ts";
 
 /* Full height chain — #root styles are inline in index.html */
 html,
@@ -423,7 +422,7 @@ html.theme-glass {
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
   }
 
   /* Tokyo Night Custom Styles */
