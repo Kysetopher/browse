@@ -75,7 +75,7 @@
     "navigateTo": "Navigasi ke folder {{label}}"
   },
   "topBar": {
-    "appTitle": "Xplorer",
+    "appTitle": "browse",
     "toggleSidebar": "Tampilkan/sembunyikan sidebar",
     "toggleSidebarShortcut": "Tampilkan/sembunyikan sidebar (Ctrl+B)",
     "goBack": "Kembali ke halaman sebelumnya",

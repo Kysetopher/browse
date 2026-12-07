@@ -75,7 +75,7 @@
     "navigateTo": "Navigate to {{label}} folder"
   },
   "topBar": {
-    "appTitle": "Xplorer",
+    "appTitle": "browse",
     "toggleSidebar": "Toggle sidebar",
     "toggleSidebarShortcut": "Toggle sidebar (Ctrl+B)",
     "goBack": "Go back in history",

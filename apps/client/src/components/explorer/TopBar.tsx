@@ -200,7 +200,7 @@ const TopBar = React.memo(
                     />
                   </svg>
                 </button>
-                <h1 className="text-sm font-medium">Xplorer</h1>
+                <h1 className="text-sm font-medium">browse</h1>
               </div>
             </div>
             {/* Spacer — search is in the left sidebar */}

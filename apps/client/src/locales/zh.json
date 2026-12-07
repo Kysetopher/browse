@@ -75,7 +75,7 @@
     "navigateTo": "导航到{{label}}文件夹"
   },
   "topBar": {
-    "appTitle": "Xplorer",
+    "appTitle": "browse",
     "toggleSidebar": "切换侧边栏",
     "toggleSidebarShortcut": "切换侧边栏 (Ctrl+B)",
     "goBack": "返回上一页",

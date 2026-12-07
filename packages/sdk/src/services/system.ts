@@ -1,5 +1,10 @@
 import { transport, listenToEvent } from '../transport';
 
+/** browse: desktop design tokens CSS (~/.config/ui/build/browse.css), or null. */
+export const readUiTokens = async (): Promise<string | null> => {
+  return await transport('read_ui_tokens');
+};
+
 export const getAppVersion = async (): Promise<string> => {
   return await transport('get_app_version');
 };

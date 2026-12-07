@@ -49,6 +49,9 @@ export const listenToEvent = async <T>(
 
 // ── Window / App operations ─────────────────────────────────────────────────
 
+/** browse: desktop design tokens CSS (~/.config/ui/build/browse.css), or null. */
+export const readUiTokens = async (): Promise<string | null> => await transport('read_ui_tokens');
+
 export const getAppVersion = async (): Promise<string> => await transport('get_app_version');
 
 export const getSystemInfo = async (): Promise<{

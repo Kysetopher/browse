@@ -19,6 +19,7 @@ pub mod shell_integration_ops;
 pub mod system_ops;
 pub mod trash_ops;
 pub mod types;
+pub mod ui_tokens_ops;
 pub mod undo_redo;
 
 pub use accelerated_ops::*;
@@ -38,6 +39,7 @@ pub use properties_ops::*;
 pub use secure_delete_ops::*;
 pub use shell_integration_ops::*;
 pub use system_ops::*;
+pub use ui_tokens_ops::*;
 pub use trash_ops::*;
 pub use types::*;
 // Note: undo_redo items are accessed directly via operations::undo_redo::*

@@ -529,12 +529,13 @@ export interface ThemeDef {
 }
 
 export const themes: Record<string, ThemeDef> = {
-  glass: {
-    name: 'Xplorer Glass',
-    primary: '#6366f1',
-    bg: 'transparent',
-    surface: 'rgba(255,255,255,0.06)',
-    text: 'rgba(255,255,255,0.92)',
+  // browse: follows the desktop's design tokens (styles/system.css, lib/ui-tokens.ts)
+  system: {
+    name: 'System',
+    primary: 'var(--ui-text, #f4f4f5)',
+    bg: 'var(--ui-surface, #1e1e21)',
+    surface: 'var(--ui-surface-dim, #141416)',
+    text: 'var(--ui-text, #f4f4f5)',
   },
   light: {
     name: 'Light',
@@ -660,7 +661,9 @@ export const applyCustomThemeVars = (theme: CustomThemeColors): void => {
 };
 
 // Theme utility function — works for both built-in and extension-provided themes
-export const applyTheme = (themeKey: string) => {
+export const applyTheme = (requestedKey: string) => {
+  // browse: the Xplorer Glass theme was replaced by "system" (saved settings may still name it)
+  const themeKey = requestedKey === 'glass' ? 'system' : requestedKey;
   // Remove all theme-* classes from root element
   const root = document.documentElement;
   root.classList.forEach((cls) => {

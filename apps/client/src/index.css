@@ -1,4 +1,5 @@
 @import "./styles/tokyo-night.css";
+@import "./styles/system.css";
 
 @tailwind base;
 @tailwind components;

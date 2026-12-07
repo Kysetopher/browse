@@ -267,7 +267,7 @@ export interface AppSettings {
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'glass',
+  theme: 'system',
   language: '',
   showHiddenFiles: false,
   enableMarkdownPreview: true,

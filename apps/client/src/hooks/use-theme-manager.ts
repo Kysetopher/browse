@@ -20,7 +20,7 @@ const loadUiTheme = (): string => {
   } catch {
     /* ignore */
   }
-  return 'glass';
+  return 'system';
 };
 
 // ── Hook ─────────────────────────────────────────────────────────────────────

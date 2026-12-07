@@ -75,7 +75,7 @@
     "navigateTo": "{{label}}フォルダに移動"
   },
   "topBar": {
-    "appTitle": "Xplorer",
+    "appTitle": "browse",
     "toggleSidebar": "サイドバーを切り替え",
     "toggleSidebarShortcut": "サイドバーを切り替え (Ctrl+B)",
     "goBack": "前のページに戻る",
