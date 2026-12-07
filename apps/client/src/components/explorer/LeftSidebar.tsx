@@ -17,7 +17,6 @@ import SidebarTabBar from '@/components/explorer/sidebar/SidebarTabBar';
 import SidebarQuickAccess from '@/components/explorer/sidebar/SidebarQuickAccess';
 import SidebarRecent from '@/components/explorer/sidebar/SidebarRecent';
 import SidebarBookmarks from '@/components/explorer/sidebar/SidebarBookmarks';
-import SidebarCollections from '@/components/explorer/sidebar/SidebarCollections';
 import SidebarDrives from '@/components/explorer/sidebar/SidebarDrives';
 import SidebarFileTree from '@/components/explorer/sidebar/SidebarFileTree';
 
@@ -54,10 +53,6 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
     width,
     searchPanelOpen = false,
     onToggleSearchPanel,
-    onCreateCollection,
-    onEditCollection,
-    activeCollectionFilter,
-    onToggleCollectionFilter,
     'data-tour': dataTour,
   },
   ref,
@@ -186,19 +181,6 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
             collapsed={sectionCollapsed.favorites}
             onToggleCollapsed={() => toggleSection('favorites')}
             sectionHeight={sectionHeights.favorites}
-            onResizeStart={onResizeStart}
-          />
-
-          <SidebarCollections
-            currentPath={currentPath}
-            navigateToPath={navigateToPath}
-            activeCollectionFilter={activeCollectionFilter}
-            onToggleCollectionFilter={onToggleCollectionFilter}
-            onCreateCollection={onCreateCollection}
-            onEditCollection={onEditCollection}
-            collapsed={sectionCollapsed.collections}
-            onToggleCollapsed={() => toggleSection('collections')}
-            sectionHeight={sectionHeights.collections}
             onResizeStart={onResizeStart}
           />
 

@@ -5,13 +5,7 @@ import {
   type FolderSizeInfo,
   type ConflictFileInfo,
 } from '@/lib/tauri-api';
-import {
-  getFileIcon,
-  formatFileSize,
-  formatDate,
-  type ThemeDef,
-  type SortField,
-} from '@/lib/utils';
+import { getFileIcon, type ThemeDef, type SortField } from '@/lib/utils';
 import type { TabItem, SplitLayoutState } from '@/types/split-view';
 import type { FileCollection } from '@/lib/collections';
 import type { SharedPaneActions } from '@/components/split-view/EditorGroupPane';
@@ -30,8 +24,6 @@ import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog
 
 import TopBar, { TopBarHandle } from '@/components/explorer/TopBar';
 import LeftSidebar, { type LeftSidebarHandle } from '@/components/explorer/LeftSidebar';
-import VerticalExtensionsBar from '@/components/explorer/VerticalExtensionsBar';
-import RightSidebar from '@/components/panels/RightSidebar';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import BottomPanel from '@/components/panels/BottomPanel';
 import ContextMenu, { type ContextMenuItem } from '@/components/ui/ContextMenu';
@@ -228,18 +220,13 @@ const MainLayout = (props: MainLayoutProps) => {
     sharedActions,
     leftSidebarCollapsed,
     setLeftSidebarCollapsed,
-    rightSidebarCollapsed,
     setRightSidebarCollapsed,
     bottomPanelCollapsed,
     setBottomPanelCollapsed,
     leftSidebarWidth,
-    rightSidebarWidth,
     bottomPanelHeight,
     handleLeftResize,
-    handleRightResize,
     handleBottomResize,
-    rightPanelTab,
-    setRightPanelTab,
     bottomPanelTab,
     setBottomPanelTab,
     searchPanelOpen,
@@ -266,9 +253,6 @@ const MainLayout = (props: MainLayoutProps) => {
     terminal,
     themes,
     theme,
-    handleApplyTheme,
-    getFolderSize,
-    isCalculatingSize,
     vimState,
     crossTabSelection,
     setCrossTabDialogOpen,
@@ -577,39 +561,7 @@ const MainLayout = (props: MainLayoutProps) => {
               )}
             </div>
 
-            {/* Vertical Extensions Bar */}
-            <VerticalExtensionsBar
-              data-tour="extensions-bar"
-              rightPanelTab={rightPanelTab}
-              setRightPanelTab={setRightPanelTab}
-              rightSidebarCollapsed={rightSidebarCollapsed}
-              setRightSidebarCollapsed={setRightSidebarCollapsed}
-            />
-
-            {/* Right Sidebar */}
-            {!rightSidebarCollapsed && (
-              <ResizeHandle direction="horizontal" onResize={handleRightResize} />
-            )}
-            <ErrorBoundary>
-              <RightSidebar
-                rightSidebarCollapsed={rightSidebarCollapsed}
-                setRightSidebarCollapsed={setRightSidebarCollapsed}
-                rightPanelTab={rightPanelTab}
-                width={rightSidebarWidth}
-                selectedFile={selectedFile}
-                formatFileSize={formatFileSize}
-                formatDate={formatDate}
-                themes={themes}
-                theme={theme}
-                applyTheme={handleApplyTheme}
-                allFiles={files}
-                selectedFiles={selectedFiles}
-                getFolderSize={getFolderSize}
-                currentPath={currentPath}
-                isCalculatingSize={isCalculatingSize}
-                navigateToPath={navigateToPath}
-              />
-            </ErrorBoundary>
+            {/* browse: no right sidebar (preview / chat / agents / extensions panels removed) */}
           </div>
 
           {/* Bottom Panel */}
@@ -658,7 +610,7 @@ const MainLayout = (props: MainLayoutProps) => {
 
           {/* Panel Toggle Buttons */}
           <PanelToggleButtons
-            rightSidebarCollapsed={rightSidebarCollapsed}
+            rightSidebarCollapsed={false}
             bottomPanelCollapsed={bottomPanelCollapsed}
             onToggleRightSidebar={() => setRightSidebarCollapsed(false)}
             onToggleBottomPanel={() => setBottomPanelCollapsed(false)}

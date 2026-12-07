@@ -3,6 +3,7 @@ import {
   Home,
   Github,
   Download,
+  Settings,
   Cloud,
   ChevronDown,
   ChevronRight,
@@ -105,6 +106,11 @@ const SidebarQuickAccess = ({
                   label: 'GitHub',
                 },
                 { path: userDirectories.downloads, Icon: Download, label: t('sidebar.downloads') },
+                {
+                  path: 'xplorer://settings',
+                  Icon: Settings,
+                  label: t('sidebar.settings', 'Settings'),
+                },
               ] as const
             ).map(({ path, Icon, label }) => {
               const isActive = currentPath === path;
