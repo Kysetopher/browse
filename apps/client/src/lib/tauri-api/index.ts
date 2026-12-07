@@ -293,6 +293,7 @@ export class TauriAPI {
   static listenToEvent = system.listenToEvent;
   static getAppVersion = system.getAppVersion;
   static readUiTokens = system.readUiTokens;
+  static openNewWindow = system.openNewWindow;
   static getSystemInfo = system.getSystemInfo;
   static getUserDirectories = system.getUserDirectories;
   static getRecentFolders = system.getRecentFolders;

@@ -22,6 +22,9 @@ export interface TabItem {
   /** Per-tab navigation history (saved/restored on tab switch) */
   pathHistory?: string[];
   historyIndex?: number;
+  /** browse has no tabs: opening something replaces the view, and Back past the start of this
+   *  view's history returns to the one it replaced */
+  previousTab?: TabItem;
   comparisonData?: {
     file1Path: string;
     file2Path: string;

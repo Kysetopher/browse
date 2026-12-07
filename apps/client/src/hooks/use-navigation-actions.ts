@@ -131,7 +131,12 @@ export const useNavigationActions = (deps: NavigationActionsDeps) => {
   }, [splitLayoutRef, activeGroupRef]);
 
   const canNavigateBackInHistory = useCallback(
-    () => activeGroupRef.current.historyIndex > 0,
+    () =>
+      activeGroupRef.current.historyIndex > 0 ||
+      Boolean(
+        activeGroupRef.current.tabs.find((t) => t.id === activeGroupRef.current.activeTabId)
+          ?.previousTab,
+      ),
     [activeGroupRef],
   );
 

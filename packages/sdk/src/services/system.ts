@@ -5,6 +5,11 @@ export const readUiTokens = async (): Promise<string | null> => {
   return await transport('read_ui_tokens');
 };
 
+/** browse: open a folder (or Home) in a new browse window — the desktop shows it as a tab. */
+export const openNewWindow = async (path?: string): Promise<void> => {
+  return await transport('open_new_window', { path: path ?? null });
+};
+
 export const getAppVersion = async (): Promise<string> => {
   return await transport('get_app_version');
 };

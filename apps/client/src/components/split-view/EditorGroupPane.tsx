@@ -627,8 +627,8 @@ const EditorGroupPane = ({
     !currentPath.startsWith('gdrive://') &&
     !currentPath.startsWith('collection://');
 
-  // Only show PaneTabBar when there are multiple tabs or multiple panes
-  const showTabBar = group.tabs.length > 1 || totalGroups > 1;
+  // browse has no tabs; the bar only appears to hold the pane controls when the window is split
+  const showTabBar = totalGroups > 1;
 
   return (
     <div

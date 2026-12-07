@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
   Home,
-  FileText,
+  Github,
   Download,
-  Monitor,
-  Image,
   Cloud,
   ChevronDown,
   ChevronRight,
@@ -97,45 +95,22 @@ const SidebarQuickAccess = ({
           style={sectionHeight ? { maxHeight: sectionHeight } : undefined}
         >
           {userDirectories &&
+            // Chris's quick access: just these three (no Desktop/Documents/Pictures folders on this machine)
             (
               [
+                { path: userDirectories.home, Icon: Home, label: t('sidebar.home') },
                 {
-                  path: 'xplorer://home',
-                  Icon: Home,
-                  color: 'text-xp-blue',
-                  labelKey: 'sidebar.home' as const,
+                  path: `${userDirectories.home + PATH_SEPARATOR}GitHub`,
+                  Icon: Github,
+                  label: 'GitHub',
                 },
-                {
-                  path: userDirectories.documents,
-                  Icon: FileText,
-                  color: 'text-xp-orange',
-                  labelKey: 'sidebar.documents' as const,
-                },
-                {
-                  path: userDirectories.downloads,
-                  Icon: Download,
-                  color: 'text-xp-green',
-                  labelKey: 'sidebar.downloads' as const,
-                },
-                {
-                  path: userDirectories.desktop,
-                  Icon: Monitor,
-                  color: 'text-xp-purple',
-                  labelKey: 'sidebar.desktop' as const,
-                },
-                {
-                  path: userDirectories.pictures,
-                  Icon: Image,
-                  color: 'text-xp-pink',
-                  labelKey: 'sidebar.pictures' as const,
-                },
+                { path: userDirectories.downloads, Icon: Download, label: t('sidebar.downloads') },
               ] as const
-            ).map(({ path, Icon, color, labelKey }) => {
-              const label = t(labelKey);
+            ).map(({ path, Icon, label }) => {
               const isActive = currentPath === path;
               return (
                 <button
-                  key={labelKey}
+                  key={path}
                   onClick={() => navigateToPath(path)}
                   className={`flex w-full items-center rounded px-2 py-1.5 text-xs transition-colors ${
                     isActive
@@ -146,7 +121,7 @@ const SidebarQuickAccess = ({
                 >
                   <Icon
                     size={15}
-                    className={`mr-2.5 flex-shrink-0 ${isActive ? 'text-xp-blue' : color}`}
+                    className={`mr-2.5 flex-shrink-0 ${isActive ? 'text-xp-blue' : 'text-xp-text-muted'}`}
                     aria-hidden="true"
                   />
                   {label}

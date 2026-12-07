@@ -7,3 +7,21 @@ pub fn read_ui_tokens() -> Option<String> {
     let path = dirs::config_dir()?.join("ui").join("build").join("browse.css");
     std::fs::read_to_string(path).ok()
 }
+
+/// browse has no tabs of its own: "open in new tab" starts another browse window, which the
+/// desktop shows as a tab in its window panel. `path` must be a folder (else the window opens Home).
+/// The child inherits this process's environment (the Nix wrapper's GStreamer/WebKit settings).
+#[tauri::command]
+pub fn open_new_window(path: Option<String>) -> Result<(), String> {
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let mut cmd = std::process::Command::new(exe);
+    if let Some(p) = path.filter(|p| std::path::Path::new(p).is_dir()) {
+        cmd.arg(p);
+    }
+    cmd.stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| e.to_string())
+}

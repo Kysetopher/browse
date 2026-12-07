@@ -111,6 +111,13 @@ const simplifyTree = (node: SplitNode): SplitNode => {
   return { ...node, children: simplified };
 };
 
+/** Keep at most 20 replaced views behind the current one. */
+const trimPrevious = (tab: TabItem | undefined, depth = 0): TabItem | undefined => {
+  if (!tab) return undefined;
+  if (depth >= 20) return { ...tab, previousTab: undefined };
+  return { ...tab, previousTab: trimPrevious(tab.previousTab, depth + 1) };
+};
+
 // ── Reducer ──────────────────────────────────────────────────────────────────
 
 const splitLayoutReducer = (
@@ -237,42 +244,33 @@ const splitLayoutReducer = (
         return state;
       }
 
-      // Initialize per-tab history for the new tab
-      const newTab = {
+      // browse has no tabs: the new view REPLACES the current one (one view per window; a separate
+      // window is the "new tab", see TauriAPI.openInNewWindow). The replaced view is kept as
+      // previousTab so Back returns to it.
+      if (activate === false) return state; // background tabs don't exist any more
+      const current = group.tabs.find((t) => t.id === group.activeTabId);
+      const snapshot = current
+        ? { ...current, pathHistory: group.pathHistory, historyIndex: group.historyIndex }
+        : undefined;
+      const newTab: TabItem = {
         ...tab,
         pathHistory: tab.pathHistory ?? [tab.path],
         historyIndex: tab.historyIndex ?? 0,
+        previousTab: trimPrevious(snapshot),
       };
-
-      // If activating, save current tab's history first
-      let updatedTabs = [...group.tabs];
-      let newHistory = group.pathHistory;
-      let newHistoryIndex = group.historyIndex;
-
-      if (activate !== false) {
-        // Save current tab's history
-        updatedTabs = updatedTabs.map((t) =>
-          t.id === group.activeTabId
-            ? { ...t, pathHistory: group.pathHistory, historyIndex: group.historyIndex }
-            : t,
-        );
-        // Restore new tab's history as group-level
-        newHistory = newTab.pathHistory!;
-        newHistoryIndex = newTab.historyIndex!;
-      }
 
       const updatedGroup: EditorGroup = {
         ...group,
-        tabs: [...updatedTabs, newTab],
-        activeTabId: activate !== false ? newTab.id : group.activeTabId,
-        currentPath: activate !== false ? newTab.path : group.currentPath,
-        pathHistory: newHistory,
-        historyIndex: newHistoryIndex,
+        tabs: [newTab],
+        activeTabId: newTab.id,
+        currentPath: newTab.path,
+        pathHistory: newTab.pathHistory!,
+        historyIndex: newTab.historyIndex!,
       };
       return {
         ...state,
         groups: { ...state.groups, [groupId]: updatedGroup },
-        activeGroupId: activate !== false ? groupId : state.activeGroupId,
+        activeGroupId: groupId,
       };
     }
 
@@ -422,7 +420,26 @@ const splitLayoutReducer = (
     case 'NAVIGATE_BACK': {
       const { groupId } = action;
       const group = state.groups[groupId];
-      if (!group || group.historyIndex <= 0) return state;
+      if (!group) return state;
+      if (group.historyIndex <= 0) {
+        // at the start of this view: go back to the view it replaced (if any)
+        const prev = group.tabs.find((t) => t.id === group.activeTabId)?.previousTab;
+        if (!prev) return state;
+        return {
+          ...state,
+          groups: {
+            ...state.groups,
+            [groupId]: {
+              ...group,
+              tabs: [prev],
+              activeTabId: prev.id,
+              currentPath: prev.path,
+              pathHistory: prev.pathHistory ?? [prev.path],
+              historyIndex: prev.historyIndex ?? 0,
+            },
+          },
+        };
+      }
 
       const newIndex = group.historyIndex - 1;
       const newPath = group.pathHistory[newIndex];

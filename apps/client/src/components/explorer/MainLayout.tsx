@@ -1,5 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import type { FileEntry, FolderSizeInfo, ConflictFileInfo } from '@/lib/tauri-api';
+import {
+  TauriAPI,
+  type FileEntry,
+  type FolderSizeInfo,
+  type ConflictFileInfo,
+} from '@/lib/tauri-api';
 import {
   getFileIcon,
   formatFileSize,
@@ -389,14 +394,9 @@ const MainLayout = (props: MainLayoutProps) => {
         sharedActions,
         onSwitchTab: splitLayout.switchTab,
         onCloseTab: splitLayout.closeTab,
-        onAddTab: (groupId: string) => {
-          const newTab: TabItem = {
-            id: `tab-${Date.now()}`,
-            name: 'Home',
-            path: 'xplorer://home',
-            type: 'folder',
-          };
-          splitLayout.addTab(groupId, newTab, true);
+        // "new tab" = a new browse window (the desktop's window panel holds the tabs)
+        onAddTab: (_groupId: string) => {
+          TauriAPI.openNewWindow().catch((err) => console.error('Failed to open new window:', err));
         },
         onSplitHorizontal: (groupId: string) => splitLayout.splitGroup(groupId, 'horizontal'),
         onSplitVertical: (groupId: string) => splitLayout.splitGroup(groupId, 'vertical'),
@@ -489,13 +489,9 @@ const MainLayout = (props: MainLayoutProps) => {
             onSwitchTab={(tabId) => splitLayout.switchTab(activeGroup.id, tabId)}
             onCloseTab={(tabId) => splitLayout.closeTab(activeGroup.id, tabId)}
             onAddTab={() => {
-              const newTab: TabItem = {
-                id: `tab-${Date.now()}`,
-                name: 'Home',
-                path: 'xplorer://home',
-                type: 'folder',
-              };
-              splitLayout.addTab(activeGroup.id, newTab, true);
+              TauriAPI.openNewWindow().catch((err) =>
+                console.error('Failed to open new window:', err),
+              );
             }}
             onSplitRight={() => splitLayout.splitGroup(activeGroup.id, 'horizontal')}
             onSplitDown={() => splitLayout.splitGroup(activeGroup.id, 'vertical')}

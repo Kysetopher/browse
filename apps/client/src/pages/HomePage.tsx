@@ -4,6 +4,7 @@ import { TauriAPI, type RecentFile } from '@/lib/tauri-api';
 import { AgentService, type AgentEvent, type AgentToolCall } from '@/lib/agent-service';
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer';
 import { formatFileSize, applyTheme } from '@/lib/utils';
+import { Home as HomeFolderIcon, Github as GitHubIcon } from 'lucide-react';
 import { isWindows, ROOT_PATH, PATH_SEPARATOR, CLOCK_UPDATE_INTERVAL_MS } from '@/lib/constants';
 import { useAllThemes } from '@/lib/theme-registry';
 import { useToast } from '@/hooks/use-toast';
@@ -59,52 +60,6 @@ const DownloadIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
   </svg>
 );
 
-const DesktopIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M2.25 5.25a3 3 0 013-3h13.5a3 3 0 013 3V15a3 3 0 01-3 3h-3v.257c0 .597.237 1.17.659 1.591l.621.622a.75.75 0 01-.53 1.28h-9a.75.75 0 01-.53-1.28l.621-.622a2.25 2.25 0 00.659-1.59V18h-3a3 3 0 01-3-3V5.25zm1.5 0v7.5a1.5 1.5 0 001.5 1.5h13.5a1.5 1.5 0 001.5-1.5v-7.5a1.5 1.5 0 00-1.5-1.5H5.25a1.5 1.5 0 00-1.5 1.5z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
-const PhotoIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M1.5 6a2.25 2.25 0 012.25-2.25h16.5A2.25 2.25 0 0122.5 6v12a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 18V6zM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0021 18v-1.94l-2.69-2.689a1.5 1.5 0 00-2.12 0l-.88.879.97.97a.75.75 0 11-1.06 1.06l-5.16-5.159a1.5 1.5 0 00-2.12 0L3 16.061zm10.125-7.81a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
-const VideoIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M4.5 4.5a3 3 0 00-3 3v9a3 3 0 003 3h8.25a3 3 0 003-3v-9a3 3 0 00-3-3H4.5zM19.94 18.75l-2.69-2.689V7.939l2.69-2.689c.944-.945 2.56-.276 2.56 1.06v11.38c0 1.336-1.616 2.005-2.56 1.06z" />
-  </svg>
-);
-
-const MusicIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M19.952 1.651a.75.75 0 01.298.599V16.303a3 3 0 01-2.176 2.884l-1.32.377a2.553 2.553 0 11-1.403-4.909l2.311-.66a1.5 1.5 0 001.088-1.442V6.994l-9 2.572v9.737a3 3 0 01-2.176 2.884l-1.32.377a2.553 2.553 0 11-1.402-4.909l2.31-.66a1.5 1.5 0 001.088-1.442V5.25a.75.75 0 01.544-.721l10.5-3a.75.75 0 01.706.122z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
-const TrashIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M16.5 4.478v.227a48.816 48.816 0 013.878.512.75.75 0 11-.256 1.478l-.209-.035-1.005 13.07a3 3 0 01-2.991 2.77H8.084a3 3 0 01-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 01-.256-1.478A48.567 48.567 0 017.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 013.369 0c1.603.051 2.815 1.387 2.815 2.951zm-6.136-1.452a51.196 51.196 0 013.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 00-6 0v-.113c0-.794.609-1.428 1.364-1.452zm-.355 5.945a.75.75 0 10-1.5.058l.347 9a.75.75 0 101.499-.058l-.346-9zm5.48.058a.75.75 0 10-1.498-.058l-.347 9a.75.75 0 001.5.058l.345-9z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
 const _SearchIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
     <path
@@ -143,17 +98,6 @@ const _ServerIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
       d="M1.5 16.5A3 3 0 014.5 13.5h15a3 3 0 013 3v.75a3 3 0 01-3 3h-15a3 3 0 01-3-3v-.75zm15.75 0a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a.75.75 0 111.5 0 .75.75 0 01-1.5 0z"
       clipRule="evenodd"
     />
-  </svg>
-);
-
-const DriveIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M2.25 13.5a8.25 8.25 0 0119.5 0v.75a.75.75 0 01-.75.75H3a.75.75 0 01-.75-.75v-.75zm9-5.25a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75H12a.75.75 0 01-.75-.75V8.25zM12 12a.75.75 0 100 1.5.75.75 0 000-1.5z"
-      clipRule="evenodd"
-    />
-    <path d="M2.25 16.5a.75.75 0 01.75-.75h18a.75.75 0 01.75.75v2.25a2.25 2.25 0 01-2.25 2.25H4.5a2.25 2.25 0 01-2.25-2.25V16.5zm15.75.75a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a.75.75 0 111.5 0 .75.75 0 01-1.5 0z" />
   </svg>
 );
 
@@ -556,44 +500,16 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
     });
   };
 
+  // Chris's quick access: just these three
   const quickAccessFolders = userDirectories
     ? [
+        { name: t('sidebar.home'), path: userDirectories.home, icon: HomeFolderIcon },
         {
-          name: t('sidebar.documents'),
-          path: userDirectories.documents,
-          icon: DocumentIcon,
-          gradient: 'from-blue-500 to-blue-600',
+          name: 'GitHub',
+          path: `${userDirectories.home + PATH_SEPARATOR}GitHub`,
+          icon: GitHubIcon,
         },
-        {
-          name: t('sidebar.downloads'),
-          path: userDirectories.downloads,
-          icon: DownloadIcon,
-          gradient: 'from-emerald-500 to-emerald-600',
-        },
-        {
-          name: t('sidebar.desktop'),
-          path: userDirectories.desktop,
-          icon: DesktopIcon,
-          gradient: 'from-violet-500 to-violet-600',
-        },
-        {
-          name: t('sidebar.pictures'),
-          path: userDirectories.pictures,
-          icon: PhotoIcon,
-          gradient: 'from-pink-500 to-pink-600',
-        },
-        {
-          name: t('home.videos'),
-          path: userDirectories.videos,
-          icon: VideoIcon,
-          gradient: 'from-orange-500 to-orange-600',
-        },
-        {
-          name: t('home.music'),
-          path: userDirectories.music,
-          icon: MusicIcon,
-          gradient: 'from-cyan-500 to-cyan-600',
-        },
+        { name: t('sidebar.downloads'), path: userDirectories.downloads, icon: DownloadIcon },
       ]
     : [];
 
@@ -616,35 +532,11 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                   onClick={() => handleNavigate(folder.path)}
                   className="bg-xp-surface/50 border-xp-border hover:border-xp-text-muted hover:bg-xp-surface group flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 transition-all duration-150"
                 >
-                  <div
-                    className={`h-7 w-7 rounded-md bg-gradient-to-br ${folder.gradient} flex flex-shrink-0 items-center justify-center`}
-                  >
-                    <Icon className="h-3.5 w-3.5 text-white" />
-                  </div>
+                  <Icon className="text-xp-text-muted h-4 w-4 flex-shrink-0" />
                   <span className="text-xp-text text-sm font-medium">{folder.name}</span>
                 </button>
               );
             })}
-            <button
-              onClick={() => handleNavigate('xplorer://trash')}
-              className="bg-xp-surface/50 border-xp-border hover:border-xp-text-muted hover:bg-xp-surface group flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 transition-all duration-150"
-            >
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-red-500 to-red-600">
-                <TrashIcon className="h-3.5 w-3.5 text-white" />
-              </div>
-              <span className="text-xp-text text-sm font-medium">{t('navigation.trash')}</span>
-            </button>
-            <button
-              onClick={() => handleNavigate(ROOT_PATH)}
-              className="bg-xp-surface/50 border-xp-border hover:border-xp-text-muted hover:bg-xp-surface group flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 transition-all duration-150"
-            >
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-slate-500 to-slate-600">
-                <DriveIcon className="h-3.5 w-3.5 text-white" />
-              </div>
-              <span className="text-xp-text text-sm font-medium">
-                {isWindows ? 'C:' : t('home.macintoshHD')}
-              </span>
-            </button>
           </div>
 
           {/* Recent folders inline */}

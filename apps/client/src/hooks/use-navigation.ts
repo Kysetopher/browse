@@ -134,7 +134,9 @@ export const useNavigation = ({ currentPath, splitLayout, activeGroup }: UseNavi
     splitLayout.navigateForward(activeGroup.id);
   }, [splitLayout, activeGroup.id]);
 
-  const canNavigateBackInHistory = () => activeGroup.historyIndex > 0;
+  const canNavigateBackInHistory = () =>
+    activeGroup.historyIndex > 0 ||
+    Boolean(activeGroup.tabs.find((t) => t.id === activeGroup.activeTabId)?.previousTab);
   const canNavigateForwardInHistory = () =>
     activeGroup.historyIndex < activeGroup.pathHistory.length - 1;
 

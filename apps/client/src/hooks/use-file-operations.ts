@@ -250,12 +250,19 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
           }
         }
       },
+      // browse has no tabs: a folder opens in a new window (a tab in the desktop's window panel)
       openInNewTab: (file: FileEntry) => {
+        if (file.is_dir) {
+          TauriAPI.openNewWindow(file.path).catch((err) =>
+            console.error('Failed to open new window:', err),
+          );
+          return;
+        }
         const newTab: TabItem = {
           id: `${file.path}-${Date.now()}`,
           name: file.name,
           path: file.path,
-          type: file.is_dir ? 'folder' : 'file',
+          type: 'file',
         };
         splitLayoutRef.current.addTab(activeGroupIdRef.current, newTab, true);
       },
