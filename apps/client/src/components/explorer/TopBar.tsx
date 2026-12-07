@@ -1,7 +1,6 @@
 import React, { useRef, useState, useEffect, forwardRef } from 'react';
 import { useWindowEvent } from '@/hooks/use-window-event';
-import { isTauri } from '@/lib/transport';
-import { Minus, Square, Copy, X, Plus, Columns, Rows, ChevronUp, RefreshCw } from 'lucide-react';
+import { X, Plus, Columns, Rows, ChevronUp, RefreshCw } from 'lucide-react';
 import { ROOT_PATH } from '@/lib/constants';
 import type { TabItem } from '@/types/split-view';
 import { type FileCollection, getAllCollections, isQuickFilter } from '@/lib/collections';
@@ -49,8 +48,6 @@ const TopBar = React.memo(
   forwardRef<TopBarHandle, TopBarProps>(
     (
       {
-        leftSidebarCollapsed,
-        setLeftSidebarCollapsed,
         currentPath,
         navigateUp,
         refetch,
@@ -78,7 +75,6 @@ const TopBar = React.memo(
       _ref,
     ) => {
       const { t } = useTranslation();
-      const [isMaximized, setIsMaximized] = useState(false);
       const [filterDropdownOpen, setFilterDropdownOpen] = useState(false);
       const [quickFilters, setQuickFilters] = useState<FileCollection[]>(() =>
         getAllCollections().filter(isQuickFilter),
@@ -101,125 +97,10 @@ const TopBar = React.memo(
         document.addEventListener('mousedown', close);
         return () => document.removeEventListener('mousedown', close);
       }, [filterDropdownOpen]);
-      const appWindowRef = useRef<Awaited<
-        ReturnType<typeof import('@tauri-apps/api/window').getCurrentWindow>
-      > | null>(null);
-      const isMac = navigator.platform.toUpperCase().includes('MAC');
-
-      useEffect(() => {
-        if (!isTauri()) return;
-        let debounceTimer: ReturnType<typeof setTimeout> | null = null;
-        let cancelled = false;
-        const cleanupRef = { current: null as (() => void) | null };
-        (async () => {
-          const { getCurrentWindow } = await import('@tauri-apps/api/window');
-          const win = getCurrentWindow();
-          if (cancelled) return;
-          appWindowRef.current = win;
-          win
-            .isMaximized()
-            .then(setIsMaximized)
-            .catch((err: unknown) => console.warn('Failed to check maximized state:', err));
-          const unlisten = win.onResized(() => {
-            if (debounceTimer) clearTimeout(debounceTimer);
-            debounceTimer = setTimeout(() => {
-              win
-                .isMaximized()
-                .then(setIsMaximized)
-                .catch((err: unknown) => console.warn('Failed to check maximized state:', err));
-            }, 150);
-          });
-          // Store unlisten for cleanup
-          if (!cancelled) {
-            cleanupRef.current = async () => {
-              if (debounceTimer) clearTimeout(debounceTimer);
-              (await unlisten)();
-            };
-          }
-        })();
-        return () => {
-          cancelled = true;
-          if (debounceTimer) clearTimeout(debounceTimer);
-          cleanupRef.current?.();
-        };
-      }, []);
 
       return (
         <div data-tour={dataTour} className="bg-xp-surface border-xp-border flex-none border-b">
-          {/* Row 1: Title bar (draggable) */}
-          <div
-            className="flex items-center justify-between px-4 py-1"
-            onMouseDown={(e) => {
-              if (
-                !(e.target as HTMLElement).closest(
-                  'button, input, a, select, textarea, [role="button"]',
-                )
-              ) {
-                e.preventDefault();
-                appWindowRef.current?.startDragging();
-              }
-            }}
-            onDoubleClick={(e) => {
-              if (
-                !(e.target as HTMLElement).closest(
-                  'button, input, a, select, textarea, [role="button"]',
-                )
-              ) {
-                appWindowRef.current?.toggleMaximize();
-              }
-            }}
-          >
-            <div
-              className="flex items-center space-x-3"
-              style={isMac ? { paddingLeft: '60px' } : undefined}
-            >
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={() => setLeftSidebarCollapsed(!leftSidebarCollapsed)}
-                  className="hover:bg-xp-surface-light rounded p-1 transition-colors"
-                  aria-label={t('topBar.toggleSidebar')}
-                  title={t('topBar.toggleSidebarShortcut')}
-                >
-                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path
-                      fillRule="evenodd"
-                      d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </button>
-                <h1 className="text-sm font-medium">browse</h1>
-              </div>
-            </div>
-            {/* Spacer — search is in the left sidebar */}
-            <div className="flex-1" />
-            {!isMac && (
-              <div className="ml-2 flex items-center" role="toolbar" aria-label="Window controls">
-                <button
-                  onClick={() => appWindowRef.current?.minimize()}
-                  className="hover:bg-xp-surface-light rounded p-2 transition-colors"
-                  aria-label={t('topBar.minimize')}
-                >
-                  <Minus size={14} />
-                </button>
-                <button
-                  onClick={() => appWindowRef.current?.toggleMaximize()}
-                  className="hover:bg-xp-surface-light rounded p-2 transition-colors"
-                  aria-label={isMaximized ? t('topBar.restore') : t('topBar.maximize')}
-                >
-                  {isMaximized ? <Copy size={14} /> : <Square size={14} />}
-                </button>
-                <button
-                  onClick={() => appWindowRef.current?.close()}
-                  className="xp-close-btn rounded p-2 transition-colors"
-                  aria-label={t('topBar.closeWindow')}
-                >
-                  <X size={14} />
-                </button>
-              </div>
-            )}
-          </div>
-
+          {/* browse: no title bar (Hyprland's tabs hold the window; no window buttons) */}
           {/* Row 2: Nav buttons + Tabs + Split controls */}
           <div className="flex items-center gap-0.5 px-2">
             {/* Nav buttons */}
