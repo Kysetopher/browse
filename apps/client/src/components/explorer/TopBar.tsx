@@ -5,7 +5,6 @@ import { ROOT_PATH } from '@/lib/constants';
 import type { TabItem } from '@/types/split-view';
 import { type FileCollection, getAllCollections, isQuickFilter } from '@/lib/collections';
 import { renderIcon } from '@/lib/utils';
-import { getTabIcon } from '@/lib/tab-utils';
 import { useTranslation } from 'react-i18next';
 
 export interface TopBarHandle {
@@ -55,10 +54,6 @@ const TopBar = React.memo(
         navigateForwardInHistory,
         canNavigateBackInHistory,
         canNavigateForwardInHistory,
-        tabs,
-        activeTabId,
-        onSwitchTab,
-        onCloseTab,
         onAddTab,
         onSplitRight,
         onSplitDown,
@@ -319,39 +314,8 @@ const TopBar = React.memo(
             {/* Separator */}
             <div className="bg-xp-border mx-0.5 h-5 w-px flex-shrink-0" />
 
-            {/* Tabs */}
-            <div className="scrollbar-none flex min-w-0 flex-1 overflow-x-auto">
-              {tabs?.map((tab) => {
-                const TabIcon = getTabIcon(tab);
-                const isActive = activeTabId === tab.id;
-                return (
-                  <div
-                    key={tab.id}
-                    className={`border-xp-border group flex min-w-0 max-w-[180px] flex-shrink-0 cursor-pointer items-center border-r px-3 py-1 ${
-                      isActive
-                        ? 'bg-xp-bg border-b-xp-blue border-b-2'
-                        : 'hover:bg-xp-surface-light'
-                    }`}
-                    onClick={() => onSwitchTab?.(tab.id)}
-                  >
-                    <TabIcon size={13} className="text-xp-text-secondary mr-1.5 flex-shrink-0" />
-                    <span className="truncate text-xs font-medium">{tab.name}</span>
-                    {tabs.length > 1 && (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onCloseTab?.(tab.id);
-                        }}
-                        className="hover:bg-xp-surface-light ml-1 flex-shrink-0 rounded p-0.5 opacity-0 group-hover:opacity-100"
-                        aria-label={`Close ${tab.name}`}
-                      >
-                        <X size={12} />
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            {/* browse: no tab chips (one view per window) */}
+            <div className="flex-1" />
 
             {/* Split/tab actions */}
             <div className="ml-0.5 flex flex-shrink-0 items-center gap-0.5">
