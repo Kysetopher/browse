@@ -4,7 +4,7 @@ import { TauriAPI, type RecentFile } from '@/lib/tauri-api';
 import { AgentService, type AgentEvent, type AgentToolCall } from '@/lib/agent-service';
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer';
 import { formatFileSize, applyTheme } from '@/lib/utils';
-import { Home as HomeFolderIcon, Github as GitHubIcon } from 'lucide-react';
+import { Github as GitHubIcon } from 'lucide-react';
 import { isWindows, ROOT_PATH, PATH_SEPARATOR, CLOCK_UPDATE_INTERVAL_MS } from '@/lib/constants';
 import { useAllThemes } from '@/lib/theme-registry';
 import { useToast } from '@/hooks/use-toast';
@@ -503,7 +503,6 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
   // Chris's quick access: just these three
   const quickAccessFolders = userDirectories
     ? [
-        { name: t('sidebar.home'), path: userDirectories.home, icon: HomeFolderIcon },
         {
           name: 'GitHub',
           path: `${userDirectories.home + PATH_SEPARATOR}GitHub`,

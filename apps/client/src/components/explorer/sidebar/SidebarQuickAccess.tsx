@@ -98,7 +98,7 @@ const SidebarQuickAccess = ({
             // Chris's quick access: just these three (no Desktop/Documents/Pictures folders on this machine)
             (
               [
-                { path: userDirectories.home, Icon: Home, label: t('sidebar.home') },
+                { path: 'xplorer://home', Icon: Home, label: t('sidebar.home') },
                 {
                   path: `${userDirectories.home + PATH_SEPARATOR}GitHub`,
                   Icon: Github,
