@@ -185,16 +185,19 @@ fn main() {
                 });
             }
 
+            // browse: the inspector only on request (BROWSE_DEVTOOLS=1), not on every debug run
             #[cfg(debug_assertions)]
             {
-                if let Some(window) = app.get_webview_window("main") {
-                    window.open_devtools();
-                } else {
-                    warn!("[Xplorer] could not find 'main' webview window to open devtools");
+                if std::env::var_os("BROWSE_DEVTOOLS").is_some() {
+                    if let Some(window) = app.get_webview_window("main") {
+                        window.open_devtools();
+                    } else {
+                        warn!("[Xplorer] could not find 'main' webview window to open devtools");
+                    }
                 }
             }
-            // Auto-install CLI on first launch
-            #[cfg(not(target_os = "windows"))]
+            // Auto-install CLI on first launch (macOS only; on Linux the package provides it)
+            #[cfg(target_os = "macos")]
             {
                 let cli_target = std::path::Path::new("/usr/local/bin/xplorer");
                 if !cli_target.exists() {
