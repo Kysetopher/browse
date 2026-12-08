@@ -573,7 +573,7 @@ const SearchInput = ({
   onKeyDown: (e: React.KeyboardEvent) => void;
   inputRef: React.RefObject<HTMLInputElement | null>;
 }) => (
-  <div className="border-xp-border border-b p-2">
+  <div className="px-2 pt-2 pb-1">
     <SearchField
       ref={inputRef}
       value={query}
