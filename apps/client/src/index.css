@@ -971,3 +971,9 @@ html.high-contrast *:focus-visible {
 [data-msg-index] .chat-feedback-buttons.chat-feedback-given {
   opacity: 1;
 }
+
+/* No focus ring box on buttons (sidebar items, tabs): selection is shown by the row highlight. */
+button:focus-visible {
+  box-shadow: none !important;
+  outline: none !important;
+}
