@@ -76,6 +76,7 @@ export interface ExplorerContextValue {
   paneSync: PaneSyncContextValue;
   clipboard: ClipboardContextValue;
   activeCollectionFilter: FileCollection | null;
+  setActiveCollectionFilter: React.Dispatch<React.SetStateAction<FileCollection | null>>;
 }
 
 const ExplorerContext = createContext<ExplorerContextValue | null>(null);

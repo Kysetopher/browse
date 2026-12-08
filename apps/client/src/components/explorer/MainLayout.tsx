@@ -407,6 +407,7 @@ const MainLayout = (props: MainLayoutProps) => {
         hasClipboard: fileOps.clipboard !== null,
       },
       activeCollectionFilter,
+      setActiveCollectionFilter,
     }),
     [
       selectedFiles,
@@ -431,6 +432,7 @@ const MainLayout = (props: MainLayoutProps) => {
       fileOps.pasteFiles,
       fileOps.clipboard,
       activeCollectionFilter,
+      setActiveCollectionFilter,
     ],
   );
 
@@ -489,7 +491,6 @@ const MainLayout = (props: MainLayoutProps) => {
                 setLeftSidebarCollapsed={setLeftSidebarCollapsed}
                 currentPath={currentPath}
                 navigateUp={navigateUp}
-                refetch={refetch}
                 navigateBackInHistory={navigateBackInHistory}
                 navigateForwardInHistory={navigateForwardInHistory}
                 canNavigateBackInHistory={canNavigateBackInHistory}
@@ -503,11 +504,6 @@ const MainLayout = (props: MainLayoutProps) => {
                 hasMultiTabSelection={crossTabSelection.hasMultiTabSelection}
                 onOpenBatchActions={() => setCrossTabDialogOpen(true)}
                 onClearCrossTabSelection={crossTabSelection.clearAll}
-                activeCollectionFilter={activeCollectionFilter}
-                onToggleCollectionFilter={(col) => {
-                  setActiveCollectionFilter((prev) => (prev?.id === col.id ? null : col));
-                }}
-                onClearCollectionFilter={() => setActiveCollectionFilter(null)}
               />
 
               {/* Center Content -- Split Panes */}

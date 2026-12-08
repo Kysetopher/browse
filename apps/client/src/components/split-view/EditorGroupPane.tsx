@@ -125,6 +125,8 @@ interface EditorGroupPaneProps {
   onRestorePane?: () => void;
   // Filter presets
   activeCollectionFilter?: FileCollection | null;
+  onToggleCollectionFilter?: (collection: FileCollection) => void;
+  onClearCollectionFilter?: () => void;
   // Pane sync navigation
   paneSyncEnabled?: boolean;
   paneSyncMode?: PaneSyncMode;
@@ -166,6 +168,8 @@ const EditorGroupPane = ({
   onMaximizePane,
   onRestorePane,
   activeCollectionFilter,
+  onToggleCollectionFilter,
+  onClearCollectionFilter,
   paneSyncEnabled,
   paneSyncMode,
   onTogglePaneSync,
@@ -668,6 +672,9 @@ const EditorGroupPane = ({
           currentPath={currentPath}
           navigateToPath={sharedActions.navigateToPath}
           refetch={refetch}
+          activeCollectionFilter={activeCollectionFilter}
+          onToggleCollectionFilter={onToggleCollectionFilter}
+          onClearCollectionFilter={onClearCollectionFilter}
         />
       )}
 
