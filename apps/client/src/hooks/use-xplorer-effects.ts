@@ -106,8 +106,6 @@ export interface XplorerEffectsDeps {
   leftSidebarWidth: number;
   rightSidebarWidth: number;
   bottomPanelHeight: number;
-  searchPanelOpen: boolean;
-  setSearchPanelOpen: React.Dispatch<React.SetStateAction<boolean>>;
   sortBy: SortField;
   sortOrder: 'asc' | 'desc';
   theme: string;
@@ -191,8 +189,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     leftSidebarWidth,
     rightSidebarWidth,
     bottomPanelHeight,
-    searchPanelOpen: _searchPanelOpen,
-    setSearchPanelOpen,
     sortBy,
     sortOrder,
     theme,
@@ -442,8 +438,8 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
       }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'f') {
         e.preventDefault();
-        setSearchPanelOpen((prev) => !prev);
         setLeftSidebarCollapsed(false);
+        setTimeout(() => leftSidebarRef?.current?.focusSearch(), 50);
         return;
       }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
@@ -513,7 +509,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     toast,
     refetch,
     setCommandPaletteOpen,
-    setSearchPanelOpen,
+    leftSidebarRef,
     setLeftSidebarCollapsed,
     setWorkspaceLayoutDialogOpen,
     setShortcutsDialogOpen,

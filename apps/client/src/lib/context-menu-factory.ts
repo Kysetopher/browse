@@ -758,22 +758,6 @@ export class ContextMenuFactory {
         });
       }
 
-      if (!file.is_dir) {
-        moreItems.push({
-          id: 'add-bookmark',
-          label: i18n.t('contextMenu.addToBookmarks'),
-          icon: mi(Bookmark),
-          action: async () => {
-            try {
-              await TauriAPI.addBookmark(file.path, file.name);
-              window.dispatchEvent(new CustomEvent('bookmarks-changed'));
-            } catch (error) {
-              console.error('Failed to add bookmark:', error);
-            }
-          },
-        });
-      }
-
       // Open in Terminal (for files, opens parent directory)
       if (!file.is_dir) {
         moreItems.push({
@@ -1126,22 +1110,6 @@ export class ContextMenuFactory {
       label: i18n.t('contextMenu.openRecycleBin'),
       icon: mi(Trash2),
       action: () => this.actions.openRecycleBin(),
-    });
-
-    // Bookmark current folder
-    items.push({
-      id: 'add-bookmark-folder',
-      label: i18n.t('contextMenu.bookmarkFolder'),
-      icon: mi(Bookmark),
-      action: async () => {
-        try {
-          const folderName = currentPath.split(/[\\/]/).filter(Boolean).pop() || currentPath;
-          await TauriAPI.addBookmark(currentPath, folderName);
-          window.dispatchEvent(new CustomEvent('bookmarks-changed'));
-        } catch (error) {
-          console.error('Failed to bookmark folder:', error);
-        }
-      },
     });
 
     // Add custom actions from extensions

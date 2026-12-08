@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, forwardRef } from 'react';
 import { useWindowEvent } from '@/hooks/use-window-event';
-import { X, Plus, Columns, Rows, ChevronUp, RefreshCw } from 'lucide-react';
+import { X, ChevronUp, RefreshCw } from 'lucide-react';
 import { ROOT_PATH } from '@/lib/constants';
 import type { TabItem } from '@/types/split-view';
 import { type FileCollection, getAllCollections, isQuickFilter } from '@/lib/collections';
@@ -26,10 +26,6 @@ interface TopBarProps {
   activeTabId?: string;
   onSwitchTab?: (tabId: string) => void;
   onCloseTab?: (tabId: string) => void;
-  // Split/tab actions
-  onAddTab?: () => void;
-  onSplitRight?: () => void;
-  onSplitDown?: () => void;
   'data-tour'?: string;
   // Cross-tab selection
   crossTabTotalCount?: number;
@@ -54,9 +50,6 @@ const TopBar = React.memo(
         navigateForwardInHistory,
         canNavigateBackInHistory,
         canNavigateForwardInHistory,
-        onAddTab,
-        onSplitRight,
-        onSplitDown,
         'data-tour': dataTour,
         crossTabTotalCount = 0,
         crossTabTabCount = 0,
@@ -316,40 +309,6 @@ const TopBar = React.memo(
 
             {/* browse: no tab chips (one view per window) */}
             <div className="flex-1" />
-
-            {/* Split/tab actions */}
-            <div className="ml-0.5 flex flex-shrink-0 items-center gap-0.5">
-              {onAddTab && (
-                <button
-                  onClick={onAddTab}
-                  className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1"
-                  title={t('topBar.newTabShortcut')}
-                  aria-label={t('topBar.newTab')}
-                >
-                  <Plus size={14} />
-                </button>
-              )}
-              {onSplitRight && (
-                <button
-                  onClick={onSplitRight}
-                  className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1"
-                  title={t('topBar.splitRightShortcut')}
-                  aria-label={t('topBar.splitRight')}
-                >
-                  <Columns size={14} />
-                </button>
-              )}
-              {onSplitDown && (
-                <button
-                  onClick={onSplitDown}
-                  className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1"
-                  title={t('topBar.splitDownShortcut')}
-                  aria-label={t('topBar.splitDown')}
-                >
-                  <Rows size={14} />
-                </button>
-              )}
-            </div>
           </div>
 
           {/* Cross-tab selection floating action bar */}

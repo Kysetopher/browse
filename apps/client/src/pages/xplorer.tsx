@@ -288,8 +288,6 @@ const ExplorerUnified = () => {
     leftSidebarWidth: layout.leftSidebarWidth,
     rightSidebarWidth: layout.rightSidebarWidth,
     bottomPanelHeight: layout.bottomPanelHeight,
-    searchPanelOpen: layout.searchPanelOpen,
-    setSearchPanelOpen: layout.setSearchPanelOpen,
     sortBy: layout.sortBy,
     sortOrder: layout.sortOrder,
     theme,

@@ -58,8 +58,6 @@ export interface LayoutState {
   setBottomPanelTab: React.Dispatch<React.SetStateAction<BottomPanelTabId>>;
 
   // Search panel
-  searchPanelOpen: boolean;
-  setSearchPanelOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
   // View mode
   viewMode: string;
@@ -110,7 +108,6 @@ export const useLayoutState = (): LayoutState => {
   );
 
   // Search panel
-  const [searchPanelOpen, setSearchPanelOpen] = useState(false);
 
   // Panel sizes
   const [leftSidebarWidth, setLeftSidebarWidth] = useState(() =>
@@ -161,8 +158,6 @@ export const useLayoutState = (): LayoutState => {
     setRightPanelTab,
     bottomPanelTab,
     setBottomPanelTab,
-    searchPanelOpen,
-    setSearchPanelOpen,
     viewMode,
     setViewMode,
     sortBy,

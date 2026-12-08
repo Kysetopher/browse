@@ -81,8 +81,6 @@ export interface MainLayoutProps {
   setRightPanelTab: React.Dispatch<React.SetStateAction<string>>;
   bottomPanelTab: BottomPanelTabId;
   setBottomPanelTab: React.Dispatch<React.SetStateAction<BottomPanelTabId>>;
-  searchPanelOpen: boolean;
-  setSearchPanelOpen: React.Dispatch<React.SetStateAction<boolean>>;
   viewMode: string;
   setViewMode: React.Dispatch<React.SetStateAction<string>>;
   sortBy: SortField;
@@ -229,8 +227,6 @@ const MainLayout = (props: MainLayoutProps) => {
     handleBottomResize,
     bottomPanelTab,
     setBottomPanelTab,
-    searchPanelOpen,
-    setSearchPanelOpen,
     viewMode,
     setViewMode,
     sortBy,
@@ -472,13 +468,6 @@ const MainLayout = (props: MainLayoutProps) => {
             activeTabId={activeGroup.activeTabId}
             onSwitchTab={(tabId) => splitLayout.switchTab(activeGroup.id, tabId)}
             onCloseTab={(tabId) => splitLayout.closeTab(activeGroup.id, tabId)}
-            onAddTab={() => {
-              TauriAPI.openNewWindow().catch((err) =>
-                console.error('Failed to open new window:', err),
-              );
-            }}
-            onSplitRight={() => splitLayout.splitGroup(activeGroup.id, 'horizontal')}
-            onSplitDown={() => splitLayout.splitGroup(activeGroup.id, 'vertical')}
             crossTabTotalCount={crossTabSelection.totalSelectedCount}
             crossTabTabCount={crossTabSelection.selectedTabCount}
             hasMultiTabSelection={crossTabSelection.hasMultiTabSelection}
@@ -506,8 +495,6 @@ const MainLayout = (props: MainLayoutProps) => {
                   handleFileRightClick={ctxMenu.handleFileRightClick}
                   handleFileOpen={handleFileDoubleClick}
                   getFileIcon={getFileIcon}
-                  searchPanelOpen={searchPanelOpen}
-                  onToggleSearchPanel={() => setSearchPanelOpen((prev) => !prev)}
                   onCreateCollection={() => {
                     setEditingCollection(null);
                     setCollectionEditorOpen(true);
