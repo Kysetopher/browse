@@ -3,10 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { FileEntry, FolderSizeInfo } from '@/lib/tauri-api';
 import { ViewComponentProps } from './FileGridTypes';
-import type { FileGroup } from '@/lib/utils';
+import type { FileGroup, SortField } from '@/lib/utils';
+import { SortHeader } from '@chris/ui';
 
 interface DetailsViewProps extends ViewComponentProps {
   fileGroups?: FileGroup[] | null;
+  sortBy?: SortField;
+  sortOrder?: 'asc' | 'desc';
+  onSortBy?: (field: SortField) => void;
 }
 
 const DETAILS_ROW_HEIGHT = 40;
@@ -144,7 +148,7 @@ const GroupHeader = React.memo(({ name, count }: { name: string; count: number }
     className="bg-xp-surface-secondary border-xp-border flex items-center border-b px-3 py-2"
     style={{ height: GROUP_HEADER_HEIGHT }}
   >
-    <span className="text-xp-text-secondary text-xs font-semibold uppercase tracking-wide">
+    <span className="text-xp-text-secondary text-xs font-semibold tracking-wide uppercase">
       {name}
     </span>
     <span className="text-xp-text-muted ml-2 text-xs">({count})</span>
@@ -168,7 +172,19 @@ const DetailsView = (props: DetailsViewProps) => {
     isCalculatingSize,
     calculateFolderSize,
     fileGroups,
+    sortBy,
+    sortOrder,
+    onSortBy,
   } = props;
+
+  const sortHeader = (field: SortField, label: string) => (
+    <SortHeader
+      direction={sortBy === field ? sortOrder : false}
+      onClick={onSortBy ? () => onSortBy(field) : undefined}
+    >
+      {label}
+    </SortHeader>
+  );
 
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -252,16 +268,16 @@ const DetailsView = (props: DetailsViewProps) => {
           aria-label={t('explorer.details.iconCol')}
         />
         <div className="col-span-5" role="columnheader">
-          {t('explorer.details.nameCol')}
+          {sortHeader('name', t('explorer.details.nameCol'))}
         </div>
         <div className="col-span-2 text-right" role="columnheader">
-          {t('explorer.details.sizeCol')}
+          {sortHeader('size', t('explorer.details.sizeCol'))}
         </div>
         <div className="col-span-2 text-center" role="columnheader">
-          {t('explorer.details.typeCol')}
+          {sortHeader('type', t('explorer.details.typeCol'))}
         </div>
         <div className="col-span-2 text-right" role="columnheader">
-          {t('explorer.details.modifiedCol')}
+          {sortHeader('dateModified', t('explorer.details.modifiedCol'))}
         </div>
       </div>
     </div>
@@ -297,7 +313,7 @@ const DetailsView = (props: DetailsViewProps) => {
         onContextMenu={handleBackgroundRightClick || undefined}
       >
         {header}
-        <div className="divide-xp-border divide-y divide-opacity-30" role="rowgroup">
+        <div className="divide-xp-border divide-opacity-30 divide-y" role="rowgroup">
           {flatItems.map((item) => (
             <div key={item.type === 'header' ? `group-${item.group.name}` : item.file.path}>
               {renderFlatItem(item)}

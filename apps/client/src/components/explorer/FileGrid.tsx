@@ -15,7 +15,7 @@ import TreeView from './TreeView';
 import GalleryView from './GalleryView';
 import DetailsView from './DetailsView';
 import ColumnView from './ColumnView';
-import type { FileGroup } from '@/lib/utils';
+import type { FileGroup, SortField } from '@/lib/utils';
 import { FileGridSkeleton } from '@/components/ui/Skeleton';
 import {
   CROSS_TAB_SELECTION_EVENT,
@@ -42,6 +42,11 @@ interface FileGridProps {
   isCalculatingSize: (path: string) => boolean;
   calculateFolderSize?: (path: string) => void;
   onQuickLook?: (file: FileEntry) => void;
+  /** Current sort, for the clickable column headers in the details view. */
+  sortBy?: SortField;
+  sortOrder?: 'asc' | 'desc';
+  /** Called when a column header is clicked. */
+  onSortBy?: (field: SortField) => void;
   /** Whether to show color-coded file size badges */
   showSizeBadges?: boolean;
   /** Set of file paths that are part of a cross-tab selection */
@@ -55,6 +60,9 @@ interface FileGridProps {
 }
 
 const FileGrid = ({
+  sortBy,
+  sortOrder,
+  onSortBy,
   files,
   fileGroups,
   isLoading,
@@ -556,7 +564,15 @@ const FileGrid = ({
   }
 
   if (viewMode === 'details') {
-    return <DetailsView {...viewComponentProps} fileGroups={fileGroups} />;
+    return (
+      <DetailsView
+        {...viewComponentProps}
+        fileGroups={fileGroups}
+        sortBy={sortBy}
+        sortOrder={sortOrder}
+        onSortBy={onSortBy}
+      />
+    );
   }
 
   if (viewMode === 'column') {
@@ -653,7 +669,7 @@ const FileGrid = ({
           {fileGroups.map((group) => (
             <div key={group.group}>
               <div className="bg-xp-surface/80 border-xp-border sticky top-0 z-10 border-b px-3 py-2 backdrop-blur-sm">
-                <span className="text-xp-text-muted text-xs font-semibold uppercase tracking-wide">
+                <span className="text-xp-text-muted text-xs font-semibold tracking-wide uppercase">
                   {group.group}
                 </span>
                 <span className="text-xp-text-muted ml-2 text-xs">({group.files.length})</span>

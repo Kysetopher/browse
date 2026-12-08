@@ -264,6 +264,9 @@ const PaneFileExplorer = React.memo(
             onQuickLook={onQuickLook}
             showSizeBadges={showSizeBadges}
             onRenameFile={onRenameFile}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSortBy={(field) => (field === sortBy ? toggleSortOrder() : setSortBy(field))}
           />
         </div>
 
