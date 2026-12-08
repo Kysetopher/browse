@@ -477,7 +477,7 @@ const EditorGroupPane = ({
   const renderContent = () => {
     if (currentPath === 'xplorer://home') {
       return (
-        <div className="flex-1 overflow-auto">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <HomePage
             onNavigate={(path: string) => onNavigateFromHome(path, group.id)}
             theme={theme}
@@ -490,7 +490,7 @@ const EditorGroupPane = ({
     // Settings: one section's page in the view; the left sidebar lists the sections under Settings
     if (currentPath.startsWith('xplorer://settings')) {
       return (
-        <div className="flex-1 overflow-hidden">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <Settings section={settingsSectionOf(currentPath)} />
         </div>
       );
@@ -528,7 +528,7 @@ const EditorGroupPane = ({
     // Chat file view
     if (activeTab?.path?.endsWith('.chat')) {
       return (
-        <div className="flex-1 overflow-auto">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <React.Suspense
             fallback={
               <div className="text-xp-text-muted flex h-full items-center justify-center">

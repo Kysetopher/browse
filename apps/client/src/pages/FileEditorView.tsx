@@ -175,7 +175,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
   }
 
   return (
-    <div className="bg-xp-bg flex h-full flex-col">
+    <div className="bg-xp-bg flex min-h-0 flex-1 flex-col">
       {/* Toolbar */}
       <div className="border-xp-border bg-xp-surface flex flex-shrink-0 items-center justify-between border-b px-4 py-2">
         <div className="flex min-w-0 items-center gap-2">
@@ -234,7 +234,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
         {/* Line numbers */}
         <div
           ref={lineNumbersRef}
-          className="bg-xp-surface/50 border-xp-border flex-shrink-0 select-none overflow-hidden border-r px-3 py-3"
+          className="bg-xp-surface/50 border-xp-border flex-shrink-0 overflow-hidden border-r px-3 py-3 select-none"
         >
           <div className="text-xp-text-muted text-right font-mono text-sm leading-[1.5rem]">
             {Array.from({ length: lineCount }, (_, i) => (
@@ -258,7 +258,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
           onScroll={handleScroll}
           spellCheck={false}
           className={`text-xp-text flex-1 resize-none bg-transparent p-3 font-mono text-sm leading-[1.5rem] outline-none ${
-            wordWrap ? 'whitespace-pre-wrap break-words' : 'overflow-x-auto whitespace-pre'
+            wordWrap ? 'break-words whitespace-pre-wrap' : 'overflow-x-auto whitespace-pre'
           }`}
           style={{ tabSize: 2 }}
         />

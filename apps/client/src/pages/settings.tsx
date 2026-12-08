@@ -1,10 +1,20 @@
 import { useState, useEffect } from 'react';
-import type { IconName } from '@chris/ui';
+import {
+  AppHeader,
+  AppShell,
+  Button,
+  Icon,
+  NavItem,
+  Page,
+  ResizableSidebar,
+  SidebarHeader,
+  SidebarSection,
+  type IconName,
+} from '@chris/ui';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
 import { useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import {
-  ArrowLeft,
   FolderOpen,
   Bot,
   Search,
@@ -17,7 +27,6 @@ import {
   History,
   MousePointerClick,
   Settings2,
-  ChevronRight,
   FileCode,
   RefreshCw,
 } from 'lucide-react';
@@ -416,101 +425,73 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
     }
   };
 
+  const current = tabs.find((x) => x.id === activeTab);
+  const heading = (
+    <div className="mb-4">
+      <h2 className="text-xl font-semibold">{current?.label}</h2>
+      <p className="text-muted-foreground mt-0.5 text-sm">{current?.description}</p>
+    </div>
+  );
+
+  // Shown inside the explorer's main view: just that section's page, scrolling under the explorer's own header.
   if (section) {
     return (
-      <div className="bg-xp-bg text-xp-text h-full overflow-y-auto px-2 py-4">
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-4 px-4">
-            <h2 className="text-xp-text text-xl font-semibold">
-              {tabs.find((x) => x.id === activeTab)?.label}
-            </h2>
-            <p className="text-xp-text-secondary mt-0.5 text-sm">
-              {tabs.find((x) => x.id === activeTab)?.description}
-            </p>
+      <div className="bg-background text-foreground flex min-h-0 flex-1 flex-col">
+        <Page>
+          <div className="mx-auto max-w-3xl">
+            {heading}
+            {renderTabContent()}
           </div>
-          {renderTabContent()}
-        </div>
+        </Page>
       </div>
     );
   }
 
+  // The full-window page at /settings: same layout system as every app (sidebar + header + one scroll owner).
   return (
-    <div className="bg-xp-bg text-xp-text flex min-h-screen flex-col">
-      {/* Header */}
-      <div className="border-xp-border/50 bg-xp-bg/80 shrink-0 border-b backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-6 py-4">
-          <button
-            onClick={() => setLocation('/')}
-            className="text-xp-text-secondary hover:bg-xp-surface hover:text-xp-text flex h-8 w-8 items-center justify-center rounded-md transition-colors"
-            title={t('settings.backToApp')}
-          >
-            <ArrowLeft size={18} />
-          </button>
-          <div>
-            <h1 className="text-xp-text text-lg leading-tight font-semibold">
-              {t('settings.title')}
-            </h1>
-            <p className="text-xp-text-secondary text-xs">{t('settings.subtitle')}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Body: Sidebar + Content */}
-      <div className="flex-1 overflow-hidden">
-        <div className="mx-auto flex h-full max-w-6xl">
-          {/* Sidebar */}
-          <nav className="border-xp-border/50 w-56 shrink-0 overflow-y-auto border-r px-3 py-4">
-            <div className="space-y-1">
-              {tabs.map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-all ${
-                      isActive
-                        ? 'bg-xp-accent/15 text-xp-accent'
-                        : 'text-xp-text-secondary hover:bg-xp-surface hover:text-xp-text'
-                    }`}
-                  >
-                    <Icon size={18} className={isActive ? 'text-xp-accent' : ''} />
-                    <div className="min-w-0 flex-1">
-                      <div
-                        className={`truncate text-sm font-medium ${isActive ? 'text-xp-accent' : ''}`}
-                      >
-                        {tab.label}
-                      </div>
-                      <div className="text-xp-text-secondary/60 truncate text-[10px]">
-                        {tab.description}
-                      </div>
-                    </div>
-                    {isActive && <ChevronRight size={14} className="text-xp-accent/60 shrink-0" />}
-                  </button>
-                );
-              })}
-            </div>
-          </nav>
-
-          {/* Content */}
-          <main className="flex-1 overflow-y-auto px-2 py-4">
-            <div className="max-w-2xl">
-              {/* Tab heading */}
-              <div className="mb-4 px-4">
-                <h2 className="text-xp-text text-xl font-semibold">
-                  {tabs.find((t) => t.id === activeTab)?.label}
-                </h2>
-                <p className="text-xp-text-secondary mt-0.5 text-sm">
-                  {tabs.find((t) => t.id === activeTab)?.description}
-                </p>
-              </div>
-
-              {/* Settings content */}
-              {renderTabContent()}
-            </div>
-          </main>
-        </div>
-      </div>
+    <div className="bg-background text-foreground h-screen">
+      <AppShell
+        mobileTitle={t('settings.title')}
+        sidebar={
+          <ResizableSidebar storageKey="browse-settings">
+            <SidebarHeader>{t('settings.title')}</SidebarHeader>
+            <SidebarSection>
+              {tabs.map((tab) => (
+                <NavItem
+                  key={tab.id}
+                  icon={SETTINGS_SECTIONS.find((s) => s.id === tab.id)?.icon ?? 'settings-2'}
+                  active={activeTab === tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  {tab.label}
+                </NavItem>
+              ))}
+            </SidebarSection>
+          </ResizableSidebar>
+        }
+      >
+        <Page
+          header={
+            <AppHeader
+              leading={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t('settings.backToApp')}
+                  title={t('settings.backToApp')}
+                  onClick={() => setLocation('/')}
+                >
+                  <Icon name="chevron-left" />
+                </Button>
+              }
+              title={current?.label}
+              subtitle={current?.description}
+            />
+          }
+        >
+          <div className="max-w-2xl">{renderTabContent()}</div>
+        </Page>
+      </AppShell>
     </div>
   );
 };

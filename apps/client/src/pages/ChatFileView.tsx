@@ -114,7 +114,11 @@ const ChatFileView = ({ filePath }: ChatFileViewProps) => {
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
-    <div className="bg-xp-bg flex h-full flex-col" role="region" aria-label="Chat file view">
+    <div
+      className="bg-xp-bg flex min-h-0 flex-1 flex-col"
+      role="region"
+      aria-label="Chat file view"
+    >
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <div className="border-xp-border bg-xp-surface flex-shrink-0 border-b px-4 py-3">
         <div className="mx-auto max-w-3xl">

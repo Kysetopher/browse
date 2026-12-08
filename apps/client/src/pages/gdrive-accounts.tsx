@@ -352,7 +352,7 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
   }
 
   return (
-    <div className={`bg-xp-bg flex h-full flex-col ${className || ''}`}>
+    <div className={`bg-xp-bg flex min-h-0 flex-1 flex-col ${className || ''}`}>
       {/* Header */}
       <div className="border-xp-border bg-xp-surface flex items-center justify-between border-b p-6">
         <div className="flex items-center space-x-3">

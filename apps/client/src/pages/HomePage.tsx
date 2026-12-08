@@ -1,3 +1,4 @@
+import { Page } from '@chris/ui';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type RecentFile } from '@/lib/tauri-api';
@@ -478,8 +479,8 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
     : [];
 
   return (
-    <div className="bg-xp-bg text-xp-text flex h-full flex-col overflow-auto">
-      <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col px-6 py-8">
+    <Page padding="none" className="bg-xp-bg text-xp-text">
+      <div className="mx-auto flex w-full max-w-5xl flex-col px-6 py-8">
         {/* Quick Links */}
         <div className="mb-6">
           <div className="flex flex-wrap gap-2">
@@ -771,7 +772,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
           </div>
         </div>
       </div>
-    </div>
+    </Page>
   );
 };
 
