@@ -1,3 +1,4 @@
+import { SearchField } from '@chris/ui';
 import { useState, useEffect, useCallback } from 'react';
 import { TauriAPI, ShortcutBinding } from '@/lib/tauri-api';
 import {
@@ -16,7 +17,6 @@ import {
   Terminal,
   Puzzle,
   RotateCcw,
-  X,
   AlertTriangle,
   ChevronDown,
   ChevronRight,
@@ -196,27 +196,11 @@ const KeyboardShortcutsSettings = () => {
   return (
     <div className="space-y-4">
       {/* Search */}
-      <div className="relative">
-        <Search
-          size={16}
-          className="text-xp-text-secondary absolute top-1/2 left-3 -translate-y-1/2"
-        />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search shortcuts..."
-          className="border-xp-border bg-xp-bg text-xp-text placeholder:text-xp-text-secondary/50 focus:border-xp-accent focus:ring-xp-accent h-9 w-full rounded-md border pr-3 pl-9 text-sm transition-colors focus:ring-1 focus:outline-none"
-        />
-        {searchQuery && (
-          <button
-            onClick={() => setSearchQuery('')}
-            className="text-xp-text-secondary hover:text-xp-text absolute top-1/2 right-2 -translate-y-1/2 rounded p-1"
-          >
-            <X size={14} />
-          </button>
-        )}
-      </div>
+      <SearchField
+        value={searchQuery}
+        onChange={setSearchQuery}
+        placeholder="Search shortcuts..."
+      />
 
       {/* Shortcut count */}
       <div className="text-xp-text-secondary px-1 text-xs">

@@ -1,3 +1,4 @@
+import { SearchField } from '@chris/ui';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { TauriAPI, ShortcutBinding } from '@/lib/tauri-api';
 import {
@@ -426,34 +427,12 @@ const KeyboardShortcutsDialog = ({
         </div>
 
         {/* Search */}
-        <div style={{ ...styles.searchContainer, position: 'relative' }}>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={styles.searchIcon}
-          >
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          <input
+        <div style={styles.searchContainer}>
+          <SearchField
             ref={searchRef}
-            type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={setSearchQuery}
             placeholder="Search shortcuts..."
-            style={styles.searchInput}
-            onFocus={(e) => {
-              e.currentTarget.style.borderColor = 'var(--xp-blue)';
-            }}
-            onBlur={(e) => {
-              e.currentTarget.style.borderColor = 'var(--xp-border)';
-            }}
           />
         </div>
 
