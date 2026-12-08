@@ -22,7 +22,6 @@ import {
   HardDrive,
   ClipboardList,
   History,
-  MousePointerClick,
   Settings2,
   FileCode,
 } from 'lucide-react';
@@ -36,7 +35,6 @@ import TokenizerSettings from '@/components/TokenizerSettings';
 import BackupRestoreSettings from '@/components/settings/BackupRestoreSettings';
 import AuditLogSettings from '@/components/settings/AuditLogSettings';
 import VersioningSettings from '@/components/settings/VersioningSettings';
-import ContextMenuRulesCard from '@/components/settings/ContextMenuRulesCard';
 import ShortcutsSettingsPanel from '@/components/settings/ShortcutsSettings';
 import GeneralSettings from '@/components/settings/GeneralSettings';
 import ExplorerSettings from '@/components/settings/ExplorerSettings';
@@ -51,7 +49,6 @@ export type SettingsTab =
   | 'general'
   | 'explorer'
   | 'file-associations'
-  | 'context-menu'
   | 'ai'
   | 'permissions'
   | 'indexing'
@@ -67,7 +64,6 @@ export const SETTINGS_SECTIONS: { id: SettingsTab; labelKey: string; icon: IconN
   { id: 'general', labelKey: 'settings.tabs.general', icon: 'settings-2' },
   { id: 'explorer', labelKey: 'settings.tabs.explorer', icon: 'folder' },
   { id: 'file-associations', labelKey: 'settings.tabs.fileAssociations', icon: 'file' },
-  { id: 'context-menu', labelKey: 'settings.tabs.contextMenu', icon: 'list' },
   { id: 'ai', labelKey: 'settings.tabs.ai', icon: 'sparkles' },
   { id: 'permissions', labelKey: 'settings.tabs.permissions', icon: 'circle-slash' },
   { id: 'indexing', labelKey: 'settings.tabs.indexing', icon: 'search' },
@@ -108,12 +104,6 @@ const buildTabs = (t: (key: string) => string): TabDef[] => [
     label: t('settings.tabs.fileAssociations'),
     icon: FileCode,
     description: t('settings.tabs.fileAssociationsDesc'),
-  },
-  {
-    id: 'context-menu',
-    label: t('settings.tabs.contextMenu'),
-    icon: MousePointerClick,
-    description: t('settings.tabs.contextMenuDesc'),
   },
   {
     id: 'ai',
@@ -312,8 +302,6 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
         return <ExplorerSettings settings={settings} updateSetting={updateSetting} />;
       case 'file-associations':
         return <FileAssociationsSettings />;
-      case 'context-menu':
-        return <ContextMenuRulesCard />;
       case 'ai':
         return (
           <AISettings
