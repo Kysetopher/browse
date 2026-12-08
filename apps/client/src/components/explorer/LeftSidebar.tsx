@@ -1,4 +1,5 @@
 import React, { useState, useRef, useImperativeHandle, forwardRef } from 'react';
+import { Sidebar } from '@chris/ui';
 import { FileEntry } from '@/lib/tauri-api';
 import SearchResultsPanel, {
   type SearchResultsPanelHandle,
@@ -55,12 +56,11 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
   const { sectionCollapsed, sectionHeights, toggleSection, onResizeStart } = useSidebarResize();
 
   return (
-    <nav
+    <Sidebar
       data-tour={dataTour}
       role="navigation"
       aria-label="File explorer sidebar"
-      className="bg-xp-surface border-xp-border flex flex-shrink-0 flex-col border-r"
-      style={{ width: width ?? 256, minHeight: 0, overflow: 'hidden' }}
+      width={width}
     >
       {/* Search bar (always at the top); with a query, its results fill the sidebar */}
       <SearchResultsPanel
@@ -104,7 +104,7 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
           />
         </>
       )}
-    </nav>
+    </Sidebar>
   );
 });
 

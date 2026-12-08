@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, ChevronDown, ChevronRight, GripHorizontal } from 'lucide-react';
-import { NavItem } from '@chris/ui';
+import { NavItem, SidebarSection } from '@chris/ui';
+import ResizeGrip from './ResizeGrip';
 import { TauriAPI, RecentFile } from '@/lib/tauri-api';
 import { useWindowEvent } from '@/hooks/use-window-event';
 
@@ -34,67 +34,45 @@ const SidebarRecent = ({
   useWindowEvent('recent-files-changed', loadRecent);
 
   return (
-    <div
-      className="border-xp-border border-b"
+    <SidebarSection
+      divider
+      title="Recent"
+      icon="clock"
+      collapsible
+      open={!collapsed}
+      onOpenChange={onToggleCollapsed}
       role="region"
       aria-label="Recent files"
       data-sidebar-section="recent"
+      bodyClassName="overflow-y-auto pb-1"
+      bodyStyle={sectionHeight ? { maxHeight: sectionHeight } : undefined}
+      footer={<ResizeGrip onMouseDown={(e) => onResizeStart('recent', e)} />}
     >
-      <button
-        className="text-xp-text-muted hover:bg-xp-surface-light/50 flex w-full items-center px-3 py-1.5 text-[10px] font-semibold tracking-widest uppercase transition-colors"
-        onClick={onToggleCollapsed}
-        aria-expanded={!collapsed}
-        aria-label="Toggle recent files"
-      >
-        {collapsed ? (
-          <ChevronRight className="mr-1 h-3 w-3 flex-shrink-0" />
-        ) : (
-          <ChevronDown className="mr-1 h-3 w-3 flex-shrink-0" />
-        )}
-        <Clock size={12} className="mr-1 flex-shrink-0" />
-        RECENT
-      </button>
-      {!collapsed && (
-        <div
-          className="space-y-0.5 overflow-y-auto px-3 pb-2"
-          style={sectionHeight ? { maxHeight: sectionHeight } : undefined}
-        >
-          {recentFiles.length === 0 ? (
-            <p className="text-xp-text-secondary py-1 text-xs">No recent files</p>
-          ) : (
-            recentFiles.map((rf) => (
-              <NavItem
-                key={rf.path}
-                icon={rf.file_type === 'folder' ? 'folder' : 'file'}
-                onClick={() => {
-                  if (rf.file_type === 'folder') {
-                    navigateToPath(rf.path);
-                  } else {
-                    const sep = rf.path.includes('/') ? '/' : '\\';
-                    const parts = rf.path.split(sep);
-                    parts.pop();
-                    const parentDir = parts.join(sep);
-                    if (parentDir) navigateToPath(parentDir);
-                  }
-                }}
-                title={rf.path}
-              >
-                {rf.name}
-              </NavItem>
-            ))
-          )}
-        </div>
+      {recentFiles.length === 0 ? (
+        <p className="text-muted-foreground px-2 py-1 text-xs">No recent files</p>
+      ) : (
+        recentFiles.map((rf) => (
+          <NavItem
+            key={rf.path}
+            icon={rf.file_type === 'folder' ? 'folder' : 'file'}
+            onClick={() => {
+              if (rf.file_type === 'folder') {
+                navigateToPath(rf.path);
+              } else {
+                const sep = rf.path.includes('/') ? '/' : '\\';
+                const parts = rf.path.split(sep);
+                parts.pop();
+                const parentDir = parts.join(sep);
+                if (parentDir) navigateToPath(parentDir);
+              }
+            }}
+            title={rf.path}
+          >
+            {rf.name}
+          </NavItem>
+        ))
       )}
-      {/* Resize handle */}
-      {!collapsed && (
-        <div
-          className="hover:bg-xp-blue/30 group flex h-2 cursor-row-resize items-center justify-center transition-colors"
-          onMouseDown={(e) => onResizeStart('recent', e)}
-        >
-          <GripHorizontal className="text-xp-text-muted/20 group-hover:text-xp-text-muted/60 h-3 w-4 transition-colors" />
-        </div>
-      )}
-    </div>
+    </SidebarSection>
   );
 };
 

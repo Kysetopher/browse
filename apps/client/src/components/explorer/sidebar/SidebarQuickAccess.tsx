@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavItem, type IconName } from '@chris/ui';
+import { NavItem, SidebarGroup, SidebarSection, type IconName } from '@chris/ui';
 import { TauriAPI } from '@/lib/tauri-api';
 import { PATH_SEPARATOR, isWindows, isMac } from '@/lib/constants';
 import { useTranslation } from 'react-i18next';
@@ -70,11 +70,7 @@ const SidebarQuickAccess = ({ currentPath, navigateToPath }: SidebarQuickAccessP
   const section = inSettings ? settingsSectionOf(currentPath) : null;
 
   return (
-    <nav
-      className="border-xp-border flex flex-col gap-0.5 border-b px-3 pb-2"
-      aria-label="Quick access"
-      data-sidebar-section="quickAccess"
-    >
+    <SidebarSection divider aria-label="Quick access" data-sidebar-section="quickAccess">
       {items.map(({ path, icon, label }) => (
         <NavItem
           key={path}
@@ -96,36 +92,27 @@ const SidebarQuickAccess = ({ currentPath, navigateToPath }: SidebarQuickAccessP
           {t('sidebar.icloudDrive')}
         </NavItem>
       )}
-      <NavItem
+      <SidebarGroup
         icon="settings"
+        label={t('sidebar.settings', 'Settings')}
         active={inSettings && section === 'general'}
         onClick={() => navigateToPath(settingsPath('general'))}
         aria-label={t('sidebar.navigateTo', { label: t('sidebar.settings', 'Settings') })}
+        open={inSettings}
       >
-        {t('sidebar.settings', 'Settings')}
-      </NavItem>
-      {/* grid-rows 0fr -> 1fr animates the height without measuring it */}
-      <div
-        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
-          inSettings ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-        }`}
-        aria-hidden={!inSettings}
-      >
-        <div className="flex flex-col gap-0.5 overflow-hidden">
-          {SETTINGS_SECTIONS.filter((x) => x.id !== 'general').map((x) => (
-            <NavItem
-              key={x.id}
-              icon={x.icon}
-              active={section === x.id}
-              onClick={() => navigateToPath(settingsPath(x.id))}
-              tabIndex={inSettings ? undefined : -1}
-            >
-              {t(x.labelKey)}
-            </NavItem>
-          ))}
-        </div>
-      </div>
-    </nav>
+        {SETTINGS_SECTIONS.filter((x) => x.id !== 'general').map((x) => (
+          <NavItem
+            key={x.id}
+            icon={x.icon}
+            active={section === x.id}
+            onClick={() => navigateToPath(settingsPath(x.id))}
+            tabIndex={inSettings ? undefined : -1}
+          >
+            {t(x.labelKey)}
+          </NavItem>
+        ))}
+      </SidebarGroup>
+    </SidebarSection>
   );
 };
 

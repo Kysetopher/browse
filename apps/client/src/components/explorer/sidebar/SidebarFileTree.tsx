@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { HardDrive, FolderTree, ChevronDown, ChevronRight } from 'lucide-react';
+import { HardDrive } from 'lucide-react';
+import { SidebarSection } from '@chris/ui';
 import { FileEntry, TauriAPI } from '@/lib/tauri-api';
 import { PATH_SEPARATOR, ROOT_PATH } from '@/lib/constants';
 import { getFolderColorHex } from '@/lib/folder-colors';
@@ -174,7 +175,7 @@ const SidebarFileTree = ({
           aria-selected={currentPath === file.path}
           aria-expanded={file.is_dir ? isExpanded : undefined}
           aria-label={`${file.name}${file.is_dir ? ', folder' : ', file'}`}
-          className={`hover:bg-xp-surface-light flex cursor-pointer items-center rounded px-1 py-1 text-xs transition-colors ${currentPath === file.path ? 'bg-xp-blue text-xp-blue border-xp-blue border-l-2 bg-opacity-25' : 'text-xp-text'} `}
+          className={`hover:bg-xp-surface-light flex cursor-pointer items-center rounded px-1 py-1 text-xs transition-colors ${currentPath === file.path ? 'bg-xp-blue text-xp-blue border-xp-blue bg-opacity-25 border-l-2' : 'text-xp-text'} `}
           style={{ paddingLeft: `${depth * 16 + 8}px` }}
           onClick={() => handleItemClick(file)}
           onContextMenu={(e) => handleItemRightClick(file, e)}
@@ -254,72 +255,63 @@ const SidebarFileTree = ({
   };
 
   return (
-    <div
-      className="flex-1 overflow-y-auto"
+    <SidebarSection
+      title={t('sidebar.fileTree')}
+      icon="folder-tree"
+      collapsible
+      open={!collapsed}
+      onOpenChange={onToggleCollapsed}
+      className="min-h-0 flex-1"
+      bodyClassName="min-h-0 flex-1 overflow-y-auto pb-1"
       role="region"
       aria-label="File tree"
       tabIndex={0}
       data-sidebar-section="fileTree"
     >
-      <button
-        className="text-xp-text-muted hover:bg-xp-surface-light/50 bg-xp-surface sticky top-0 z-10 flex w-full items-center px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest transition-colors"
-        onClick={onToggleCollapsed}
-        aria-expanded={!collapsed}
-      >
-        {collapsed ? (
-          <ChevronRight className="mr-1 h-3 w-3 flex-shrink-0" />
-        ) : (
-          <ChevronDown className="mr-1 h-3 w-3 flex-shrink-0" />
-        )}
-        <FolderTree size={12} className="mr-1 flex-shrink-0" />
-        {t('sidebar.fileTree')}
-      </button>
-      {!collapsed && (
-        <div className="space-y-0 px-3 pb-2" role="tree" aria-label="Directory tree">
-          {sortedRootContents && (
-            <div>
-              <div
-                role="treeitem"
-                aria-selected={currentPath === rootPath}
+      <div role="tree" aria-label="Directory tree">
+        {sortedRootContents && (
+          <div>
+            <div
+              role="treeitem"
+              aria-selected={currentPath === rootPath}
+              aria-expanded={expandedFolders.has(rootPath)}
+              aria-label={`Root drive ${rootPath}`}
+              className={`hover:bg-xp-surface-light flex cursor-pointer items-center rounded px-1 py-1 text-xs font-medium transition-colors ${currentPath === rootPath ? 'bg-xp-blue text-xp-blue border-xp-blue bg-opacity-25 border-l-2' : 'text-xp-text'} `}
+              onClick={() => navigateToPath(rootPath)}
+            >
+              <button
+                className="hover:bg-xp-surface-light flex h-5 w-5 flex-shrink-0 items-center justify-center rounded p-0.5 transition-colors"
+                onClick={(e) => toggleFolder(rootPath, e)}
                 aria-expanded={expandedFolders.has(rootPath)}
-                aria-label={`Root drive ${rootPath}`}
-                className={`hover:bg-xp-surface-light flex cursor-pointer items-center rounded px-1 py-1 text-xs font-medium transition-colors ${currentPath === rootPath ? 'bg-xp-blue text-xp-blue border-xp-blue border-l-2 bg-opacity-25' : 'text-xp-text'} `}
-                onClick={() => navigateToPath(rootPath)}
+                aria-label={
+                  expandedFolders.has(rootPath) ? `Collapse ${rootPath}` : `Expand ${rootPath}`
+                }
               >
-                <button
-                  className="hover:bg-xp-surface-light flex h-5 w-5 flex-shrink-0 items-center justify-center rounded p-0.5 transition-colors"
-                  onClick={(e) => toggleFolder(rootPath, e)}
-                  aria-expanded={expandedFolders.has(rootPath)}
-                  aria-label={
-                    expandedFolders.has(rootPath) ? `Collapse ${rootPath}` : `Expand ${rootPath}`
-                  }
+                <svg
+                  className={`h-3 w-3 transition-transform ${expandedFolders.has(rootPath) ? 'rotate-90' : ''}`}
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
                 >
-                  <svg
-                    className={`h-3 w-3 transition-transform ${expandedFolders.has(rootPath) ? 'rotate-90' : ''}`}
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </button>
-                <HardDrive size={14} className="text-xp-text-secondary mr-1 flex-shrink-0" />
-                <span className="truncate">{rootPath}</span>
-              </div>
-
-              {expandedFolders.has(rootPath) && (
-                <div role="group" aria-label={`Contents of ${rootPath}`}>
-                  {sortedRootContents.map((file) => renderFileItem(file, 1))}
-                </div>
-              )}
+                  <path
+                    fillRule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </button>
+              <HardDrive size={14} className="text-xp-text-secondary mr-1 flex-shrink-0" />
+              <span className="truncate">{rootPath}</span>
             </div>
-          )}
-        </div>
-      )}
-    </div>
+
+            {expandedFolders.has(rootPath) && (
+              <div role="group" aria-label={`Contents of ${rootPath}`}>
+                {sortedRootContents.map((file) => renderFileItem(file, 1))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </SidebarSection>
   );
 };
 
