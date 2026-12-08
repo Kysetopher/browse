@@ -1,19 +1,9 @@
 import React from 'react';
+import { Skeleton } from '@chris/ui';
 
-// ─── Shared shimmer style ────────────────────────────────────────────────────
-// All skeleton primitives use CSS variables (--xp-*) and the @keyframes
-// xp-shimmer defined in index.css.  No Tailwind classes are used.
-
-const shimmerStyle: React.CSSProperties = {
-  background:
-    'linear-gradient(90deg, var(--xp-surface) 25%, var(--xp-surface-light) 50%, var(--xp-surface) 75%)',
-  backgroundSize: '200% 100%',
-  animation: 'xp-shimmer 1.5s ease-in-out infinite',
-  borderRadius: 4,
-};
-
-// ─── SkeletonLine ────────────────────────────────────────────────────────────
-// A single-line shimmer bar.  Width/height are configurable.
+// The placeholder blocks are the shared pulsing Skeleton from @chris/ui; the layouts below
+// (file grid, list, preview, sidebar) are browse-specific compositions of them.
+const px = (v: string | number) => (typeof v === 'number' ? `${v}px` : v);
 
 interface SkeletonLineProps {
   width?: string | number;
@@ -21,22 +11,9 @@ interface SkeletonLineProps {
   style?: React.CSSProperties;
 }
 
-export const SkeletonLine = ({ width = '100%', height = 12, style }: SkeletonLineProps) => {
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        ...shimmerStyle,
-        width,
-        height,
-        ...style,
-      }}
-    />
-  );
-};
-
-// ─── SkeletonBlock ───────────────────────────────────────────────────────────
-// A rectangular shimmer placeholder.
+export const SkeletonLine = ({ width = '100%', height = 12, style }: SkeletonLineProps) => (
+  <Skeleton style={{ width: px(width), height: px(height), ...style }} />
+);
 
 interface SkeletonBlockProps {
   width?: string | number;
@@ -48,45 +25,27 @@ interface SkeletonBlockProps {
 export const SkeletonBlock = ({
   width = '100%',
   height = 80,
-  borderRadius = 6,
+  borderRadius,
   style,
-}: SkeletonBlockProps) => {
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        ...shimmerStyle,
-        width,
-        height,
-        borderRadius,
-        ...style,
-      }}
-    />
-  );
-};
-
-// ─── SkeletonCircle ──────────────────────────────────────────────────────────
-// A circular shimmer placeholder (avatars, icons, etc.).
+}: SkeletonBlockProps) => (
+  <Skeleton
+    style={{
+      width: px(width),
+      height: px(height),
+      ...(borderRadius !== undefined && { borderRadius: px(borderRadius) }),
+      ...style,
+    }}
+  />
+);
 
 interface SkeletonCircleProps {
   size?: number;
   style?: React.CSSProperties;
 }
 
-export const SkeletonCircle = ({ size = 40, style }: SkeletonCircleProps) => {
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        ...shimmerStyle,
-        width: size,
-        height: size,
-        borderRadius: '50%',
-        ...style,
-      }}
-    />
-  );
-};
+export const SkeletonCircle = ({ size = 40, style }: SkeletonCircleProps) => (
+  <Skeleton style={{ width: size, height: size, borderRadius: '50%', ...style }} />
+);
 
 // ─── FileGridSkeleton ────────────────────────────────────────────────────────
 // Matches the FileGrid layout: a grid of file-item-shaped placeholders.
