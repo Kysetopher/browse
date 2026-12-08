@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
-  AppHeader,
+  NavHeader,
   AppShell,
-  Button,
-  Icon,
   NavItem,
   Page,
   ResizableSidebar,
@@ -426,22 +424,12 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
   };
 
   const current = tabs.find((x) => x.id === activeTab);
-  const heading = (
-    <div className="mb-4">
-      <h2 className="text-xl font-semibold">{current?.label}</h2>
-      <p className="text-muted-foreground mt-0.5 text-sm">{current?.description}</p>
-    </div>
-  );
-
   // Shown inside the explorer's main view: just that section's page, scrolling under the explorer's own header.
   if (section) {
     return (
       <div className="bg-background text-foreground flex min-h-0 flex-1 flex-col">
         <Page>
-          <div className="mx-auto max-w-3xl">
-            {heading}
-            {renderTabContent()}
-          </div>
+          <div className="mx-auto max-w-3xl">{renderTabContent()}</div>
         </Page>
       </div>
     );
@@ -472,20 +460,20 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
       >
         <Page
           header={
-            <AppHeader
-              leading={
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={t('settings.backToApp')}
-                  title={t('settings.backToApp')}
-                  onClick={() => setLocation('/')}
-                >
-                  <Icon name="chevron-left" />
-                </Button>
-              }
-              title={current?.label}
-              subtitle={current?.description}
+            <NavHeader
+              crumbs={[
+                {
+                  id: 'general',
+                  label: t('settings.title'),
+                  icon: 'settings-2',
+                  onSelect: () => setActiveTab('general'),
+                },
+                ...(activeTab === 'general'
+                  ? []
+                  : [{ id: activeTab, label: current?.label ?? '' }]),
+              ]}
+              onBack={() => setLocation('/')}
+              onUp={activeTab === 'general' ? undefined : () => setActiveTab('general')}
             />
           }
         >
