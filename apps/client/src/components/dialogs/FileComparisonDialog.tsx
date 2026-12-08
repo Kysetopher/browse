@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { convertAssetUrl } from '@/lib/transport';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
+import { Button, Badge, Separator } from '@chris/ui';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { FileIcon, X, Clock, Hash, Scale, AlertTriangle } from 'lucide-react';
 import {
   FileComparison,
@@ -86,20 +84,20 @@ const FileComparisonDialog = ({
         >
           <div className="flex items-center gap-2">
             {identical ? (
-              <Badge variant="success" className="gap-2">
+              <Badge tone="good" className="gap-2">
                 <Scale className="h-4 w-4" />
                 Files are identical
               </Badge>
             ) : (
-              <Badge variant="warning" className="gap-2">
+              <Badge tone="warn" className="gap-2">
                 <AlertTriangle className="h-4 w-4" />
                 Files differ
               </Badge>
             )}
-            <Badge variant="outline" className="ml-2">
+            <Badge tone="neutral" className="ml-2">
               {(similarity * 100).toFixed(1)}% similar
             </Badge>
-            <Badge variant="outline">{comparisonType} comparison</Badge>
+            <Badge tone="neutral">{comparisonType} comparison</Badge>
           </div>
         </div>
 
@@ -213,13 +211,13 @@ const FileComparisonDialog = ({
             >
               <div className="mb-2 flex items-center gap-2">
                 <Badge
-                  variant={
+                  tone={
                     // eslint-disable-next-line no-nested-ternary
                     diff.diffType === 'added'
-                      ? 'success'
+                      ? 'good'
                       : diff.diffType === 'removed'
-                        ? 'destructive'
-                        : 'secondary'
+                        ? 'bad'
+                        : 'neutral'
                   }
                   className="text-xs"
                 >
@@ -227,7 +225,7 @@ const FileComparisonDialog = ({
                 </Badge>
                 {diff.line1 && <span className="text-xs text-gray-600">Line {diff.line1}</span>}
                 {diff.line2 && <span className="text-xs text-gray-600">→ Line {diff.line2}</span>}
-                <Badge variant="outline" className="text-xs">
+                <Badge tone="neutral" className="text-xs">
                   {diff.severity}
                 </Badge>
               </div>
@@ -395,7 +393,7 @@ const FileComparisonDialog = ({
               <Scale className="h-5 w-5" />
               File Comparison
             </DialogTitle>
-            <Button variant="ghost" size="sm" onClick={onClose}>
+            <Button variant="ghost" onClick={onClose}>
               <X className="h-4 w-4" />
             </Button>
           </div>
@@ -442,11 +440,9 @@ const FileComparisonDialog = ({
         </div>
 
         <div className="flex justify-end gap-2 border-t pt-4">
-          <Button variant="outline" onClick={onClose}>
-            Close
-          </Button>
+          <Button onClick={onClose}>Close</Button>
           {comparisonResult && (
-            <Button onClick={performComparison} disabled={loading}>
+            <Button variant="primary" onClick={performComparison} disabled={loading}>
               Refresh Comparison
             </Button>
           )}

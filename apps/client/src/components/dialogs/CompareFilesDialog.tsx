@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Button, Input, Badge } from '@chris/ui';
 import { Label } from '@/components/ui/label';
 import { AlertTriangle, FileIcon, FolderIcon, Scale, X } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { TauriAPI } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
 
@@ -135,7 +133,7 @@ const CompareFilesDialog = ({
 
     if (!info) {
       return (
-        <Badge variant="destructive" className="text-xs">
+        <Badge tone="bad" className="text-xs">
           {t('dialogs.compareFiles.invalidFile')}
         </Badge>
       );
@@ -143,7 +141,7 @@ const CompareFilesDialog = ({
 
     if (info.isDir) {
       return (
-        <Badge variant="secondary" className="gap-1 text-xs">
+        <Badge tone="neutral" className="gap-1 text-xs">
           <FolderIcon className="h-3 w-3" />
           {t('dialogs.compareFiles.directoryNotSupported')}
         </Badge>
@@ -151,7 +149,7 @@ const CompareFilesDialog = ({
     }
 
     return (
-      <Badge variant="outline" className="gap-1 text-xs">
+      <Badge tone="neutral" className="gap-1 text-xs">
         <FileIcon className="h-3 w-3" />
         {formatFileSize(info.size)}
       </Badge>
@@ -167,7 +165,7 @@ const CompareFilesDialog = ({
               <Scale className="h-5 w-5" />
               {t('dialogs.compareFiles.title')}
             </DialogTitle>
-            <Button variant="ghost" size="sm" onClick={onClose}>
+            <Button variant="ghost" onClick={onClose}>
               <X className="h-4 w-4" />
             </Button>
           </div>
@@ -187,7 +185,7 @@ const CompareFilesDialog = ({
                   onChange={(e) => handleFile1Change(e.target.value)}
                   className="flex-1"
                 />
-                <Button variant="outline" onClick={() => selectFile(1)} className="shrink-0">
+                <Button onClick={() => selectFile(1)} className="shrink-0">
                   {t('common.browse')}
                 </Button>
               </div>
@@ -213,7 +211,7 @@ const CompareFilesDialog = ({
                   onChange={(e) => handleFile2Change(e.target.value)}
                   className="flex-1"
                 />
-                <Button variant="outline" onClick={() => selectFile(2)} className="shrink-0">
+                <Button onClick={() => selectFile(2)} className="shrink-0">
                   {t('common.browse')}
                 </Button>
               </div>
@@ -246,10 +244,9 @@ const CompareFilesDialog = ({
         </div>
 
         <div className="flex justify-end gap-2 border-t pt-4">
-          <Button variant="outline" onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
+          <Button onClick={onClose}>{t('common.cancel')}</Button>
           <Button
+            variant="primary"
             onClick={handleCompare}
             disabled={!canCompare || file1Path === file2Path}
             className="gap-2"

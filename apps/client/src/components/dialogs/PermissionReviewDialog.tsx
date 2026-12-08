@@ -1,6 +1,6 @@
 import React from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
+import { Button } from '@chris/ui';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ShieldCheck, ShieldAlert, ShieldQuestion, Puzzle, User, Package } from 'lucide-react';
 import type { ExtensionManifestInfo } from '@/lib/tauri-api';
@@ -136,29 +136,13 @@ const PermissionReviewDialog = ({
 
         {/* Summary + Buttons */}
         <div className="border-xp-border flex items-center justify-between border-t pt-2">
+          <Button onClick={onClose}>Cancel</Button>
           <Button
-            variant="outline"
-            size="sm"
-            onClick={onClose}
-            className="text-xp-text border-xp-border hover:bg-xp-surface-light"
-          >
-            Cancel
-          </Button>
-          <Button
-            size="sm"
+            variant={hasDanger ? 'danger' : 'primary'}
             onClick={onApprove}
-            disabled={installing}
-            className={`gap-1.5 ${
-              hasDanger
-                ? 'bg-xp-orange hover:bg-xp-orange/90 text-white'
-                : 'bg-xp-blue hover:bg-xp-blue/90 text-white'
-            }`}
+            loading={installing}
+            icon="shield-check"
           >
-            {installing ? (
-              <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
-            ) : (
-              <ShieldCheck className="h-3.5 w-3.5" />
-            )}
             {installing ? 'Installing...' : 'Install & Activate'}
           </Button>
         </div>
