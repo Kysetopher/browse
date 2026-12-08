@@ -599,6 +599,10 @@ const EditorGroupPane = ({
         setSelectedFiles={setSelectedFiles}
         currentPath={currentPath}
         groupId={group.id}
+        refetch={refetch}
+        activeCollectionFilter={activeCollectionFilter}
+        onToggleCollectionFilter={onToggleCollectionFilter}
+        onClearCollectionFilter={onClearCollectionFilter}
         handleCreateFolder={() => handleCreateFolder(currentPath, refetch)}
         handleDelete={() => handleDelete(selectedFiles, refetch)}
         handleFileClick={handleFileClick}
@@ -681,10 +685,6 @@ const EditorGroupPane = ({
         <NavigationBar
           currentPath={currentPath}
           navigateToPath={sharedActions.navigateToPath}
-          refetch={refetch}
-          activeCollectionFilter={activeCollectionFilter}
-          onToggleCollectionFilter={onToggleCollectionFilter}
-          onClearCollectionFilter={onClearCollectionFilter}
           onBack={navigateBackInHistory}
           onForward={navigateForwardInHistory}
           canBack={canNavigateBackInHistory}

@@ -9,7 +9,10 @@ import {
   Scissors,
   Clipboard,
   Trash2,
+  RefreshCw,
 } from 'lucide-react';
+import type { FileCollection } from '@/lib/collections';
+import QuickFilter from './QuickFilter';
 import { useTranslation } from 'react-i18next';
 import type { SortField } from '@/lib/utils';
 
@@ -56,6 +59,10 @@ interface OperationBarProps {
   /** Optional action callbacks for the gear menu */
   onCreateFile?: () => void;
   onCompress?: () => void;
+  onRefresh?: () => void;
+  activeCollectionFilter?: FileCollection | null;
+  onToggleCollectionFilter?: (collection: FileCollection) => void;
+  onClearCollectionFilter?: () => void;
   onExtract?: () => void;
   onProperties?: () => void;
   onCopyPath?: () => void;
@@ -97,6 +104,10 @@ const OperationBar = ({
   onCut,
   onPaste,
   hasClipboard,
+  onRefresh,
+  activeCollectionFilter,
+  onToggleCollectionFilter,
+  onClearCollectionFilter,
 }: OperationBarProps) => {
   const { t } = useTranslation();
   const [isViewDropdownOpen, setIsViewDropdownOpen] = useState(false);
@@ -120,6 +131,21 @@ const OperationBar = ({
     <div ref={barRef} className="bg-xp-surface border-xp-border border-b px-3 py-1.5">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-1">
+          {onRefresh && (
+            <button
+              onClick={onRefresh}
+              className="hover:bg-xp-surface-light rounded p-1.5 transition-colors"
+              title={t('topBar.refresh')}
+              aria-label={t('topBar.refresh')}
+            >
+              <RefreshCw size={14} />
+            </button>
+          )}
+          <QuickFilter
+            activeCollectionFilter={activeCollectionFilter}
+            onToggleCollectionFilter={onToggleCollectionFilter}
+            onClearCollectionFilter={onClearCollectionFilter}
+          />
           {/* Sort Dropdown */}
           <div className="relative">
             <button

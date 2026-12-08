@@ -1,30 +1,15 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Breadcrumb } from '@chris/ui';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Pencil,
-  Home,
-  Trash2,
-  Cloud,
-  Folder,
-  RefreshCw,
-} from 'lucide-react';
-import QuickFilter from './QuickFilter';
+import { ArrowLeft, ArrowRight, ArrowUp, Pencil, Home, Trash2, Cloud, Folder } from 'lucide-react';
 import { PATH_SEPARATOR, isWindows } from '@/lib/constants';
 import { TauriAPI } from '@/lib/tauri-api';
-import { getCollection, type FileCollection } from '@/lib/collections';
+import { getCollection } from '@/lib/collections';
 import { renderIcon } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 
 interface NavigationBarProps {
   currentPath: string;
   navigateToPath?: (path: string) => void;
-  refetch?: () => void;
-  activeCollectionFilter?: FileCollection | null;
-  onToggleCollectionFilter?: (collection: FileCollection) => void;
-  onClearCollectionFilter?: () => void;
   onBack?: () => void;
   onForward?: () => void;
   onUp?: () => void;
@@ -147,10 +132,6 @@ type PathValidation = 'idle' | 'valid' | 'invalid' | 'checking';
 const NavigationBar = ({
   currentPath,
   navigateToPath,
-  refetch,
-  activeCollectionFilter,
-  onToggleCollectionFilter,
-  onClearCollectionFilter,
   onBack,
   onForward,
   onUp,
@@ -486,21 +467,6 @@ const NavigationBar = ({
           <ArrowUp size={14} />
         </button>
       )}
-      {refetch && (
-        <button
-          onClick={refetch}
-          className="hover:bg-xp-surface-light flex-shrink-0 rounded p-1 transition-colors"
-          title={t('topBar.refresh')}
-          aria-label={t('topBar.refresh')}
-        >
-          <RefreshCw size={14} />
-        </button>
-      )}
-      <QuickFilter
-        activeCollectionFilter={activeCollectionFilter}
-        onToggleCollectionFilter={onToggleCollectionFilter}
-        onClearCollectionFilter={onClearCollectionFilter}
-      />
       <div
         className="bg-xp-bg border-xp-border relative flex min-w-0 flex-1 items-center rounded border px-2 py-0.5"
         style={
