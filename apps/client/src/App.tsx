@@ -27,7 +27,9 @@ const Router = () => {
       <Switch>
         <Route path="/" component={ExplorerUnified} />
         <Route path="/explorer" component={ExplorerUnified} />
-        <Route path="/settings" component={Settings} />
+        <Route path="/settings">
+          <Settings />
+        </Route>
         <Route component={NotFound} />
       </Switch>
     </React.Suspense>

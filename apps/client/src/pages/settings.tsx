@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { IconName } from '@chris/ui';
 import { TauriAPI } from '@/lib/tauri-api';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
 import { useLocation } from 'wouter';
@@ -52,7 +53,7 @@ import {
   SettingRow,
 } from '@/components/settings/shared';
 
-type SettingsTab =
+export type SettingsTab =
   | 'general'
   | 'explorer'
   | 'file-associations'
@@ -67,6 +68,35 @@ type SettingsTab =
   | 'audit'
   | 'versioning'
   | 'about';
+
+/** The settings sections, for the left sidebar (Settings opens these below it, like the
+ * Application Harness nav). Icons are @chris/ui IconNames. */
+export const SETTINGS_SECTIONS: { id: SettingsTab; labelKey: string; icon: IconName }[] = [
+  { id: 'general', labelKey: 'settings.tabs.general', icon: 'settings-2' },
+  { id: 'explorer', labelKey: 'settings.tabs.explorer', icon: 'folder' },
+  { id: 'file-associations', labelKey: 'settings.tabs.fileAssociations', icon: 'file' },
+  { id: 'context-menu', labelKey: 'settings.tabs.contextMenu', icon: 'list' },
+  { id: 'ai', labelKey: 'settings.tabs.ai', icon: 'sparkles' },
+  { id: 'permissions', labelKey: 'settings.tabs.permissions', icon: 'circle-slash' },
+  { id: 'indexing', labelKey: 'settings.tabs.indexing', icon: 'search' },
+  { id: 'shortcuts', labelKey: 'settings.tabs.shortcuts', icon: 'code' },
+  { id: 'marketplace', labelKey: 'settings.tabs.marketplace', icon: 'box' },
+  { id: 'accessibility', labelKey: 'settings.tabs.accessibility', icon: 'eye' },
+  { id: 'backup', labelKey: 'settings.tabs.backup', icon: 'hard-drive' },
+  { id: 'audit', labelKey: 'settings.tabs.audit', icon: 'clipboard-check' },
+  { id: 'versioning', labelKey: 'settings.tabs.versioning', icon: 'history' },
+  { id: 'about', labelKey: 'settings.tabs.about', icon: 'info' },
+];
+
+/** `xplorer://settings` (General) or `xplorer://settings/<section>` */
+export const settingsPath = (id: SettingsTab | string) =>
+  id === 'general' ? 'xplorer://settings' : `xplorer://settings/${id}`;
+export const settingsSectionOf = (path: string): SettingsTab => {
+  const id = path.startsWith('xplorer://settings/')
+    ? path.slice('xplorer://settings/'.length)
+    : 'general';
+  return (SETTINGS_SECTIONS.some((x) => x.id === id) ? id : 'general') as SettingsTab;
+};
 
 type TabDef = { id: SettingsTab; label: string; icon: React.ElementType; description: string };
 
@@ -167,8 +197,8 @@ const MarketplaceSettings = ({
   t: (key: string) => string;
 }) => (
   <div className="space-y-1">
-    <div className="mb-1 px-4 pb-1 pt-2">
-      <h3 className="text-xp-text-secondary text-xs font-semibold uppercase tracking-wider">
+    <div className="mb-1 px-4 pt-2 pb-1">
+      <h3 className="text-xp-text-secondary text-xs font-semibold tracking-wider uppercase">
         {t('settings.marketplace.updatesSection')}
       </h3>
     </div>
@@ -187,11 +217,14 @@ const MarketplaceSettings = ({
   </div>
 );
 
-const Settings = () => {
+/** `section` given = shown inside the explorer's main view: just that section's page (the sidebar
+ * lists the sections). Without it: the old full-window page at /settings, with its own section list. */
+const Settings = ({ section }: { section?: SettingsTab } = {}) => {
   const [, setLocation] = useLocation();
   const { t } = useTranslation();
   const tabs = buildTabs(t);
-  const [activeTab, setActiveTab] = useState<SettingsTab>('general');
+  const [ownTab, setActiveTab] = useState<SettingsTab>('general');
+  const activeTab = section ?? ownTab;
 
   const [settings, setSettings] = useState<AppSettings>(() => {
     try {
@@ -455,6 +488,24 @@ const Settings = () => {
     }
   };
 
+  if (section) {
+    return (
+      <div className="bg-xp-bg text-xp-text h-full overflow-y-auto px-2 py-4">
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-4 px-4">
+            <h2 className="text-xp-text text-xl font-semibold">
+              {tabs.find((x) => x.id === activeTab)?.label}
+            </h2>
+            <p className="text-xp-text-secondary mt-0.5 text-sm">
+              {tabs.find((x) => x.id === activeTab)?.description}
+            </p>
+          </div>
+          {renderTabContent()}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-xp-bg text-xp-text flex min-h-screen flex-col">
       {/* Header */}
@@ -468,7 +519,7 @@ const Settings = () => {
             <ArrowLeft size={18} />
           </button>
           <div>
-            <h1 className="text-xp-text text-lg font-semibold leading-tight">
+            <h1 className="text-xp-text text-lg leading-tight font-semibold">
               {t('settings.title')}
             </h1>
             <p className="text-xp-text-secondary text-xs">{t('settings.subtitle')}</p>

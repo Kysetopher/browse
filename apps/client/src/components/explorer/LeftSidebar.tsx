@@ -75,14 +75,7 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
       {/* Explorer content */}
       {!searching && (
         <>
-          <SidebarQuickAccess
-            currentPath={currentPath}
-            navigateToPath={navigateToPath}
-            collapsed={sectionCollapsed.quickAccess}
-            onToggleCollapsed={() => toggleSection('quickAccess')}
-            sectionHeight={sectionHeights.quickAccess}
-            onResizeStart={onResizeStart}
-          />
+          <SidebarQuickAccess currentPath={currentPath} navigateToPath={navigateToPath} />
 
           <SidebarRecent
             navigateToPath={navigateToPath}

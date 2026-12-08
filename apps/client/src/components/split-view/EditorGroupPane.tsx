@@ -23,6 +23,7 @@ import { useFolderViewSettings } from '@/hooks/use-folder-view-settings';
 // Re-export components needed by the pane content
 import HomePage from '@/pages/HomePage';
 import TrashPage from '@/components/TrashPage';
+import Settings, { settingsSectionOf } from '@/pages/settings';
 import FileComparisonPage from '@/pages/FileComparisonPage';
 import PaneFileExplorer from './PaneFileExplorer';
 
@@ -236,6 +237,7 @@ const EditorGroupPane = ({
       activeTab?.type !== 'editor' &&
       currentPath !== 'xplorer://home' &&
       currentPath !== 'xplorer://trash' &&
+      !currentPath.startsWith('xplorer://settings') &&
       currentPath !== 'xplorer://gdrive-manager' &&
       !currentPath.startsWith('comparison://') &&
       !isCollectionPath,
@@ -481,6 +483,15 @@ const EditorGroupPane = ({
             theme={theme}
             setTheme={setTheme}
           />
+        </div>
+      );
+    }
+
+    // Settings: one section's page in the view; the left sidebar lists the sections under Settings
+    if (currentPath.startsWith('xplorer://settings')) {
+      return (
+        <div className="flex-1 overflow-hidden">
+          <Settings section={settingsSectionOf(currentPath)} />
         </div>
       );
     }
