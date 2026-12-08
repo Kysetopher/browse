@@ -1387,9 +1387,6 @@
     "agents": "代理"
   },
   "home": {
-    "goodMorning": "早上好",
-    "goodAfternoon": "下午好",
-    "goodEvening": "晚上好",
     "yesterday": "昨天",
     "weeksAgo": "{{count}}周前",
     "recentFiles": "最近的文件",

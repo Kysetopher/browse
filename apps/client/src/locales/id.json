@@ -1387,9 +1387,6 @@
     "agents": "Agen"
   },
   "home": {
-    "goodMorning": "Selamat pagi",
-    "goodAfternoon": "Selamat siang",
-    "goodEvening": "Selamat malam",
     "yesterday": "Kemarin",
     "weeksAgo": "{{count}} minggu lalu",
     "recentFiles": "File Terbaru",

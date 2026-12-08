@@ -1387,9 +1387,6 @@
     "agents": "Agents"
   },
   "home": {
-    "goodMorning": "Good morning",
-    "goodAfternoon": "Good afternoon",
-    "goodEvening": "Good evening",
     "yesterday": "Yesterday",
     "weeksAgo": "{{count}}w ago",
     "recentFiles": "Recent Files",

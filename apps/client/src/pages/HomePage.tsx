@@ -5,7 +5,7 @@ import { AgentService, type AgentEvent, type AgentToolCall } from '@/lib/agent-s
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer';
 import { formatFileSize, applyTheme } from '@/lib/utils';
 import { Github as GitHubIcon } from 'lucide-react';
-import { isWindows, ROOT_PATH, PATH_SEPARATOR, CLOCK_UPDATE_INTERVAL_MS } from '@/lib/constants';
+import { isWindows, ROOT_PATH, PATH_SEPARATOR } from '@/lib/constants';
 import { useAllThemes } from '@/lib/theme-registry';
 import { useToast } from '@/hooks/use-toast';
 
@@ -204,41 +204,6 @@ const RecentFileTypeIcon = ({
   const t = fileType.toLowerCase();
   if (t === 'folder') return <FolderIcon className={className} />;
   return <DocumentIcon className={className} />;
-};
-
-const Clock = () => {
-  const { t, i18n } = useTranslation();
-  const [currentTime, setCurrentTime] = useState(new Date());
-
-  useEffect(() => {
-    const timer = setInterval(() => setCurrentTime(new Date()), CLOCK_UPDATE_INTERVAL_MS);
-    return () => clearInterval(timer);
-  }, []);
-
-  const hour = currentTime.getHours();
-  const greeting =
-    hour < 12 ? t('home.goodMorning') : hour < 17 ? t('home.goodAfternoon') : t('home.goodEvening');
-
-  const locale = i18n.language || 'en';
-
-  return (
-    <div className="flex items-end justify-between">
-      <div>
-        <p className="text-xp-text-muted mb-1 flex items-center gap-1.5 text-sm">
-          <ClockIcon />
-          {currentTime.toLocaleDateString(locale, {
-            weekday: 'long',
-            month: 'long',
-            day: 'numeric',
-          })}
-        </p>
-        <h1 className="text-xp-text text-3xl font-bold">{greeting}</h1>
-      </div>
-      <p className="text-xp-text-muted text-2xl font-light tabular-nums">
-        {currentTime.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}
-      </p>
-    </div>
-  );
 };
 
 const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
@@ -515,11 +480,6 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
   return (
     <div className="bg-xp-bg text-xp-text flex h-full flex-col overflow-auto">
       <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col px-6 py-8">
-        {/* Hero / Greeting */}
-        <div className="mb-6">
-          <Clock />
-        </div>
-
         {/* Quick Links */}
         <div className="mb-6">
           <div className="flex flex-wrap gap-2">
@@ -611,7 +571,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                     {/* Remove button on hover */}
                     <button
                       onClick={(e) => handleRemoveRecentFile(e, file.path)}
-                      className="hover:bg-xp-error/20 text-xp-text-muted hover:text-xp-error absolute right-1 top-1 rounded p-0.5 opacity-0 transition-all group-hover:opacity-100"
+                      className="hover:bg-xp-error/20 text-xp-text-muted hover:text-xp-error absolute top-1 right-1 rounded p-0.5 opacity-0 transition-all group-hover:opacity-100"
                       title={t('home.removeFromRecent')}
                     >
                       <svg
@@ -638,7 +598,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
         <div className="mt-2 flex flex-col">
           <div className="bg-xp-surface/50 border-xp-border flex flex-col overflow-hidden rounded-xl border">
             {/* Chat messages area */}
-            <div ref={aiScrollRef} className="max-h-64 overflow-y-auto px-5 pb-2 pt-3">
+            <div ref={aiScrollRef} className="max-h-64 overflow-y-auto px-5 pt-3 pb-2">
               {aiMessages.length === 0 && !aiStreaming && (
                 <div className="flex items-center gap-3 py-2">
                   <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-purple-600">
@@ -769,9 +729,9 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                     }}
                     placeholder={t('home.askAnything')}
                     disabled={aiRunning}
-                    className="bg-xp-bg/60 border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue/50 focus:ring-xp-blue/30 w-full rounded-lg border py-2.5 pl-4 pr-20 text-sm transition-colors focus:outline-none focus:ring-1 disabled:opacity-50"
+                    className="bg-xp-bg/60 border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue/50 focus:ring-xp-blue/30 w-full rounded-lg border py-2.5 pr-20 pl-4 text-sm transition-colors focus:ring-1 focus:outline-none disabled:opacity-50"
                   />
-                  <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
+                  <div className="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1">
                     {aiRunning ? (
                       <button
                         onClick={() => AgentService.cancelSession()}

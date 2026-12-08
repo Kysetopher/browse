@@ -1387,9 +1387,6 @@
     "agents": "エージェント"
   },
   "home": {
-    "goodMorning": "おはようございます",
-    "goodAfternoon": "こんにちは",
-    "goodEvening": "こんばんは",
     "yesterday": "昨日",
     "weeksAgo": "{{count}}週間前",
     "recentFiles": "最近のファイル",
