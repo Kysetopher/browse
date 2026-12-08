@@ -1,3 +1,4 @@
+import { SearchField } from '@chris/ui';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileNote, type NoteSearchResult } from '@/lib/tauri-api';
@@ -130,7 +131,7 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
       <div className="border-xp-border flex flex-shrink-0 items-center justify-between border-b px-3 py-2">
         <div className="flex items-center space-x-2">
           <StickyNote className="text-xp-text-muted h-4 w-4" />
-          <span className="text-xp-text text-xs font-semibold uppercase tracking-wider">
+          <span className="text-xp-text text-xs font-semibold tracking-wider uppercase">
             {t('panels.notes.title')}
           </span>
         </div>
@@ -159,17 +160,12 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
 
       {/* Search */}
       <div className="border-xp-border flex-shrink-0 border-b px-3 py-2">
-        <div className="relative">
-          <Search className="text-xp-text-muted absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t('panels.notes.searchPlaceholder')}
-            aria-label={t('panels.notes.searchAria')}
-            className="bg-xp-bg border-xp-border text-xp-text placeholder:text-xp-text-muted focus:border-xp-blue w-full rounded border py-1.5 pl-7 pr-3 text-sm transition-colors focus:outline-none"
-          />
-        </div>
+        <SearchField
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder={t('panels.notes.searchPlaceholder')}
+          aria-label={t('panels.notes.searchAria')}
+        />
       </div>
 
       {/* Body */}

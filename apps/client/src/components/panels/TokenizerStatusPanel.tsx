@@ -1,3 +1,4 @@
+import { SearchField } from '@chris/ui';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -352,13 +353,12 @@ const TokenizerStatusPanel = () => {
         </h4>
         <p className="text-xp-text-muted mb-2 text-xs">{t('panels.tokenizerStatus.searchHint')}</p>
         <div className="flex gap-2">
-          <input
-            type="text"
+          <SearchField
+            className="flex-1"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onKeyPress={handleSearchKeyPress}
+            onChange={setSearchQuery}
+            onSubmit={handleSearch}
             placeholder={t('panels.tokenizerStatus.searchPlaceholder')}
-            className="bg-xp-surface border-xp-border focus:border-xp-blue text-xp-text placeholder:text-xp-text-muted flex-1 rounded border px-3 py-2 text-sm focus:outline-none"
           />
           <button
             onClick={handleSearch}

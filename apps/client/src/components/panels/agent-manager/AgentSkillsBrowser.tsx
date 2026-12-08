@@ -1,3 +1,4 @@
+import { SearchField } from '@chris/ui';
 /**
  * Agent Skills Browser — browse and install community-contributed agent skills
  * from the extension marketplace.
@@ -522,35 +523,12 @@ const AgentSkillsBrowser = ({ onSelectSkill, disabled }: AgentSkillsBrowserProps
           gap: '6px',
         }}
       >
-        <div
-          style={{
-            flex: 1,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            border: '1px solid var(--xp-border)',
-            borderRadius: '4px',
-            padding: '4px 8px',
-            background: 'var(--xp-surface)',
-          }}
-        >
-          <Search size={12} style={{ color: 'var(--xp-text-muted)', flexShrink: 0 }} />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t('agentManager.skillsBrowser.searchPlaceholder')}
-            style={{
-              flex: 1,
-              border: 'none',
-              outline: 'none',
-              background: 'transparent',
-              color: 'var(--xp-text)',
-              fontSize: '11px',
-              fontFamily: 'inherit',
-            }}
-          />
-        </div>
+        <SearchField
+          className="flex-1"
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder={t('agentManager.skillsBrowser.searchPlaceholder')}
+        />
 
         {installedCount > 0 && (
           <span

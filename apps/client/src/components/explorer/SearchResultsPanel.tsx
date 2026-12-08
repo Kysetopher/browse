@@ -1,3 +1,4 @@
+import { SearchField } from '@chris/ui';
 import React, { useRef, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -220,7 +221,6 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
           setQuery={setQuery}
           isSearching={isSearching}
           onKeyDown={handleInputKeyDown}
-          onClear={clearSearch}
           inputRef={inputRef}
         />
 
@@ -564,7 +564,6 @@ const SearchInput = ({
   setQuery,
   isSearching,
   onKeyDown,
-  onClear,
   inputRef,
 }: {
   searchMode: SearchMode;
@@ -572,106 +571,21 @@ const SearchInput = ({
   setQuery: (q: string) => void;
   isSearching: boolean;
   onKeyDown: (e: React.KeyboardEvent) => void;
-  onClear: () => void;
   inputRef: React.RefObject<HTMLInputElement | null>;
 }) => (
-  <div style={{ padding: '8px', borderBottom: '1px solid var(--xp-border)' }}>
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        background: 'var(--xp-surface-light)',
-        borderRadius: '6px',
-        padding: '0 8px',
-        gap: '6px',
-        border: `1px solid ${searchMode === 'ai' ? 'color-mix(in srgb, var(--color-primary) 30%, transparent)' : 'var(--xp-border)'}`,
-      }}
-    >
-      {searchMode === 'local' ? (
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--xp-text-muted)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ flexShrink: 0 }}
-        >
-          <circle cx="11" cy="11" r="8" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-      ) : (
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--color-primary)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ flexShrink: 0 }}
-        >
-          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-        </svg>
-      )}
-      <input
-        ref={inputRef as React.RefObject<HTMLInputElement>}
-        type="text"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        onKeyDown={onKeyDown}
-        placeholder={
-          searchMode === 'local' ? 'Search files and folders...' : 'Natural language search...'
-        }
-        style={{
-          flex: 1,
-          background: 'transparent',
-          border: 'none',
-          outline: 'none',
-          padding: '6px 0',
-          fontSize: '12px',
-          color: 'var(--xp-text)',
-          lineHeight: '18px',
-        }}
-        aria-label={searchMode === 'local' ? 'Search files and folders' : 'AI search'}
-      />
-      {isSearching && <Spinner />}
-      {query && (
-        <button
-          onClick={onClear}
-          style={{
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            padding: '2px',
-            display: 'flex',
-            alignItems: 'center',
-            color: 'var(--xp-text-muted)',
-            borderRadius: '3px',
-            transition: 'color 0.15s',
-          }}
-          className="hover:text-xp-text"
-          aria-label="Clear search"
-        >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      )}
-    </div>
+  <div className="border-xp-border border-b p-2">
+    <SearchField
+      ref={inputRef}
+      value={query}
+      onChange={setQuery}
+      onKeyDown={onKeyDown}
+      icon={searchMode === 'local' ? 'search' : 'sparkles'}
+      loading={isSearching}
+      placeholder={
+        searchMode === 'local' ? 'Search files and folders...' : 'Natural language search...'
+      }
+      aria-label={searchMode === 'local' ? 'Search files and folders' : 'AI search'}
+    />
   </div>
 );
 

@@ -1,3 +1,4 @@
+import { SearchField } from '@chris/ui';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { invoke } from '@tauri-apps/api/core';
@@ -579,16 +580,11 @@ const MarketplacePanel = () => {
 
       {/* Search */}
       <div className="border-xp-border border-b px-3 py-2">
-        <div className="relative">
-          <Search className="text-xp-text-muted absolute top-2 left-2.5 h-4 w-4" />
-          <input
-            type="text"
-            placeholder="Search extensions..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="bg-xp-surface border-xp-border text-xp-text placeholder:text-xp-text-muted focus:border-xp-blue w-full rounded-md border py-1.5 pr-3 pl-9 text-sm transition-colors focus:outline-none"
-          />
-        </div>
+        <SearchField
+          value={searchTerm}
+          onChange={setSearchTerm}
+          placeholder="Search extensions..."
+        />
       </div>
 
       {/* TODO: re-enable packs view when extension packs are ready
