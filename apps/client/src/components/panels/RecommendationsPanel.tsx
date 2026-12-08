@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { confirm } from '@chris/ui';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileEntry, type DuplicateFinderResult } from '@/lib/tauri-api';
 import { getFileIcon, cn, formatFileSize } from '@/lib/utils';
@@ -278,9 +279,11 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
 
   const handleMoveToTrash = useCallback(async () => {
     if (selectedFiles.size === 0) return;
-    const confirmed = window.confirm(
-      t('panels.recommendations.confirmMoveToTrash', { count: selectedFiles.size }),
-    );
+    const confirmed = await confirm({
+      title: t('panels.recommendations.confirmMoveToTrash', { count: selectedFiles.size }),
+      confirmText: t('common.delete'),
+      danger: true,
+    });
     if (!confirmed) return;
 
     try {
@@ -474,7 +477,7 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
                   </div>
 
                   {isExpanded && (
-                    <div className="space-y-0.5 pb-1.5 pl-5 pr-3">
+                    <div className="space-y-0.5 pr-3 pb-1.5 pl-5">
                       {group.files.map((file, index) => {
                         const isKeep = index === 0;
                         return (

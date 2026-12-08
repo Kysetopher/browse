@@ -14,6 +14,7 @@ import type { BatchOperationType } from '@/components/dialogs/BatchConfirmDialog
 
 // Components (lightweight, always needed)
 import DialogLayer from '@/components/explorer/DialogLayer';
+import { DialogHost } from '@chris/ui';
 import { Toaster } from '@/components/ui/Toast';
 import ChangeSummaryToast from '@/components/ui/ChangeSummaryToast';
 
@@ -375,6 +376,7 @@ const DialogsOverlay = ({
 
       {/* Toast Notifications (lightweight, always needed) */}
       <Toaster />
+      <DialogHost />
 
       {/* File Change Summary Toast */}
       {showChangeSummaryToast && fileChanges && fileChanges.totalCount > 0 && (

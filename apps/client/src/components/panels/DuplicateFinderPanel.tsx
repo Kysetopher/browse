@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { confirm } from '@chris/ui';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type DuplicateFinderResult } from '@/lib/tauri-api';
 import { listenToEvent } from '@/lib/transport';
@@ -169,9 +170,11 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
       return;
     }
 
-    const confirmed = window.confirm(
-      t('panels.duplicateFinder.confirmMoveToTrash', { count: selectedFiles.size }),
-    );
+    const confirmed = await confirm({
+      title: t('panels.duplicateFinder.confirmMoveToTrash', { count: selectedFiles.size }),
+      confirmText: t('common.delete'),
+      danger: true,
+    });
     if (!confirmed) return;
 
     try {
@@ -281,7 +284,7 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
       <div className="border-xp-border flex items-center justify-between border-b px-4 py-3">
         <div className="flex items-center gap-2">
           <Copy className="text-xp-blue h-4 w-4" />
-          <h3 className="text-xp-text text-xs font-semibold uppercase tracking-wider">
+          <h3 className="text-xp-text text-xs font-semibold tracking-wider uppercase">
             {t('panels.duplicateFinder.title')}
           </h3>
         </div>
@@ -490,7 +493,7 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
 
                   {/* Expanded file list */}
                   {isExpanded && (
-                    <div className="space-y-0.5 pb-2 pl-6 pr-4">
+                    <div className="space-y-0.5 pr-4 pb-2 pl-6">
                       {group.files.map((file, index) => {
                         const isKeep = index === 0;
 
