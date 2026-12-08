@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { ChevronRight, Pencil, HardDrive, Home, Trash2, Cloud, Folder } from 'lucide-react';
+import { Breadcrumb } from '@chris/ui';
+import { Pencil, Home, Trash2, Cloud, Folder } from 'lucide-react';
 import { PATH_SEPARATOR, isWindows } from '@/lib/constants';
 import { TauriAPI } from '@/lib/tauri-api';
 import { getCollection } from '@/lib/collections';
@@ -585,68 +586,33 @@ const NavigationBar = ({ currentPath, navigateToPath, refetch: _refetch }: Navig
             );
           }
           return (
-            <nav
-              aria-label="Breadcrumb"
-              className="scrollbar-none flex h-full cursor-text items-center gap-0.5 overflow-x-auto"
-            >
-              {segments.map((seg, i) => {
-                const segContent = (() => {
-                  if (i === 0 && /^[A-Za-z]:$/.test(seg.name)) {
-                    return (
-                      <span className="flex items-center gap-1">
-                        <HardDrive size={12} className="flex-shrink-0" />
-                        {seg.name}
-                      </span>
-                    );
-                  }
-                  if (i === 0 && seg.name === '/') {
-                    return (
-                      <span className="flex items-center gap-1">
-                        <HardDrive size={12} className="flex-shrink-0" />/
-                      </span>
-                    );
-                  }
-                  return seg.name;
-                })();
-                return (
-                  <React.Fragment key={seg.fullPath}>
-                    {i > 0 && (
-                      <ChevronRight
-                        size={12}
-                        className="text-xp-text-muted flex-shrink-0 opacity-60"
-                      />
-                    )}
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigateToPath?.(seg.fullPath);
-                      }}
-                      className={`hover:bg-xp-surface-light max-w-[160px] flex-shrink-0 truncate rounded px-1.5 py-0.5 text-sm transition-colors ${
-                        i === segments.length - 1
-                          ? 'text-xp-text font-semibold'
-                          : 'text-xp-text-muted hover:text-xp-text'
-                      }`}
-                      title={seg.fullPath}
-                      aria-current={i === segments.length - 1 ? 'location' : undefined}
-                      aria-label={t('navigation.navigateTo', { name: seg.name })}
-                    >
-                      {segContent}
-                    </button>
-                  </React.Fragment>
-                );
-              })}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsEditingPath(true);
-                }}
-                className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text ml-1 flex-shrink-0 rounded p-0.5 opacity-60 transition-all hover:opacity-100"
-                title={t('navigation.editPath')}
-                aria-label={t('navigation.editPath')}
-              >
-                <Pencil size={13} />
-              </button>
-            </nav>
+            <Breadcrumb
+              className="h-full cursor-text"
+              items={segments.map((seg, i) => ({
+                id: seg.fullPath,
+                label: i === 0 && seg.name === '/' ? '' : seg.name,
+                icon:
+                  i === 0 && (seg.name === '/' || /^[A-Za-z]:$/.test(seg.name))
+                    ? 'hard-drive'
+                    : undefined,
+                title: seg.fullPath,
+                ariaLabel: t('navigation.navigateTo', { name: seg.name }),
+                onSelect: () => navigateToPath?.(seg.fullPath),
+              }))}
+              trailing={
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsEditingPath(true);
+                  }}
+                  className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text ml-1 flex-shrink-0 rounded p-0.5 opacity-60 transition-all hover:opacity-100"
+                  title={t('navigation.editPath')}
+                  aria-label={t('navigation.editPath')}
+                >
+                  <Pencil size={13} />
+                </button>
+              }
+            />
           );
         })()}
       </div>
