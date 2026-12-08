@@ -451,101 +451,100 @@ const MainLayout = (props: MainLayoutProps) => {
             background: 'var(--xp-bg-gradient, var(--xp-bg, #1e1e2e))',
           }}
         >
-          {/* Top Bar */}
-          <TopBar
-            data-tour="top-bar"
-            ref={topBarRef}
-            leftSidebarCollapsed={leftSidebarCollapsed}
-            setLeftSidebarCollapsed={setLeftSidebarCollapsed}
-            currentPath={currentPath}
-            navigateUp={navigateUp}
-            refetch={refetch}
-            navigateBackInHistory={navigateBackInHistory}
-            navigateForwardInHistory={navigateForwardInHistory}
-            canNavigateBackInHistory={canNavigateBackInHistory}
-            canNavigateForwardInHistory={canNavigateForwardInHistory}
-            tabs={activeGroup.tabs}
-            activeTabId={activeGroup.activeTabId}
-            onSwitchTab={(tabId) => splitLayout.switchTab(activeGroup.id, tabId)}
-            onCloseTab={(tabId) => splitLayout.closeTab(activeGroup.id, tabId)}
-            crossTabTotalCount={crossTabSelection.totalSelectedCount}
-            crossTabTabCount={crossTabSelection.selectedTabCount}
-            hasMultiTabSelection={crossTabSelection.hasMultiTabSelection}
-            onOpenBatchActions={() => setCrossTabDialogOpen(true)}
-            onClearCrossTabSelection={crossTabSelection.clearAll}
-            activeCollectionFilter={activeCollectionFilter}
-            onToggleCollectionFilter={(col) => {
-              setActiveCollectionFilter((prev) => (prev?.id === col.id ? null : col));
-            }}
-            onClearCollectionFilter={() => setActiveCollectionFilter(null)}
-          />
-
-          {/* Main Content Area */}
+          {/* Main Content Area: the sidebar runs the full height; the top bar sits inside the content column. */}
           <div style={{ flex: '1 1 0%', display: 'flex', overflow: 'hidden', minHeight: 0 }}>
-            {/* Left Sidebar */}
-            {!leftSidebarCollapsed && (
-              <>
-                <LeftSidebar
-                  ref={leftSidebarRef}
-                  data-tour="sidebar"
-                  width={leftSidebarWidth}
-                  currentPath={currentPath}
-                  navigateToPath={navigateToPath}
-                  handleFileClick={handleFileClick}
-                  handleFileRightClick={ctxMenu.handleFileRightClick}
-                  handleFileOpen={handleFileDoubleClick}
-                  getFileIcon={getFileIcon}
-                  onCreateCollection={() => {
-                    setEditingCollection(null);
-                    setCollectionEditorOpen(true);
-                  }}
-                  onEditCollection={(col) => {
-                    setEditingCollection(col);
-                    setCollectionEditorOpen(true);
-                  }}
-                  activeCollectionFilter={activeCollectionFilter}
-                  onToggleCollectionFilter={(col) => {
-                    setActiveCollectionFilter((prev) => (prev?.id === col.id ? null : col));
-                  }}
-                />
-                <ResizeHandle direction="horizontal" onResize={handleLeftResize} />
-              </>
-            )}
+            <LeftSidebar
+              ref={leftSidebarRef}
+              data-tour="sidebar"
+              width={leftSidebarWidth}
+              onWidthChange={(w) => handleLeftResize(w - leftSidebarWidth)}
+              collapsed={leftSidebarCollapsed}
+              onCollapsedChange={setLeftSidebarCollapsed}
+              currentPath={currentPath}
+              navigateToPath={navigateToPath}
+              handleFileClick={handleFileClick}
+              handleFileRightClick={ctxMenu.handleFileRightClick}
+              handleFileOpen={handleFileDoubleClick}
+              getFileIcon={getFileIcon}
+              onCreateCollection={() => {
+                setEditingCollection(null);
+                setCollectionEditorOpen(true);
+              }}
+              onEditCollection={(col) => {
+                setEditingCollection(col);
+                setCollectionEditorOpen(true);
+              }}
+              activeCollectionFilter={activeCollectionFilter}
+              onToggleCollectionFilter={(col) => {
+                setActiveCollectionFilter((prev) => (prev?.id === col.id ? null : col));
+              }}
+            />
 
-            {/* Center Content -- Split Panes */}
-            <div
-              className="flex flex-1 flex-col overflow-hidden"
-              style={{ minHeight: 0, position: 'relative' }}
-              data-tour="file-grid"
-            >
-              <ErrorBoundary>
-                <ExplorerProvider value={explorerContextValue}>
-                  <SplitContainer
-                    node={layoutState.rootNode}
-                    groups={layoutState.groups}
-                    activeGroupId={layoutState.activeGroupId}
-                    path={[]}
+            <div className="flex min-w-0 flex-1 flex-col" style={{ minHeight: 0 }}>
+              {/* Top Bar */}
+              <TopBar
+                data-tour="top-bar"
+                ref={topBarRef}
+                leftSidebarCollapsed={leftSidebarCollapsed}
+                setLeftSidebarCollapsed={setLeftSidebarCollapsed}
+                currentPath={currentPath}
+                navigateUp={navigateUp}
+                refetch={refetch}
+                navigateBackInHistory={navigateBackInHistory}
+                navigateForwardInHistory={navigateForwardInHistory}
+                canNavigateBackInHistory={canNavigateBackInHistory}
+                canNavigateForwardInHistory={canNavigateForwardInHistory}
+                tabs={activeGroup.tabs}
+                activeTabId={activeGroup.activeTabId}
+                onSwitchTab={(tabId) => splitLayout.switchTab(activeGroup.id, tabId)}
+                onCloseTab={(tabId) => splitLayout.closeTab(activeGroup.id, tabId)}
+                crossTabTotalCount={crossTabSelection.totalSelectedCount}
+                crossTabTabCount={crossTabSelection.selectedTabCount}
+                hasMultiTabSelection={crossTabSelection.hasMultiTabSelection}
+                onOpenBatchActions={() => setCrossTabDialogOpen(true)}
+                onClearCrossTabSelection={crossTabSelection.clearAll}
+                activeCollectionFilter={activeCollectionFilter}
+                onToggleCollectionFilter={(col) => {
+                  setActiveCollectionFilter((prev) => (prev?.id === col.id ? null : col));
+                }}
+                onClearCollectionFilter={() => setActiveCollectionFilter(null)}
+              />
+
+              {/* Center Content -- Split Panes */}
+              <div
+                className="flex flex-1 flex-col overflow-hidden"
+                style={{ minHeight: 0, position: 'relative' }}
+                data-tour="file-grid"
+              >
+                <ErrorBoundary>
+                  <ExplorerProvider value={explorerContextValue}>
+                    <SplitContainer
+                      node={layoutState.rootNode}
+                      groups={layoutState.groups}
+                      activeGroupId={layoutState.activeGroupId}
+                      path={[]}
+                    />
+                  </ExplorerProvider>
+                </ErrorBoundary>
+
+                {/* Pane sync visual connector line */}
+                {paneSync.enabled && Object.keys(layoutState.groups).length > 1 && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      pointerEvents: 'none',
+                      zIndex: 50,
+                      border: '2px solid var(--xp-blue)',
+                      opacity: 0.3,
+                      borderRadius: 4,
+                    }}
                   />
-                </ExplorerProvider>
-              </ErrorBoundary>
-
-              {/* Pane sync visual connector line */}
-              {paneSync.enabled && Object.keys(layoutState.groups).length > 1 && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    pointerEvents: 'none',
-                    zIndex: 50,
-                    border: '2px solid var(--xp-blue)',
-                    opacity: 0.3,
-                    borderRadius: 4,
-                  }}
-                />
-              )}
+                )}
+              </div>
             </div>
 
             {/* browse: no right sidebar (preview / chat / agents / extensions panels removed) */}

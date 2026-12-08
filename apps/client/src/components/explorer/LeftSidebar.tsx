@@ -1,5 +1,5 @@
 import React, { useState, useRef, useImperativeHandle, forwardRef } from 'react';
-import { Sidebar } from '@chris/ui';
+import { ResizableSidebar } from '@chris/ui';
 import { FileEntry } from '@/lib/tauri-api';
 import SearchResultsPanel, {
   type SearchResultsPanelHandle,
@@ -22,7 +22,10 @@ interface LeftSidebarProps {
   handleFileRightClick?: (file: FileEntry, event: React.MouseEvent) => void;
   handleFileOpen?: (file: FileEntry) => void;
   getFileIcon: (file: FileEntry) => React.ReactNode;
-  width?: number;
+  width: number;
+  onWidthChange: (width: number) => void;
+  collapsed: boolean;
+  onCollapsedChange: (collapsed: boolean) => void;
   onCreateCollection?: () => void;
   onEditCollection?: (collection: FileCollection) => void;
   // Active collection filter (collection applied as filter on current directory)
@@ -40,6 +43,9 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
     handleFileOpen,
     getFileIcon,
     width,
+    onWidthChange,
+    collapsed,
+    onCollapsedChange,
     'data-tour': dataTour,
   },
   ref,
@@ -56,11 +62,20 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
   const { sectionCollapsed, sectionHeights, toggleSection, onResizeStart } = useSidebarResize();
 
   return (
-    <Sidebar
-      data-tour={dataTour}
-      role="navigation"
-      aria-label="File explorer sidebar"
+    <ResizableSidebar
       width={width}
+      onWidthChange={onWidthChange}
+      collapsed={collapsed}
+      onCollapsedChange={onCollapsedChange}
+      min={180}
+      max={480}
+      sidebarProps={
+        {
+          role: 'navigation',
+          'aria-label': 'File explorer sidebar',
+          'data-tour': dataTour,
+        } as never
+      }
     >
       {/* Search bar (always at the top); with a query, its results fill the sidebar */}
       <SearchResultsPanel
@@ -104,7 +119,7 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
           />
         </>
       )}
-    </Sidebar>
+    </ResizableSidebar>
   );
 });
 
