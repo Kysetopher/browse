@@ -605,9 +605,20 @@ html.high-contrast *:focus-visible {
   opacity: 1;
 }
 
-/* No focus ring box on buttons (sidebar items, tabs): selection is shown by the row highlight. */
-*:focus:not(input):not(textarea):not(select),
-*:focus-visible:not(input):not(textarea):not(select) {
+/* No focus/selection box anywhere: not on buttons, inputs, search bars or the path bar.
+   (State is shown by row highlights and the caret.) */
+*:focus,
+*:focus-visible {
   outline: none !important;
+  box-shadow: none !important;
+}
+[data-slot="input-group"],
+[data-slot="input-group"]:has(:focus-visible),
+[data-slot="input-group"]:focus-within {
+  box-shadow: none !important;
+  outline: none !important;
+}
+[data-slot="path-bar"]:focus-within {
+  border-color: var(--color-border) !important;
   box-shadow: none !important;
 }
