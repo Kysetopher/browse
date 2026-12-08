@@ -408,6 +408,13 @@ const MainLayout = (props: MainLayoutProps) => {
       },
       activeCollectionFilter,
       setActiveCollectionFilter,
+      navigation: {
+        back: navigateBackInHistory,
+        forward: navigateForwardInHistory,
+        up: navigateUp,
+        canBack: canNavigateBackInHistory,
+        canForward: canNavigateForwardInHistory,
+      },
     }),
     [
       selectedFiles,
@@ -433,6 +440,11 @@ const MainLayout = (props: MainLayoutProps) => {
       fileOps.clipboard,
       activeCollectionFilter,
       setActiveCollectionFilter,
+      navigateBackInHistory,
+      navigateForwardInHistory,
+      navigateUp,
+      canNavigateBackInHistory,
+      canNavigateForwardInHistory,
     ],
   );
 
@@ -489,12 +501,6 @@ const MainLayout = (props: MainLayoutProps) => {
                 ref={topBarRef}
                 leftSidebarCollapsed={leftSidebarCollapsed}
                 setLeftSidebarCollapsed={setLeftSidebarCollapsed}
-                currentPath={currentPath}
-                navigateUp={navigateUp}
-                navigateBackInHistory={navigateBackInHistory}
-                navigateForwardInHistory={navigateForwardInHistory}
-                canNavigateBackInHistory={canNavigateBackInHistory}
-                canNavigateForwardInHistory={canNavigateForwardInHistory}
                 tabs={activeGroup.tabs}
                 activeTabId={activeGroup.activeTabId}
                 onSwitchTab={(tabId) => splitLayout.switchTab(activeGroup.id, tabId)}

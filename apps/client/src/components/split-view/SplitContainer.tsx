@@ -32,6 +32,7 @@ const SplitContainer = ({ node, groups, activeGroupId, path }: SplitContainerPro
     paneSync,
     activeCollectionFilter,
     setActiveCollectionFilter,
+    navigation,
   } = useExplorerContext();
 
   const totalGroups = Object.keys(groups).length;
@@ -79,6 +80,11 @@ const SplitContainer = ({ node, groups, activeGroupId, path }: SplitContainerPro
           setActiveCollectionFilter((prev) => (prev?.id === col.id ? null : col))
         }
         onClearCollectionFilter={() => setActiveCollectionFilter(null)}
+        navigateBackInHistory={navigation.back}
+        navigateForwardInHistory={navigation.forward}
+        canNavigateBackInHistory={navigation.canBack}
+        canNavigateForwardInHistory={navigation.canForward}
+        navigateUp={navigation.up}
         paneSyncEnabled={paneSync.paneSyncEnabled}
         paneSyncMode={paneSync.paneSyncMode}
         onTogglePaneSync={paneSync.onTogglePaneSync}

@@ -127,6 +127,11 @@ interface EditorGroupPaneProps {
   activeCollectionFilter?: FileCollection | null;
   onToggleCollectionFilter?: (collection: FileCollection) => void;
   onClearCollectionFilter?: () => void;
+  navigateBackInHistory?: () => void;
+  navigateForwardInHistory?: () => void;
+  canNavigateBackInHistory?: () => boolean;
+  canNavigateForwardInHistory?: () => boolean;
+  navigateUp?: () => void;
   // Pane sync navigation
   paneSyncEnabled?: boolean;
   paneSyncMode?: PaneSyncMode;
@@ -170,6 +175,11 @@ const EditorGroupPane = ({
   activeCollectionFilter,
   onToggleCollectionFilter,
   onClearCollectionFilter,
+  navigateBackInHistory,
+  navigateForwardInHistory,
+  canNavigateBackInHistory,
+  canNavigateForwardInHistory,
+  navigateUp,
   paneSyncEnabled,
   paneSyncMode,
   onTogglePaneSync,
@@ -675,6 +685,11 @@ const EditorGroupPane = ({
           activeCollectionFilter={activeCollectionFilter}
           onToggleCollectionFilter={onToggleCollectionFilter}
           onClearCollectionFilter={onClearCollectionFilter}
+          onBack={navigateBackInHistory}
+          onForward={navigateForwardInHistory}
+          canBack={canNavigateBackInHistory}
+          canForward={canNavigateForwardInHistory}
+          onUp={navigateUp}
         />
       )}
 

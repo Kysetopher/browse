@@ -1,6 +1,5 @@
 import React, { forwardRef } from 'react';
-import { X, ChevronUp } from 'lucide-react';
-import { ROOT_PATH } from '@/lib/constants';
+import { X } from 'lucide-react';
 import type { TabItem } from '@/types/split-view';
 import { useTranslation } from 'react-i18next';
 
@@ -10,13 +9,6 @@ export interface TopBarHandle {
 interface TopBarProps {
   leftSidebarCollapsed: boolean;
   setLeftSidebarCollapsed: (collapsed: boolean) => void;
-  currentPath: string;
-  // Navigation
-  navigateUp?: () => void;
-  navigateBackInHistory?: () => void;
-  navigateForwardInHistory?: () => void;
-  canNavigateBackInHistory?: () => boolean;
-  canNavigateForwardInHistory?: () => boolean;
   // Tabs
   tabs?: TabItem[];
   activeTabId?: string;
@@ -35,12 +27,6 @@ const TopBar = React.memo(
   forwardRef<TopBarHandle, TopBarProps>(
     (
       {
-        currentPath,
-        navigateUp,
-        navigateBackInHistory,
-        navigateForwardInHistory,
-        canNavigateBackInHistory,
-        canNavigateForwardInHistory,
         'data-tour': dataTour,
         crossTabTotalCount = 0,
         crossTabTabCount = 0,
@@ -51,64 +37,10 @@ const TopBar = React.memo(
       _ref,
     ) => {
       const { t } = useTranslation();
+      if (!hasMultiTabSelection || crossTabTotalCount <= 0) return null;
       return (
         <div data-tour={dataTour} className="bg-xp-surface border-xp-border flex-none border-b">
           {/* browse: no title bar (Hyprland's tabs hold the window; no window buttons) */}
-          {/* Row 2: Nav buttons + Tabs + Split controls */}
-          <div className="flex items-center gap-0.5 px-2">
-            {/* Nav buttons */}
-            {navigateBackInHistory && (
-              <button
-                onClick={navigateBackInHistory}
-                disabled={!canNavigateBackInHistory?.()}
-                className="hover:bg-xp-surface-light flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30"
-                title={t('topBar.goBack')}
-                aria-label={t('topBar.goBack')}
-              >
-                <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path
-                    fillRule="evenodd"
-                    d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </button>
-            )}
-            {navigateForwardInHistory && (
-              <button
-                onClick={navigateForwardInHistory}
-                disabled={!canNavigateForwardInHistory?.()}
-                className="hover:bg-xp-surface-light flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30"
-                title={t('topBar.goForward')}
-                aria-label={t('topBar.goForward')}
-              >
-                <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path
-                    fillRule="evenodd"
-                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </button>
-            )}
-            {navigateUp && (
-              <button
-                onClick={navigateUp}
-                disabled={currentPath === ROOT_PATH}
-                className="hover:bg-xp-surface-light flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30"
-                title={t('topBar.goUp')}
-                aria-label={t('topBar.goUp')}
-              >
-                <ChevronUp size={16} />
-              </button>
-            )}
-            {/* Separator */}
-            <div className="bg-xp-border mx-0.5 h-5 w-px flex-shrink-0" />
-
-            {/* browse: no tab chips (one view per window) */}
-            <div className="flex-1" />
-          </div>
-
           {/* Cross-tab selection floating action bar */}
           {hasMultiTabSelection && crossTabTotalCount > 0 && (
             <div

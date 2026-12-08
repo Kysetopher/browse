@@ -1,6 +1,16 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Breadcrumb } from '@chris/ui';
-import { Pencil, Home, Trash2, Cloud, Folder, RefreshCw } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Pencil,
+  Home,
+  Trash2,
+  Cloud,
+  Folder,
+  RefreshCw,
+} from 'lucide-react';
 import QuickFilter from './QuickFilter';
 import { PATH_SEPARATOR, isWindows } from '@/lib/constants';
 import { TauriAPI } from '@/lib/tauri-api';
@@ -15,6 +25,11 @@ interface NavigationBarProps {
   activeCollectionFilter?: FileCollection | null;
   onToggleCollectionFilter?: (collection: FileCollection) => void;
   onClearCollectionFilter?: () => void;
+  onBack?: () => void;
+  onForward?: () => void;
+  onUp?: () => void;
+  canBack?: () => boolean;
+  canForward?: () => boolean;
 }
 
 interface PathSegment {
@@ -136,6 +151,11 @@ const NavigationBar = ({
   activeCollectionFilter,
   onToggleCollectionFilter,
   onClearCollectionFilter,
+  onBack,
+  onForward,
+  onUp,
+  canBack,
+  canForward,
 }: NavigationBarProps) => {
   const { t } = useTranslation();
   const [isEditingPath, setIsEditingPath] = useState(false);
@@ -434,6 +454,38 @@ const NavigationBar = ({
 
   return (
     <div className="bg-xp-surface border-xp-border flex items-center gap-1 border-b px-3 py-1">
+      {onBack && (
+        <button
+          onClick={onBack}
+          disabled={canBack ? !canBack() : false}
+          className="hover:bg-xp-surface-light flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30"
+          title={t('topBar.goBack')}
+          aria-label={t('topBar.goBack')}
+        >
+          <ArrowLeft size={14} />
+        </button>
+      )}
+      {onForward && (
+        <button
+          onClick={onForward}
+          disabled={canForward ? !canForward() : false}
+          className="hover:bg-xp-surface-light flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30"
+          title={t('topBar.goForward')}
+          aria-label={t('topBar.goForward')}
+        >
+          <ArrowRight size={14} />
+        </button>
+      )}
+      {onUp && (
+        <button
+          onClick={onUp}
+          className="hover:bg-xp-surface-light flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30"
+          title={t('topBar.goUp')}
+          aria-label={t('topBar.goUp')}
+        >
+          <ArrowUp size={14} />
+        </button>
+      )}
       {refetch && (
         <button
           onClick={refetch}

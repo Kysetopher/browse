@@ -77,6 +77,13 @@ export interface ExplorerContextValue {
   clipboard: ClipboardContextValue;
   activeCollectionFilter: FileCollection | null;
   setActiveCollectionFilter: React.Dispatch<React.SetStateAction<FileCollection | null>>;
+  navigation: {
+    back: () => void;
+    forward: () => void;
+    up: () => void;
+    canBack: () => boolean;
+    canForward: () => boolean;
+  };
 }
 
 const ExplorerContext = createContext<ExplorerContextValue | null>(null);
