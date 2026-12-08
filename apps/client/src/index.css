@@ -973,8 +973,8 @@ html.high-contrast *:focus-visible {
 }
 
 /* No focus ring box on buttons (sidebar items, tabs): selection is shown by the row highlight. */
-button:focus,
-button:focus-visible {
-  box-shadow: none !important;
+*:focus:not(input):not(textarea):not(select),
+*:focus-visible:not(input):not(textarea):not(select) {
   outline: none !important;
+  box-shadow: none !important;
 }
