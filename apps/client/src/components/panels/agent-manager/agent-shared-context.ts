@@ -43,11 +43,11 @@ export const DISCOVERY_TYPE_LABELS: Record<DiscoveryType, string> = {
 
 /** Colors for each discovery type (used in UI badges) */
 export const DISCOVERY_TYPE_COLORS: Record<DiscoveryType, string> = {
-  bug_found: 'var(--xp-red, #f7768e)',
-  pattern_identified: 'var(--xp-blue, #7aa2f7)',
-  config_read: 'var(--xp-purple, #bb9af7)',
-  dependency_found: 'var(--xp-cyan, #7dcfff)',
-  test_result: 'var(--xp-green, #73daca)',
+  bug_found: 'var(--xp-red, var(--color-bad))',
+  pattern_identified: 'var(--xp-blue, var(--color-primary))',
+  config_read: 'var(--xp-purple, var(--color-primary))',
+  dependency_found: 'var(--xp-cyan, var(--color-info))',
+  test_result: 'var(--xp-green, var(--color-good))',
 };
 
 /** Icons for each discovery type (emoji-style for status display) */

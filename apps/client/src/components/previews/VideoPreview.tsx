@@ -131,7 +131,7 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
                   onChange={handleProgressChange}
                   className="h-1 flex-1 cursor-pointer appearance-none rounded-full"
                   style={{
-                    background: `linear-gradient(to right, #7aa2f7 0%, #7aa2f7 ${progressPercent}%, #1a1b26 ${progressPercent}%, #1a1b26 100%)`,
+                    background: `linear-gradient(to right, var(--color-primary) 0%, var(--color-primary) ${progressPercent}%, var(--color-primary) ${progressPercent}%, var(--color-primary) 100%)`,
                   }}
                 />
                 <span>{formatTime(safeDuration)}</span>
@@ -184,7 +184,7 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
                     onChange={handleVolumeChange}
                     className="h-1 w-20 cursor-pointer appearance-none rounded-full"
                     style={{
-                      background: `linear-gradient(to right, #7aa2f7 0%, #7aa2f7 ${volume * 100}%, #1a1b26 ${volume * 100}%, #1a1b26 100%)`,
+                      background: `linear-gradient(to right, var(--color-primary) 0%, var(--color-primary) ${volume * 100}%, var(--color-primary) ${volume * 100}%, var(--color-primary) 100%)`,
                     }}
                   />
                 </div>

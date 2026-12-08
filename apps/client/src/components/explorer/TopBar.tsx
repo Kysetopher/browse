@@ -334,7 +334,7 @@ const TopBar = React.memo(
                   padding: '2px 8px',
                   borderRadius: 10,
                   background: 'var(--xp-blue)',
-                  color: '#fff',
+                  color: 'var(--color-primary-foreground)',
                   fontSize: 11,
                   fontWeight: 600,
                 }}
@@ -381,7 +381,7 @@ const TopBar = React.memo(
                     borderRadius: 5,
                     border: '1px solid var(--xp-blue)',
                     background: 'var(--xp-blue)',
-                    color: '#fff',
+                    color: 'var(--color-primary-foreground)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',

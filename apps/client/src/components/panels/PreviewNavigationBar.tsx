@@ -105,7 +105,8 @@ const tabStyle: React.CSSProperties = {
 
 const activeTabStyle: React.CSSProperties = {
   ...tabStyle,
-  background: 'var(--xp-surface-light, rgba(255,255,255,0.08))',
+  background:
+    'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 8%, transparent))',
   borderColor: 'var(--xp-border)',
   color: 'var(--xp-text)',
 };
@@ -200,9 +201,9 @@ const compareToggleStyle: React.CSSProperties = {
 
 const compareToggleActiveStyle: React.CSSProperties = {
   ...compareToggleStyle,
-  background: 'rgba(122, 162, 247, 0.15)',
-  borderColor: 'var(--xp-blue, #7aa2f7)',
-  color: 'var(--xp-blue, #7aa2f7)',
+  background: 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
+  borderColor: 'var(--xp-blue, var(--color-primary))',
+  color: 'var(--xp-blue, var(--color-primary))',
 };
 
 // ─── Component ───────────────────────────────────────────────────────────────
@@ -326,7 +327,8 @@ const PreviewNavigationBar = ({
           aria-label="Previous file"
           onMouseEnter={(e) => {
             if (canPrev) {
-              e.currentTarget.style.background = 'var(--xp-surface-light, rgba(255,255,255,0.06))';
+              e.currentTarget.style.background =
+                'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))';
             }
           }}
           onMouseLeave={(e) => {
@@ -348,7 +350,8 @@ const PreviewNavigationBar = ({
           aria-label="Next file"
           onMouseEnter={(e) => {
             if (canNext) {
-              e.currentTarget.style.background = 'var(--xp-surface-light, rgba(255,255,255,0.06))';
+              e.currentTarget.style.background =
+                'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))';
             }
           }}
           onMouseLeave={(e) => {
@@ -368,7 +371,7 @@ const PreviewNavigationBar = ({
             onMouseEnter={(e) => {
               if (!compareMode) {
                 e.currentTarget.style.background =
-                  'var(--xp-surface-light, rgba(255,255,255,0.06))';
+                  'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))';
               }
             }}
             onMouseLeave={(e) => {
@@ -395,7 +398,8 @@ const PreviewNavigationBar = ({
             title="Recently previewed files"
             aria-label="Recently previewed files"
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'var(--xp-surface-light, rgba(255,255,255,0.06))';
+              e.currentTarget.style.background =
+                'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'transparent';
@@ -430,7 +434,7 @@ const PreviewNavigationBar = ({
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.background =
-                        'var(--xp-surface-light, rgba(255,255,255,0.06))';
+                        'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.background = 'transparent';
@@ -484,7 +488,7 @@ const PreviewNavigationBar = ({
               onMouseEnter={(e) => {
                 if (!isActive) {
                   e.currentTarget.style.background =
-                    'var(--xp-surface-light, rgba(255,255,255,0.06))';
+                    'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))';
                 }
               }}
               onMouseLeave={(e) => {

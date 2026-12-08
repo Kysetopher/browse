@@ -244,7 +244,7 @@ const s = {
     borderRadius: '6px',
     border: 'none',
     backgroundColor: disabled ? 'var(--xp-surface-hover)' : 'var(--xp-blue)',
-    color: disabled ? 'var(--xp-text-secondary)' : '#fff',
+    color: disabled ? 'var(--xp-text-secondary)' : 'var(--color-primary-foreground)',
     cursor: disabled ? 'not-allowed' : 'pointer',
     fontSize: '13px',
     fontWeight: 500,
@@ -288,7 +288,7 @@ const FileIcon = ({ extension }: { extension: string }) => {
   else if (['.js', '.jsx'].includes(extension)) color = 'var(--xp-yellow)';
   else if (['.json'].includes(extension)) color = 'var(--xp-green)';
   else if (['.md'].includes(extension)) color = 'var(--xp-purple)';
-  else if (['.html'].includes(extension)) color = 'var(--xp-orange, #e67e22)';
+  else if (['.html'].includes(extension)) color = 'var(--xp-orange, var(--color-warn))';
   else if (['.yml', '.yaml'].includes(extension)) color = 'var(--xp-cyan, var(--xp-blue))';
 
   return (

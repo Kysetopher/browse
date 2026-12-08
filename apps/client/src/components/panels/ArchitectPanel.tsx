@@ -31,22 +31,22 @@ interface ArchData {
 let cachedAnalysis: { path: string; data: ArchData } | null = null;
 
 const BADGE_COLORS: Record<string, string> = {
-  react: '#61dafb',
-  typescript: '#3178c6',
-  rust: '#ce4a0a',
-  tauri: '#ffc131',
-  vite: '#646cff',
-  tailwind: '#06b6d4',
-  prisma: '#2d3748',
-  postgresql: '#336791',
+  react: 'var(--color-info)',
+  typescript: 'var(--color-primary)',
+  rust: 'var(--color-bad)',
+  tauri: 'var(--color-warn)',
+  vite: 'var(--color-primary)',
+  tailwind: 'var(--color-info)',
+  prisma: 'var(--color-primary)',
+  postgresql: 'var(--color-primary)',
   nextjs: '#000',
-  node: '#339933',
-  python: '#3776ab',
-  go: '#00add8',
-  docker: '#2496ed',
-  redis: '#dc382d',
-  graphql: '#e10098',
-  pnpm: '#f69220',
+  node: 'var(--color-good)',
+  python: 'var(--color-primary)',
+  go: 'var(--color-info)',
+  docker: 'var(--color-primary)',
+  redis: 'var(--color-bad)',
+  graphql: 'var(--color-primary)',
+  pnpm: 'var(--color-warn)',
 };
 
 const getBadgeColor = (tech: string): string => {
@@ -243,8 +243,8 @@ Return this exact JSON structure:
           <div
             style={{
               ...card,
-              borderColor: 'var(--xp-red, #f87171)',
-              color: 'var(--xp-red, #f87171)',
+              borderColor: 'var(--xp-red, var(--color-bad))',
+              color: 'var(--xp-red, var(--color-bad))',
             }}
           >
             {error}
@@ -350,7 +350,11 @@ Return this exact JSON structure:
                 >
                   <GitBranch
                     size={10}
-                    style={{ marginTop: '3px', flexShrink: 0, color: 'var(--xp-green, #9ece6a)' }}
+                    style={{
+                      marginTop: '3px',
+                      flexShrink: 0,
+                      color: 'var(--xp-green, var(--color-good))',
+                    }}
                   />
                   <span>{p}</span>
                 </div>

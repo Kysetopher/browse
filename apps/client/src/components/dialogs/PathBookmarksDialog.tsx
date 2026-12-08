@@ -121,7 +121,7 @@ const styles = {
   numberBadgeActive: {
     backgroundColor: 'var(--xp-blue)',
     borderColor: 'var(--xp-blue)',
-    color: '#fff',
+    color: 'var(--color-primary-foreground)',
   },
   slotIcon: {
     fontSize: '20px',
@@ -157,7 +157,7 @@ const styles = {
     width: '6px',
     height: '6px',
     borderRadius: '50%',
-    backgroundColor: 'var(--xp-green, #4ade80)',
+    backgroundColor: 'var(--xp-green, var(--color-good))',
   },
   contextMenu: {
     position: 'fixed' as const,
@@ -596,7 +596,7 @@ const PathBookmarksDialog = React.memo(
                 <button
                   style={{
                     ...styles.contextMenuItem,
-                    color: 'var(--xp-red, #f87171)',
+                    color: 'var(--xp-red, var(--color-bad))',
                   }}
                   onClick={() => handleClearSlot(contextMenu.slot)}
                   onMouseEnter={(e) => {

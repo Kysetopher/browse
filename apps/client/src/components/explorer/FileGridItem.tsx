@@ -85,12 +85,12 @@ const ValidationIcon = ({ valid, warning }: { valid: boolean; warning: boolean }
       >
         <path
           d="M12 2L1 21h22L12 2z"
-          fill="var(--xp-yellow, #e2b340)"
-          stroke="var(--xp-yellow, #e2b340)"
+          fill="var(--xp-yellow, var(--color-warn))"
+          stroke="var(--xp-yellow, var(--color-warn))"
           strokeWidth="1"
         />
-        <path d="M12 10v4" stroke="#000" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="12" cy="17" r="1" fill="#000" />
+        <path d="M12 10v4" stroke="var(--color-background)" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="17" r="1" fill="var(--color-background)" />
       </svg>
     );
   }
@@ -104,8 +104,13 @@ const ValidationIcon = ({ valid, warning }: { valid: boolean; warning: boolean }
         fill="none"
         style={{ flexShrink: 0, marginLeft: 4 }}
       >
-        <circle cx="12" cy="12" r="10" fill="var(--xp-red, #f44747)" />
-        <path d="M8 8l8 8M16 8l-8 8" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="12" r="10" fill="var(--xp-red, var(--color-bad))" />
+        <path
+          d="M8 8l8 8M16 8l-8 8"
+          stroke="var(--color-primary-foreground)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
       </svg>
     );
   }
@@ -118,10 +123,10 @@ const ValidationIcon = ({ valid, warning }: { valid: boolean; warning: boolean }
       fill="none"
       style={{ flexShrink: 0, marginLeft: 4 }}
     >
-      <circle cx="12" cy="12" r="10" fill="var(--xp-green, #4ec9b0)" />
+      <circle cx="12" cy="12" r="10" fill="var(--xp-green, var(--color-good))" />
       <path
         d="M7 12l3 3 7-7"
-        stroke="#fff"
+        stroke="var(--color-primary-foreground)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -230,11 +235,11 @@ const InlineRenameInput = React.memo(
     }, [handleConfirm]);
 
     // Determine border color based on validation
-    let borderColor = 'var(--xp-green, #4ec9b0)';
+    let borderColor = 'var(--xp-green, var(--color-good))';
     if (!validation.valid && !validation.warning) {
-      borderColor = 'var(--xp-red, #f44747)';
+      borderColor = 'var(--xp-red, var(--color-bad))';
     } else if (validation.warning) {
-      borderColor = 'var(--xp-yellow, #e2b340)';
+      borderColor = 'var(--xp-yellow, var(--color-warn))';
     }
 
     return (
@@ -261,7 +266,8 @@ const InlineRenameInput = React.memo(
             fontWeight: 500,
             fontFamily: 'inherit',
             color: 'var(--xp-text)',
-            background: 'var(--xp-surface, rgba(30, 30, 50, 0.9))',
+            background:
+              'var(--xp-surface, color-mix(in srgb, var(--color-primary) 90%, transparent))',
             border: `2px solid ${borderColor}`,
             borderRadius: 4,
             outline: 'none',
@@ -281,11 +287,12 @@ const InlineRenameInput = React.memo(
               fontSize: '0.65rem',
               lineHeight: 1.3,
               color: (() => {
-                if (validation.warning) return 'var(--xp-yellow, #e2b340)';
-                if (!validation.valid) return 'var(--xp-red, #f44747)';
+                if (validation.warning) return 'var(--xp-yellow, var(--color-warn))';
+                if (!validation.valid) return 'var(--xp-red, var(--color-bad))';
                 return 'var(--xp-text-muted)';
               })(),
-              background: 'var(--xp-surface, rgba(30, 30, 50, 0.95))',
+              background:
+                'var(--xp-surface, color-mix(in srgb, var(--color-primary) 95%, transparent))',
               border: '1px solid var(--xp-border)',
               borderRadius: 3,
               whiteSpace: 'nowrap',

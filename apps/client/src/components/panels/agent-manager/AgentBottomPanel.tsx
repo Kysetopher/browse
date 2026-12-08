@@ -43,13 +43,13 @@ interface AgentBottomPanelProps {
 // ---------------------------------------------------------------------------
 
 const SESSION_STATUS_COLORS: Record<AgentSessionStatus, string> = {
-  idle: 'var(--xp-text-muted, #888)',
-  thinking: 'var(--xp-green, #73daca)',
-  executing: 'var(--xp-green, #73daca)',
-  waiting_approval: 'var(--xp-warning, #e0af68)',
-  done: 'var(--xp-blue, #7aa2f7)',
-  error: 'var(--xp-red, #f7768e)',
-  cancelled: 'var(--xp-text-muted, #888)',
+  idle: 'var(--xp-text-muted, var(--color-muted-foreground))',
+  thinking: 'var(--xp-green, var(--color-good))',
+  executing: 'var(--xp-green, var(--color-good))',
+  waiting_approval: 'var(--xp-warning, var(--color-warn))',
+  done: 'var(--xp-blue, var(--color-primary))',
+  error: 'var(--xp-red, var(--color-bad))',
+  cancelled: 'var(--xp-text-muted, var(--color-muted-foreground))',
 };
 
 const isSessionActive = (status: AgentSessionStatus): boolean =>
@@ -90,9 +90,13 @@ const CompactAgentCard = ({
         alignItems: 'center',
         gap: '6px',
         padding: '4px 8px',
-        border: isSelected ? '1px solid var(--xp-blue, #7aa2f7)' : '1px solid var(--xp-border)',
+        border: isSelected
+          ? '1px solid var(--xp-blue, var(--color-primary))'
+          : '1px solid var(--xp-border)',
         borderRadius: '4px',
-        background: isSelected ? 'rgba(122, 162, 247, 0.1)' : 'var(--xp-surface, #24283b)',
+        background: isSelected
+          ? 'color-mix(in srgb, var(--color-primary) 10%, transparent)'
+          : 'var(--xp-surface, var(--color-primary))',
         cursor: 'pointer',
         color: 'var(--xp-text)',
         whiteSpace: 'nowrap',
@@ -180,7 +184,9 @@ const CompactMessageView = ({
                 style={{
                   fontSize: '9px',
                   fontWeight: 600,
-                  color: isUser ? 'var(--xp-blue, #7aa2f7)' : 'var(--xp-green, #73daca)',
+                  color: isUser
+                    ? 'var(--xp-blue, var(--color-primary))'
+                    : 'var(--xp-green, var(--color-good))',
                   marginRight: '6px',
                 }}
               >
@@ -234,7 +240,7 @@ const CompactMessageView = ({
             <span
               style={{
                 fontSize: '10px',
-                color: 'var(--xp-warning, #e0af68)',
+                color: 'var(--xp-warning, var(--color-warn))',
                 fontWeight: 500,
                 flex: 1,
                 overflow: 'hidden',
@@ -250,9 +256,9 @@ const CompactMessageView = ({
                 style={{
                   padding: '2px 6px',
                   borderRadius: '3px',
-                  border: '1px solid var(--xp-green, #73daca)',
-                  background: 'rgba(115, 218, 202, 0.15)',
-                  color: 'var(--xp-green, #73daca)',
+                  border: '1px solid var(--xp-green, var(--color-good))',
+                  background: 'color-mix(in srgb, var(--color-good) 15%, transparent)',
+                  color: 'var(--xp-green, var(--color-good))',
                   cursor: 'pointer',
                   fontSize: '9px',
                   fontWeight: 600,
@@ -267,9 +273,9 @@ const CompactMessageView = ({
                 style={{
                   padding: '2px 6px',
                   borderRadius: '3px',
-                  border: '1px solid var(--xp-red, #f7768e)',
-                  background: 'rgba(247, 118, 142, 0.15)',
-                  color: 'var(--xp-red, #f7768e)',
+                  border: '1px solid var(--xp-red, var(--color-bad))',
+                  background: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
+                  color: 'var(--xp-red, var(--color-bad))',
                   cursor: 'pointer',
                   fontSize: '9px',
                   fontWeight: 600,
@@ -471,7 +477,7 @@ const AgentBottomPanel = ({
                   right: 0,
                   maxWidth: '300px',
                   zIndex: 100,
-                  background: 'var(--xp-surface, #24283b)',
+                  background: 'var(--xp-surface, var(--color-primary))',
                   border: '1px solid var(--xp-border)',
                   borderRadius: '4px',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
@@ -497,7 +503,7 @@ const AgentBottomPanel = ({
                         border: 'none',
                         background:
                           session.id === selectedSessionId
-                            ? 'rgba(122, 162, 247, 0.1)'
+                            ? 'color-mix(in srgb, var(--color-primary) 10%, transparent)'
                             : 'transparent',
                         cursor: 'pointer',
                         color: 'var(--xp-text)',
@@ -539,8 +545,8 @@ const AgentBottomPanel = ({
         {activeCount > 0 && (
           <span
             style={{
-              background: 'var(--xp-green, #73daca)',
-              color: '#fff',
+              background: 'var(--xp-green, var(--color-good))',
+              color: 'var(--color-primary-foreground)',
               fontSize: '9px',
               fontWeight: 700,
               padding: '1px 6px',
@@ -563,11 +569,11 @@ const AgentBottomPanel = ({
               alignItems: 'center',
               gap: '3px',
               padding: '3px 8px',
-              border: '1px solid var(--xp-red, #f7768e)',
+              border: '1px solid var(--xp-red, var(--color-bad))',
               borderRadius: '4px',
-              background: 'rgba(247, 118, 142, 0.1)',
+              background: 'color-mix(in srgb, var(--color-bad) 10%, transparent)',
               cursor: 'pointer',
-              color: 'var(--xp-red, #f7768e)',
+              color: 'var(--xp-red, var(--color-bad))',
               fontSize: '10px',
               flexShrink: 0,
             }}
@@ -649,9 +655,9 @@ const AgentBottomPanel = ({
               borderRadius: '4px',
               border: 'none',
               background: inputValue.trim()
-                ? 'var(--xp-blue, #7aa2f7)'
-                : 'var(--xp-surface-light, #333)',
-              color: inputValue.trim() ? '#fff' : 'var(--xp-text-muted)',
+                ? 'var(--xp-blue, var(--color-primary))'
+                : 'var(--xp-surface-light, var(--color-muted-foreground))',
+              color: inputValue.trim() ? 'var(--color-primary-foreground)' : 'var(--xp-text-muted)',
               cursor: inputValue.trim() ? 'pointer' : 'default',
               opacity: inputValue.trim() ? 1 : 0.5,
               flexShrink: 0,

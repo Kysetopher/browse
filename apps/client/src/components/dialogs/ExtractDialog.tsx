@@ -257,7 +257,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
       <div className="bg-xp-surface max-h-[90vh] w-[600px] max-w-[90vw] overflow-hidden rounded-lg shadow-2xl">
         {/* Header */}
         <div className="border-xp-border flex items-center justify-between border-b p-6">
@@ -287,7 +287,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
             </div>
           ) : error ? (
             <div className="py-12 text-center">
-              <div className="mb-4 text-4xl text-red-400">
+              <div className="text-bad mb-4 text-4xl">
                 <AlertTriangle size="1em" className="inline-block" />
               </div>
               <h3 className="text-xp-text mb-2 text-lg font-medium">
@@ -296,7 +296,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
               <p className="text-xp-text-muted mb-4">{error}</p>
               <button
                 onClick={loadArchiveInfo}
-                className="bg-xp-blue hover:bg-xp-blue-dark rounded px-4 py-2 text-white transition-colors"
+                className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-4 py-2 transition-colors"
               >
                 {t('dialogs.extract.tryAgain')}
               </button>
@@ -315,7 +315,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
                       <p className="text-xp-text-muted text-sm">
                         {t('dialogs.extract.archiveFormat', { format: archiveInfo.format })}
                         {archiveInfo.is_encrypted && (
-                          <span className="ml-2 inline-flex items-center gap-1 text-yellow-400">
+                          <span className="text-warn ml-2 inline-flex items-center gap-1">
                             <Lock size={14} /> {t('dialogs.extract.encrypted')}
                           </span>
                         )}
@@ -394,7 +394,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
                     className="border-xp-border bg-xp-bg text-xp-text focus:ring-xp-blue focus:border-xp-blue w-full rounded-md border px-3 py-2"
                     placeholder={t('dialogs.extract.passwordPlaceholder')}
                   />
-                  <p className="mt-1 text-xs text-yellow-400">
+                  <p className="text-warn mt-1 text-xs">
                     <Lock size={12} className="mr-1 inline-block" />
                     {t('dialogs.extract.encryptedNote')}
                   </p>
@@ -450,7 +450,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
                         count: archiveInfo.files.length,
                       })}
                       {selectionCount > 0 && (
-                        <span className="bg-xp-blue ml-2 rounded-full px-2 py-0.5 text-xs text-white">
+                        <span className="bg-xp-blue text-primary-foreground ml-2 rounded-full px-2 py-0.5 text-xs">
                           {t('dialogs.extract.selectionCount', { count: selectionCount })}
                         </span>
                       )}
@@ -515,10 +515,10 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
                 !outputDirectory.trim() ||
                 (archiveInfo?.is_encrypted && !password.trim())
               }
-              className="bg-xp-green flex items-center space-x-2 rounded px-4 py-2 text-white transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-xp-green text-primary-foreground flex items-center space-x-2 rounded px-4 py-2 transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {extracting && (
-                <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-white" />
+                <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
               )}
               <span>
                 {extracting
@@ -535,10 +535,10 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
               !outputDirectory.trim() ||
               (archiveInfo?.is_encrypted && !password.trim())
             }
-            className="bg-xp-blue hover:bg-xp-blue-dark flex items-center space-x-2 rounded px-4 py-2 text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground flex items-center space-x-2 rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           >
             {extracting && (
-              <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-white" />
+              <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
             )}
             <span>
               {extracting ? t('dialogs.extract.extracting') : t('dialogs.extract.extractAll')}

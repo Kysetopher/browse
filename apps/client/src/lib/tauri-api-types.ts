@@ -1090,7 +1090,7 @@ export interface DiagnosisResult {
 
 export interface FileTag {
   name: string;
-  color: string; // hex color e.g. "#7aa2f7"
+  color: string; // hex color e.g. "var(--color-primary)"
 }
 
 // ── File Notes types ─────────────────────────────────────────────────────────

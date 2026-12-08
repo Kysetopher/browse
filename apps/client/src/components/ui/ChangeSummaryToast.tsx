@@ -57,8 +57,9 @@ const ChangeSummaryToast = React.memo(
       zIndex: 9999,
       minWidth: 320,
       maxWidth: 420,
-      background: 'var(--xp-surface, rgba(30, 30, 46, 0.95))',
-      border: '1px solid var(--xp-border, rgba(255, 255, 255, 0.1))',
+      background: 'var(--xp-surface, color-mix(in srgb, var(--color-primary) 95%, transparent))',
+      border:
+        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 10%, transparent))',
       borderRadius: 8,
       backdropFilter: 'blur(12px)',
       boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
@@ -78,7 +79,7 @@ const ChangeSummaryToast = React.memo(
     const iconStyle: React.CSSProperties = {
       width: 18,
       height: 18,
-      color: 'var(--xp-blue, #7aa2f7)',
+      color: 'var(--xp-blue, var(--color-primary))',
       flexShrink: 0,
     };
 
@@ -86,12 +87,12 @@ const ChangeSummaryToast = React.memo(
       flex: 1,
       fontSize: 12,
       fontWeight: 600,
-      color: 'var(--xp-text, #c0caf5)',
+      color: 'var(--xp-text, var(--color-primary))',
     };
 
     const subtitleStyle: React.CSSProperties = {
       fontSize: 11,
-      color: 'var(--xp-text-muted, #565f89)',
+      color: 'var(--xp-text-muted, var(--color-primary))',
       display: 'flex',
       alignItems: 'center',
       gap: 8,
@@ -122,26 +123,28 @@ const ChangeSummaryToast = React.memo(
 
     const reviewBtnStyle: React.CSSProperties = {
       ...btnBase,
-      background: 'var(--xp-blue, #7aa2f7)',
-      color: '#fff',
+      background: 'var(--xp-blue, var(--color-primary))',
+      color: 'var(--color-primary-foreground)',
     };
 
     const expandBtnStyle: React.CSSProperties = {
       ...btnBase,
-      background: 'var(--xp-surface-light, rgba(255,255,255,0.06))',
-      color: 'var(--xp-text-muted, #565f89)',
+      background:
+        'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))',
+      color: 'var(--xp-text-muted, var(--color-primary))',
     };
 
     const dismissBtnStyle: React.CSSProperties = {
       ...btnBase,
       background: 'transparent',
-      color: 'var(--xp-text-muted, #565f89)',
+      color: 'var(--xp-text-muted, var(--color-primary))',
     };
 
     const listStyle: React.CSSProperties = {
       maxHeight: 180,
       overflowY: 'auto',
-      borderTop: '1px solid var(--xp-border, rgba(255,255,255,0.06))',
+      borderTop:
+        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
       padding: '6px 0',
     };
 
@@ -151,7 +154,7 @@ const ChangeSummaryToast = React.memo(
       gap: 6,
       padding: '3px 12px',
       fontSize: 11,
-      color: 'var(--xp-text, #c0caf5)',
+      color: 'var(--xp-text, var(--color-primary))',
     });
 
     const typeIndicatorStyle = (color: string): React.CSSProperties => ({
@@ -163,9 +166,9 @@ const ChangeSummaryToast = React.memo(
     });
 
     const allChanges = [
-      ...changes.added.map((c) => ({ ...c, color: '#9ece6a' })),
-      ...changes.removed.map((c) => ({ ...c, color: '#f7768e' })),
-      ...changes.modified.map((c) => ({ ...c, color: '#e0af68' })),
+      ...changes.added.map((c) => ({ ...c, color: 'var(--color-good)' })),
+      ...changes.removed.map((c) => ({ ...c, color: 'var(--color-bad)' })),
+      ...changes.modified.map((c) => ({ ...c, color: 'var(--color-warn)' })),
     ];
 
     return (
@@ -193,13 +196,13 @@ const ChangeSummaryToast = React.memo(
 
         <div style={subtitleStyle}>
           {changes.added.length > 0 && (
-            <span style={countStyle('#9ece6a')}>+{changes.added.length} new</span>
+            <span style={countStyle('var(--color-good)')}>+{changes.added.length} new</span>
           )}
           {changes.removed.length > 0 && (
-            <span style={countStyle('#f7768e')}>-{changes.removed.length} deleted</span>
+            <span style={countStyle('var(--color-bad)')}>-{changes.removed.length} deleted</span>
           )}
           {changes.modified.length > 0 && (
-            <span style={countStyle('#e0af68')}>~{changes.modified.length} modified</span>
+            <span style={countStyle('var(--color-warn)')}>~{changes.modified.length} modified</span>
           )}
         </div>
 
@@ -230,7 +233,7 @@ const ChangeSummaryToast = React.memo(
                 >
                   {change.name}
                 </span>
-                <span style={{ fontSize: 10, color: 'var(--xp-text-muted, #565f89)' }}>
+                <span style={{ fontSize: 10, color: 'var(--xp-text-muted, var(--color-primary))' }}>
                   {change.type}
                 </span>
               </div>

@@ -132,7 +132,7 @@ const ExtensionsContent = ({
       <div className="flex h-32 flex-col items-center justify-center gap-2 px-4">
         <AlertCircle className="text-xp-red h-6 w-6" />
         <span className="text-xp-text-muted text-center text-xs">Failed to load extensions</span>
-        <span className="text-xp-red break-all text-center text-xs">{error}</span>
+        <span className="text-xp-red text-center text-xs break-all">{error}</span>
         <button
           onClick={() => loadExtensions(1)}
           className="bg-xp-surface border-xp-border hover:bg-xp-surface-light text-xp-text mt-1 rounded border px-3 py-1 text-xs transition-colors"
@@ -580,13 +580,13 @@ const MarketplacePanel = () => {
       {/* Search */}
       <div className="border-xp-border border-b px-3 py-2">
         <div className="relative">
-          <Search className="text-xp-text-muted absolute left-2.5 top-2 h-4 w-4" />
+          <Search className="text-xp-text-muted absolute top-2 left-2.5 h-4 w-4" />
           <input
             type="text"
             placeholder="Search extensions..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="bg-xp-surface border-xp-border text-xp-text placeholder:text-xp-text-muted focus:border-xp-blue w-full rounded-md border py-1.5 pl-9 pr-3 text-sm transition-colors focus:outline-none"
+            className="bg-xp-surface border-xp-border text-xp-text placeholder:text-xp-text-muted focus:border-xp-blue w-full rounded-md border py-1.5 pr-3 pl-9 text-sm transition-colors focus:outline-none"
           />
         </div>
       </div>
@@ -638,12 +638,12 @@ const MarketplacePanel = () => {
                 <div
                   key={pack.id}
                   className="border-xp-border hover:bg-xp-surface-light/50 rounded-lg border p-3 transition-colors"
-                  style={{ background: 'rgba(var(--xp-surface-rgb, 30,30,46), 0.5)' }}
+                  style={{ background: 'color-mix(in srgb, var(--color-card) 50%, transparent)' }}
                 >
                   <div className="flex items-start gap-3">
                     <div
                       className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg"
-                      style={{ background: 'rgba(var(--xp-blue-rgb, 122,162,247), 0.15)' }}
+                      style={{ background: 'color-mix(in srgb, var(--color-primary) 15%, transparent)' }}
                     >
                       <svg
                         className="text-xp-blue h-5 w-5"
@@ -698,7 +698,7 @@ const MarketplacePanel = () => {
                             className={`flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors ${
                               isInstalling
                                 ? 'bg-xp-blue/20 text-xp-blue cursor-wait'
-                                : 'bg-xp-blue hover:bg-xp-blue/80 text-white'
+                                : 'bg-xp-blue hover:bg-xp-blue/80 text-primary-foreground'
                             }`}
                           >
                             {isInstalling ? (

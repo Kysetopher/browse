@@ -32,7 +32,7 @@ export const TagDots = ({ tags }: { tags: FileTag[] }) => {
       {tags.map((tag) => (
         <span
           key={tag.name}
-          className="h-2 w-2 flex-shrink-0 rounded-full border border-black border-opacity-20"
+          className="border-opacity-20 border-background h-2 w-2 flex-shrink-0 rounded-full border"
           style={{ backgroundColor: tag.color }}
           title={tag.name}
         />
@@ -47,16 +47,16 @@ export const GitStatusDot = ({ status }: { status: string | null }) => {
   if (!status) return null;
 
   const colorMap: Record<string, string> = {
-    new: '#22c55e', // green
-    untracked: '#22c55e', // green
-    modified: '#f97316', // orange
-    renamed: '#f97316', // orange
-    deleted: '#ef4444', // red
-    conflict: '#ef4444', // red
-    ignored: '#9ca3af', // gray
+    new: 'var(--color-good)', // green
+    untracked: 'var(--color-good)', // green
+    modified: 'var(--color-warn)', // orange
+    renamed: 'var(--color-warn)', // orange
+    deleted: 'var(--color-bad)', // red
+    conflict: 'var(--color-bad)', // red
+    ignored: 'var(--color-muted-foreground)', // gray
   };
 
-  const color = colorMap[status] || '#9ca3af';
+  const color = colorMap[status] || 'var(--color-muted-foreground)';
   const label = status.charAt(0).toUpperCase() + status.slice(1);
 
   return (

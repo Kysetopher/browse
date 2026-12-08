@@ -448,7 +448,7 @@ const MainLayout = (props: MainLayoutProps) => {
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            background: 'var(--xp-bg-gradient, var(--xp-bg, #1e1e2e))',
+            background: 'var(--xp-bg-gradient, var(--xp-bg, var(--color-primary)))',
           }}
         >
           {/* Main Content Area: the sidebar runs the full height; the top bar sits inside the content column. */}

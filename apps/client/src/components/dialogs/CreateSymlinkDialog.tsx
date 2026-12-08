@@ -294,15 +294,15 @@ const CreateSymlinkDialog = ({
                 gap: '0.5rem',
                 padding: '0.75rem',
                 borderRadius: '0.375rem',
-                backgroundColor: 'rgba(234, 179, 8, 0.1)',
-                border: '1px solid rgba(234, 179, 8, 0.3)',
+                backgroundColor: 'color-mix(in srgb, var(--color-warn) 10%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--color-warn) 30%, transparent)',
               }}
             >
               <AlertTriangle
                 size={16}
-                style={{ color: '#eab308', marginTop: '0.125rem', flexShrink: 0 }}
+                style={{ color: 'var(--color-warn)', marginTop: '0.125rem', flexShrink: 0 }}
               />
-              <span style={{ fontSize: '0.8rem', color: '#eab308', lineHeight: 1.5 }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--color-warn)', lineHeight: 1.5 }}>
                 {t('dialogs.symlink.windowsAdminWarning')}
               </span>
             </div>
@@ -317,15 +317,15 @@ const CreateSymlinkDialog = ({
                 gap: '0.5rem',
                 padding: '0.75rem',
                 borderRadius: '0.375rem',
-                backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
+                backgroundColor: 'color-mix(in srgb, var(--color-bad) 10%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
               }}
             >
               <AlertTriangle
                 size={16}
-                style={{ color: '#ef4444', marginTop: '0.125rem', flexShrink: 0 }}
+                style={{ color: 'var(--color-bad)', marginTop: '0.125rem', flexShrink: 0 }}
               />
-              <span style={{ fontSize: '0.8rem', color: '#ef4444' }}>{error}</span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--color-bad)' }}>{error}</span>
             </div>
           )}
 

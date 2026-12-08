@@ -232,7 +232,8 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
               alignItems: 'flex-start',
               gap: 8,
               padding: '6px 12px',
-              borderBottom: '1px solid var(--xp-border, rgba(255,255,255,0.06))',
+              borderBottom:
+                '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
               cursor: 'default',
               transition: 'background-color 0.1s',
             }}
@@ -250,8 +251,8 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
                 marginTop: 2,
                 color:
                   entry.operation === 'cut'
-                    ? 'var(--xp-yellow, #e0af68)'
-                    : 'var(--xp-blue, #7aa2f7)',
+                    ? 'var(--xp-yellow, var(--color-warn))'
+                    : 'var(--xp-blue, var(--color-primary))',
               }}
               title={entry.operation === 'cut' ? 'Cut' : 'Copy'}
             >
@@ -317,9 +318,9 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
                 padding: '3px 10px',
                 fontSize: 11,
                 fontWeight: 500,
-                color: 'var(--xp-blue, #7aa2f7)',
-                backgroundColor: 'rgba(122, 162, 247, 0.1)',
-                border: '1px solid rgba(122, 162, 247, 0.2)',
+                color: 'var(--xp-blue, var(--color-primary))',
+                backgroundColor: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--color-primary) 20%, transparent)',
                 borderRadius: 4,
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
@@ -327,10 +328,12 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
                 transition: 'background-color 0.15s',
               }}
               onMouseEnter={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = 'rgba(122, 162, 247, 0.2)';
+                (e.target as HTMLElement).style.backgroundColor =
+                  'color-mix(in srgb, var(--color-primary) 20%, transparent)';
               }}
               onMouseLeave={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = 'rgba(122, 162, 247, 0.1)';
+                (e.target as HTMLElement).style.backgroundColor =
+                  'color-mix(in srgb, var(--color-primary) 10%, transparent)';
               }}
             >
               Paste Here

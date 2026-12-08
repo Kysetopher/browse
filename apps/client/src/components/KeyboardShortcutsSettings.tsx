@@ -199,19 +199,19 @@ const KeyboardShortcutsSettings = () => {
       <div className="relative">
         <Search
           size={16}
-          className="text-xp-text-secondary absolute left-3 top-1/2 -translate-y-1/2"
+          className="text-xp-text-secondary absolute top-1/2 left-3 -translate-y-1/2"
         />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search shortcuts..."
-          className="border-xp-border bg-xp-bg text-xp-text placeholder:text-xp-text-secondary/50 focus:border-xp-accent focus:ring-xp-accent h-9 w-full rounded-md border pl-9 pr-3 text-sm transition-colors focus:outline-none focus:ring-1"
+          className="border-xp-border bg-xp-bg text-xp-text placeholder:text-xp-text-secondary/50 focus:border-xp-accent focus:ring-xp-accent h-9 w-full rounded-md border pr-3 pl-9 text-sm transition-colors focus:ring-1 focus:outline-none"
         />
         {searchQuery && (
           <button
             onClick={() => setSearchQuery('')}
-            className="text-xp-text-secondary hover:text-xp-text absolute right-2 top-1/2 -translate-y-1/2 rounded p-1"
+            className="text-xp-text-secondary hover:text-xp-text absolute top-1/2 right-2 -translate-y-1/2 rounded p-1"
           >
             <X size={14} />
           </button>
@@ -311,7 +311,7 @@ const KeyboardShortcutsSettings = () => {
                           <div className="flex items-center gap-1">
                             <button
                               onClick={handleConfirmEdit}
-                              className="bg-xp-accent hover:bg-xp-accent/80 shrink-0 rounded px-2 py-1 text-xs font-medium text-white transition-colors"
+                              className="bg-xp-accent hover:bg-xp-accent/80 text-primary-foreground shrink-0 rounded px-2 py-1 text-xs font-medium transition-colors"
                             >
                               Save
                             </button>

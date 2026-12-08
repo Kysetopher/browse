@@ -199,7 +199,10 @@ const AgentResumeDialog = ({ sessions, onResume, onClose }: AgentResumeDialogPro
       >
         {/* Header */}
         <div style={headerStyle}>
-          <AlertTriangle size={18} style={{ color: 'var(--xp-warning, #e0af68)', flexShrink: 0 }} />
+          <AlertTriangle
+            size={18}
+            style={{ color: 'var(--xp-warning, var(--color-warn))', flexShrink: 0 }}
+          />
           <div style={{ flex: 1 }}>
             <div
               style={{
@@ -242,7 +245,7 @@ const AgentResumeDialog = ({ sessions, onResume, onClose }: AgentResumeDialogPro
           }}
         >
           {allSelected ? (
-            <CheckSquare size={14} style={{ color: 'var(--xp-blue, #7aa2f7)' }} />
+            <CheckSquare size={14} style={{ color: 'var(--xp-blue, var(--color-primary))' }} />
           ) : (
             <Square size={14} />
           )}
@@ -258,17 +261,19 @@ const AgentResumeDialog = ({ sessions, onResume, onClose }: AgentResumeDialogPro
                 key={session.id}
                 style={{
                   ...sessionItemStyle,
-                  background: isSelected ? 'rgba(122, 162, 247, 0.06)' : 'transparent',
+                  background: isSelected
+                    ? 'color-mix(in srgb, var(--color-primary) 6%, transparent)'
+                    : 'transparent',
                 }}
                 onClick={() => toggleSession(session.id)}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = isSelected
-                    ? 'rgba(122, 162, 247, 0.1)'
+                    ? 'color-mix(in srgb, var(--color-primary) 10%, transparent)'
                     : 'var(--xp-surface-light)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = isSelected
-                    ? 'rgba(122, 162, 247, 0.06)'
+                    ? 'color-mix(in srgb, var(--color-primary) 6%, transparent)'
                     : 'transparent';
                 }}
                 role="button"
@@ -280,7 +285,10 @@ const AgentResumeDialog = ({ sessions, onResume, onClose }: AgentResumeDialogPro
                 {/* Checkbox */}
                 <div style={{ paddingTop: '2px', flexShrink: 0 }}>
                   {isSelected ? (
-                    <CheckSquare size={14} style={{ color: 'var(--xp-blue, #7aa2f7)' }} />
+                    <CheckSquare
+                      size={14}
+                      style={{ color: 'var(--xp-blue, var(--color-primary))' }}
+                    />
                   ) : (
                     <Square size={14} style={{ color: 'var(--xp-text-muted)' }} />
                   )}
@@ -402,20 +410,22 @@ const AgentResumeDialog = ({ sessions, onResume, onClose }: AgentResumeDialogPro
             disabled={noneSelected}
             style={{
               ...btnBase,
-              background: noneSelected ? 'var(--xp-text-muted)' : 'var(--xp-blue, #7aa2f7)',
-              color: '#fff',
+              background: noneSelected
+                ? 'var(--xp-text-muted)'
+                : 'var(--xp-blue, var(--color-primary))',
+              color: 'var(--color-primary-foreground)',
               opacity: noneSelected ? 0.5 : 1,
               cursor: noneSelected ? 'not-allowed' : 'pointer',
             }}
             onMouseEnter={(e) => {
               if (!noneSelected) {
-                e.currentTarget.style.background = 'var(--xp-blue-bright, #89b4fa)';
+                e.currentTarget.style.background = 'var(--xp-blue-bright, var(--color-primary))';
               }
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = noneSelected
                 ? 'var(--xp-text-muted)'
-                : 'var(--xp-blue, #7aa2f7)';
+                : 'var(--xp-blue, var(--color-primary))';
             }}
           >
             <Play size={12} />

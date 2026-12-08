@@ -23,34 +23,34 @@ interface XTermPanelProps {
 
 // ── Theme helper ─────────────────────────────────────────────────────────────
 
-const getCssVar = (name: string, fallback: string): string => {
+const getCssVar = (name: string, fallback = ''): string => {
   if (typeof document === 'undefined') return fallback;
   const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   return val || fallback;
 };
 
 const getTermTheme = () => ({
-  background: getCssVar('--xp-bg', '#1a1b26'),
-  foreground: getCssVar('--xp-text', '#c0caf5'),
-  cursor: getCssVar('--xp-blue', '#7aa2f7'),
-  cursorAccent: getCssVar('--xp-bg', '#1a1b26'),
-  selectionBackground: 'rgba(122, 162, 247, 0.3)',
-  black: '#15161e',
-  red: getCssVar('--xp-red', '#f7768e'),
-  green: getCssVar('--xp-green', '#9ece6a'),
-  yellow: getCssVar('--xp-orange', '#e0af68'),
-  blue: getCssVar('--xp-blue', '#7aa2f7'),
-  magenta: getCssVar('--xp-pink', '#bb9af7'),
-  cyan: getCssVar('--xp-cyan', '#7dcfff'),
-  white: getCssVar('--xp-text', '#c0caf5'),
-  brightBlack: '#414868',
-  brightRed: '#f7768e',
-  brightGreen: '#9ece6a',
-  brightYellow: '#e0af68',
-  brightBlue: '#7aa2f7',
-  brightMagenta: '#bb9af7',
-  brightCyan: '#7dcfff',
-  brightWhite: '#c0caf5',
+  background: getCssVar('--color-background'),
+  foreground: getCssVar('--color-foreground'),
+  cursor: getCssVar('--color-foreground'),
+  cursorAccent: getCssVar('--color-background'),
+  selectionBackground: getCssVar('--color-selection'),
+  black: getCssVar('--color-surface'),
+  red: getCssVar('--color-bad'),
+  green: getCssVar('--color-good'),
+  yellow: getCssVar('--color-warn'),
+  blue: getCssVar('--color-info'),
+  magenta: getCssVar('--color-muted-foreground'),
+  cyan: getCssVar('--color-info'),
+  white: getCssVar('--color-foreground'),
+  brightBlack: getCssVar('--color-text-dim'),
+  brightRed: getCssVar('--color-bad'),
+  brightGreen: getCssVar('--color-good'),
+  brightYellow: getCssVar('--color-warn'),
+  brightBlue: getCssVar('--color-info'),
+  brightMagenta: getCssVar('--color-muted-foreground'),
+  brightCyan: getCssVar('--color-info'),
+  brightWhite: getCssVar('--color-text'),
 });
 
 // ── Single terminal instance ─────────────────────────────────────────────────
@@ -239,7 +239,7 @@ const XTermPanel = ({ cwd, collapsed }: XTermPanelProps) => {
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
-        backgroundColor: getCssVar('--xp-bg', '#1a1b26'),
+        backgroundColor: getCssVar('--xp-bg'),
       }}
     >
       {/* Tab bar */}
@@ -268,14 +268,11 @@ const XTermPanel = ({ cwd, collapsed }: XTermPanelProps) => {
                 fontSize: 11,
                 cursor: 'pointer',
                 color:
-                  tab.id === activeTabId
-                    ? getCssVar('--xp-text', '#c0caf5')
-                    : getCssVar('--xp-text-muted', '#565f89'),
-                backgroundColor:
-                  tab.id === activeTabId ? getCssVar('--xp-bg', '#1a1b26') : 'transparent',
+                  tab.id === activeTabId ? getCssVar('--xp-text') : getCssVar('--xp-text-muted'),
+                backgroundColor: tab.id === activeTabId ? getCssVar('--xp-bg') : 'transparent',
                 borderBottom:
                   tab.id === activeTabId
-                    ? `1px solid ${getCssVar('--xp-blue', '#7aa2f7')}`
+                    ? `1px solid ${getCssVar('--xp-blue')}`
                     : '1px solid transparent',
                 whiteSpace: 'nowrap',
                 transition: 'all 0.1s',
@@ -332,7 +329,7 @@ const XTermPanel = ({ cwd, collapsed }: XTermPanelProps) => {
             border: 'none',
             borderRadius: 4,
             background: 'transparent',
-            color: getCssVar('--xp-text-muted', '#565f89'),
+            color: getCssVar('--xp-text-muted'),
             cursor: 'pointer',
             flexShrink: 0,
           }}

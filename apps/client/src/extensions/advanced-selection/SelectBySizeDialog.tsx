@@ -164,7 +164,7 @@ export const SelectBySizeDialog = ({
                   onClick={() => applyPreset(preset)}
                   className={`rounded-md px-3 py-2 text-left text-sm transition-colors ${
                     selectedPreset === preset.label
-                      ? 'bg-xp-primary text-white'
+                      ? 'bg-xp-primary text-primary-foreground'
                       : 'bg-xp-bg hover:bg-xp-surface-light border-xp-border border'
                   }`}
                 >
@@ -273,7 +273,7 @@ export const SelectBySizeDialog = ({
             <button
               onClick={handleSelect}
               disabled={matchCount === 0}
-              className="bg-xp-primary rounded-md px-4 py-2 text-sm text-white disabled:opacity-50"
+              className="bg-xp-primary text-primary-foreground rounded-md px-4 py-2 text-sm disabled:opacity-50"
             >
               Select {matchCount} Files
             </button>

@@ -173,7 +173,7 @@ const S = {
     fontWeight: 600,
     border: 'none',
     borderRadius: '6px',
-    color: '#fff',
+    color: 'var(--color-primary-foreground)',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -292,9 +292,9 @@ const getStatusColor = (status: TreeNode['status']): string => {
 const getStatusBg = (status: TreeNode['status']): string => {
   switch (status) {
     case 'incoming':
-      return 'rgba(34, 197, 94, 0.08)';
+      return 'color-mix(in srgb, var(--color-good) 8%, transparent)';
     case 'conflict':
-      return 'rgba(239, 68, 68, 0.08)';
+      return 'color-mix(in srgb, var(--color-bad) 8%, transparent)';
     default:
       return 'transparent';
   }
@@ -418,7 +418,7 @@ const DestTreeNode = React.memo(
                 style={{
                   ...S.conflictBadge,
                   color: 'var(--xp-green)',
-                  backgroundColor: 'rgba(34, 197, 94, 0.12)',
+                  backgroundColor: 'color-mix(in srgb, var(--color-good) 12%, transparent)',
                 }}
               >
                 NEW
@@ -430,7 +430,7 @@ const DestTreeNode = React.memo(
                   style={{
                     ...S.conflictBadge,
                     color: 'var(--xp-red)',
-                    backgroundColor: 'rgba(239, 68, 68, 0.12)',
+                    backgroundColor: 'color-mix(in srgb, var(--color-bad) 12%, transparent)',
                   }}
                 >
                   <AlertTriangle size={10} />

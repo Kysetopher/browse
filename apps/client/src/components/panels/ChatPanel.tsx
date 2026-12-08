@@ -509,7 +509,7 @@ const ChatPanel = ({
             {sessions.length > 0 && (
               <button
                 onClick={() => setShowHistory(!showHistory)}
-                className={`rounded p-1 text-xs transition-colors ${showHistory ? 'bg-xp-blue text-white' : 'hover:bg-xp-surface-light'}`}
+                className={`rounded p-1 text-xs transition-colors ${showHistory ? 'bg-xp-blue text-primary-foreground' : 'hover:bg-xp-surface-light'}`}
                 title="Chat history"
                 aria-label="Toggle chat history"
               >
@@ -545,7 +545,7 @@ const ChatPanel = ({
               else if (state.ollamaStatus) dotClass = 'bg-xp-green';
               return <div className={`h-2 w-2 flex-shrink-0 rounded-full ${dotClass}`} />;
             })()}
-            <span className="text-xp-text-muted whitespace-nowrap text-xs">
+            <span className="text-xp-text-muted text-xs whitespace-nowrap">
               {(() => {
                 if (state.agentEnabled) return 'Agent Mode';
                 if (state.ollamaStatus) return 'AI Connected';
@@ -572,7 +572,7 @@ const ChatPanel = ({
                 onClick={() => setAgentEnabled(!state.agentEnabled)}
                 className={`rounded px-3 py-1 text-xs transition-colors ${
                   state.agentEnabled
-                    ? 'bg-xp-purple text-white hover:opacity-80'
+                    ? 'bg-xp-purple text-primary-foreground hover:opacity-80'
                     : 'bg-xp-border text-xp-text hover:bg-xp-surface-light'
                 }`}
                 aria-label={`Agent mode: ${state.agentEnabled ? 'enabled' : 'disabled'}`}
@@ -607,7 +607,7 @@ const ChatPanel = ({
                   }}
                   className={`rounded px-3 py-1 text-xs transition-colors ${
                     state.autoApprove
-                      ? 'bg-xp-orange text-white hover:opacity-80'
+                      ? 'bg-xp-orange text-primary-foreground hover:opacity-80'
                       : 'bg-xp-border text-xp-text hover:bg-xp-surface-light'
                   }`}
                   aria-label={`Auto-approve: ${state.autoApprove ? 'enabled' : 'disabled'}`}
@@ -641,7 +641,7 @@ const ChatPanel = ({
                   }}
                   className={`rounded px-3 py-1 text-xs transition-colors ${
                     state.thinkingEnabled
-                      ? 'bg-xp-cyan text-white hover:opacity-80'
+                      ? 'bg-xp-cyan text-primary-foreground hover:opacity-80'
                       : 'bg-xp-border text-xp-text hover:bg-xp-surface-light'
                   }`}
                   aria-label={`Thinking mode: ${state.thinkingEnabled ? 'enabled' : 'disabled'}`}
@@ -662,16 +662,16 @@ const ChatPanel = ({
             </span>
             {state.agentEnabled && (
               <div className="flex flex-shrink-0 items-center gap-1">
-                <span className="bg-xp-purple rounded px-1.5 py-0.5 text-[11px] text-white">
+                <span className="bg-xp-purple text-primary-foreground rounded px-1.5 py-0.5 text-[11px]">
                   Agent
                 </span>
                 {state.autoApprove && (
-                  <span className="bg-xp-orange rounded px-1.5 py-0.5 text-[11px] text-white">
+                  <span className="bg-xp-orange text-primary-foreground rounded px-1.5 py-0.5 text-[11px]">
                     Auto
                   </span>
                 )}
                 {state.thinkingEnabled && (
-                  <span className="bg-xp-cyan rounded px-1.5 py-0.5 text-[11px] text-white">
+                  <span className="bg-xp-cyan text-primary-foreground rounded px-1.5 py-0.5 text-[11px]">
                     Think
                   </span>
                 )}
@@ -706,7 +706,7 @@ const ChatPanel = ({
           <div className="max-h-24 space-y-1 overflow-y-auto">
             {/* Current folder -- always shown, removable */}
             {state.includeCurrentFolder ? (
-              <div className="bg-xp-blue border-xp-blue flex items-center justify-between rounded border border-opacity-20 bg-opacity-10 p-1.5 text-xs">
+              <div className="bg-xp-blue border-xp-blue border-opacity-20 bg-opacity-10 flex items-center justify-between rounded border p-1.5 text-xs">
                 <span className="flex flex-1 items-center gap-1.5 truncate">
                   <FolderOpen size={14} className="text-xp-blue flex-shrink-0" />
                   <span className="text-xp-text truncate">
@@ -758,7 +758,7 @@ const ChatPanel = ({
               <span>+ Add context files</span>
             </button>
             {state.isContextDropdownOpen && (
-              <div className="bg-xp-popover border-xp-border absolute left-0 right-0 top-full z-50 mt-1 max-h-60 rounded border shadow-xl backdrop-blur-xl">
+              <div className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-50 mt-1 max-h-60 rounded border shadow-xl backdrop-blur-xl">
                 <div className="border-xp-border border-b p-2">
                   <input
                     type="text"
@@ -919,13 +919,13 @@ const ChatPanel = ({
             <div className="flex justify-start">
               <details
                 open
-                className="bg-xp-bg border-xp-border min-w-0 max-w-[85%] overflow-hidden rounded-lg border"
+                className="bg-xp-bg border-xp-border max-w-[85%] min-w-0 overflow-hidden rounded-lg border"
               >
-                <summary className="text-xp-text-muted hover:bg-xp-bg-hover flex cursor-pointer select-none items-center gap-1.5 px-3 py-1.5 text-xs">
+                <summary className="text-xp-text-muted hover:bg-xp-bg-hover flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs select-none">
                   <div className="bg-xp-cyan h-1.5 w-1.5 animate-pulse rounded-full" />
                   <span>Thinking...</span>
                 </summary>
-                <div className="text-xp-text-muted border-xp-border max-h-48 overflow-y-auto whitespace-pre-wrap border-t px-3 py-2 text-xs">
+                <div className="text-xp-text-muted border-xp-border max-h-48 overflow-y-auto border-t px-3 py-2 text-xs whitespace-pre-wrap">
                   {state.streamingThinking}
                 </div>
               </details>

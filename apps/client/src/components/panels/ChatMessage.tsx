@@ -128,14 +128,14 @@ export const summarizeToolInput = (name: string, input: Record<string, unknown>)
 const ThinkingBlock = ({ content }: { content: string }) => {
   return (
     <details className="border-xp-border mb-2 overflow-hidden rounded-lg border">
-      <summary className="text-xp-text-muted hover:bg-xp-bg-hover flex cursor-pointer select-none items-center gap-1.5 px-3 py-1.5 text-xs">
+      <summary className="text-xp-text-muted hover:bg-xp-bg-hover flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs select-none">
         <svg className="text-xp-cyan h-3 w-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
           <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM4 11a1 1 0 100-2H3a1 1 0 000 2h1zM10 18a8 8 0 100-16 8 8 0 000 16zm0-2a6 6 0 110-12 6 6 0 010 12z" />
         </svg>
         <span>Thinking</span>
         <span className="opacity-50">({Math.ceil(content.length / 4)} tokens)</span>
       </summary>
-      <div className="text-xp-text-muted bg-xp-surface border-xp-border max-h-60 overflow-y-auto whitespace-pre-wrap border-t px-3 py-2 text-xs">
+      <div className="text-xp-text-muted bg-xp-surface border-xp-border max-h-60 overflow-y-auto border-t px-3 py-2 text-xs whitespace-pre-wrap">
         {content}
       </div>
     </details>
@@ -158,8 +158,10 @@ export const MessageBubble = React.memo(({ message, onApplyCode }: MessageBubble
   return (
     <div className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
       <div
-        className={`min-w-0 max-w-[85%] overflow-hidden rounded-lg p-3 text-sm ${
-          message.role === 'user' ? 'bg-xp-blue text-white' : 'bg-xp-bg border-xp-border border'
+        className={`max-w-[85%] min-w-0 overflow-hidden rounded-lg p-3 text-sm ${
+          message.role === 'user'
+            ? 'bg-xp-blue text-primary-foreground'
+            : 'bg-xp-bg border-xp-border border'
         }`}
       >
         {message.role === 'assistant' ? (
@@ -171,7 +173,7 @@ export const MessageBubble = React.memo(({ message, onApplyCode }: MessageBubble
             )}
           </>
         ) : (
-          <div className="whitespace-pre-wrap break-words">{message.content}</div>
+          <div className="break-words whitespace-pre-wrap">{message.content}</div>
         )}
       </div>
     </div>
@@ -268,10 +270,10 @@ interface ActivePlanDisplayProps {
 
 export const ActivePlanDisplay = ({ plan }: ActivePlanDisplayProps) => {
   const planStatusClass = (() => {
-    if (plan.status === 'completed') return 'bg-xp-green text-white';
-    if (plan.status === 'failed') return 'bg-xp-red text-white';
-    if (plan.status === 'executing') return 'bg-xp-blue animate-pulse text-white';
-    return 'bg-xp-yellow text-black';
+    if (plan.status === 'completed') return 'bg-xp-green text-primary-foreground';
+    if (plan.status === 'failed') return 'bg-xp-red text-primary-foreground';
+    if (plan.status === 'executing') return 'bg-xp-blue animate-pulse text-primary-foreground';
+    return 'bg-xp-yellow text-primary-foreground';
   })();
 
   const getStepStatusClass = (status: string): string => {
@@ -418,7 +420,7 @@ export const PendingApprovalCard = ({
       <div className="flex space-x-2">
         <button
           onClick={() => onApproval(tc.id, 'allow_once')}
-          className="bg-xp-green flex items-center gap-1 rounded px-3 py-1.5 text-xs font-medium text-white transition-colors hover:opacity-80"
+          className="bg-xp-green text-primary-foreground flex items-center gap-1 rounded px-3 py-1.5 text-xs font-medium transition-colors hover:opacity-80"
           aria-label={`Allow ${tc.name} this time`}
         >
           <svg
@@ -434,7 +436,7 @@ export const PendingApprovalCard = ({
         </button>
         <button
           onClick={() => onApproval(tc.id, 'allow_always')}
-          className="bg-xp-blue flex items-center gap-1 rounded px-3 py-1.5 text-xs font-medium text-white transition-colors hover:opacity-80"
+          className="bg-xp-blue text-primary-foreground flex items-center gap-1 rounded px-3 py-1.5 text-xs font-medium transition-colors hover:opacity-80"
           aria-label={`Always allow ${tc.name}`}
         >
           <svg
@@ -454,7 +456,7 @@ export const PendingApprovalCard = ({
         </button>
         <button
           onClick={() => onApproval(tc.id, 'deny_always')}
-          className="bg-xp-red flex items-center gap-1 rounded px-3 py-1.5 text-xs font-medium text-white transition-colors hover:opacity-80"
+          className="bg-xp-red text-primary-foreground flex items-center gap-1 rounded px-3 py-1.5 text-xs font-medium transition-colors hover:opacity-80"
           aria-label={`Never allow ${tc.name}`}
         >
           <svg
@@ -484,7 +486,7 @@ export const StreamingMessage = ({ text }: StreamingMessageProps) => {
 
   return (
     <div className="flex justify-start">
-      <div className="bg-xp-bg border-xp-border min-w-0 max-w-[85%] overflow-hidden rounded-lg border p-3 text-sm">
+      <div className="bg-xp-bg border-xp-border max-w-[85%] min-w-0 overflow-hidden rounded-lg border p-3 text-sm">
         <MarkdownRenderer content={text} />
         <div className="mt-1 flex items-center space-x-1">
           <div className="bg-xp-purple h-1.5 w-1.5 animate-pulse rounded-full" />
@@ -517,7 +519,7 @@ export const AgentStreamView = ({
           return (
             // eslint-disable-next-line react/no-array-index-key
             <div key={`stream-text-${index}`} className="flex justify-start">
-              <div className="bg-xp-bg border-xp-border min-w-0 max-w-[85%] overflow-hidden rounded-lg border p-3 text-sm">
+              <div className="bg-xp-bg border-xp-border max-w-[85%] min-w-0 overflow-hidden rounded-lg border p-3 text-sm">
                 <MarkdownRenderer content={item.content} />
               </div>
             </div>

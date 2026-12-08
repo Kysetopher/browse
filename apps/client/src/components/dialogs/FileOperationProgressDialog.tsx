@@ -32,11 +32,11 @@ const getStatusLabel = (op: FileOperationProgress, t: (key: string) => string): 
 const getStatusColor = (status: string): string => {
   switch (status) {
     case 'Completed':
-      return 'bg-green-500';
+      return 'bg-good';
     case 'Failed':
-      return 'bg-red-500';
+      return 'bg-bad';
     case 'Cancelled':
-      return 'bg-yellow-500';
+      return 'bg-warn';
     default:
       return 'bg-xp-blue';
   }
@@ -112,7 +112,7 @@ const FileOperationProgressDialog = () => {
   if (operations.size === 0) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2">
+    <div className="fixed right-4 bottom-4 z-50 flex w-full max-w-sm flex-col gap-2">
       {Array.from(operations.values()).map((op) => {
         const fileName =
           op.current_file?.split(/[/\\]/).pop() ||
@@ -140,7 +140,7 @@ const FileOperationProgressDialog = () => {
                 {isActive && (
                   <button
                     onClick={() => cancelOperation(op.operation_id)}
-                    className="text-xp-text-muted p-0.5 transition-colors hover:text-red-400"
+                    className="text-xp-text-muted hover:text-bad p-0.5 transition-colors"
                     title={t('dialogs.fileOp.cancelOperation')}
                   >
                     <Square size={10} />

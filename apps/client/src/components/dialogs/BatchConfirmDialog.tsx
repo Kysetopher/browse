@@ -68,33 +68,33 @@ const BatchConfirmDialog = ({
   > = {
     delete: {
       label: t('dialogs.batchConfirm.operationDelete'),
-      icon: <Trash2 size={20} className="text-red-400" />,
+      icon: <Trash2 size={20} className="text-bad" />,
       destructive: true,
       warning: t('dialogs.batchConfirm.warningDelete'),
       confirmLabel: t('dialogs.batchConfirm.confirmDelete'),
-      confirmClass: 'bg-red-600 hover:bg-red-700 text-white',
+      confirmClass: 'bg-bad hover:bg-bad text-destructive-foreground',
     },
     move: {
       label: t('dialogs.batchConfirm.operationMove'),
       icon: <FolderInput size={20} className="text-xp-blue" />,
       destructive: false,
       confirmLabel: t('dialogs.batchConfirm.confirmMove'),
-      confirmClass: 'bg-xp-blue hover:opacity-90 text-white',
+      confirmClass: 'bg-xp-blue hover:opacity-90 text-primary-foreground',
     },
     rename: {
       label: t('dialogs.batchConfirm.operationRename'),
       icon: <FileEdit size={20} className="text-xp-yellow" />,
       destructive: false,
       confirmLabel: t('dialogs.batchConfirm.confirmRename'),
-      confirmClass: 'bg-xp-blue hover:opacity-90 text-white',
+      confirmClass: 'bg-xp-blue hover:opacity-90 text-primary-foreground',
     },
     'secure-delete': {
       label: t('dialogs.batchConfirm.operationSecureDelete'),
-      icon: <ShieldAlert size={20} className="text-red-400" />,
+      icon: <ShieldAlert size={20} className="text-bad" />,
       destructive: true,
       warning: t('dialogs.batchConfirm.warningSecureDelete'),
       confirmLabel: t('dialogs.batchConfirm.confirmSecureDelete'),
-      confirmClass: 'bg-red-600 hover:bg-red-700 text-white',
+      confirmClass: 'bg-bad hover:bg-bad text-destructive-foreground',
     },
   };
 
@@ -103,7 +103,7 @@ const BatchConfirmDialog = ({
     icon: <AlertTriangle size={20} className="text-xp-yellow" />,
     destructive: false,
     confirmLabel: t('dialogs.batchConfirm.confirmGeneric', { operation }),
-    confirmClass: 'bg-xp-blue hover:opacity-90 text-white',
+    confirmClass: 'bg-xp-blue hover:opacity-90 text-primary-foreground',
   };
 
   const totalSize = files.reduce((sum, f) => sum + (f.is_dir ? 0 : f.size), 0);
@@ -165,9 +165,9 @@ const BatchConfirmDialog = ({
 
         {/* Warning Banner (destructive ops only) */}
         {meta.destructive && meta.warning && (
-          <div className="mx-5 mt-4 flex shrink-0 items-start gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-3">
-            <AlertTriangle size={18} className="mt-0.5 shrink-0 text-red-400" />
-            <p className="text-sm text-red-300">{meta.warning}</p>
+          <div className="border-bad/30 bg-bad/10 mx-5 mt-4 flex shrink-0 items-start gap-3 rounded-lg border p-3">
+            <AlertTriangle size={18} className="text-bad mt-0.5 shrink-0" />
+            <p className="text-bad text-sm">{meta.warning}</p>
           </div>
         )}
 
@@ -188,7 +188,7 @@ const BatchConfirmDialog = ({
 
         {/* File list */}
         <div className="mx-5 mt-4 min-h-0 flex-1 overflow-hidden">
-          <div className="text-xp-text-muted mb-2 text-xs font-medium uppercase tracking-wide">
+          <div className="text-xp-text-muted mb-2 text-xs font-medium tracking-wide uppercase">
             {t('dialogs.batchConfirm.affectedItems')}
           </div>
           <div className="border-xp-border bg-xp-bg max-h-[280px] overflow-y-auto rounded-lg border">

@@ -134,7 +134,7 @@ const btnPrimary: React.CSSProperties = {
   border: 'none',
   borderRadius: 6,
   backgroundColor: 'var(--xp-blue)',
-  color: '#fff',
+  color: 'var(--color-primary-foreground)',
   cursor: 'pointer',
   fontSize: 13,
   fontWeight: 500,
@@ -190,23 +190,23 @@ const statusBadge = (status: ResultRow['status'], t: (key: string) => string): R
   const map: Record<string, { label: string; bg: string; fg: string }> = {
     'only-left': {
       label: t('dialogs.folderCompare.statusLeftOnly'),
-      bg: 'rgba(239,68,68,0.15)',
-      fg: '#f87171',
+      bg: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
+      fg: 'var(--color-bad)',
     },
     'only-right': {
       label: t('dialogs.folderCompare.statusRightOnly'),
-      bg: 'rgba(239,68,68,0.15)',
-      fg: '#f87171',
+      bg: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
+      fg: 'var(--color-bad)',
     },
     different: {
       label: t('dialogs.folderCompare.statusDifferent'),
-      bg: 'rgba(234,179,8,0.15)',
-      fg: '#facc15',
+      bg: 'color-mix(in srgb, var(--color-warn) 15%, transparent)',
+      fg: 'var(--color-warn)',
     },
     identical: {
       label: t('dialogs.folderCompare.statusIdentical'),
-      bg: 'rgba(34,197,94,0.15)',
-      fg: '#4ade80',
+      bg: 'color-mix(in srgb, var(--color-good) 15%, transparent)',
+      fg: 'var(--color-good)',
     },
   };
   const s = map[status];
@@ -231,11 +231,11 @@ const rowBg = (status: ResultRow['status']): string => {
   switch (status) {
     case 'only-left':
     case 'only-right':
-      return 'rgba(239,68,68,0.04)';
+      return 'color-mix(in srgb, var(--color-bad) 4%, transparent)';
     case 'different':
-      return 'rgba(234,179,8,0.04)';
+      return 'color-mix(in srgb, var(--color-warn) 4%, transparent)';
     case 'identical':
-      return 'rgba(34,197,94,0.04)';
+      return 'color-mix(in srgb, var(--color-good) 4%, transparent)';
   }
 };
 
@@ -492,7 +492,7 @@ const FolderCompareDialog = ({
   const filterBtnStyle = (mode: FilterMode): React.CSSProperties => ({
     ...btnSecondary,
     backgroundColor: filter === mode ? 'var(--xp-blue)' : 'transparent',
-    color: filter === mode ? '#fff' : 'var(--xp-text-muted)',
+    color: filter === mode ? 'var(--color-primary-foreground)' : 'var(--xp-text-muted)',
     borderColor: filter === mode ? 'var(--xp-blue)' : 'var(--xp-border)',
     fontSize: 12,
     padding: '4px 12px',
@@ -628,8 +628,9 @@ const FolderCompareDialog = ({
                     display: 'inline-block',
                     width: 14,
                     height: 14,
-                    border: '2px solid rgba(255,255,255,0.3)',
-                    borderTopColor: '#fff',
+                    border:
+                      '2px solid color-mix(in srgb, var(--color-primary-foreground) 30%, transparent)',
+                    borderTopColor: 'var(--color-primary-foreground)',
                     borderRadius: '50%',
                     animation: 'spin 0.6s linear infinite',
                   }}
@@ -645,7 +646,9 @@ const FolderCompareDialog = ({
 
           {/* Error state */}
           {error && (
-            <div style={{ padding: 16, textAlign: 'center', color: '#f87171', fontSize: 13 }}>
+            <div
+              style={{ padding: 16, textAlign: 'center', color: 'var(--color-bad)', fontSize: 13 }}
+            >
               {error}
             </div>
           )}
@@ -692,19 +695,19 @@ const FolderCompareDialog = ({
                   <strong style={{ color: 'var(--xp-text)' }}>{result.summary.totalRight}</strong>{' '}
                   {t('dialogs.folderCompare.summaryFiles')}
                 </span>
-                <span style={{ color: '#facc15' }}>
+                <span style={{ color: 'var(--color-warn)' }}>
                   {t('dialogs.folderCompare.summaryDifferent')}{' '}
                   <strong>{result.summary.different}</strong>
                 </span>
-                <span style={{ color: '#f87171' }}>
+                <span style={{ color: 'var(--color-bad)' }}>
                   {t('dialogs.folderCompare.summaryOnlyLeft')}{' '}
                   <strong>{result.summary.onlyLeft}</strong>
                 </span>
-                <span style={{ color: '#f87171' }}>
+                <span style={{ color: 'var(--color-bad)' }}>
                   {t('dialogs.folderCompare.summaryOnlyRight')}{' '}
                   <strong>{result.summary.onlyRight}</strong>
                 </span>
-                <span style={{ color: '#4ade80' }}>
+                <span style={{ color: 'var(--color-good)' }}>
                   {t('dialogs.folderCompare.summaryIdentical')}{' '}
                   <strong>{result.summary.identical}</strong>
                 </span>
@@ -792,7 +795,7 @@ const FolderCompareDialog = ({
                           key={row.name}
                           style={{
                             backgroundColor: selectedRows.has(row.name)
-                              ? 'rgba(59,130,246,0.08)'
+                              ? 'color-mix(in srgb, var(--color-primary) 8%, transparent)'
                               : rowBg(row.status),
                             transition: 'background-color 0.1s',
                           }}

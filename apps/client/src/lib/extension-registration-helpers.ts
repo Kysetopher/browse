@@ -50,7 +50,7 @@ export const registerSidebarTab = (
         console.error(`[ExtensionHost] Sidebar tab render failed for "${stConfig.id}":`, err);
         return React.createElement(
           'div',
-          { style: { padding: 16, color: '#f87171' } },
+          { style: { padding: 16, color: 'var(--color-bad)' } },
           `Sidebar tab "${stConfig.title}" failed to render.`,
         );
       }
@@ -86,7 +86,7 @@ export const registerBottomTab = (
         console.error(`[ExtensionHost] Bottom tab render failed for "${btConfig.id}":`, err);
         return React.createElement(
           'div',
-          { style: { padding: 16, color: '#f87171' } },
+          { style: { padding: 16, color: 'var(--color-bad)' } },
           `Bottom tab "${btConfig.title}" failed to render.`,
         );
       }

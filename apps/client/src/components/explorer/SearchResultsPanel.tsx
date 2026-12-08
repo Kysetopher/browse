@@ -246,7 +246,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                         opacity: 0.6,
                         padding: '1px 5px',
                         borderRadius: '3px',
-                        background: 'rgba(var(--xp-blue-rgb, 99, 102, 241), 0.1)',
+                        background: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
                       }}
                     >
                       {t('search.aiProvider', { provider: aiProvider })}
@@ -270,7 +270,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                           fontSize: '10px',
                           padding: '1px 5px',
                           borderRadius: '3px',
-                          background: 'rgba(var(--xp-blue-rgb, 99, 102, 241), 0.1)',
+                          background: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
                           color: 'var(--xp-text-muted)',
                         }}
                       >
@@ -377,7 +377,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                     matchedItems.includes(result.filename)
                       ? {
                           borderLeft: '2px solid var(--xp-blue)',
-                          background: 'rgba(var(--xp-blue-rgb, 99, 102, 241), 0.05)',
+                          background: 'color-mix(in srgb, var(--color-primary) 5%, transparent)',
                         }
                       : undefined
                   }
@@ -584,7 +584,7 @@ const SearchInput = ({
         borderRadius: '6px',
         padding: '0 8px',
         gap: '6px',
-        border: `1px solid ${searchMode === 'ai' ? 'rgba(168, 85, 247, 0.3)' : 'var(--xp-border)'}`,
+        border: `1px solid ${searchMode === 'ai' ? 'color-mix(in srgb, var(--color-primary) 30%, transparent)' : 'var(--xp-border)'}`,
       }}
     >
       {searchMode === 'local' ? (
@@ -608,7 +608,7 @@ const SearchInput = ({
           height="14"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#a855f7"
+          stroke="var(--color-primary)"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -894,7 +894,7 @@ const ContentSearchResults = ({
           // eslint-disable-next-line react/no-array-index-key
           key={i}
           style={{
-            backgroundColor: 'rgba(250, 204, 21, 0.3)',
+            backgroundColor: 'color-mix(in srgb, var(--color-warn) 30%, transparent)',
             color: 'inherit',
             borderRadius: '2px',
             padding: '0 1px',
@@ -920,7 +920,7 @@ const ContentSearchResults = ({
           textTransform: 'uppercase',
           letterSpacing: '0.05em',
           borderBottom: '1px solid var(--xp-border)',
-          background: 'rgba(99, 102, 241, 0.05)',
+          background: 'color-mix(in srgb, var(--color-primary) 5%, transparent)',
         }}
       >
         Content matches ({results.length})
@@ -936,7 +936,7 @@ const ContentSearchResults = ({
               fontSize: '11px',
               fontWeight: 500,
               color: 'var(--xp-blue)',
-              background: 'rgba(99, 102, 241, 0.08)',
+              background: 'color-mix(in srgb, var(--color-primary) 8%, transparent)',
               border: 'none',
               borderBottom: '1px solid var(--xp-border)',
               cursor: 'pointer',
@@ -978,7 +978,7 @@ const ContentSearchResults = ({
                 color: 'var(--xp-text)',
                 background: 'none',
                 border: 'none',
-                borderBottom: '1px solid rgba(var(--xp-border-rgb, 100, 100, 100), 0.3)',
+                borderBottom: '1px solid color-mix(in srgb, var(--color-border) 30%, transparent)',
                 cursor: 'pointer',
                 textAlign: 'left',
                 display: 'flex',

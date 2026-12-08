@@ -261,7 +261,7 @@ const PreviewActionBar = ({ file }: PreviewActionBarProps) => {
     top: '50%',
     transform: 'translateY(-50%)',
     fontSize: '10px',
-    color: 'var(--xp-green, #9ece6a)',
+    color: 'var(--xp-green, var(--color-good))',
     pointerEvents: 'none',
     animation: 'fadeIn 0.15s ease-out',
   };
@@ -278,10 +278,12 @@ const PreviewActionBar = ({ file }: PreviewActionBarProps) => {
           onMouseEnter={(e) => {
             const target = e.currentTarget;
             target.style.background = danger
-              ? 'rgba(247, 118, 142, 0.15)'
-              : 'var(--xp-surface-light, rgba(255,255,255,0.06))';
-            target.style.color = danger ? 'var(--xp-red, #f7768e)' : 'var(--xp-text)';
-            target.style.borderColor = danger ? 'rgba(247, 118, 142, 0.3)' : 'var(--xp-border)';
+              ? 'color-mix(in srgb, var(--color-bad) 15%, transparent)'
+              : 'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))';
+            target.style.color = danger ? 'var(--xp-red, var(--color-bad))' : 'var(--xp-text)';
+            target.style.borderColor = danger
+              ? 'color-mix(in srgb, var(--color-bad) 30%, transparent)'
+              : 'var(--xp-border)';
           }}
           onMouseLeave={(e) => {
             const target = e.currentTarget;

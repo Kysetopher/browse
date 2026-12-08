@@ -192,7 +192,7 @@ const CompareFilesDialog = ({
               <div className="flex min-h-6 items-center">
                 {renderFileInfo(file1Info, file1Path)}
                 {file1Path && file1Info && (
-                  <span className="ml-2 truncate font-mono text-xs text-gray-600">
+                  <span className="text-muted-foreground ml-2 truncate font-mono text-xs">
                     {file1Info.name}
                   </span>
                 )}
@@ -218,7 +218,7 @@ const CompareFilesDialog = ({
               <div className="flex min-h-6 items-center">
                 {renderFileInfo(file2Info, file2Path)}
                 {file2Path && file2Info && (
-                  <span className="ml-2 truncate font-mono text-xs text-gray-600">
+                  <span className="text-muted-foreground ml-2 truncate font-mono text-xs">
                     {file2Info.name}
                   </span>
                 )}
@@ -227,15 +227,15 @@ const CompareFilesDialog = ({
           </div>
 
           {file1Path && file2Path && file1Path === file2Path && (
-            <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-3">
-              <div className="text-sm text-yellow-800">
+            <div className="border-warn bg-warn rounded-lg border p-3">
+              <div className="text-warn text-sm">
                 <AlertTriangle size={14} className="mr-1 inline-block" />{' '}
                 {t('dialogs.compareFiles.sameFileWarning')}
               </div>
             </div>
           )}
 
-          <div className="space-y-1 text-xs text-gray-500">
+          <div className="text-muted-foreground space-y-1 text-xs">
             <div>• {t('dialogs.compareFiles.hintRegularFiles')}</div>
             <div>• {t('dialogs.compareFiles.hintLargeFiles')}</div>
             <div>• {t('dialogs.compareFiles.hintBinaryFiles')}</div>

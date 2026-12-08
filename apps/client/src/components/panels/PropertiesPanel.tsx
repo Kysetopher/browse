@@ -131,10 +131,10 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
   if (error) {
     return (
       <div className="text-xp-text-muted flex h-full items-center justify-center gap-2 text-xs">
-        <span className="text-red-400">{t('panels.properties.errorPrefix', { error })}</span>
+        <span className="text-bad">{t('panels.properties.errorPrefix', { error })}</span>
         <button
           onClick={loadProperties}
-          className="bg-xp-blue hover:bg-xp-blue-dark rounded px-2 py-0.5 text-[10px] text-white"
+          className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-2 py-0.5 text-[10px]"
         >
           {t('panels.properties.retry')}
         </button>
@@ -311,7 +311,7 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
                 <>
                   <button
                     onClick={handleSavePermissions}
-                    className="bg-xp-blue hover:bg-xp-blue-dark rounded px-2 py-1 text-[10px] text-white"
+                    className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-2 py-1 text-[10px]"
                   >
                     {t('common.save')}
                   </button>
@@ -424,7 +424,7 @@ const PermBadge = ({ label, value }: { label: string; value: boolean }) => {
   return (
     <div
       className={`flex items-center gap-1 rounded px-2 py-1 text-[10px] font-medium ${
-        value ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'
+        value ? 'bg-good/10 text-good' : 'bg-bad/10 text-bad'
       }`}
     >
       <span>{value ? '\u2713' : '\u2717'}</span>

@@ -42,11 +42,11 @@ export const StatsHeader = ({
 
   let sizeBgColor: string;
   if (sizeDiff === 0) {
-    sizeBgColor = 'rgba(255,255,255,0.05)';
+    sizeBgColor = 'color-mix(in srgb, var(--color-primary-foreground) 5%, transparent)';
   } else if (sizeDiff > 0) {
-    sizeBgColor = 'rgba(52,211,153,0.12)';
+    sizeBgColor = 'color-mix(in srgb, var(--color-good) 12%, transparent)';
   } else {
-    sizeBgColor = 'rgba(248,113,113,0.12)';
+    sizeBgColor = 'color-mix(in srgb, var(--color-bad) 12%, transparent)';
   }
 
   let sizeTextColor: string;
@@ -191,7 +191,7 @@ export const DiffToolbar = ({
   const btnActiveStyle: React.CSSProperties = {
     ...btnStyle,
     backgroundColor: 'var(--xp-blue)',
-    color: '#fff',
+    color: 'var(--color-primary-foreground)',
     borderColor: 'var(--xp-blue)',
   };
   const navBtnStyle: React.CSSProperties = {
@@ -254,7 +254,7 @@ export const DiffToolbar = ({
               padding: '2px 8px',
               fontSize: 10,
               color: 'var(--xp-text-secondary)',
-              backgroundColor: 'rgba(255,255,255,0.04)',
+              backgroundColor: 'color-mix(in srgb, var(--color-foreground) 4%, transparent)',
               borderRadius: 3,
               fontVariantNumeric: 'tabular-nums',
               minWidth: 60,

@@ -115,7 +115,10 @@ const ChatFeedbackButtons = React.memo(
               padding: 0,
               border: 'none',
               borderRadius: '4px',
-              background: feedback === 'positive' ? 'rgba(115, 218, 142, 0.2)' : 'transparent',
+              background:
+                feedback === 'positive'
+                  ? 'color-mix(in srgb, var(--color-good) 20%, transparent)'
+                  : 'transparent',
               color: feedback === 'positive' ? 'var(--xp-green)' : 'var(--xp-text-muted)',
               cursor: feedback === 'positive' ? 'default' : 'pointer',
               transition: 'background 0.15s, color 0.15s',
@@ -136,7 +139,10 @@ const ChatFeedbackButtons = React.memo(
               padding: 0,
               border: 'none',
               borderRadius: '4px',
-              background: feedback === 'negative' ? 'rgba(247, 118, 142, 0.2)' : 'transparent',
+              background:
+                feedback === 'negative'
+                  ? 'color-mix(in srgb, var(--color-bad) 20%, transparent)'
+                  : 'transparent',
               color: feedback === 'negative' ? 'var(--xp-red)' : 'var(--xp-text-muted)',
               cursor: feedback === 'negative' ? 'default' : 'pointer',
               transition: 'background 0.15s, color 0.15s',

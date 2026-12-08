@@ -59,7 +59,7 @@ const ProactiveSuggestionCard = ({
           size={14}
           style={{
             flexShrink: 0,
-            color: 'var(--xp-yellow, #e0af68)',
+            color: 'var(--xp-yellow, var(--color-warn))',
             marginTop: '1px',
           }}
         />
@@ -122,7 +122,7 @@ const ProactiveSuggestionCard = ({
             padding: '4px 12px',
             borderRadius: '6px',
             border: '1px solid var(--xp-blue)',
-            background: 'rgba(122, 162, 247, 0.12)',
+            background: 'color-mix(in srgb, var(--color-primary) 12%, transparent)',
             color: 'var(--xp-blue)',
             cursor: 'pointer',
             fontSize: '11px',

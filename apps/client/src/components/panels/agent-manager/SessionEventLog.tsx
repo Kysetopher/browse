@@ -19,12 +19,15 @@ const eventIcon = (event: SessionEvent) => {
     case 'text_delta':
       return <MessageSquare size={10} style={{ color: 'var(--xp-text-muted)', flexShrink: 0 }} />;
     case 'approval_request':
-      return <FileText size={10} style={{ color: '#e0af68', flexShrink: 0 }} />;
+      return <FileText size={10} style={{ color: 'var(--color-warn)', flexShrink: 0 }} />;
     case 'error':
-      return <AlertCircle size={10} style={{ color: '#f7768e', flexShrink: 0 }} />;
+      return <AlertCircle size={10} style={{ color: 'var(--color-bad)', flexShrink: 0 }} />;
     default:
       return (
-        <CheckCircle2 size={10} style={{ color: 'var(--xp-green, #73daca)', flexShrink: 0 }} />
+        <CheckCircle2
+          size={10}
+          style={{ color: 'var(--xp-green, var(--color-good))', flexShrink: 0 }}
+        />
       );
   }
 };
@@ -126,7 +129,7 @@ const SessionEventLog = ({ sessionId }: SessionEventLogProps) => {
                 gap: '5px',
                 lineHeight: 1.4,
                 paddingLeft: '14px',
-                color: isError ? '#f7768e' : 'var(--xp-green, #73daca)',
+                color: isError ? 'var(--color-bad)' : 'var(--xp-green, var(--color-good))',
               }}
             >
               <span style={{ flexShrink: 0 }}>{isError ? '✗' : '✓'}</span>
@@ -168,7 +171,7 @@ const SessionEventLog = ({ sessionId }: SessionEventLogProps) => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '5px',
-                color: '#e0af68',
+                color: 'var(--color-warn)',
               }}
             >
               {eventIcon(event)}
@@ -186,7 +189,7 @@ const SessionEventLog = ({ sessionId }: SessionEventLogProps) => {
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: '5px',
-                color: '#f7768e',
+                color: 'var(--color-bad)',
               }}
             >
               {eventIcon(event)}

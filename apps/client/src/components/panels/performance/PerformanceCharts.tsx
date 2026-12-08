@@ -137,8 +137,8 @@ const OrganizerTabContent = React.memo(
             style={{
               ...smallBtnStyle,
               opacity: loading ? 0.5 : 1,
-              background: 'var(--xp-blue, #3b82f6)',
-              color: '#fff',
+              background: 'var(--xp-blue, var(--color-primary))',
+              color: 'var(--color-primary-foreground)',
               border: 'none',
             }}
           >
@@ -150,12 +150,12 @@ const OrganizerTabContent = React.memo(
           <div
             style={{
               ...cardStyle,
-              background: 'rgba(239,68,68,0.08)',
-              borderColor: 'rgba(239,68,68,0.3)',
+              background: 'color-mix(in srgb, var(--color-bad) 8%, transparent)',
+              borderColor: 'color-mix(in srgb, var(--color-bad) 30%, transparent)',
               marginBottom: 12,
             }}
           >
-            <span style={{ fontSize: 12, color: '#f87171' }}>{error}</span>
+            <span style={{ fontSize: 12, color: 'var(--color-bad)' }}>{error}</span>
           </div>
         )}
 
@@ -308,10 +308,12 @@ const CategoriesSection = ({
                 textAlign: 'left',
                 cursor: 'pointer',
                 borderColor:
-                  expandedCategory === cat.name ? 'var(--xp-blue, #3b82f6)' : 'var(--xp-border)',
+                  expandedCategory === cat.name
+                    ? 'var(--xp-blue, var(--color-primary))'
+                    : 'var(--xp-border)',
                 background:
                   expandedCategory === cat.name
-                    ? 'rgba(59, 130, 246, 0.08)'
+                    ? 'color-mix(in srgb, var(--color-primary) 8%, transparent)'
                     : 'var(--xp-surface-light)',
               }}
             >
@@ -350,7 +352,7 @@ const CategoriesSection = ({
                 style={{
                   ...cardStyle,
                   marginBottom: 8,
-                  borderColor: 'var(--xp-blue, #3b82f6)',
+                  borderColor: 'var(--xp-blue, var(--color-primary))',
                 }}
               >
                 <div
@@ -406,19 +408,19 @@ const ProjectNotice = ({ projectType }: { projectType?: string }) => (
     style={{
       ...cardStyle,
       marginBottom: 16,
-      background: 'rgba(59,130,246,0.08)',
-      borderColor: 'rgba(59,130,246,0.3)',
+      background: 'color-mix(in srgb, var(--color-primary) 8%, transparent)',
+      borderColor: 'color-mix(in srgb, var(--color-primary) 30%, transparent)',
     }}
   >
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="#3b82f6">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="var(--color-primary)">
         <path
           fillRule="evenodd"
           d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z"
           clipRule="evenodd"
         />
       </svg>
-      <span style={{ fontSize: 12, fontWeight: 500, color: '#3b82f6' }}>
+      <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-primary)' }}>
         {projectType || 'Software'} Project
       </span>
     </div>
@@ -511,8 +513,8 @@ const SuggestionsSection = ({
                   ...smallBtnStyle,
                   flex: 1,
                   textAlign: 'center',
-                  background: 'var(--xp-blue, #3b82f6)',
-                  color: '#fff',
+                  background: 'var(--xp-blue, var(--color-primary))',
+                  color: 'var(--color-primary-foreground)',
                   border: 'none',
                   opacity: selectedSuggestions.size === 0 || organizing ? 0.4 : 1,
                 }}
@@ -523,13 +525,19 @@ const SuggestionsSection = ({
 
             {/* Preview panel */}
             {showPreview && preview && (
-              <div style={{ ...cardStyle, marginTop: 8, borderColor: 'rgba(59,130,246,0.3)' }}>
+              <div
+                style={{
+                  ...cardStyle,
+                  marginTop: 8,
+                  borderColor: 'color-mix(in srgb, var(--color-primary) 30%, transparent)',
+                }}
+              >
                 <div
                   style={{
                     fontSize: 12,
                     fontWeight: 500,
                     marginBottom: 4,
-                    color: '#3b82f6',
+                    color: 'var(--color-primary)',
                   }}
                 >
                   Preview: {preview.moves.length} file
@@ -570,14 +578,14 @@ const SuggestionsSection = ({
                       >
                         {truncatePath(move.from)}
                       </span>
-                      <span style={{ color: '#3b82f6', flexShrink: 0 }}>&rarr;</span>
+                      <span style={{ color: 'var(--color-primary)', flexShrink: 0 }}>&rarr;</span>
                       <span
                         style={{
                           flex: 1,
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
                           whiteSpace: 'nowrap',
-                          color: '#22c55e',
+                          color: 'var(--color-good)',
                         }}
                       >
                         {truncatePath(move.to)}
@@ -602,7 +610,7 @@ const SuggestionsSection = ({
                       ...smallBtnStyle,
                       flex: 1,
                       textAlign: 'center',
-                      background: '#22c55e',
+                      background: 'var(--color-good)',
                       color: '#000',
                       border: 'none',
                       opacity: organizing ? 0.4 : 1,
@@ -655,12 +663,12 @@ const DuplicatesSection = ({
               }}
             >
               <div style={{ fontSize: 12 }}>
-                <span style={{ color: '#ef4444', fontWeight: 500 }}>
+                <span style={{ color: 'var(--color-bad)', fontWeight: 500 }}>
                   {analysis.duplicate_summary.groups.length} group
                   {analysis.duplicate_summary.groups.length !== 1 ? 's' : ''}
                 </span>
                 <span style={{ color: 'var(--xp-text-secondary)' }}> &middot; </span>
-                <span style={{ color: '#eab308', fontWeight: 500 }}>
+                <span style={{ color: 'var(--color-warn)', fontWeight: 500 }}>
                   {formatFileSize(analysis.duplicate_summary.total_wasted_space)} wasted
                 </span>
               </div>
@@ -700,7 +708,9 @@ const DuplicatesSection = ({
                       }}
                     >
                       {file.name}
-                      {j === 0 && <span style={{ color: '#22c55e', marginLeft: 4 }}>(newest)</span>}
+                      {j === 0 && (
+                        <span style={{ color: 'var(--color-good)', marginLeft: 4 }}>(newest)</span>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -708,7 +718,7 @@ const DuplicatesSection = ({
                   <div
                     style={{
                       fontSize: 11,
-                      color: '#eab308',
+                      color: 'var(--color-warn)',
                       marginTop: 4,
                       fontStyle: 'italic',
                     }}
@@ -799,7 +809,7 @@ const InsightsSection = ({
                     key={td.category}
                     style={{
                       width: `${pct}%`,
-                      backgroundColor: CATEGORY_COLORS[td.category] || '#94a3b8',
+                      backgroundColor: CATEGORY_COLORS[td.category] || 'var(--color-primary)',
                       transition: 'width 0.3s ease',
                     }}
                     title={`${td.category}: ${td.count} files (${pct.toFixed(1)}%)`}
@@ -825,7 +835,7 @@ const InsightsSection = ({
                       height: 8,
                       borderRadius: '50%',
                       display: 'inline-block',
-                      backgroundColor: CATEGORY_COLORS[td.category] || '#94a3b8',
+                      backgroundColor: CATEGORY_COLORS[td.category] || 'var(--color-primary)',
                     }}
                   />
                   {td.category} ({td.count})

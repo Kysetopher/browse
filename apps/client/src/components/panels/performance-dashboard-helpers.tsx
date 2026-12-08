@@ -141,15 +141,15 @@ ProgressBar.displayName = 'ProgressBar';
 // ── Operation color mapping ─────────────────────────────────────────────────
 
 export const opColor = (op: string, success: boolean): string => {
-  if (!success) return '#ef4444';
+  if (!success) return 'var(--color-bad)';
   const lower = op.toLowerCase();
-  if (lower.includes('copy')) return '#3b82f6';
-  if (lower.includes('move')) return '#8b5cf6';
-  if (lower.includes('delete') || lower.includes('trash')) return '#ef4444';
-  if (lower.includes('rename')) return '#f59e0b';
-  if (lower.includes('create') || lower.includes('mkdir')) return '#22c55e';
-  if (lower.includes('compress') || lower.includes('extract')) return '#06b6d4';
-  return '#94a3b8';
+  if (lower.includes('copy')) return 'var(--color-primary)';
+  if (lower.includes('move')) return 'var(--color-primary)';
+  if (lower.includes('delete') || lower.includes('trash')) return 'var(--color-bad)';
+  if (lower.includes('rename')) return 'var(--color-warn)';
+  if (lower.includes('create') || lower.includes('mkdir')) return 'var(--color-good)';
+  if (lower.includes('compress') || lower.includes('extract')) return 'var(--color-info)';
+  return 'var(--color-primary)';
 };
 
 export const formatRelativeTime = (timestamp: string): string => {
@@ -169,14 +169,14 @@ export const formatRelativeTime = (timestamp: string): string => {
 // ── Category constants for Organizer tab ────────────────────────────────────
 
 export const CATEGORY_COLORS: Record<string, string> = {
-  Images: '#a855f7',
-  Videos: '#3b82f6',
-  Audio: '#eab308',
-  Documents: '#22c55e',
-  Code: '#06b6d4',
-  Archives: '#ef4444',
-  Data: '#f97316',
-  Other: '#94a3b8',
+  Images: 'var(--color-primary)',
+  Videos: 'var(--color-primary)',
+  Audio: 'var(--color-warn)',
+  Documents: 'var(--color-good)',
+  Code: 'var(--color-info)',
+  Archives: 'var(--color-bad)',
+  Data: 'var(--color-warn)',
+  Other: 'var(--color-primary)',
 };
 
 export const CATEGORY_ICONS: Record<string, React.ReactNode> = {
@@ -263,8 +263,10 @@ export const OrganizerSuggestionItem = ({
         marginBottom: 4,
         padding: '8px 10px',
         cursor: 'pointer',
-        borderColor: selected ? 'var(--xp-blue, #3b82f6)' : 'var(--xp-border)',
-        background: selected ? 'rgba(59, 130, 246, 0.08)' : 'var(--xp-surface-light)',
+        borderColor: selected ? 'var(--xp-blue, var(--color-primary))' : 'var(--xp-border)',
+        background: selected
+          ? 'color-mix(in srgb, var(--color-primary) 8%, transparent)'
+          : 'var(--xp-surface-light)',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

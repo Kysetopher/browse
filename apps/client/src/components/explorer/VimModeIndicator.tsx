@@ -4,10 +4,10 @@ import type { VimMode } from '@/hooks/use-vim-mode';
 // ── Mode color mapping ───────────────────────────────────────────────────────
 
 const MODE_COLORS: Record<VimMode, string> = {
-  normal: '#3b82f6',
-  insert: '#22c55e',
-  visual: '#a855f7',
-  command: '#eab308',
+  normal: 'var(--color-primary)',
+  insert: 'var(--color-good)',
+  visual: 'var(--color-primary)',
+  command: 'var(--color-warn)',
 };
 
 const MODE_LABELS: Record<VimMode, string> = {
@@ -115,9 +115,11 @@ const VimModeIndicator = React.memo(
       alignItems: 'center',
       padding: '1px 5px',
       borderRadius: '3px',
-      background: 'var(--xp-surface-light, rgba(255,255,255,0.06))',
-      border: '1px solid var(--xp-border, rgba(255,255,255,0.08))',
-      color: 'var(--xp-text-muted, #888)',
+      background:
+        'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))',
+      border:
+        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 8%, transparent))',
+      color: 'var(--xp-text-muted, var(--color-muted-foreground))',
       fontSize: '11px',
       fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
       lineHeight: '16px',
@@ -133,9 +135,10 @@ const VimModeIndicator = React.memo(
       marginBottom: '6px',
       padding: '4px 8px',
       borderRadius: '4px',
-      background: 'var(--xp-surface, rgba(20, 20, 40, 0.95))',
-      border: '1px solid var(--xp-border, rgba(255,255,255,0.1))',
-      color: 'var(--xp-text-muted, #aaa)',
+      background: 'var(--xp-surface, color-mix(in srgb, var(--color-primary) 95%, transparent))',
+      border:
+        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 10%, transparent))',
+      color: 'var(--xp-text-muted, var(--color-muted-foreground))',
       fontSize: '10px',
       fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
       lineHeight: '14px',

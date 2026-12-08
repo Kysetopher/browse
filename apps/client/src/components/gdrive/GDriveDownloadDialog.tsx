@@ -101,7 +101,7 @@ export const GDriveDownloadDialog = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
       <div className="bg-xp-surface border-xp-border w-96 max-w-full rounded-lg border p-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-xp-text text-lg font-medium">
@@ -110,7 +110,7 @@ export const GDriveDownloadDialog = ({
           <button
             onClick={handleClose}
             disabled={downloadState === 'downloading'}
-            className="text-xp-text-muted hover:text-xp-text focus:ring-xp-blue focus:outline-none focus:ring-1 disabled:opacity-50"
+            className="text-xp-text-muted hover:text-xp-text focus:ring-xp-blue focus:ring-1 focus:outline-none disabled:opacity-50"
             aria-label={t('settings.gdrive.ariaCloseDownloadDialog')}
           >
             <XCircle className="h-5 w-5" />
@@ -152,14 +152,14 @@ export const GDriveDownloadDialog = ({
               <div className="flex justify-center space-x-2">
                 <button
                   onClick={startDownload}
-                  className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue rounded px-4 py-2 text-sm text-white transition-colors focus:outline-none focus:ring-1"
+                  className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue text-primary-foreground rounded px-4 py-2 text-sm transition-colors focus:ring-1 focus:outline-none"
                   aria-label={t('settings.gdrive.ariaRetryDownload')}
                 >
                   {t('settings.gdrive.retry')}
                 </button>
                 <button
                   onClick={handleClose}
-                  className="border-xp-border hover:bg-xp-surface-light text-xp-text focus:ring-xp-blue rounded border px-4 py-2 text-sm transition-colors focus:outline-none focus:ring-1"
+                  className="border-xp-border hover:bg-xp-surface-light text-xp-text focus:ring-xp-blue rounded border px-4 py-2 text-sm transition-colors focus:ring-1 focus:outline-none"
                   aria-label={t('settings.gdrive.ariaCancelDownload')}
                 >
                   {t('common.cancel')}

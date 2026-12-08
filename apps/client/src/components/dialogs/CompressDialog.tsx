@@ -191,7 +191,7 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
       <div className="bg-xp-surface max-h-[90vh] w-[600px] max-w-[90vw] overflow-hidden rounded-lg shadow-2xl">
         {/* Header */}
         <div className="border-xp-border flex items-center justify-between border-b p-6">
@@ -222,7 +222,7 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
             </div>
           ) : error ? (
             <div className="py-12 text-center">
-              <div className="mb-4 text-4xl text-red-400">
+              <div className="text-bad mb-4 text-4xl">
                 <AlertTriangle size="1em" className="inline-block" />
               </div>
               <h3 className="text-xp-text mb-2 text-lg font-medium">
@@ -231,7 +231,7 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
               <p className="text-xp-text-muted mb-4">{error}</p>
               <button
                 onClick={loadCompressionInfo}
-                className="bg-xp-blue hover:bg-xp-blue-dark rounded px-4 py-2 text-white transition-colors"
+                className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-4 py-2 transition-colors"
               >
                 {t('dialogs.compress.tryAgain')}
               </button>
@@ -409,13 +409,13 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
           <button
             onClick={handleCompress}
             disabled={compressing || loading || !outputPath.trim()}
-            className="bg-xp-blue hover:bg-xp-blue-dark flex items-center space-x-2 rounded px-4 py-2 text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground flex items-center space-x-2 rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={
               compressing ? t('dialogs.compress.compressing') : t('dialogs.compress.compress')
             }
           >
             {compressing && (
-              <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-white" />
+              <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
             )}
             <span>
               {compressing ? t('dialogs.compress.compressing') : t('dialogs.compress.compress')}

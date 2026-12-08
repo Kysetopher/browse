@@ -126,7 +126,7 @@ const EncryptionDialog = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
       <div
         className="bg-xp-surface w-[480px] max-w-[90vw] overflow-hidden rounded-lg shadow-2xl"
         onKeyDown={handleKeyDown}
@@ -199,7 +199,7 @@ const EncryptionDialog = ({
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-xp-text-muted hover:text-xp-text absolute right-2 top-1/2 -translate-y-1/2 p-1 transition-colors"
+                className="text-xp-text-muted hover:text-xp-text absolute top-1/2 right-2 -translate-y-1/2 p-1 transition-colors"
                 aria-label={
                   showPassword
                     ? t('dialogs.encryption.hidePassword')
@@ -233,7 +233,7 @@ const EncryptionDialog = ({
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="text-xp-text-muted hover:text-xp-text absolute right-2 top-1/2 -translate-y-1/2 p-1 transition-colors"
+                  className="text-xp-text-muted hover:text-xp-text absolute top-1/2 right-2 -translate-y-1/2 p-1 transition-colors"
                   aria-label={
                     showConfirmPassword
                       ? t('dialogs.encryption.hideConfirmPassword')
@@ -249,9 +249,9 @@ const EncryptionDialog = ({
 
           {/* Error message */}
           {error && (
-            <div className="flex items-start space-x-2 rounded-md border border-red-500 border-opacity-30 bg-red-500 bg-opacity-10 p-3">
-              <AlertTriangle size={16} className="mt-0.5 shrink-0 text-red-400" />
-              <span className="text-sm text-red-400">{error}</span>
+            <div className="border-bad border-opacity-30 bg-bad bg-opacity-10 flex items-start space-x-2 rounded-md border p-3">
+              <AlertTriangle size={16} className="text-bad mt-0.5 shrink-0" />
+              <span className="text-bad text-sm">{error}</span>
             </div>
           )}
 
@@ -281,7 +281,7 @@ const EncryptionDialog = ({
           <button
             onClick={handleSubmit}
             disabled={processing || !password}
-            className="bg-xp-blue hover:bg-xp-blue-dark flex items-center space-x-2 rounded px-4 py-2 text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground flex items-center space-x-2 rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={
               isEncrypt
                 ? t('dialogs.encryption.encryptFileAriaLabel')
@@ -289,7 +289,7 @@ const EncryptionDialog = ({
             }
           >
             {processing && (
-              <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-white" />
+              <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
             )}
             <span>{buttonLabel}</span>
           </button>

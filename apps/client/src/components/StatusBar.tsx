@@ -75,13 +75,15 @@ const isTextFile = (file: FileEntry): boolean => {
 const badgeStyle: React.CSSProperties = {
   padding: '1px 6px',
   borderRadius: '3px',
-  background: 'var(--xp-surface-light, rgba(255,255,255,0.06))',
-  color: 'var(--xp-text-muted, #888)',
+  background:
+    'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))',
+  color: 'var(--xp-text-muted, var(--color-muted-foreground))',
   fontSize: '11px',
   lineHeight: '16px',
   cursor: 'default',
   whiteSpace: 'nowrap',
-  border: '1px solid var(--xp-border, rgba(255,255,255,0.08))',
+  border:
+    '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 8%, transparent))',
 };
 
 const Badge = ({
@@ -105,7 +107,8 @@ const Badge = ({
 const separatorStyle: React.CSSProperties = {
   width: '1px',
   height: '12px',
-  background: 'var(--xp-border, rgba(255,255,255,0.1))',
+  background:
+    'var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 10%, transparent))',
   flexShrink: 0,
 };
 
@@ -361,7 +364,7 @@ const StatusBar = ({ files, selectedFiles, currentPath, activeTab, vimState }: S
     <div
       role="status"
       aria-live="polite"
-      className="bg-xp-surface border-xp-border text-xp-text-secondary flex flex-shrink-0 select-none items-center justify-between border-t px-3 text-xs"
+      className="bg-xp-surface border-xp-border text-xp-text-secondary flex flex-shrink-0 items-center justify-between border-t px-3 text-xs select-none"
       style={{ minHeight: '24px', height: '24px' }}
     >
       {/* Left section */}
@@ -438,7 +441,7 @@ const StatusBar = ({ files, selectedFiles, currentPath, activeTab, vimState }: S
           <>
             <button
               type="button"
-              className="flex items-center gap-1 rounded px-1.5 py-0.5 transition-colors hover:bg-white/10 active:bg-white/15"
+              className="hover:bg-foreground/10 active:bg-foreground/15 flex items-center gap-1 rounded px-1.5 py-0.5 transition-colors"
               style={{
                 cursor: 'pointer',
                 border: 'none',
@@ -462,8 +465,8 @@ const StatusBar = ({ files, selectedFiles, currentPath, activeTab, vimState }: S
                     fontSize: '10px',
                     lineHeight: '14px',
                     fontWeight: 600,
-                    background: 'var(--xp-orange, #e8a854)',
-                    color: 'var(--xp-bg, #0a0a1a)',
+                    background: 'var(--xp-orange, var(--color-warn))',
+                    color: 'var(--xp-bg, var(--color-primary))',
                   }}
                   title={`${gitInfo.modifiedCount}M ${gitInfo.stagedCount}S ${gitInfo.untrackedCount}U`}
                 >

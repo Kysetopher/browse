@@ -282,7 +282,7 @@ const PermissionsSettings = ({
           <input
             type="text"
             placeholder="e.g. D:\Projects"
-            className="border-xp-border bg-xp-bg text-xp-text focus:border-xp-accent focus:ring-xp-accent h-8 flex-1 rounded-md border px-3 font-mono text-sm focus:outline-none focus:ring-1"
+            className="border-xp-border bg-xp-bg text-xp-text focus:border-xp-accent focus:ring-xp-accent h-8 flex-1 rounded-md border px-3 font-mono text-sm focus:ring-1 focus:outline-none"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 addToList('allowed_paths', e.currentTarget.value);
@@ -296,7 +296,7 @@ const PermissionsSettings = ({
               addToList('allowed_paths', input.value);
               input.value = '';
             }}
-            className="bg-xp-accent h-8 rounded-md px-3 text-xs font-medium text-white transition-opacity hover:opacity-90"
+            className="bg-xp-accent text-primary-foreground h-8 rounded-md px-3 text-xs font-medium transition-opacity hover:opacity-90"
           >
             {t('common.add')}
           </button>
@@ -311,7 +311,7 @@ const PermissionsSettings = ({
                 <span className="truncate">{p}</span>
                 <button
                   onClick={() => removeFromList('allowed_paths', i)}
-                  className="text-xp-text-secondary shrink-0 text-xs hover:text-red-400"
+                  className="text-xp-text-secondary hover:text-bad shrink-0 text-xs"
                 >
                   {t('common.remove')}
                 </button>
@@ -332,7 +332,7 @@ const PermissionsSettings = ({
           <input
             type="text"
             placeholder="e.g. D:\Secrets"
-            className="border-xp-border bg-xp-bg text-xp-text focus:border-xp-accent focus:ring-xp-accent h-8 flex-1 rounded-md border px-3 font-mono text-sm focus:outline-none focus:ring-1"
+            className="border-xp-border bg-xp-bg text-xp-text focus:border-xp-accent focus:ring-xp-accent h-8 flex-1 rounded-md border px-3 font-mono text-sm focus:ring-1 focus:outline-none"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 addToList('blocked_paths', e.currentTarget.value);
@@ -346,7 +346,7 @@ const PermissionsSettings = ({
               addToList('blocked_paths', input.value);
               input.value = '';
             }}
-            className="bg-xp-accent h-8 rounded-md px-3 text-xs font-medium text-white transition-opacity hover:opacity-90"
+            className="bg-xp-accent text-primary-foreground h-8 rounded-md px-3 text-xs font-medium transition-opacity hover:opacity-90"
           >
             {t('common.add')}
           </button>
@@ -361,7 +361,7 @@ const PermissionsSettings = ({
                 <span className="truncate">{p}</span>
                 <button
                   onClick={() => removeFromList('blocked_paths', i)}
-                  className="text-xp-text-secondary shrink-0 text-xs hover:text-red-400"
+                  className="text-xp-text-secondary hover:text-bad shrink-0 text-xs"
                 >
                   {t('common.remove')}
                 </button>
@@ -382,7 +382,7 @@ const PermissionsSettings = ({
           <input
             type="text"
             placeholder="e.g. npm"
-            className="border-xp-border bg-xp-bg text-xp-text focus:border-xp-accent focus:ring-xp-accent h-8 flex-1 rounded-md border px-3 font-mono text-sm focus:outline-none focus:ring-1"
+            className="border-xp-border bg-xp-bg text-xp-text focus:border-xp-accent focus:ring-xp-accent h-8 flex-1 rounded-md border px-3 font-mono text-sm focus:ring-1 focus:outline-none"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 addToList('custom_blocked_commands', e.currentTarget.value);
@@ -396,7 +396,7 @@ const PermissionsSettings = ({
               addToList('custom_blocked_commands', input.value);
               input.value = '';
             }}
-            className="bg-xp-accent h-8 rounded-md px-3 text-xs font-medium text-white transition-opacity hover:opacity-90"
+            className="bg-xp-accent text-primary-foreground h-8 rounded-md px-3 text-xs font-medium transition-opacity hover:opacity-90"
           >
             {t('common.add')}
           </button>
@@ -411,7 +411,7 @@ const PermissionsSettings = ({
                 <span className="truncate">{c}</span>
                 <button
                   onClick={() => removeFromList('custom_blocked_commands', i)}
-                  className="text-xp-text-secondary shrink-0 text-xs hover:text-red-400"
+                  className="text-xp-text-secondary hover:text-bad shrink-0 text-xs"
                 >
                   {t('common.remove')}
                 </button>

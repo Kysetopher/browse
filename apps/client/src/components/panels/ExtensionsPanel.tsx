@@ -188,7 +188,7 @@ const ExtensionsPanel = ({ themes, theme, applyTheme }: ExtensionsPanelProps) =>
 
   return (
     <div className="h-full overflow-y-auto p-4">
-      <h3 className="text-xp-text mb-4 text-xs font-semibold uppercase tracking-wider">
+      <h3 className="text-xp-text mb-4 text-xs font-semibold tracking-wider uppercase">
         Extensions
       </h3>
 
@@ -209,7 +209,7 @@ const ExtensionsPanel = ({ themes, theme, applyTheme }: ExtensionsPanelProps) =>
                 aria-label={agentEnabled ? 'Disable Claude Agent' : 'Enable Claude Agent'}
                 className={`rounded px-2 py-1 text-xs transition-colors ${
                   agentEnabled
-                    ? 'bg-xp-purple bg-opacity-80 text-white hover:bg-opacity-100'
+                    ? 'bg-xp-purple bg-opacity-80 text-primary-foreground hover:bg-opacity-100'
                     : 'bg-xp-border text-xp-text hover:bg-xp-surface-light'
                 }`}
               >
@@ -236,7 +236,7 @@ const ExtensionsPanel = ({ themes, theme, applyTheme }: ExtensionsPanelProps) =>
               aria-pressed={theme === key}
               className={`rounded p-2 text-left text-xs transition-colors ${
                 theme === key
-                  ? 'bg-xp-blue text-xp-blue border-xp-blue border bg-opacity-20'
+                  ? 'bg-xp-blue text-xp-blue border-xp-blue bg-opacity-20 border'
                   : 'hover:bg-xp-surface-light'
               }`}
             >
@@ -256,14 +256,14 @@ const ExtensionsPanel = ({ themes, theme, applyTheme }: ExtensionsPanelProps) =>
       {allExtensions.length > 0 && (
         <div className="mb-4">
           <div className="mb-2 flex items-center justify-between">
-            <h4 className="text-xp-text text-xs font-semibold uppercase tracking-wider">
+            <h4 className="text-xp-text text-xs font-semibold tracking-wider uppercase">
               Installed Extensions ({allExtensions.length})
             </h4>
             {extensionHost.hasUpdatesAvailable() && (
               <button
                 onClick={handleUpdateAll}
                 aria-label={t('extensions.updateAll')}
-                className="bg-xp-blue flex items-center gap-1 rounded px-2 py-0.5 text-xs text-white transition-colors hover:bg-opacity-90"
+                className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center gap-1 rounded px-2 py-0.5 text-xs transition-colors"
               >
                 <ArrowDownCircle size={12} />
                 {t('extensions.updateAll')}
@@ -288,7 +288,7 @@ const ExtensionsPanel = ({ themes, theme, applyTheme }: ExtensionsPanelProps) =>
                         {ext.manifest.display_name || ext.manifest.name}
                         {ext.isDev && (
                           <span
-                            className="inline-flex items-center rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-emerald-400"
+                            className="bg-good/20 text-good inline-flex items-center rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold"
                             title={`${t('extensions.devWatching')} — ${t('extensions.devReloaded')}: ${ext.reloadCount ?? 0}`}
                           >
                             {t('extensions.devMode')}
@@ -296,7 +296,7 @@ const ExtensionsPanel = ({ themes, theme, applyTheme }: ExtensionsPanelProps) =>
                         )}
                         {update && (
                           <span
-                            className="inline-flex items-center rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-amber-400"
+                            className="bg-warn/20 text-warn inline-flex items-center rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold"
                             title={t('extensions.updateAvailable', {
                               version: update.latestVersion,
                             })}
@@ -318,11 +318,11 @@ const ExtensionsPanel = ({ themes, theme, applyTheme }: ExtensionsPanelProps) =>
                         onClick={() => handleUpdateExtension(ext.id)}
                         disabled={isUpdatingExt}
                         aria-label={`${t('extensions.updateSingle')} ${ext.manifest.display_name || ext.manifest.name}`}
-                        className="bg-xp-blue flex items-center gap-1 rounded px-2 py-0.5 text-xs text-white transition-colors hover:bg-opacity-90 disabled:opacity-50"
+                        className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center gap-1 rounded px-2 py-0.5 text-xs transition-colors disabled:opacity-50"
                       >
                         {isUpdatingExt ? (
                           <>
-                            <span className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                            <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
                             {t('extensions.updating')}
                           </>
                         ) : (
@@ -351,7 +351,7 @@ const ExtensionsPanel = ({ themes, theme, applyTheme }: ExtensionsPanelProps) =>
                     <button
                       onClick={() => handleUninstall(ext.id)}
                       aria-label={`Uninstall ${ext.manifest.display_name || ext.manifest.name}`}
-                      className="text-xp-red hover:bg-xp-red rounded px-2 py-0.5 text-xs opacity-0 transition-all hover:bg-opacity-10 group-hover:opacity-100"
+                      className="text-xp-red hover:bg-xp-red hover:bg-opacity-10 rounded px-2 py-0.5 text-xs opacity-0 transition-all group-hover:opacity-100"
                     >
                       Uninstall
                     </button>
@@ -369,10 +369,10 @@ const ExtensionsPanel = ({ themes, theme, applyTheme }: ExtensionsPanelProps) =>
           onClick={handleInstallFromFolder}
           disabled={installing}
           aria-label="Install extension from folder"
-          className="bg-xp-blue flex w-full items-center justify-center space-x-2 rounded px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-opacity-90 disabled:opacity-50"
+          className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex w-full items-center justify-center space-x-2 rounded px-3 py-2 text-sm font-medium transition-colors disabled:opacity-50"
         >
           {installing ? (
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+            <span className="border-border h-4 w-4 animate-spin rounded-full border-2 border-t-transparent" />
           ) : (
             <span>+ Install from Folder</span>
           )}

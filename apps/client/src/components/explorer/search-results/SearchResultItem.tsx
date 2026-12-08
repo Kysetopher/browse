@@ -116,19 +116,19 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
   const relevanceBadge = (() => {
     switch (result.relevance_type) {
       case 'exact':
-        return { label: 'Exact', color: '#22c55e' };
+        return { label: 'Exact', color: 'var(--color-good)' };
       case 'semantic':
-        return { label: 'Semantic', color: '#6366f1' };
+        return { label: 'Semantic', color: 'var(--color-primary)' };
       case 'fuzzy':
-        return { label: 'Fuzzy', color: '#eab308' };
+        return { label: 'Fuzzy', color: 'var(--color-warn)' };
       case 'metadata':
-        return { label: 'Meta', color: '#14b8a6' };
+        return { label: 'Meta', color: 'var(--color-good)' };
       case 'ai_description':
-        return { label: 'AI', color: '#a855f7' };
+        return { label: 'AI', color: 'var(--color-primary)' };
       case 'ai_reranked':
-        return { label: 'AI Ranked', color: '#a855f7' };
+        return { label: 'AI Ranked', color: 'var(--color-primary)' };
       default:
-        return { label: result.relevance_type, color: '#6366f1' };
+        return { label: result.relevance_type, color: 'var(--color-primary)' };
     }
   })();
 
@@ -186,7 +186,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
             fontSize: '9px',
             padding: '1px 5px',
             borderRadius: '8px',
-            backgroundColor: 'rgba(99, 102, 241, 0.15)',
+            backgroundColor: 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
             color: 'var(--xp-blue)',
             fontWeight: 600,
           }}
@@ -230,7 +230,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
                 fontSize: '9px',
                 padding: '0 4px',
                 borderRadius: '3px',
-                backgroundColor: 'rgba(250, 204, 21, 0.15)',
+                backgroundColor: 'color-mix(in srgb, var(--color-warn) 15%, transparent)',
                 color: 'var(--xp-text-muted)',
               }}
             >

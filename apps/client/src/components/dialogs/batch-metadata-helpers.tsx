@@ -6,14 +6,14 @@ import { X, Plus, Check, FileText } from 'lucide-react';
 // ── Constants ────────────────────────────────────────────────────────────────
 
 export const PRESET_COLORS: { label: string; value: string }[] = [
-  { label: 'Blue', value: '#7aa2f7' },
-  { label: 'Green', value: '#9ece6a' },
-  { label: 'Red', value: '#f7768e' },
-  { label: 'Orange', value: '#ff9e64' },
-  { label: 'Purple', value: '#bb9af7' },
-  { label: 'Yellow', value: '#e0af68' },
-  { label: 'Teal', value: '#73daca' },
-  { label: 'Pink', value: '#ff7eb6' },
+  { label: 'Blue', value: 'var(--color-primary)' },
+  { label: 'Green', value: 'var(--color-good)' },
+  { label: 'Red', value: 'var(--color-bad)' },
+  { label: 'Orange', value: 'var(--color-warn)' },
+  { label: 'Purple', value: 'var(--color-primary)' },
+  { label: 'Yellow', value: 'var(--color-warn)' },
+  { label: 'Teal', value: 'var(--color-good)' },
+  { label: 'Pink', value: 'var(--color-primary)' },
 ];
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -68,9 +68,11 @@ export const TagPill = ({
         borderRadius: '999px',
         fontSize: '11px',
         fontWeight: 500,
-        color: '#fff',
+        color: 'var(--color-primary-foreground)',
         backgroundColor: tag.color,
-        border: highlight ? '1px solid rgba(255,255,255,0.3)' : 'none',
+        border: highlight
+          ? '1px solid color-mix(in srgb, var(--color-primary-foreground) 30%, transparent)'
+          : 'none',
       }}
     >
       {prefix && <span style={{ opacity: 0.7 }}>{prefix}</span>}
@@ -83,7 +85,7 @@ export const TagPill = ({
             border: 'none',
             padding: '0',
             marginLeft: '2px',
-            color: '#fff',
+            color: 'var(--color-primary-foreground)',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -257,7 +259,7 @@ export const TagsPanel = ({
               padding: '5px 10px',
               fontSize: '12px',
               fontWeight: 500,
-              color: '#fff',
+              color: 'var(--color-primary-foreground)',
               backgroundColor: newTagName.trim() ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
               border: 'none',
               borderRadius: '6px',
@@ -291,7 +293,7 @@ export const TagsPanel = ({
                   borderRadius: '999px',
                   fontSize: '11px',
                   fontWeight: 500,
-                  color: '#fff',
+                  color: 'var(--color-primary-foreground)',
                   backgroundColor: tag.color,
                   border: 'none',
                   cursor: 'pointer',
@@ -320,8 +322,8 @@ export const TagsPanel = ({
                     fontSize: '11px',
                     fontWeight: 500,
                     color: 'var(--xp-text-muted)',
-                    backgroundColor: 'rgba(247, 118, 142, 0.15)',
-                    border: '1px solid rgba(247, 118, 142, 0.3)',
+                    backgroundColor: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
                     textDecoration: 'line-through',
                   }}
                 >
@@ -367,7 +369,7 @@ export const TagsPanel = ({
                   borderRadius: '999px',
                   fontSize: '11px',
                   fontWeight: 500,
-                  color: '#fff',
+                  color: 'var(--color-primary-foreground)',
                   backgroundColor: tag.color,
                   border: 'none',
                   cursor: 'pointer',
@@ -388,9 +390,9 @@ export const TagsPanel = ({
         <p
           style={{
             fontSize: '11px',
-            color: '#f7768e',
-            backgroundColor: 'rgba(247, 118, 142, 0.1)',
-            border: '1px solid rgba(247, 118, 142, 0.3)',
+            color: 'var(--color-bad)',
+            backgroundColor: 'color-mix(in srgb, var(--color-bad) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
             borderRadius: '4px',
             padding: '4px 8px',
             margin: 0,
@@ -441,7 +443,8 @@ export const NotesPanel = ({
                 padding: '4px 12px',
                 fontSize: '11px',
                 fontWeight: noteMode === mode ? 600 : 400,
-                color: noteMode === mode ? '#fff' : 'var(--xp-text-muted)',
+                color:
+                  noteMode === mode ? 'var(--color-primary-foreground)' : 'var(--xp-text-muted)',
                 backgroundColor: noteMode === mode ? 'var(--xp-blue)' : 'var(--xp-bg)',
                 border: `1px solid ${noteMode === mode ? 'var(--xp-blue)' : 'var(--xp-border)'}`,
                 borderRadius: '6px',

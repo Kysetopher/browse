@@ -57,11 +57,11 @@ const CommandOutputBlock = ({
           margin: 0,
           padding: '10px',
           borderRadius: '4px',
-          background: '#1a1b26',
-          border: `1px solid ${isSuccess ? 'rgba(158, 206, 106, 0.3)' : 'rgba(247, 118, 142, 0.3)'}`,
+          background: 'var(--color-primary)',
+          border: `1px solid ${isSuccess ? 'color-mix(in srgb, var(--color-good) 30%, transparent)' : 'color-mix(in srgb, var(--color-bad) 30%, transparent)'}`,
           fontSize: '11px',
           fontFamily: "'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace",
-          color: isSuccess ? '#9ece6a' : '#f7768e',
+          color: isSuccess ? 'var(--color-good)' : 'var(--color-bad)',
           maxHeight: expanded ? '400px' : '200px',
           overflowY: 'auto',
           overflowX: 'auto',
@@ -172,7 +172,7 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
         onClick={() => setIsExpanded(true)}
         style={{
           margin: '4px 0',
-          border: `1px solid ${warningLevel === 'danger' ? 'rgba(247, 118, 142, 0.5)' : warningLevel === 'unknown' ? 'rgba(224, 175, 104, 0.5)' : 'var(--xp-border)'}`,
+          border: `1px solid ${warningLevel === 'danger' ? 'color-mix(in srgb, var(--color-bad) 50%, transparent)' : warningLevel === 'unknown' ? 'color-mix(in srgb, var(--color-warn) 50%, transparent)' : 'var(--xp-border)'}`,
           borderRadius: '6px',
           background: 'var(--xp-surface)',
           padding: '6px 10px',
@@ -188,9 +188,9 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
           style={{
             color:
               warningLevel === 'danger'
-                ? '#f7768e'
+                ? 'var(--color-bad)'
                 : warningLevel === 'unknown'
-                  ? '#e0af68'
+                  ? 'var(--color-warn)'
                   : 'var(--xp-blue)',
             flexShrink: 0,
           }}
@@ -214,8 +214,8 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
               fontSize: '9px',
               padding: '1px 5px',
               borderRadius: '3px',
-              background: 'rgba(247, 118, 142, 0.2)',
-              color: '#f7768e',
+              background: 'color-mix(in srgb, var(--color-bad) 20%, transparent)',
+              color: 'var(--color-bad)',
               fontWeight: 700,
               flexShrink: 0,
             }}
@@ -229,8 +229,8 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
               fontSize: '9px',
               padding: '1px 5px',
               borderRadius: '3px',
-              background: 'rgba(224, 175, 104, 0.2)',
-              color: '#e0af68',
+              background: 'color-mix(in srgb, var(--color-warn) 20%, transparent)',
+              color: 'var(--color-warn)',
               fontWeight: 700,
               flexShrink: 0,
             }}
@@ -267,11 +267,11 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
             border: 'none',
             background:
               warningLevel === 'danger'
-                ? '#f7768e'
+                ? 'var(--color-bad)'
                 : warningLevel === 'unknown'
-                  ? '#e0af68'
+                  ? 'var(--color-warn)'
                   : 'var(--xp-blue)',
-            color: warningLevel === 'unknown' ? '#1a1b26' : 'white',
+            color: warningLevel === 'unknown' ? 'var(--color-primary)' : 'white',
             cursor: 'pointer',
             fontSize: '11px',
             fontWeight: 600,
@@ -311,11 +311,14 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
         title="Click to expand"
       >
         {isSuccess ? (
-          <CheckCircle2 size={13} style={{ flexShrink: 0, color: 'var(--xp-green, #9ece6a)' }} />
+          <CheckCircle2
+            size={13}
+            style={{ flexShrink: 0, color: 'var(--xp-green, var(--color-good))' }}
+          />
         ) : isRejected ? (
           <XCircle size={13} style={{ flexShrink: 0, color: 'var(--xp-text-muted)' }} />
         ) : (
-          <XCircle size={13} style={{ flexShrink: 0, color: 'var(--xp-red, #f7768e)' }} />
+          <XCircle size={13} style={{ flexShrink: 0, color: 'var(--xp-red, var(--color-bad))' }} />
         )}
         <Terminal size={12} style={{ flexShrink: 0, color: 'var(--xp-text-muted)' }} />
         <span
@@ -344,7 +347,7 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
       aria-label={`Terminal command: ${command}`}
       style={{
         margin: '8px 0',
-        border: `1px solid ${warningLevel === 'danger' ? 'rgba(247, 118, 142, 0.5)' : warningLevel === 'unknown' ? 'rgba(224, 175, 104, 0.5)' : 'var(--xp-border)'}`,
+        border: `1px solid ${warningLevel === 'danger' ? 'color-mix(in srgb, var(--color-bad) 50%, transparent)' : warningLevel === 'unknown' ? 'color-mix(in srgb, var(--color-warn) 50%, transparent)' : 'var(--xp-border)'}`,
         borderRadius: '8px',
         background: 'var(--xp-surface)',
         overflow: 'hidden',
@@ -361,9 +364,9 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
           borderBottom: '1px solid var(--xp-border)',
           background:
             warningLevel === 'danger'
-              ? 'rgba(247, 118, 142, 0.08)'
+              ? 'color-mix(in srgb, var(--color-bad) 8%, transparent)'
               : warningLevel === 'unknown'
-                ? 'rgba(224, 175, 104, 0.08)'
+                ? 'color-mix(in srgb, var(--color-warn) 8%, transparent)'
                 : 'var(--xp-surface-light)',
           cursor: isCompleted ? 'pointer' : undefined,
         }}
@@ -374,9 +377,9 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
           style={{
             color:
               warningLevel === 'danger'
-                ? '#f7768e'
+                ? 'var(--color-bad)'
                 : warningLevel === 'unknown'
-                  ? '#e0af68'
+                  ? 'var(--color-warn)'
                   : 'var(--xp-blue)',
           }}
         />
@@ -389,8 +392,8 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
               fontSize: '10px',
               padding: '1px 6px',
               borderRadius: '4px',
-              background: 'rgba(224, 175, 104, 0.2)',
-              color: '#e0af68',
+              background: 'color-mix(in srgb, var(--color-warn) 20%, transparent)',
+              color: 'var(--color-warn)',
               fontWeight: 700,
             }}
           >
@@ -403,8 +406,8 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
               fontSize: '10px',
               padding: '1px 6px',
               borderRadius: '4px',
-              background: 'rgba(247, 118, 142, 0.15)',
-              color: '#f7768e',
+              background: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
+              color: 'var(--color-bad)',
               marginLeft: 'auto',
               display: 'flex',
               alignItems: 'center',
@@ -430,16 +433,16 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
           style={{
             padding: '8px 10px',
             borderRadius: '4px',
-            background: '#1a1b26',
+            background: 'var(--color-primary)',
             fontFamily: "'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace",
             fontSize: '12px',
-            color: '#a9b1d6',
+            color: 'var(--color-primary)',
             overflowX: 'auto',
             whiteSpace: 'pre-wrap',
             wordBreak: 'break-word',
           }}
         >
-          <span style={{ color: '#9ece6a', userSelect: 'none' }}>$ </span>
+          <span style={{ color: 'var(--color-good)', userSelect: 'none' }}>$ </span>
           {command}
         </div>
 
@@ -475,9 +478,9 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
             style={{
               padding: '8px 10px',
               borderRadius: '4px',
-              background: 'rgba(224, 175, 104, 0.1)',
-              border: '1px solid rgba(224, 175, 104, 0.2)',
-              color: '#e0af68',
+              background: 'color-mix(in srgb, var(--color-warn) 10%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--color-warn) 20%, transparent)',
+              color: 'var(--color-warn)',
               fontSize: '11px',
               display: 'flex',
               alignItems: 'center',
@@ -498,9 +501,9 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
             style={{
               padding: '8px 10px',
               borderRadius: '4px',
-              background: 'rgba(247, 118, 142, 0.1)',
-              border: '1px solid rgba(247, 118, 142, 0.2)',
-              color: '#f7768e',
+              background: 'color-mix(in srgb, var(--color-bad) 10%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--color-bad) 20%, transparent)',
+              color: 'var(--color-bad)',
               fontSize: '11px',
               display: 'flex',
               alignItems: 'center',
@@ -558,11 +561,11 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
                 border: 'none',
                 background:
                   warningLevel === 'danger'
-                    ? '#f7768e'
+                    ? 'var(--color-bad)'
                     : warningLevel === 'unknown'
-                      ? '#e0af68'
+                      ? 'var(--color-warn)'
                       : 'var(--xp-blue)',
-                color: warningLevel === 'unknown' ? '#1a1b26' : 'white',
+                color: warningLevel === 'unknown' ? 'var(--color-primary)' : 'white',
                 cursor: 'pointer',
                 fontSize: '12px',
                 fontWeight: 600,
@@ -608,8 +611,8 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
               style={{
                 color:
                   pendingAction.commandOutput?.exit_code === 0
-                    ? 'var(--xp-green, #9ece6a)'
-                    : 'var(--xp-red, #f7768e)',
+                    ? 'var(--xp-green, var(--color-good))'
+                    : 'var(--xp-red, var(--color-bad))',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
@@ -652,7 +655,7 @@ export const CommandActionCard = ({ pendingAction, onAllow, onReject }: CommandA
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              color: 'var(--xp-red, #f7768e)',
+              color: 'var(--xp-red, var(--color-bad))',
               fontSize: '12px',
             }}
             role="alert"

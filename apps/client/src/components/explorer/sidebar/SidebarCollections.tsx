@@ -66,7 +66,7 @@ const SidebarCollections = ({
       >
         <div className="flex items-center justify-between">
           <button
-            className="text-xp-text-muted hover:bg-xp-surface-light/50 flex flex-1 items-center px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest transition-colors"
+            className="text-xp-text-muted hover:bg-xp-surface-light/50 flex flex-1 items-center px-3 py-1.5 text-[10px] font-semibold tracking-widest uppercase transition-colors"
             onClick={onToggleCollapsed}
             aria-expanded={!collapsed}
             aria-label="Toggle collections"
@@ -117,7 +117,9 @@ const SidebarCollections = ({
                       })(),
                       backgroundColor: (() => {
                         if (!isActive) return undefined;
-                        return smartFolder ? 'rgba(122,162,247,0.15)' : `${col.color}15`;
+                        return smartFolder
+                          ? 'color-mix(in srgb, var(--color-primary) 15%, transparent)'
+                          : `${col.color}15`;
                       })(),
                     }}
                     onClick={() => {

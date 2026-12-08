@@ -107,20 +107,20 @@ const countChanges = (diff: DiffLine[]): { additions: number; removals: number }
 // ---------------------------------------------------------------------------
 
 const diffLineBg = (type: DiffLine['type']): string => {
-  if (type === 'add') return 'rgba(158, 206, 106, 0.1)';
-  if (type === 'remove') return 'rgba(247, 118, 142, 0.1)';
+  if (type === 'add') return 'color-mix(in srgb, var(--color-good) 10%, transparent)';
+  if (type === 'remove') return 'color-mix(in srgb, var(--color-bad) 10%, transparent)';
   return 'transparent';
 };
 
 const diffLineBorder = (type: DiffLine['type']): string => {
-  if (type === 'add') return '2px solid var(--xp-green, #9ece6a)';
-  if (type === 'remove') return '2px solid var(--xp-red, #f7768e)';
+  if (type === 'add') return '2px solid var(--xp-green, var(--color-good))';
+  if (type === 'remove') return '2px solid var(--xp-red, var(--color-bad))';
   return '2px solid transparent';
 };
 
 const diffLineColor = (type: DiffLine['type']): string => {
-  if (type === 'add') return 'var(--xp-green, #9ece6a)';
-  if (type === 'remove') return 'var(--xp-red, #f7768e)';
+  if (type === 'add') return 'var(--xp-green, var(--color-good))';
+  if (type === 'remove') return 'var(--xp-red, var(--color-bad))';
   return 'var(--xp-text)';
 };
 
@@ -132,8 +132,8 @@ const diffLinePrefix = (type: DiffLine['type']): string => {
 
 const DECISION_COLORS: Record<FileDecision, string> = {
   pending: 'var(--xp-text-muted)',
-  accepted: 'var(--xp-green, #9ece6a)',
-  rejected: 'var(--xp-red, #f7768e)',
+  accepted: 'var(--xp-green, var(--color-good))',
+  rejected: 'var(--xp-red, var(--color-bad))',
 };
 
 // ---------------------------------------------------------------------------
@@ -221,7 +221,10 @@ const FileDiffSection = ({
           <ChevronRight size={12} style={{ flexShrink: 0, color: 'var(--xp-text-muted)' }} />
         )}
 
-        <FileCode2 size={13} style={{ flexShrink: 0, color: 'var(--xp-blue, #7aa2f7)' }} />
+        <FileCode2
+          size={13}
+          style={{ flexShrink: 0, color: 'var(--xp-blue, var(--color-primary))' }}
+        />
 
         <span
           style={{
@@ -240,12 +243,20 @@ const FileDiffSection = ({
 
         {/* Change stats */}
         {additions > 0 && (
-          <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--xp-green, #9ece6a)' }}>
+          <span
+            style={{
+              fontSize: '10px',
+              fontWeight: 600,
+              color: 'var(--xp-green, var(--color-good))',
+            }}
+          >
             +{additions}
           </span>
         )}
         {removals > 0 && (
-          <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--xp-red, #f7768e)' }}>
+          <span
+            style={{ fontSize: '10px', fontWeight: 600, color: 'var(--xp-red, var(--color-bad))' }}
+          >
             -{removals}
           </span>
         )}
@@ -257,7 +268,8 @@ const FileDiffSection = ({
               fontSize: '9px',
               fontWeight: 600,
               color: DECISION_COLORS[decision],
-              background: 'var(--xp-surface-light, rgba(255,255,255,0.05))',
+              background:
+                'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 5%, transparent))',
               borderRadius: '3px',
               padding: '1px 5px',
             }}
@@ -286,7 +298,10 @@ const FileDiffSection = ({
               borderRadius: '4px',
               padding: '2px 6px',
               cursor: decision === 'accepted' ? 'default' : 'pointer',
-              color: decision === 'accepted' ? 'var(--xp-green, #9ece6a)' : 'var(--xp-text-muted)',
+              color:
+                decision === 'accepted'
+                  ? 'var(--xp-green, var(--color-good))'
+                  : 'var(--xp-text-muted)',
               display: 'flex',
               alignItems: 'center',
               gap: '2px',
@@ -308,7 +323,10 @@ const FileDiffSection = ({
               borderRadius: '4px',
               padding: '2px 6px',
               cursor: decision === 'rejected' ? 'default' : 'pointer',
-              color: decision === 'rejected' ? 'var(--xp-red, #f7768e)' : 'var(--xp-text-muted)',
+              color:
+                decision === 'rejected'
+                  ? 'var(--xp-red, var(--color-bad))'
+                  : 'var(--xp-text-muted)',
               display: 'flex',
               alignItems: 'center',
               gap: '2px',
@@ -580,12 +598,12 @@ const UnifiedDiffReview = ({
             </span>
           )}
           {acceptedCount > 0 && (
-            <span style={{ fontSize: '9px', color: 'var(--xp-green, #9ece6a)' }}>
+            <span style={{ fontSize: '9px', color: 'var(--xp-green, var(--color-good))' }}>
               {acceptedCount} {t('agentManager.diffReview.accepted').toLowerCase()}
             </span>
           )}
           {rejectedCount > 0 && (
-            <span style={{ fontSize: '9px', color: 'var(--xp-red, #f7768e)' }}>
+            <span style={{ fontSize: '9px', color: 'var(--xp-red, var(--color-bad))' }}>
               {rejectedCount} {t('agentManager.diffReview.rejected').toLowerCase()}
             </span>
           )}
@@ -595,12 +613,12 @@ const UnifiedDiffReview = ({
         <button
           onClick={handleAcceptAll}
           style={{
-            background: 'var(--xp-green, #9ece6a)',
+            background: 'var(--xp-green, var(--color-good))',
             border: 'none',
             borderRadius: '4px',
             padding: '4px 10px',
             cursor: 'pointer',
-            color: '#1a1b26',
+            color: 'var(--color-primary)',
             fontSize: '11px',
             fontWeight: 600,
             display: 'flex',
@@ -616,11 +634,11 @@ const UnifiedDiffReview = ({
           onClick={handleRejectAll}
           style={{
             background: 'none',
-            border: '1px solid var(--xp-red, #f7768e)',
+            border: '1px solid var(--xp-red, var(--color-bad))',
             borderRadius: '4px',
             padding: '4px 10px',
             cursor: 'pointer',
-            color: 'var(--xp-red, #f7768e)',
+            color: 'var(--xp-red, var(--color-bad))',
             fontSize: '11px',
             fontWeight: 600,
             display: 'flex',

@@ -166,10 +166,10 @@ const TokenizerStatusPanel = () => {
   const getSourceBadge = (relevanceType: string) => {
     const badges: Record<string, { label: string; color: string }> = {
       exact: { label: 'Exact', color: 'bg-xp-green' },
-      semantic: { label: 'Semantic', color: 'bg-indigo-500' },
-      fuzzy: { label: 'Fuzzy', color: 'bg-yellow-500' },
-      metadata: { label: 'Metadata', color: 'bg-teal-500' },
-      ai_description: { label: 'AI', color: 'bg-purple-500' },
+      semantic: { label: 'Semantic', color: 'bg-primary' },
+      fuzzy: { label: 'Fuzzy', color: 'bg-warn' },
+      metadata: { label: 'Metadata', color: 'bg-good' },
+      ai_description: { label: 'AI', color: 'bg-primary' },
     };
     return badges[relevanceType] || { label: relevanceType, color: 'bg-xp-blue' };
   };
@@ -241,7 +241,7 @@ const TokenizerStatusPanel = () => {
         <button
           onClick={handleRebuildIndex}
           disabled={isIndexing}
-          className="bg-xp-blue hover:bg-xp-blue/80 disabled:bg-xp-surface-light disabled:text-xp-text-muted w-full rounded px-3 py-2 text-sm text-white transition-colors"
+          className="bg-xp-blue hover:bg-xp-blue/80 disabled:bg-xp-surface-light disabled:text-xp-text-muted text-primary-foreground w-full rounded px-3 py-2 text-sm transition-colors"
         >
           {isIndexing
             ? t('panels.tokenizerStatus.rebuilding')
@@ -255,7 +255,7 @@ const TokenizerStatusPanel = () => {
         <div className="space-y-2">
           {/* Provider Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-xp-text-muted whitespace-nowrap text-xs">
+            <span className="text-xp-text-muted text-xs whitespace-nowrap">
               {t('panels.tokenizerStatus.providerLabel')}
             </span>
             <div className="flex flex-1 gap-1">
@@ -265,7 +265,7 @@ const TokenizerStatusPanel = () => {
                   onClick={() => setAiProvider(p)}
                   className={`flex-1 rounded px-2 py-1 text-xs transition-colors ${
                     aiProvider === p
-                      ? 'bg-purple-600 text-white'
+                      ? 'bg-primary text-primary-foreground'
                       : 'bg-xp-surface text-xp-text-muted hover:bg-xp-surface-light'
                   }`}
                 >
@@ -303,8 +303,8 @@ const TokenizerStatusPanel = () => {
                 </div>
               )}
               {aiStatus.is_processing && (
-                <div className="flex items-center gap-2 text-xs text-purple-400">
-                  <div className="h-3 w-3 animate-spin rounded-full border-b border-purple-400" />
+                <div className="text-primary flex items-center gap-2 text-xs">
+                  <div className="border-primary h-3 w-3 animate-spin rounded-full border-b" />
                   <span className="truncate">
                     {t('panels.tokenizerStatus.processingLabel', {
                       file: aiStatus.current_file?.split(/[/\\]/).pop() || '...',
@@ -320,7 +320,7 @@ const TokenizerStatusPanel = () => {
               <button
                 onClick={handleTriggerAIIndexing}
                 disabled={aiStatus.is_processing}
-                className="disabled:bg-xp-surface-light disabled:text-xp-text-muted w-full rounded bg-purple-600 px-3 py-1.5 text-xs text-white transition-colors hover:bg-purple-500"
+                className="disabled:bg-xp-surface-light disabled:text-xp-text-muted bg-primary text-primary-foreground hover:bg-primary w-full rounded px-3 py-1.5 text-xs transition-colors"
               >
                 {aiStatus.is_processing
                   ? t('panels.tokenizerStatus.processing')
@@ -337,7 +337,7 @@ const TokenizerStatusPanel = () => {
             <button
               onClick={handleTriggerAIIndexing}
               disabled={!settings?.whitelisted_paths?.length}
-              className="disabled:bg-xp-surface-light disabled:text-xp-text-muted w-full rounded bg-purple-600 px-3 py-1.5 text-xs text-white transition-colors hover:bg-purple-500"
+              className="disabled:bg-xp-surface-light disabled:text-xp-text-muted bg-primary text-primary-foreground hover:bg-primary w-full rounded px-3 py-1.5 text-xs transition-colors"
             >
               {t('panels.tokenizerStatus.indexImagesWithAI')}
             </button>
@@ -363,10 +363,10 @@ const TokenizerStatusPanel = () => {
           <button
             onClick={handleSearch}
             disabled={isSearching || !searchQuery.trim()}
-            className="bg-xp-blue hover:bg-xp-blue/80 disabled:bg-xp-surface-light disabled:text-xp-text-muted rounded px-3 py-2 text-sm text-white transition-colors"
+            className="bg-xp-blue hover:bg-xp-blue/80 disabled:bg-xp-surface-light disabled:text-xp-text-muted text-primary-foreground rounded px-3 py-2 text-sm transition-colors"
           >
             {isSearching ? (
-              <div className="h-4 w-4 animate-spin rounded-full border-b border-white" />
+              <div className="border-border h-4 w-4 animate-spin rounded-full border-b" />
             ) : (
               <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
                 <path
@@ -404,7 +404,7 @@ const TokenizerStatusPanel = () => {
                     <span className="text-xp-text truncate text-sm">{result.filename}</span>
                     <div className="flex flex-shrink-0 items-center gap-1">
                       <span
-                        className={`rounded px-1.5 py-0.5 text-xs ${badge.color} bg-opacity-20 text-white`}
+                        className={`rounded px-1.5 py-0.5 text-xs ${badge.color} bg-opacity-20 text-primary-foreground`}
                       >
                         {badge.label}
                       </span>

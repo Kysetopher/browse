@@ -108,7 +108,7 @@ const S = {
     borderRadius: '8px',
     border: selected ? '2px solid var(--xp-blue)' : '1px solid var(--xp-border)',
     backgroundColor: selected
-      ? 'var(--xp-blue-alpha, rgba(122, 162, 247, 0.15))'
+      ? 'var(--xp-blue-alpha, color-mix(in srgb, var(--color-primary) 15%, transparent))'
       : 'var(--xp-surface)',
     cursor: 'pointer',
     transition: 'all 120ms ease',
@@ -157,7 +157,7 @@ const S = {
   removeBtn: {
     background: 'none',
     border: 'none',
-    color: 'var(--xp-red, #f7768e)',
+    color: 'var(--xp-red, var(--color-bad))',
     cursor: 'pointer',
     fontSize: '16px',
     lineHeight: 1,
@@ -209,7 +209,7 @@ const S = {
     borderRadius: '8px',
     border: 'none',
     backgroundColor: 'var(--xp-blue)',
-    color: '#fff',
+    color: 'var(--color-primary-foreground)',
     cursor: 'pointer',
     fontSize: '13px',
     fontWeight: 600,

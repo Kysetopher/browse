@@ -333,7 +333,7 @@ const ChatSlashInput = forwardRef<ChatSlashInputHandle, ChatSlashInputProps>(
                 padding: '8px 12px',
                 borderRadius: '6px',
                 border: isListening
-                  ? '1px solid var(--xp-red, #e53e3e)'
+                  ? '1px solid var(--xp-red, var(--color-bad))'
                   : '1px solid var(--xp-border)',
                 background: 'var(--xp-bg)',
                 color: 'var(--xp-text)',
@@ -381,10 +381,12 @@ const ChatSlashInput = forwardRef<ChatSlashInputHandle, ChatSlashInputProps>(
                 padding: '8px',
                 borderRadius: '6px',
                 border: isListening
-                  ? '1px solid var(--xp-red, #e53e3e)'
+                  ? '1px solid var(--xp-red, var(--color-bad))'
                   : '1px solid var(--xp-border)',
-                background: isListening ? 'rgba(229, 62, 62, 0.15)' : 'transparent',
-                color: isListening ? 'var(--xp-red, #e53e3e)' : 'var(--xp-text-muted)',
+                background: isListening
+                  ? 'color-mix(in srgb, var(--color-bad) 15%, transparent)'
+                  : 'transparent',
+                color: isListening ? 'var(--xp-red, var(--color-bad))' : 'var(--xp-text-muted)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -406,7 +408,7 @@ const ChatSlashInput = forwardRef<ChatSlashInputHandle, ChatSlashInputProps>(
                   width: 6,
                   height: 6,
                   borderRadius: '50%',
-                  background: 'var(--xp-green, #38a169)',
+                  background: 'var(--xp-green, var(--color-good))',
                 }}
                 title={t('aiChat.input.voiceAutoSend')}
               />

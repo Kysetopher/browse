@@ -146,7 +146,7 @@ export const fuzzyScore = (query: string, target: string, matchIndices: number[]
 // ── Hoisted style objects (created once, never re-allocated) ────────────────
 
 export const highlightStyle: React.CSSProperties = {
-  color: 'var(--xp-blue, #7aa2f7)',
+  color: 'var(--xp-blue, var(--color-primary))',
   fontWeight: 600,
 };
 
@@ -156,7 +156,7 @@ export const sectionHeaderStyle: React.CSSProperties = {
   fontWeight: 600,
   textTransform: 'uppercase',
   letterSpacing: '0.05em',
-  color: 'var(--xp-text-muted, #565f89)',
+  color: 'var(--xp-text-muted, var(--color-primary))',
 };
 
 export const itemBaseStyle: React.CSSProperties = {
@@ -171,13 +171,13 @@ export const itemBaseStyle: React.CSSProperties = {
   background: 'transparent',
   cursor: 'pointer',
   transition: 'background-color 0.15s, color 0.15s',
-  color: 'var(--xp-text-secondary, #a9b1d6)',
+  color: 'var(--xp-text-secondary, var(--color-primary))',
 };
 
 export const itemSelectedStyle: React.CSSProperties = {
   ...itemBaseStyle,
-  backgroundColor: 'rgba(var(--xp-blue-rgb, 122, 162, 247), 0.2)',
-  color: 'var(--xp-text, #c0caf5)',
+  backgroundColor: 'color-mix(in srgb, var(--color-primary) 20%, transparent)',
+  color: 'var(--xp-text, var(--color-primary))',
 };
 
 export const iconWrapStyle: React.CSSProperties = {
@@ -193,18 +193,18 @@ export const iconWrapStyle: React.CSSProperties = {
 export const shortcutStyle: React.CSSProperties = {
   flexShrink: 0,
   fontSize: '11px',
-  color: 'var(--xp-text-muted, #565f89)',
+  color: 'var(--xp-text-muted, var(--color-primary))',
   fontFamily: 'monospace',
-  backgroundColor: 'rgba(var(--xp-bg-rgb, 26, 27, 38), 0.5)',
+  backgroundColor: 'color-mix(in srgb, var(--color-background) 50%, transparent)',
   padding: '2px 6px',
   borderRadius: '4px',
-  border: '1px solid rgba(var(--xp-border-rgb, 41, 46, 66), 0.5)',
+  border: '1px solid color-mix(in srgb, var(--color-border) 50%, transparent)',
 };
 
 export const timestampStyle: React.CSSProperties = {
   flexShrink: 0,
   fontSize: '10px',
-  color: 'var(--xp-text-muted, #565f89)',
+  color: 'var(--xp-text-muted, var(--color-primary))',
 };
 
 export const starBtnBaseStyle: React.CSSProperties = {
@@ -221,9 +221,9 @@ export const starBtnBaseStyle: React.CSSProperties = {
 
 export const kbdStyle: React.CSSProperties = {
   padding: '2px 4px',
-  backgroundColor: 'rgba(var(--xp-bg-rgb, 26, 27, 38), 0.5)',
+  backgroundColor: 'color-mix(in srgb, var(--color-background) 50%, transparent)',
   borderRadius: '3px',
-  border: '1px solid rgba(var(--xp-border-rgb, 41, 46, 66), 0.5)',
+  border: '1px solid color-mix(in srgb, var(--color-border) 50%, transparent)',
   fontSize: '10px',
   fontFamily: 'monospace',
 };
@@ -251,7 +251,7 @@ export const fileNameStyle: React.CSSProperties = {
 export const filePathStyle: React.CSSProperties = {
   display: 'block',
   fontSize: '10px',
-  color: 'var(--xp-text-muted, #565f89)',
+  color: 'var(--xp-text-muted, var(--color-primary))',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
@@ -273,8 +273,8 @@ export const dialogStyle: React.CSSProperties = {
   maxHeight: '60vh',
   display: 'flex',
   flexDirection: 'column',
-  backgroundColor: 'var(--xp-popover, #1a1b2e)',
-  border: '1px solid var(--xp-border, #292e42)',
+  backgroundColor: 'var(--xp-popover, var(--color-primary))',
+  border: '1px solid var(--xp-border, var(--color-primary))',
   borderRadius: '12px',
   boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
   overflow: 'hidden',
@@ -287,20 +287,20 @@ export const searchBarStyle: React.CSSProperties = {
   alignItems: 'center',
   gap: '12px',
   padding: '12px 16px',
-  borderBottom: '1px solid var(--xp-border, #292e42)',
+  borderBottom: '1px solid var(--xp-border, var(--color-primary))',
 };
 
 export const searchIconStyle: React.CSSProperties = {
   width: '16px',
   height: '16px',
   flexShrink: 0,
-  color: 'var(--xp-text-muted, #565f89)',
+  color: 'var(--xp-text-muted, var(--color-primary))',
 };
 
 export const inputStyle: React.CSSProperties = {
   flex: 1,
   background: 'transparent',
-  color: 'var(--xp-text, #c0caf5)',
+  color: 'var(--xp-text, var(--color-primary))',
   fontSize: '14px',
   outline: 'none',
   border: 'none',
@@ -311,7 +311,7 @@ export const clearBtnStyle: React.CSSProperties = {
   background: 'transparent',
   border: 'none',
   cursor: 'pointer',
-  color: 'var(--xp-text-muted, #565f89)',
+  color: 'var(--xp-text-muted, var(--color-primary))',
 };
 
 export const clearIconStyle: React.CSSProperties = {
@@ -322,7 +322,7 @@ export const clearIconStyle: React.CSSProperties = {
 export const emptyStateStyle: React.CSSProperties = {
   padding: '32px 16px',
   textAlign: 'center',
-  color: 'var(--xp-text-muted, #565f89)',
+  color: 'var(--xp-text-muted, var(--color-primary))',
   fontSize: '14px',
 };
 
@@ -331,7 +331,7 @@ export const loadingContainerStyle: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   gap: '8px',
-  color: 'var(--xp-text-muted, #565f89)',
+  color: 'var(--xp-text-muted, var(--color-primary))',
   fontSize: '12px',
 };
 
@@ -339,16 +339,16 @@ export const loadingSpinnerStyle: React.CSSProperties = {
   width: '12px',
   height: '12px',
   borderRadius: '50%',
-  border: '2px solid var(--xp-blue, #7aa2f7)',
+  border: '2px solid var(--xp-blue, var(--color-primary))',
   borderTopColor: 'transparent',
   animation: 'spin 1s linear infinite',
 };
 
 export const footerStyle: React.CSSProperties = {
   padding: '8px 16px',
-  borderTop: '1px solid var(--xp-border, #292e42)',
+  borderTop: '1px solid var(--xp-border, var(--color-primary))',
   fontSize: '11px',
-  color: 'var(--xp-text-muted, #565f89)',
+  color: 'var(--xp-text-muted, var(--color-primary))',
   display: 'flex',
   alignItems: 'center',
   gap: '16px',
@@ -413,8 +413,8 @@ export const StarIcon = React.memo(({ filled, size = 14 }: { filled: boolean; si
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill={filled ? 'var(--xp-yellow, #e0af68)' : 'none'}
-      stroke={filled ? 'var(--xp-yellow, #e0af68)' : 'currentColor'}
+      fill={filled ? 'var(--xp-yellow, var(--color-warn))' : 'none'}
+      stroke={filled ? 'var(--xp-yellow, var(--color-warn))' : 'currentColor'}
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"

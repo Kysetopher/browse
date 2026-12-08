@@ -276,7 +276,7 @@ const NewAgentForm = ({ onSubmit, onCancel, onCliLaunched }: NewAgentFormProps) 
               borderRadius: '4px',
               padding: '2px 6px',
               fontSize: '10px',
-              color: showScope ? 'var(--xp-blue, #7aa2f7)' : 'var(--xp-text-muted)',
+              color: showScope ? 'var(--xp-blue, var(--color-primary))' : 'var(--xp-text-muted)',
               cursor: 'pointer',
               flexShrink: 0,
             }}
@@ -325,10 +325,12 @@ const NewAgentForm = ({ onSubmit, onCancel, onCliLaunched }: NewAgentFormProps) 
           style={{
             padding: '4px 10px',
             fontSize: '11px',
-            border: '1px solid var(--xp-green, #73daca)',
+            border: '1px solid var(--xp-green, var(--color-good))',
             borderRadius: '4px',
-            background: canSubmit ? 'var(--xp-green, #73daca)' : 'var(--xp-surface-light)',
-            color: canSubmit ? '#fff' : 'var(--xp-text-muted)',
+            background: canSubmit
+              ? 'var(--xp-green, var(--color-good))'
+              : 'var(--xp-surface-light)',
+            color: canSubmit ? 'var(--color-primary-foreground)' : 'var(--xp-text-muted)',
             cursor: canSubmit ? 'pointer' : 'not-allowed',
             fontWeight: 600,
           }}

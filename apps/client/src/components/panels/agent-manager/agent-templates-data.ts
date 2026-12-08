@@ -43,7 +43,7 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
       'You are a senior code reviewer. Analyze all source files in the current directory. For each file, identify: bugs, code smells, security issues, performance problems, and style inconsistencies. Provide specific line-level feedback with suggested fixes. Prioritize issues by severity (critical > major > minor). Output a structured review report.',
     defaultModel: 'claude-sonnet-4-20250514',
     estimatedCostUsd: 0.15,
-    accentColor: 'var(--xp-blue, #7aa2f7)',
+    accentColor: 'var(--xp-blue, var(--color-primary))',
   },
   {
     id: 'test-writer',
@@ -54,7 +54,7 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
       "You are a test engineer. Scan the current directory for source files that lack corresponding test files. For each untested file, generate comprehensive test suites covering: happy paths, edge cases, error handling, and boundary conditions. Use the project's existing test framework and conventions. Aim for high coverage of public APIs.",
     defaultModel: 'claude-sonnet-4-20250514',
     estimatedCostUsd: 0.2,
-    accentColor: 'var(--xp-green, #73daca)',
+    accentColor: 'var(--xp-green, var(--color-good))',
   },
   {
     id: 'bug-fixer',
@@ -65,7 +65,7 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
       'You are a debugging specialist. Look for error logs, stack traces, and failing tests in the current directory. Diagnose root causes by reading relevant source code. Propose and implement minimal, targeted fixes. Verify each fix does not introduce regressions. Explain the root cause and the fix clearly.',
     defaultModel: 'claude-sonnet-4-20250514',
     estimatedCostUsd: 0.15,
-    accentColor: 'var(--xp-red, #f7768e)',
+    accentColor: 'var(--xp-red, var(--color-bad))',
   },
   {
     id: 'doc-writer',
@@ -76,7 +76,7 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
       'You are a technical documentation writer. Analyze the codebase in the current directory and generate: a comprehensive README.md with project overview, setup instructions, and usage examples; JSDoc/TSDoc comments for all exported functions and types; inline comments for complex logic. Follow the existing documentation style if one exists.',
     defaultModel: 'claude-sonnet-4-20250514',
     estimatedCostUsd: 0.12,
-    accentColor: 'var(--xp-purple, #bb9af7)',
+    accentColor: 'var(--xp-purple, var(--color-primary))',
   },
   {
     id: 'refactorer',
@@ -87,7 +87,7 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
       'You are a refactoring expert. Analyze the code in the current directory for: code duplication, overly complex functions, poor naming, tight coupling, and violations of SOLID principles. Suggest specific refactoring operations (extract method, rename, move, inline, etc.) and apply them while preserving behavior. Run existing tests after each change.',
     defaultModel: 'claude-sonnet-4-20250514',
     estimatedCostUsd: 0.18,
-    accentColor: 'var(--xp-cyan, #7dcfff)',
+    accentColor: 'var(--xp-cyan, var(--color-info))',
   },
   {
     id: 'security-auditor',
@@ -98,7 +98,7 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
       'You are a security auditor. Scan all source files in the current directory for: injection vulnerabilities (SQL, XSS, command), authentication/authorization flaws, hardcoded secrets, insecure dependencies, unsafe file operations, and OWASP Top 10 issues. Rate each finding by severity and provide remediation steps with code examples.',
     defaultModel: 'claude-sonnet-4-20250514',
     estimatedCostUsd: 0.15,
-    accentColor: 'var(--xp-warning, #e0af68)',
+    accentColor: 'var(--xp-warning, var(--color-warn))',
   },
   {
     id: 'perf-optimizer',
@@ -109,7 +109,7 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
       'You are a performance optimization specialist. Analyze the codebase for: unnecessary re-renders, expensive computations, N+1 queries, missing memoization, large bundle imports, unoptimized loops, and memory leaks. Provide before/after benchmarks where possible. Apply optimizations that maintain readability and correctness.',
     defaultModel: 'claude-sonnet-4-20250514',
     estimatedCostUsd: 0.15,
-    accentColor: 'var(--xp-orange, #ff9e64)',
+    accentColor: 'var(--xp-orange, var(--color-warn))',
   },
   {
     id: 'project-setup',
@@ -120,6 +120,6 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
       'You are a project scaffolding assistant. Help set up a new project with proper directory structure, configuration files (tsconfig, eslint, prettier, package.json), CI/CD templates, gitignore, and initial boilerplate code. Ask the user about their preferred stack (language, framework, testing, linting) and generate a complete project skeleton.',
     defaultModel: 'claude-sonnet-4-20250514',
     estimatedCostUsd: 0.1,
-    accentColor: 'var(--xp-teal, #2ac3de)',
+    accentColor: 'var(--xp-teal, var(--color-info))',
   },
 ];

@@ -159,8 +159,10 @@ const AgentSettingsBar = ({ modelOverride }: AgentSettingsBarProps) => {
             padding: '4px 6px',
             borderRadius: '4px',
             border: '1px solid var(--xp-border)',
-            background: proactiveEnabled ? 'var(--xp-blue, #7aa2f7)' : 'var(--xp-surface)',
-            color: proactiveEnabled ? '#fff' : 'var(--xp-text-muted)',
+            background: proactiveEnabled
+              ? 'var(--xp-blue, var(--color-primary))'
+              : 'var(--xp-surface)',
+            color: proactiveEnabled ? 'var(--color-primary-foreground)' : 'var(--xp-text-muted)',
             cursor: 'pointer',
             fontSize: '10px',
             transition: 'all 0.15s ease',
@@ -184,8 +186,10 @@ const AgentSettingsBar = ({ modelOverride }: AgentSettingsBarProps) => {
             padding: '4px 6px',
             borderRadius: '4px',
             border: '1px solid var(--xp-border)',
-            background: autoAllowEnabled ? 'var(--xp-green, #73daca)' : 'var(--xp-surface)',
-            color: autoAllowEnabled ? '#fff' : 'var(--xp-text-muted)',
+            background: autoAllowEnabled
+              ? 'var(--xp-green, var(--color-good))'
+              : 'var(--xp-surface)',
+            color: autoAllowEnabled ? 'var(--color-primary-foreground)' : 'var(--xp-text-muted)',
             cursor: 'pointer',
             fontSize: '10px',
             transition: 'all 0.15s ease',

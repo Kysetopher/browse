@@ -4,12 +4,12 @@ import { TauriAPI, type FileTag } from '@/lib/tauri-api';
 import { Tag, X, Plus, Check } from 'lucide-react';
 
 const PRESET_COLORS: { label: string; value: string }[] = [
-  { label: 'Blue', value: '#7aa2f7' },
-  { label: 'Green', value: '#9ece6a' },
-  { label: 'Red', value: '#f7768e' },
-  { label: 'Orange', value: '#ff9e64' },
-  { label: 'Purple', value: '#bb9af7' },
-  { label: 'Yellow', value: '#e0af68' },
+  { label: 'Blue', value: 'var(--color-primary)' },
+  { label: 'Green', value: 'var(--color-good)' },
+  { label: 'Red', value: 'var(--color-bad)' },
+  { label: 'Orange', value: 'var(--color-warn)' },
+  { label: 'Purple', value: 'var(--color-primary)' },
+  { label: 'Yellow', value: 'var(--color-warn)' },
 ];
 
 interface FileTagsDialogProps {
@@ -101,7 +101,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
   return (
     /* Backdrop */
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60"
+      className="bg-opacity-60 fixed inset-0 z-50 flex items-center justify-center bg-black"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -132,7 +132,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
         <div className="space-y-4 px-4 py-3">
           {/* Current tags */}
           <div>
-            <p className="text-xp-text-muted mb-2 text-xs font-medium uppercase tracking-wide">
+            <p className="text-xp-text-muted mb-2 text-xs font-medium tracking-wide uppercase">
               {t('dialogs.tags.currentTags')}
             </p>
             {(() => {
@@ -150,13 +150,13 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
                     <span
                       // eslint-disable-next-line react/no-array-index-key
                       key={idx}
-                      className="inline-flex items-center space-x-1 rounded-full py-0.5 pl-2 pr-1 text-xs font-medium text-white"
+                      className="text-primary-foreground inline-flex items-center space-x-1 rounded-full py-0.5 pr-1 pl-2 text-xs font-medium"
                       style={{ backgroundColor: tag.color }}
                     >
                       <span>{tag.name}</span>
                       <button
                         onClick={() => handleRemoveTag(idx)}
-                        className="ml-0.5 rounded-full p-0.5 transition-colors hover:bg-black hover:bg-opacity-20"
+                        className="hover:bg-opacity-20 ml-0.5 rounded-full p-0.5 transition-colors hover:bg-black"
                         title={t('dialogs.tags.removeTag', { name: tag.name })}
                         aria-label={t('dialogs.tags.removeTagAria', { name: tag.name })}
                       >
@@ -174,7 +174,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
 
           {/* Add new tag */}
           <div>
-            <p className="text-xp-text-muted mb-2 text-xs font-medium uppercase tracking-wide">
+            <p className="text-xp-text-muted mb-2 text-xs font-medium tracking-wide uppercase">
               {t('dialogs.tags.addTag')}
             </p>
 
@@ -194,7 +194,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
                   aria-label={t('dialogs.tags.selectColor', { color: c.label })}
                 >
                   {selectedColor === c.value && (
-                    <Check className="h-2.5 w-2.5 text-white drop-shadow" />
+                    <Check className="text-primary-foreground h-2.5 w-2.5 drop-shadow" />
                   )}
                 </button>
               ))}
@@ -204,7 +204,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
             <div className="flex items-center space-x-2">
               <div className="relative flex-1">
                 <span
-                  className="absolute left-2 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full"
+                  className="absolute top-1/2 left-2 h-2.5 w-2.5 -translate-y-1/2 rounded-full"
                   style={{ backgroundColor: selectedColor }}
                 />
                 <input
@@ -218,13 +218,13 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
                   onKeyDown={handleKeyDown}
                   placeholder={t('dialogs.tags.tagNamePlaceholder')}
                   maxLength={32}
-                  className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue w-full rounded border py-1.5 pl-7 pr-3 text-sm transition-colors focus:outline-none focus:ring-2"
+                  className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue w-full rounded border py-1.5 pr-3 pl-7 text-sm transition-colors focus:ring-2 focus:outline-none"
                 />
               </div>
               <button
                 onClick={handleAddTag}
                 disabled={!newTagName.trim()}
-                className="bg-xp-blue flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="bg-xp-blue hover:bg-opacity-90 text-primary-foreground flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
                 aria-label={t('dialogs.tags.addTagAria')}
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -236,7 +236,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
 
           {/* Error */}
           {error && (
-            <p className="rounded border border-red-400 border-opacity-30 bg-red-400 bg-opacity-10 px-2 py-1 text-xs text-red-400">
+            <p className="border-opacity-30 bg-opacity-10 border-bad bg-bad text-bad rounded border px-2 py-1 text-xs">
               {error}
             </p>
           )}
@@ -254,12 +254,12 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
           <button
             onClick={handleSave}
             disabled={saving || loading}
-            className="bg-xp-blue flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-xp-blue hover:bg-opacity-90 text-primary-foreground flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('dialogs.tags.saveAria')}
           >
             {saving ? (
               <>
-                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <span className="border-border h-3.5 w-3.5 animate-spin rounded-full border-2 border-t-transparent" />
                 <span>{t('dialogs.tags.saving')}</span>
               </>
             ) : (

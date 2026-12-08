@@ -121,7 +121,7 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
             onClick={() => setViewMode('formatted')}
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'formatted'
-                ? 'bg-xp-blue text-white'
+                ? 'bg-xp-blue text-primary-foreground'
                 : 'bg-xp-bg border-xp-border hover:bg-xp-surface-light border'
             }`}
           >
@@ -131,7 +131,7 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
             onClick={() => setViewMode('raw')}
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'raw'
-                ? 'bg-xp-blue text-white'
+                ? 'bg-xp-blue text-primary-foreground'
                 : 'bg-xp-bg border-xp-border hover:bg-xp-surface-light border'
             }`}
           >
@@ -167,7 +167,7 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
           {viewMode === 'formatted' ? (
             <div className="text-xp-text font-mono text-xs">{renderJsonValue(jsonData)}</div>
           ) : (
-            <pre className="text-xp-text whitespace-pre-wrap break-words font-mono text-xs">
+            <pre className="text-xp-text font-mono text-xs break-words whitespace-pre-wrap">
               {rawContent}
             </pre>
           )}

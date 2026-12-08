@@ -11,7 +11,7 @@ const UpdateBanner = () => {
     <div
       className="flex items-center justify-between px-4 py-2 text-sm"
       style={{
-        backgroundColor: 'var(--xp-accent, #4f46e5)',
+        backgroundColor: 'var(--xp-accent, var(--color-primary))',
         color: 'white',
       }}
     >
@@ -20,7 +20,9 @@ const UpdateBanner = () => {
           <span>{t('updater.downloading')}</span>
           <div
             className="h-1.5 flex-1 overflow-hidden rounded-full"
-            style={{ backgroundColor: 'rgba(255,255,255,0.3)' }}
+            style={{
+              backgroundColor: 'color-mix(in srgb, var(--color-foreground) 30%, transparent)',
+            }}
           >
             <div
               className="h-full rounded-full transition-all"
@@ -40,8 +42,9 @@ const UpdateBanner = () => {
               onClick={installUpdate}
               className="rounded px-3 py-1 text-xs font-medium"
               style={{
-                backgroundColor: 'rgba(255,255,255,0.3)',
-                border: '1px solid rgba(255,255,255,0.4)',
+                backgroundColor: 'color-mix(in srgb, var(--color-foreground) 30%, transparent)',
+                border:
+                  '1px solid color-mix(in srgb, var(--color-primary-foreground) 40%, transparent)',
                 color: 'white',
               }}
             >

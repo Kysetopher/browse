@@ -45,7 +45,7 @@ const FileAssociationsSettings = () => {
                 </div>
                 <button
                   onClick={() => clearPreference(ext)}
-                  className="text-xp-text-secondary rounded-md p-1.5 transition-colors hover:text-red-400"
+                  className="text-xp-text-secondary hover:text-bad rounded-md p-1.5 transition-colors"
                   title={t('settings.fileAssociations.reset')}
                   aria-label={t('settings.fileAssociations.resetExt', { ext })}
                 >
@@ -60,7 +60,7 @@ const FileAssociationsSettings = () => {
           <div className="px-4 py-2">
             <button
               onClick={clearAll}
-              className="text-xp-text-secondary text-sm transition-colors hover:text-red-400"
+              className="text-xp-text-secondary hover:text-bad text-sm transition-colors"
             >
               {t('settings.fileAssociations.resetAll')}
             </button>

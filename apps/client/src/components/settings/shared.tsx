@@ -28,13 +28,13 @@ export const Toggle = ({
     role="switch"
     aria-checked={checked}
     aria-label={label}
-    className={`focus-visible:ring-xp-accent focus-visible:ring-offset-xp-bg relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+    className={`focus-visible:ring-xp-accent focus-visible:ring-offset-xp-bg relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
       checked ? 'bg-xp-accent' : 'bg-xp-border'
     }`}
     onClick={() => onChange(!checked)}
   >
     <span
-      className={`pointer-events-none inline-block h-4 w-4 rounded-full bg-white shadow-sm ring-0 transition-transform ${
+      className={`bg-foreground pointer-events-none inline-block h-4 w-4 rounded-full shadow-sm ring-0 transition-transform ${
         checked ? 'translate-x-5' : 'translate-x-0.5'
       }`}
     />
@@ -95,8 +95,8 @@ export const SettingRow = ({
 
 /** Section heading. */
 export const SectionTitle = ({ title, description }: { title: string; description?: string }) => (
-  <div className="mb-1 px-4 pb-1 pt-2">
-    <h3 className="text-xp-text-secondary text-xs font-semibold uppercase tracking-wider">
+  <div className="mb-1 px-4 pt-2 pb-1">
+    <h3 className="text-xp-text-secondary text-xs font-semibold tracking-wider uppercase">
       {title}
     </h3>
     {description && <p className="text-xp-text-secondary/70 mt-0.5 text-xs">{description}</p>}
@@ -144,8 +144,8 @@ export const PermToggle = ({ enabled, onChange }: { enabled: boolean; onChange: 
     onClick={onChange}
     className={`rounded-md px-3 py-1 text-xs font-semibold tracking-wide transition-all ${
       enabled
-        ? 'border border-emerald-500/40 bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30'
-        : 'border border-red-500/20 bg-red-500/10 text-red-400/70 hover:bg-red-500/20'
+        ? 'border-good/40 bg-good/20 text-good hover:bg-good/30 border'
+        : 'border-bad/20 bg-bad/10 text-bad/70 hover:bg-bad/20 border'
     }`}
   >
     {enabled ? 'ON' : 'OFF'}
@@ -228,7 +228,7 @@ export const SystemIntegrationSettings = () => {
         />
       </SettingRow>
       {isDefaultHandler && (
-        <div className="flex items-center gap-2 px-4 py-2 text-xs text-amber-400">
+        <div className="text-warn flex items-center gap-2 px-4 py-2 text-xs">
           <AlertTriangle size={12} />
           Folders will open in Xplorer. Disable to restore Windows Explorer.
         </div>

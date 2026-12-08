@@ -147,7 +147,7 @@ const OpenWithDialog = ({ isOpen, onClose, filePath, onChoose }: OpenWithDialogP
                     isSelected ? 'border-xp-accent bg-xp-accent' : 'border-xp-border'
                   }`}
                 >
-                  {isSelected && <div className="h-1.5 w-1.5 rounded-full bg-white" />}
+                  {isSelected && <div className="bg-foreground h-1.5 w-1.5 rounded-full" />}
                 </div>
               </button>
             );
@@ -179,7 +179,7 @@ const OpenWithDialog = ({ isOpen, onClose, filePath, onChoose }: OpenWithDialogP
           </button>
           <button
             onClick={handleOpen}
-            className="bg-xp-accent hover:bg-xp-accent/80 rounded-md px-4 py-2 text-sm font-medium text-white transition-colors"
+            className="bg-xp-accent hover:bg-xp-accent/80 text-primary-foreground rounded-md px-4 py-2 text-sm font-medium transition-colors"
           >
             {t('openWith.open')}
           </button>

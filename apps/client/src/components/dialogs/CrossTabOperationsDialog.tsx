@@ -151,15 +151,15 @@ const actionButtonBase: React.CSSProperties = {
 const primaryButtonStyle: React.CSSProperties = {
   ...actionButtonBase,
   background: 'var(--xp-blue)',
-  color: '#fff',
+  color: 'var(--color-primary-foreground)',
   border: '1px solid var(--xp-blue)',
 };
 
 const dangerButtonStyle: React.CSSProperties = {
   ...actionButtonBase,
-  background: 'rgba(239, 68, 68, 0.15)',
-  color: 'var(--xp-red, #ef4444)',
-  border: '1px solid rgba(239, 68, 68, 0.3)',
+  background: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
+  color: 'var(--xp-red, var(--color-bad))',
+  border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
 };
 
 const defaultButtonStyle: React.CSSProperties = {
@@ -216,7 +216,7 @@ const FolderIcon = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{ flexShrink: 0, color: 'var(--xp-yellow, #eab308)' }}
+      style={{ flexShrink: 0, color: 'var(--xp-yellow, var(--color-warn))' }}
     >
       <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
     </svg>
@@ -569,12 +569,14 @@ const CrossTabOperationsDialog = ({
             disabled={isProcessing}
             onMouseEnter={(e) => {
               if (!isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'rgba(239, 68, 68, 0.25)';
+                (e.currentTarget as HTMLElement).style.background =
+                  'color-mix(in srgb, var(--color-bad) 25%, transparent)';
               }
             }}
             onMouseLeave={(e) => {
               if (!isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'rgba(239, 68, 68, 0.15)';
+                (e.currentTarget as HTMLElement).style.background =
+                  'color-mix(in srgb, var(--color-bad) 15%, transparent)';
               }
             }}
           >

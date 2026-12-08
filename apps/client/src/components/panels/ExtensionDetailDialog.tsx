@@ -179,7 +179,7 @@ const ExtensionDetailDialog = ({
             <button
               onClick={() => onInstall(extension)}
               disabled={isInstalling}
-              className="bg-xp-blue hover:bg-xp-blue/80 flex items-center gap-1.5 rounded-md px-4 py-1.5 text-sm text-white transition-colors disabled:opacity-50"
+              className="bg-xp-blue hover:bg-xp-blue/80 text-primary-foreground flex items-center gap-1.5 rounded-md px-4 py-1.5 text-sm transition-colors disabled:opacity-50"
             >
               {isInstalling ? (
                 <>

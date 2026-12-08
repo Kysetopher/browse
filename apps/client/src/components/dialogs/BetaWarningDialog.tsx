@@ -33,22 +33,22 @@ const BetaWarningDialog = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm duration-200 animate-in fade-in">
+    <div className="animate-in fade-in fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm duration-200">
       <div className="bg-xp-bg border-xp-border relative mx-4 w-full max-w-md overflow-hidden rounded-xl border shadow-2xl">
         {/* Close button */}
         <button
           onClick={handleDismiss}
-          className="text-xp-muted hover:text-xp-text hover:bg-xp-hover absolute right-3 top-3 rounded-md p-1 transition-colors"
+          className="text-xp-muted hover:text-xp-text hover:bg-xp-hover absolute top-3 right-3 rounded-md p-1 transition-colors"
           aria-label={t('common.close')}
         >
           <X size={16} />
         </button>
 
         {/* Warning header */}
-        <div className="px-6 pb-4 pt-6">
+        <div className="px-6 pt-6 pb-4">
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-amber-500/15">
-              <AlertTriangle className="h-5 w-5 text-amber-500" />
+            <div className="bg-warn/15 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full">
+              <AlertTriangle className="text-warn h-5 w-5" />
             </div>
             <div>
               <h2 className="text-xp-text text-lg font-semibold">{t('dialogs.beta.title')}</h2>
@@ -60,15 +60,15 @@ const BetaWarningDialog = () => {
             <p>{t('dialogs.beta.intro')}</p>
             <ul className="ml-1 space-y-1.5">
               <li className="flex items-start gap-2">
-                <span className="mt-0.5 text-amber-500">•</span>
+                <span className="text-warn mt-0.5">•</span>
                 {t('dialogs.beta.bullet1')}
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-0.5 text-amber-500">•</span>
+                <span className="text-warn mt-0.5">•</span>
                 {t('dialogs.beta.bullet2')}
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-0.5 text-amber-500">•</span>
+                <span className="text-warn mt-0.5">•</span>
                 <span>{t('dialogs.beta.bullet3')}</span>
               </li>
             </ul>
@@ -88,9 +88,9 @@ const BetaWarningDialog = () => {
         </div>
 
         {/* Sponsor section */}
-        <div className="mx-6 mb-4 rounded-lg border border-pink-500/20 bg-pink-500/5 p-3">
+        <div className="border-primary/20 bg-primary/5 mx-6 mb-4 rounded-lg border p-3">
           <div className="mb-1.5 flex items-center gap-2">
-            <Heart className="h-4 w-4 text-pink-500" />
+            <Heart className="text-primary h-4 w-4" />
             <span className="text-xp-text text-sm font-medium">
               {t('dialogs.beta.supportTitle')}
             </span>
@@ -100,7 +100,7 @@ const BetaWarningDialog = () => {
             href={SPONSOR_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md bg-pink-500 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-pink-600"
+            className="bg-primary text-primary-foreground hover:bg-primary inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
           >
             <Heart size={12} />
             {t('dialogs.beta.becomeSponsor')}
@@ -113,7 +113,7 @@ const BetaWarningDialog = () => {
           <span className="text-xp-muted text-xs">{t('dialogs.beta.showAgainHint')}</span>
           <button
             onClick={handleDismiss}
-            className="bg-xp-blue rounded-md px-4 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="bg-xp-blue text-primary-foreground rounded-md px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-90"
           >
             {t('dialogs.beta.iUnderstand')}
           </button>

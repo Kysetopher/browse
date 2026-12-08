@@ -237,7 +237,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
             </div>
           )}
           <div
-            className={`h-3 w-3 rounded-full ${settings.enabled ? 'bg-green-500' : 'bg-gray-400'}`}
+            className={`h-3 w-3 rounded-full ${settings.enabled ? 'bg-good' : 'bg-secondary'}`}
           />
         </div>
       </div>
@@ -252,8 +252,8 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
           onClick={() => setSettings((prev) => ({ ...prev, enabled: !prev.enabled }))}
           className={`rounded-md px-4 py-2 transition-colors ${
             settings.enabled
-              ? 'bg-green-600 text-white hover:bg-green-700'
-              : 'bg-gray-600 text-white hover:bg-gray-700'
+              ? 'bg-good text-primary-foreground hover:bg-good'
+              : 'bg-secondary text-primary-foreground hover:bg-secondary'
           }`}
         >
           {settings.enabled ? t('settings.tokenizer.enabled') : t('settings.tokenizer.disabled')}
@@ -270,8 +270,8 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
           onClick={() => toggleAutoWhitelist(!autoWhitelist)}
           className={`rounded-md px-4 py-2 transition-colors ${
             autoWhitelist
-              ? 'bg-green-600 text-white hover:bg-green-700'
-              : 'bg-gray-600 text-white hover:bg-gray-700'
+              ? 'bg-good text-primary-foreground hover:bg-good'
+              : 'bg-secondary text-primary-foreground hover:bg-secondary'
           }`}
         >
           {autoWhitelist ? t('settings.tokenizer.enabled') : t('settings.tokenizer.disabled')}
@@ -282,7 +282,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
       {(isIndexing || indexingProgress) && (
         <div className="bg-xp-surface border-xp-border rounded-lg border p-4">
           <div className="mb-2 flex items-center space-x-2">
-            <div className="h-2 w-2 animate-pulse rounded-full bg-blue-500" />
+            <div className="bg-primary h-2 w-2 animate-pulse rounded-full" />
             <h3 className="text-xp-text font-medium">
               {isIndexing
                 ? t('settings.tokenizer.indexingInProgress')
@@ -306,7 +306,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
 
               <div className="bg-xp-bg h-2 w-full rounded-full">
                 <div
-                  className="h-2 rounded-full bg-blue-500 transition-all duration-300"
+                  className="bg-primary h-2 rounded-full transition-all duration-300"
                   style={{ width: `${indexingProgress.progress_percentage}%` }}
                 />
               </div>
@@ -373,7 +373,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
               <span className="font-mono text-sm">{path}</span>
               <button
                 onClick={() => removeWhitelistedPath(path)}
-                className="p-1 text-red-500 hover:text-red-400"
+                className="text-bad hover:text-bad p-1"
                 title={t('settings.tokenizer.removePathTitle')}
               >
                 ×
@@ -399,7 +399,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
           />
           <button
             onClick={addWhitelistedPath}
-            className="bg-xp-blue hover:bg-xp-blue-dark rounded px-4 py-2 text-sm text-white"
+            className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-4 py-2 text-sm"
           >
             {t('common.add')}
           </button>
@@ -421,7 +421,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
               .{ext}
               <button
                 onClick={() => removeBlacklistedExtension(ext)}
-                className="ml-2 text-red-500 hover:text-red-400"
+                className="text-bad hover:text-bad ml-2"
                 title={t('settings.tokenizer.removeExtensionTitle')}
               >
                 ×
@@ -441,7 +441,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
           />
           <button
             onClick={addBlacklistedExtension}
-            className="bg-xp-blue hover:bg-xp-blue-dark rounded px-4 py-2 text-sm text-white"
+            className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-4 py-2 text-sm"
           >
             {t('common.add')}
           </button>
@@ -461,7 +461,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
               <span className="font-mono text-sm">{path}</span>
               <button
                 onClick={() => removeBlacklistedPath(path)}
-                className="p-1 text-red-500 hover:text-red-400"
+                className="text-bad hover:text-bad p-1"
                 title={t('settings.tokenizer.removeBlacklistPathTitle')}
               >
                 &times;
@@ -487,7 +487,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
           />
           <button
             onClick={addBlacklistedPath}
-            className="bg-xp-blue hover:bg-xp-blue-dark rounded px-4 py-2 text-sm text-white"
+            className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-4 py-2 text-sm"
           >
             {t('common.add')}
           </button>
@@ -576,7 +576,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
       <div className="flex space-x-3">
         <button
           onClick={saveSettings}
-          className="bg-xp-blue hover:bg-xp-blue-dark flex-1 rounded px-4 py-2 text-white transition-colors"
+          className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground flex-1 rounded px-4 py-2 transition-colors"
         >
           {t('settings.tokenizer.saveSettings')}
         </button>
@@ -584,7 +584,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
         <button
           onClick={handleRebuildIndex}
           disabled={isIndexing || !settings.enabled || settings.whitelisted_paths.length === 0}
-          className="rounded bg-green-600 px-4 py-2 text-white transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-good text-primary-foreground hover:bg-good rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isIndexing ? t('settings.tokenizer.indexing') : t('settings.tokenizer.rebuildIndex')}
         </button>
@@ -641,7 +641,7 @@ const TokenizerSettingsComponent = ({ className }: TokenizerSettingsProps) => {
               description: t('toast.tokenizerResetDesc'),
             });
           }}
-          className="rounded bg-gray-600 px-4 py-2 text-white transition-colors hover:bg-gray-700"
+          className="bg-secondary text-primary-foreground hover:bg-secondary rounded px-4 py-2 transition-colors"
         >
           {t('settings.tokenizer.resetToDefaults')}
         </button>

@@ -44,17 +44,17 @@ const STATUS_CONFIG: Record<
   { color: string; label: string; Icon: typeof CheckCircle2 }
 > = {
   done: {
-    color: 'var(--xp-green, #73daca)',
+    color: 'var(--xp-green, var(--color-good))',
     label: 'agentManager.sessionHistory.statusDone',
     Icon: CheckCircle2,
   },
   error: {
-    color: 'var(--xp-red, #f7768e)',
+    color: 'var(--xp-red, var(--color-bad))',
     label: 'agentManager.sessionHistory.statusError',
     Icon: XCircle,
   },
   cancelled: {
-    color: 'var(--xp-text-muted, #888)',
+    color: 'var(--xp-text-muted, var(--color-muted-foreground))',
     label: 'agentManager.sessionHistory.statusCancelled',
     Icon: Ban,
   },
@@ -113,7 +113,8 @@ const StatusBadge = ({ status }: { status: SessionHistoryEntry['resultStatus'] }
         fontSize: '9px',
         fontWeight: 600,
         color: config.color,
-        background: 'var(--xp-surface-light, rgba(255,255,255,0.05))',
+        background:
+          'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 5%, transparent))',
         borderRadius: '3px',
         padding: '1px 5px',
         whiteSpace: 'nowrap',
@@ -261,7 +262,7 @@ const HistoryEntry = ({
           </div>
 
           {entry.errorMessage && (
-            <div style={{ color: 'var(--xp-red, #f7768e)' }}>
+            <div style={{ color: 'var(--xp-red, var(--color-bad))' }}>
               <span style={{ fontWeight: 500 }}>{t('agentManager.sessionHistory.error')}: </span>
               {entry.errorMessage}
             </div>
@@ -287,7 +288,7 @@ const HistoryEntry = ({
                   borderRadius: '4px',
                   padding: '2px 8px',
                   cursor: 'pointer',
-                  color: 'var(--xp-blue, #7aa2f7)',
+                  color: 'var(--xp-blue, var(--color-primary))',
                   fontSize: '10px',
                   display: 'flex',
                   alignItems: 'center',

@@ -242,7 +242,10 @@ const DiffReviewWorkflow = ({
       >
         {/* Header */}
         <div style={headerStyle}>
-          <GitCommit size={16} style={{ color: 'var(--xp-blue, #7aa2f7)', flexShrink: 0 }} />
+          <GitCommit
+            size={16}
+            style={{ color: 'var(--xp-blue, var(--color-primary))', flexShrink: 0 }}
+          />
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--xp-text)' }}>
               {t('agentManager.diffWorkflow.title')}
@@ -279,7 +282,7 @@ const DiffReviewWorkflow = ({
                 justifyContent: 'center',
                 gap: '12px',
                 flex: 1,
-                color: 'var(--xp-green, #73daca)',
+                color: 'var(--xp-green, var(--color-good))',
               }}
             >
               <CheckCircle2 size={40} />
@@ -338,8 +341,8 @@ const DiffReviewWorkflow = ({
               style={{
                 ...btnBase,
                 background: 'transparent',
-                border: '1px solid var(--xp-red, #f7768e)',
-                color: 'var(--xp-red, #f7768e)',
+                border: '1px solid var(--xp-red, var(--color-bad))',
+                color: 'var(--xp-red, var(--color-bad))',
               }}
             >
               <RotateCcw size={12} />
@@ -353,8 +356,10 @@ const DiffReviewWorkflow = ({
               style={{
                 ...btnBase,
                 background:
-                  acceptedFiles.size > 0 ? 'var(--xp-green, #73daca)' : 'var(--xp-surface-light)',
-                color: acceptedFiles.size > 0 ? '#1a1b26' : 'var(--xp-text-muted)',
+                  acceptedFiles.size > 0
+                    ? 'var(--xp-green, var(--color-good))'
+                    : 'var(--xp-surface-light)',
+                color: acceptedFiles.size > 0 ? 'var(--color-primary)' : 'var(--xp-text-muted)',
                 cursor: acceptedFiles.size > 0 ? 'pointer' : 'not-allowed',
                 opacity: acceptedFiles.size > 0 ? 1 : 0.5,
               }}

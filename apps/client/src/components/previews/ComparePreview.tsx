@@ -447,8 +447,9 @@ const DiffLineRow = React.memo(({ line, side }: { line: DiffLine; side: 'left' |
 
   let bgColor = 'transparent';
   if (!isBlank) {
-    if (line.type === 'added') bgColor = 'rgba(52, 211, 153, 0.12)';
-    else if (line.type === 'removed') bgColor = 'rgba(248, 113, 113, 0.12)';
+    if (line.type === 'added') bgColor = 'color-mix(in srgb, var(--color-good) 12%, transparent)';
+    else if (line.type === 'removed')
+      {bgColor = 'color-mix(in srgb, var(--color-bad) 12%, transparent)';}
   } else {
     bgColor = 'var(--xp-bg)';
   }
@@ -459,7 +460,8 @@ const DiffLineRow = React.memo(({ line, side }: { line: DiffLine; side: 'left' |
         display: 'flex',
         background: bgColor,
         minHeight: 18,
-        borderBottom: '1px solid rgba(255,255,255,0.03)',
+        borderBottom:
+          '1px solid color-mix(in srgb, var(--color-primary-foreground) 3%, transparent)',
       }}
     >
       {/* Line number */}
@@ -532,7 +534,10 @@ const ImageCompare = React.memo(
                 borderRadius: 4,
                 border: '1px solid var(--xp-border)',
                 background: mode === 'side-by-side' ? 'var(--xp-blue)' : 'transparent',
-                color: mode === 'side-by-side' ? '#fff' : 'var(--xp-text-secondary)',
+                color:
+                  mode === 'side-by-side'
+                    ? 'var(--color-primary-foreground)'
+                    : 'var(--xp-text-secondary)',
                 cursor: 'pointer',
                 fontSize: 11,
               }}
@@ -546,7 +551,10 @@ const ImageCompare = React.memo(
                 borderRadius: 4,
                 border: '1px solid var(--xp-border)',
                 background: mode === 'overlay' ? 'var(--xp-blue)' : 'transparent',
-                color: mode === 'overlay' ? '#fff' : 'var(--xp-text-secondary)',
+                color:
+                  mode === 'overlay'
+                    ? 'var(--color-primary-foreground)'
+                    : 'var(--xp-text-secondary)',
                 cursor: 'pointer',
                 fontSize: 11,
               }}
@@ -852,7 +860,9 @@ const MetadataCompare = React.memo(
                         padding: '4px 8px',
                         borderBottom: '1px solid var(--xp-border)',
                         color: 'var(--xp-text)',
-                        background: isDifferent ? 'rgba(250, 204, 21, 0.1)' : 'transparent',
+                        background: isDifferent
+                          ? 'color-mix(in srgb, var(--color-warn) 10%, transparent)'
+                          : 'transparent',
                         wordBreak: 'break-all',
                       }}
                     >
@@ -863,7 +873,9 @@ const MetadataCompare = React.memo(
                         padding: '4px 8px',
                         borderBottom: '1px solid var(--xp-border)',
                         color: 'var(--xp-text)',
-                        background: isDifferent ? 'rgba(250, 204, 21, 0.1)' : 'transparent',
+                        background: isDifferent
+                          ? 'color-mix(in srgb, var(--color-warn) 10%, transparent)'
+                          : 'transparent',
                         wordBreak: 'break-all',
                       }}
                     >

@@ -80,7 +80,7 @@ const FileComparisonDialog = ({
       <div className="space-y-6">
         {/* Status Banner */}
         <div
-          className={`rounded-lg border p-4 ${identical ? 'border-green-200 bg-green-50' : 'border-orange-200 bg-orange-50'}`}
+          className={`rounded-lg border p-4 ${identical ? 'border-good bg-good' : 'border-warn bg-warn'}`}
         >
           <div className="flex items-center gap-2">
             {identical ? (
@@ -104,18 +104,18 @@ const FileComparisonDialog = ({
         {/* File Information */}
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-3">
-            <h3 className="text-sm font-medium text-gray-700">File 1</h3>
+            <h3 className="text-muted-foreground text-sm font-medium">File 1</h3>
             <div className="space-y-2 text-sm">
               <div className="flex items-center gap-2">
-                <FileIcon className="h-4 w-4 text-blue-500" />
+                <FileIcon className="text-primary h-4 w-4" />
                 <span className="truncate font-mono" title={file1.path}>
                   {file1.name}
                 </span>
               </div>
-              <div className="text-gray-600">Size: {formatFileSize(file1.size)}</div>
-              <div className="text-gray-600">Modified: {formatDate(file1.modified)}</div>
+              <div className="text-muted-foreground">Size: {formatFileSize(file1.size)}</div>
+              <div className="text-muted-foreground">Modified: {formatDate(file1.modified)}</div>
               {file1.hash && (
-                <div className="flex items-center gap-2 text-gray-600">
+                <div className="text-muted-foreground flex items-center gap-2">
                   <Hash className="h-3 w-3" />
                   <span className="truncate font-mono text-xs">{file1.hash}</span>
                 </div>
@@ -124,18 +124,18 @@ const FileComparisonDialog = ({
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-sm font-medium text-gray-700">File 2</h3>
+            <h3 className="text-muted-foreground text-sm font-medium">File 2</h3>
             <div className="space-y-2 text-sm">
               <div className="flex items-center gap-2">
-                <FileIcon className="h-4 w-4 text-green-500" />
+                <FileIcon className="text-good h-4 w-4" />
                 <span className="truncate font-mono" title={file2.path}>
                   {file2.name}
                 </span>
               </div>
-              <div className="text-gray-600">Size: {formatFileSize(file2.size)}</div>
-              <div className="text-gray-600">Modified: {formatDate(file2.modified)}</div>
+              <div className="text-muted-foreground">Size: {formatFileSize(file2.size)}</div>
+              <div className="text-muted-foreground">Modified: {formatDate(file2.modified)}</div>
               {file2.hash && (
-                <div className="flex items-center gap-2 text-gray-600">
+                <div className="text-muted-foreground flex items-center gap-2">
                   <Hash className="h-3 w-3" />
                   <span className="truncate font-mono text-xs">{file2.hash}</span>
                 </div>
@@ -148,28 +148,28 @@ const FileComparisonDialog = ({
 
         {/* Statistics */}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          <div className="rounded-lg bg-gray-50 p-3 text-center">
-            <div className="text-lg font-semibold text-green-600">{metadata.linesAdded}</div>
-            <div className="text-xs text-gray-600">Lines Added</div>
+          <div className="bg-secondary rounded-lg p-3 text-center">
+            <div className="text-good text-lg font-semibold">{metadata.linesAdded}</div>
+            <div className="text-muted-foreground text-xs">Lines Added</div>
           </div>
-          <div className="rounded-lg bg-gray-50 p-3 text-center">
-            <div className="text-lg font-semibold text-red-600">{metadata.linesRemoved}</div>
-            <div className="text-xs text-gray-600">Lines Removed</div>
+          <div className="bg-secondary rounded-lg p-3 text-center">
+            <div className="text-bad text-lg font-semibold">{metadata.linesRemoved}</div>
+            <div className="text-muted-foreground text-xs">Lines Removed</div>
           </div>
-          <div className="rounded-lg bg-gray-50 p-3 text-center">
-            <div className="text-lg font-semibold text-orange-600">{metadata.linesModified}</div>
-            <div className="text-xs text-gray-600">Lines Modified</div>
+          <div className="bg-secondary rounded-lg p-3 text-center">
+            <div className="text-warn text-lg font-semibold">{metadata.linesModified}</div>
+            <div className="text-muted-foreground text-xs">Lines Modified</div>
           </div>
-          <div className="rounded-lg bg-gray-50 p-3 text-center">
-            <div className="text-lg font-semibold text-blue-600">
+          <div className="bg-secondary rounded-lg p-3 text-center">
+            <div className="text-primary text-lg font-semibold">
               {formatFileSize(metadata.bytesDifferent)}
             </div>
-            <div className="text-xs text-gray-600">Bytes Different</div>
+            <div className="text-muted-foreground text-xs">Bytes Different</div>
           </div>
         </div>
 
         {/* Processing Info */}
-        <div className="flex items-center gap-4 text-xs text-gray-500">
+        <div className="text-muted-foreground flex items-center gap-4 text-xs">
           <div className="flex items-center gap-1">
             <Clock className="h-3 w-3" />
             Processed in {metadata.processingTime}ms
@@ -186,8 +186,8 @@ const FileComparisonDialog = ({
   const renderDifferencesTab = () => {
     if (!comparisonResult || comparisonResult.differences.length === 0) {
       return (
-        <div className="py-8 text-center text-gray-500">
-          <Scale className="mx-auto mb-4 h-12 w-12 text-gray-300" />
+        <div className="text-muted-foreground py-8 text-center">
+          <Scale className="text-muted-foreground mx-auto mb-4 h-12 w-12" />
           <div className="text-lg font-medium">No differences found</div>
           <div className="text-sm">The files are identical</div>
         </div>
@@ -203,10 +203,10 @@ const FileComparisonDialog = ({
               key={index}
               className={(() => {
                 const base = 'rounded-lg border-l-4 p-4';
-                if (diff.diffType === 'added') return `${base} border-green-500 bg-green-50`;
-                if (diff.diffType === 'removed') return `${base} border-red-500 bg-red-50`;
-                if (diff.diffType === 'modified') return `${base} border-orange-500 bg-orange-50`;
-                return `${base} border-blue-500 bg-blue-50`;
+                if (diff.diffType === 'added') return `${base} border-good bg-good`;
+                if (diff.diffType === 'removed') return `${base} border-bad bg-bad`;
+                if (diff.diffType === 'modified') return `${base} border-warn bg-warn`;
+                return `${base} border-primary bg-primary`;
               })()}
             >
               <div className="mb-2 flex items-center gap-2">
@@ -223,8 +223,12 @@ const FileComparisonDialog = ({
                 >
                   {diff.diffType}
                 </Badge>
-                {diff.line1 && <span className="text-xs text-gray-600">Line {diff.line1}</span>}
-                {diff.line2 && <span className="text-xs text-gray-600">→ Line {diff.line2}</span>}
+                {diff.line1 && (
+                  <span className="text-muted-foreground text-xs">Line {diff.line1}</span>
+                )}
+                {diff.line2 && (
+                  <span className="text-muted-foreground text-xs">→ Line {diff.line2}</span>
+                )}
                 <Badge tone="neutral" className="text-xs">
                   {diff.severity}
                 </Badge>
@@ -232,26 +236,26 @@ const FileComparisonDialog = ({
 
               <div className="space-y-2 font-mono text-sm">
                 {diff.content1 && (
-                  <div className="rounded border-l-2 border-red-400 bg-red-100 p-2">
-                    <span className="text-red-700">- {diff.content1}</span>
+                  <div className="border-bad bg-bad rounded border-l-2 p-2">
+                    <span className="text-bad">- {diff.content1}</span>
                   </div>
                 )}
                 {diff.content2 && (
-                  <div className="rounded border-l-2 border-green-400 bg-green-100 p-2">
-                    <span className="text-green-700">+ {diff.content2}</span>
+                  <div className="border-good bg-good rounded border-l-2 p-2">
+                    <span className="text-good">+ {diff.content2}</span>
                   </div>
                 )}
               </div>
 
               {diff.context && diff.context.length > 0 && (
                 <details className="mt-3">
-                  <summary className="cursor-pointer text-xs text-gray-600 hover:text-gray-800">
+                  <summary className="text-muted-foreground hover:text-muted-foreground cursor-pointer text-xs">
                     Show context ({diff.context.length} lines)
                   </summary>
-                  <div className="mt-2 rounded bg-gray-50 p-2 font-mono text-xs">
+                  <div className="bg-secondary mt-2 rounded p-2 font-mono text-xs">
                     {diff.context.map((line, idx) => (
                       // eslint-disable-next-line react/no-array-index-key
-                      <div key={idx} className="text-gray-600">
+                      <div key={idx} className="text-muted-foreground">
                         {line}
                       </div>
                     ))}
@@ -274,17 +278,19 @@ const FileComparisonDialog = ({
         <div className="grid h-96 grid-cols-2 gap-4">
           {[file1, file2].map((file, i) => (
             <div key={file.path} className="flex flex-col overflow-hidden rounded-lg border">
-              <div className="shrink-0 border-b bg-gray-50 p-2">
+              <div className="bg-secondary shrink-0 border-b p-2">
                 <h3
                   className="flex items-center gap-2 truncate text-sm font-medium"
                   title={file.path}
                 >
-                  <FileIcon className={`h-4 w-4 ${i === 0 ? 'text-blue-500' : 'text-green-500'}`} />
+                  <FileIcon className={`h-4 w-4 ${i === 0 ? 'text-primary' : 'text-good'}`} />
                   {file.name}
-                  <span className="ml-auto text-xs text-gray-400">{formatFileSize(file.size)}</span>
+                  <span className="text-muted-foreground ml-auto text-xs">
+                    {formatFileSize(file.size)}
+                  </span>
                 </h3>
               </div>
-              <div className="flex flex-1 items-center justify-center overflow-auto bg-[#1a1a2e] p-4">
+              <div className="flex flex-1 items-center justify-center overflow-auto bg-[var(--color-primary)] p-4">
                 <img
                   src={convertAssetUrl(file.path)}
                   alt={file.name}
@@ -303,17 +309,19 @@ const FileComparisonDialog = ({
         <div className="grid h-96 grid-cols-2 gap-4">
           {[file1, file2].map((file, i) => (
             <div key={file.path} className="flex flex-col overflow-hidden rounded-lg border">
-              <div className="shrink-0 border-b bg-gray-50 p-2">
+              <div className="bg-secondary shrink-0 border-b p-2">
                 <h3
                   className="flex items-center gap-2 truncate text-sm font-medium"
                   title={file.path}
                 >
-                  <FileIcon className={`h-4 w-4 ${i === 0 ? 'text-blue-500' : 'text-green-500'}`} />
+                  <FileIcon className={`h-4 w-4 ${i === 0 ? 'text-primary' : 'text-good'}`} />
                   {file.name}
-                  <span className="ml-auto text-xs text-gray-400">{formatFileSize(file.size)}</span>
+                  <span className="text-muted-foreground ml-auto text-xs">
+                    {formatFileSize(file.size)}
+                  </span>
                 </h3>
               </div>
-              <div className="flex flex-1 items-center justify-center overflow-auto bg-[#1a1a2e] p-4">
+              <div className="flex flex-1 items-center justify-center overflow-auto bg-[var(--color-primary)] p-4">
                 <video
                   src={convertAssetUrl(file.path)}
                   controls
@@ -328,8 +336,8 @@ const FileComparisonDialog = ({
 
     if (comparisonType !== 'text') {
       return (
-        <div className="py-8 text-center text-gray-500">
-          <FileIcon className="mx-auto mb-4 h-12 w-12 text-gray-300" />
+        <div className="text-muted-foreground py-8 text-center">
+          <FileIcon className="text-muted-foreground mx-auto mb-4 h-12 w-12" />
           <div className="text-lg font-medium">Side-by-side view not available</div>
           <div className="text-sm">
             This view is only available for text, image, and video files
@@ -344,7 +352,7 @@ const FileComparisonDialog = ({
     return (
       <div className="grid h-96 grid-cols-2 gap-4">
         <div className="rounded-lg border">
-          <div className="border-b bg-gray-50 p-2">
+          <div className="bg-secondary border-b p-2">
             <h3 className="truncate text-sm font-medium" title={file1.path}>
               {file1.name}
             </h3>
@@ -354,7 +362,7 @@ const FileComparisonDialog = ({
               {lines1.map((line, idx) => (
                 // eslint-disable-next-line react/no-array-index-key
                 <div key={idx} className="flex">
-                  <span className="w-8 text-gray-400 select-none">{idx + 1}</span>
+                  <span className="text-muted-foreground w-8 select-none">{idx + 1}</span>
                   <span className="pl-2">{line}</span>
                 </div>
               ))}
@@ -363,7 +371,7 @@ const FileComparisonDialog = ({
         </div>
 
         <div className="rounded-lg border">
-          <div className="border-b bg-gray-50 p-2">
+          <div className="bg-secondary border-b p-2">
             <h3 className="truncate text-sm font-medium" title={file2.path}>
               {file2.name}
             </h3>
@@ -373,7 +381,7 @@ const FileComparisonDialog = ({
               {lines2.map((line, idx) => (
                 // eslint-disable-next-line react/no-array-index-key
                 <div key={idx} className="flex">
-                  <span className="w-8 text-gray-400 select-none">{idx + 1}</span>
+                  <span className="text-muted-foreground w-8 select-none">{idx + 1}</span>
                   <span className="pl-2">{line}</span>
                 </div>
               ))}
@@ -404,8 +412,8 @@ const FileComparisonDialog = ({
           {loading ? (
             <div className="flex h-64 items-center justify-center">
               <div className="flex flex-col items-center gap-4">
-                <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-blue-500" />
-                <div className="text-sm text-gray-600">Comparing files...</div>
+                <div className="border-primary h-8 w-8 animate-spin rounded-full border-b-2" />
+                <div className="text-muted-foreground text-sm">Comparing files...</div>
               </div>
             </div>
           ) : comparisonResult ? (
@@ -431,8 +439,8 @@ const FileComparisonDialog = ({
               </div>
             </Tabs>
           ) : (
-            <div className="py-8 text-center text-gray-500">
-              <AlertTriangle className="mx-auto mb-4 h-12 w-12 text-gray-300" />
+            <div className="text-muted-foreground py-8 text-center">
+              <AlertTriangle className="text-muted-foreground mx-auto mb-4 h-12 w-12" />
               <div className="text-lg font-medium">Comparison failed</div>
               <div className="text-sm">Unable to compare the selected files</div>
             </div>

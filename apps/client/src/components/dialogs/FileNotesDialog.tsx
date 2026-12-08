@@ -126,7 +126,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60"
+      className="bg-opacity-60 fixed inset-0 z-50 flex items-center justify-center bg-black"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -190,7 +190,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
                         e.stopPropagation();
                         handleDeleteNote(note.id);
                       }}
-                      className="hover:bg-xp-surface-light text-xp-text-muted rounded p-1 transition-colors hover:text-red-400"
+                      className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1 transition-colors"
                       title={t('common.delete')}
                     >
                       <Trash2 className="h-3 w-3" />
@@ -227,7 +227,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
                           <button
                             onClick={() => handleUpdateNote(note.id)}
                             disabled={saving || !editTitle.trim()}
-                            className="bg-xp-blue flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-opacity-90 disabled:opacity-40"
+                            className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
                           >
                             <Check className="h-3 w-3" />
                             <span>{t('common.save')}</span>
@@ -236,7 +236,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
                       </div>
                     ) : (
                       <div className="pt-2">
-                        <p className="text-xp-text whitespace-pre-wrap text-sm">
+                        <p className="text-xp-text text-sm whitespace-pre-wrap">
                           {note.content || (
                             <span className="text-xp-text-muted italic">
                               {t('dialogs.notes.noContent')}
@@ -258,7 +258,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
 
           {/* Add note form */}
           {showAddForm && (
-            <div className="border-xp-blue space-y-2 rounded-md border border-opacity-50 p-3">
+            <div className="border-xp-blue border-opacity-50 space-y-2 rounded-md border p-3">
               <input
                 ref={titleInputRef}
                 type="text"
@@ -288,10 +288,10 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
                 <button
                   onClick={handleAddNote}
                   disabled={saving || !newTitle.trim()}
-                  className="bg-xp-blue flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-opacity-90 disabled:opacity-40"
+                  className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
                 >
                   {saving ? (
-                    <span className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
                   ) : (
                     <Check className="h-3 w-3" />
                   )}
@@ -303,7 +303,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
 
           {/* Error */}
           {error && (
-            <p className="rounded border border-red-400 border-opacity-30 bg-red-400 bg-opacity-10 px-2 py-1 text-xs text-red-400">
+            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
               {error}
             </p>
           )}
@@ -318,7 +318,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
             {!showAddForm && (
               <button
                 onClick={() => setShowAddForm(true)}
-                className="bg-xp-blue flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-opacity-90"
+                className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{t('dialogs.notes.addNote')}</span>

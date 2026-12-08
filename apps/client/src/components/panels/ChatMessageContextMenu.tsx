@@ -37,7 +37,8 @@ const menuItemStyle: React.CSSProperties = {
 };
 
 const handleMouseEnter = (e: React.MouseEvent<HTMLButtonElement>) => {
-  (e.currentTarget as HTMLElement).style.background = 'var(--xp-bg-hover, rgba(255,255,255,0.05))';
+  (e.currentTarget as HTMLElement).style.background =
+    'var(--xp-bg-hover, color-mix(in srgb, var(--color-foreground) 5%, transparent))';
 };
 
 const handleMouseLeave = (e: React.MouseEvent<HTMLButtonElement>) => {

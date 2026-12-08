@@ -808,8 +808,8 @@ export class ContextMenuFactory {
             backgroundColor: c.hex,
             border:
               currentFolderColor?.colorId === c.id
-                ? '2px solid #fff'
-                : '1px solid rgba(255,255,255,0.2)',
+                ? '2px solid var(--color-primary-foreground)'
+                : '1px solid color-mix(in srgb, var(--color-primary-foreground) 20%, transparent)',
             flexShrink: 0,
           },
         }),
@@ -829,7 +829,8 @@ export class ContextMenuFactory {
               width: 12,
               height: 12,
               borderRadius: '50%',
-              border: '1.5px solid rgba(255,255,255,0.4)',
+              border:
+                '1.5px solid color-mix(in srgb, var(--color-primary-foreground) 40%, transparent)',
               position: 'relative',
             },
           }),

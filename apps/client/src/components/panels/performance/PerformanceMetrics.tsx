@@ -160,9 +160,11 @@ const PerformanceMetrics = ({
                     padding: '1px 6px',
                     borderRadius: 3,
                     background: indexingStatus.isAiProcessing
-                      ? 'rgba(59, 130, 246, 0.2)'
-                      : 'rgba(34, 197, 94, 0.15)',
-                    color: indexingStatus.isAiProcessing ? '#60a5fa' : '#4ade80',
+                      ? 'color-mix(in srgb, var(--color-primary) 20%, transparent)'
+                      : 'color-mix(in srgb, var(--color-good) 15%, transparent)',
+                    color: indexingStatus.isAiProcessing
+                      ? 'var(--color-primary)'
+                      : 'var(--color-good)',
                   }}
                 >
                   {indexingStatus.isAiProcessing ? 'Indexing' : 'Idle'}
@@ -191,7 +193,7 @@ const PerformanceMetrics = ({
                 <ProgressBar
                   value={indexingStatus.aiIndexed}
                   max={indexingStatus.aiIndexed + indexingStatus.aiQueueLength}
-                  color="#3b82f6"
+                  color="var(--color-primary)"
                 />
               )}
             </div>
@@ -217,9 +219,11 @@ const PerformanceMetrics = ({
                     padding: '1px 6px',
                     borderRadius: 3,
                     background: indexingStatus.isTokenizerIndexing
-                      ? 'rgba(59, 130, 246, 0.2)'
-                      : 'rgba(34, 197, 94, 0.15)',
-                    color: indexingStatus.isTokenizerIndexing ? '#60a5fa' : '#4ade80',
+                      ? 'color-mix(in srgb, var(--color-primary) 20%, transparent)'
+                      : 'color-mix(in srgb, var(--color-good) 15%, transparent)',
+                    color: indexingStatus.isTokenizerIndexing
+                      ? 'var(--color-primary)'
+                      : 'var(--color-good)',
                   }}
                 >
                   {indexingStatus.isTokenizerIndexing ? 'Indexing' : 'Ready'}
@@ -240,7 +244,7 @@ const PerformanceMetrics = ({
                 />
               )}
               {indexingStatus.isTokenizerIndexing && (
-                <ProgressBar value={70} max={100} color="#22c55e" />
+                <ProgressBar value={70} max={100} color="var(--color-good)" />
               )}
             </div>
 

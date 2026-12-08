@@ -154,16 +154,16 @@ const relativeTime = (
 /** Icon gradient based on file type. */
 const recentFileGradient = (fileType: string): string => {
   const t = fileType.toLowerCase();
-  if (t === 'folder') return 'from-amber-500 to-amber-600';
+  if (t === 'folder') return 'from-warn to-warn';
   if (['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'bmp', 'ico'].includes(t)) {
-    return 'from-pink-500 to-pink-600';
+    return 'from-primary to-primary';
   }
   if (['mp4', 'mkv', 'avi', 'mov', 'wmv', 'webm'].includes(t)) {
-    return 'from-orange-500 to-orange-600';
+    return 'from-warn to-warn';
   }
-  if (['mp3', 'wav', 'ogg', 'flac', 'aac', 'wma'].includes(t)) return 'from-cyan-500 to-cyan-600';
+  if (['mp3', 'wav', 'ogg', 'flac', 'aac', 'wma'].includes(t)) return 'from-info to-info';
   if (['zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'xz'].includes(t)) {
-    return 'from-yellow-500 to-yellow-600';
+    return 'from-warn to-warn';
   }
   if (
     [
@@ -185,12 +185,12 @@ const recentFileGradient = (fileType: string): string => {
       'xml',
     ].includes(t)
   ) {
-    return 'from-emerald-500 to-emerald-600';
+    return 'from-good to-good';
   }
   if (['txt', 'md', 'rtf', 'doc', 'docx', 'pdf', 'csv', 'log'].includes(t)) {
-    return 'from-blue-500 to-blue-600';
+    return 'from-primary to-primary';
   }
-  return 'from-slate-500 to-slate-600';
+  return 'from-secondary to-secondary';
 };
 
 /** Simple SVG icon for recent files based on type. */
@@ -559,7 +559,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                     >
                       <RecentFileTypeIcon
                         fileType={file.file_type}
-                        className="h-3.5 w-3.5 text-white"
+                        className="text-primary-foreground h-3.5 w-3.5"
                       />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -601,8 +601,8 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
             <div ref={aiScrollRef} className="max-h-64 overflow-y-auto px-5 pt-3 pb-2">
               {aiMessages.length === 0 && !aiStreaming && (
                 <div className="flex items-center gap-3 py-2">
-                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-purple-600">
-                    <SparklesIcon className="h-4 w-4 text-white" />
+                  <div className="from-primary to-primary flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br">
+                    <SparklesIcon className="text-primary-foreground h-4 w-4" />
                   </div>
                   <div>
                     <p className="text-xp-text text-sm">{t('home.agentTitle')}</p>
@@ -647,11 +647,11 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                 {aiToolCalls.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {aiToolCalls.map((tc) => {
-                      let dotClass = 'animate-pulse bg-blue-400';
+                      let dotClass = 'animate-pulse bg-primary';
                       if (tc.status === 'completed') {
-                        dotClass = 'bg-green-400';
+                        dotClass = 'bg-good';
                       } else if (tc.status === 'error' || tc.status === 'denied') {
-                        dotClass = 'bg-red-400';
+                        dotClass = 'bg-bad';
                       }
                       return (
                         <span
@@ -677,11 +677,8 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                     approvalDetail = JSON.stringify(tc.input).slice(0, 80);
                   }
                   return (
-                    <div
-                      key={tc.id}
-                      className="rounded-lg border border-yellow-500/40 bg-yellow-500/5 p-3"
-                    >
-                      <p className="mb-1.5 text-xs font-medium text-yellow-400">
+                    <div key={tc.id} className="border-warn/40 bg-warn/5 rounded-lg border p-3">
+                      <p className="text-warn mb-1.5 text-xs font-medium">
                         {t('home.approve')}: {tc.name}
                       </p>
                       <p className="text-xp-text-muted mb-2 truncate font-mono text-xs">
@@ -690,13 +687,13 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleApproval(tc.id, 'allow_once')}
-                          className="rounded bg-green-600 px-3 py-1 text-xs text-white transition-colors hover:bg-green-500"
+                          className="bg-good text-primary-foreground hover:bg-good rounded px-3 py-1 text-xs transition-colors"
                         >
                           {t('home.thisTime')}
                         </button>
                         <button
                           onClick={() => handleApproval(tc.id, 'allow_always')}
-                          className="bg-xp-blue rounded px-3 py-1 text-xs text-white transition-colors hover:opacity-80"
+                          className="bg-xp-blue text-primary-foreground rounded px-3 py-1 text-xs transition-colors hover:opacity-80"
                         >
                           {t('home.always')}
                         </button>

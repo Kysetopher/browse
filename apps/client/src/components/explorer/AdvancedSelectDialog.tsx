@@ -381,7 +381,7 @@ const AdvancedSelectDialog = ({
                   onClick={() => setSelectionMode(opt.value)}
                   className={`flex-1 rounded-md border px-3 py-2 text-sm transition-colors ${
                     selectionMode === opt.value
-                      ? 'bg-xp-primary border-xp-primary text-white'
+                      ? 'bg-xp-primary border-xp-primary text-primary-foreground'
                       : 'bg-xp-bg border-xp-border hover:bg-xp-surface-light text-xp-text'
                   }`}
                 >
@@ -408,12 +408,12 @@ const AdvancedSelectDialog = ({
                     onChange={(e) => setExtensionInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && addExtensionsFromInput()}
                     placeholder="jpg, png, gif"
-                    className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue flex-1 rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2"
+                    className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue flex-1 rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                   />
                   <button
                     onClick={addExtensionsFromInput}
                     disabled={!extensionInput.trim()}
-                    className="bg-xp-primary rounded-md px-3 py-2 text-sm text-white disabled:opacity-50"
+                    className="bg-xp-primary text-primary-foreground rounded-md px-3 py-2 text-sm disabled:opacity-50"
                     aria-label={t('explorer.advancedSelect.addExtensionsAria')}
                   >
                     {t('common.add')}
@@ -491,7 +491,7 @@ const AdvancedSelectDialog = ({
                     onChange={(e) => setMinSizeValue(e.target.value)}
                     min="0"
                     placeholder="0"
-                    className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue flex-1 rounded-md border px-3 py-1.5 text-sm focus:outline-none focus:ring-2"
+                    className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue flex-1 rounded-md border px-3 py-1.5 text-sm focus:ring-2 focus:outline-none"
                   />
                   <Select value={minSizeUnit} onValueChange={(v) => setMinSizeUnit(v as SizeUnit)}>
                     <SelectTrigger className="h-8 w-20">
@@ -514,7 +514,7 @@ const AdvancedSelectDialog = ({
                     onChange={(e) => setMaxSizeValue(e.target.value)}
                     min="0"
                     placeholder={t('explorer.advancedSelect.noLimit')}
-                    className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue flex-1 rounded-md border px-3 py-1.5 text-sm focus:outline-none focus:ring-2"
+                    className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue flex-1 rounded-md border px-3 py-1.5 text-sm focus:ring-2 focus:outline-none"
                   />
                   <Select value={maxSizeUnit} onValueChange={(v) => setMaxSizeUnit(v as SizeUnit)}>
                     <SelectTrigger className="h-8 w-20">
@@ -544,7 +544,7 @@ const AdvancedSelectDialog = ({
                       type="date"
                       value={dateAfter}
                       onChange={(e) => setDateAfter(e.target.value)}
-                      className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue w-full rounded-md border px-3 py-1.5 text-sm focus:outline-none focus:ring-2"
+                      className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue w-full rounded-md border px-3 py-1.5 text-sm focus:ring-2 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -555,7 +555,7 @@ const AdvancedSelectDialog = ({
                       type="date"
                       value={dateBefore}
                       onChange={(e) => setDateBefore(e.target.value)}
-                      className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue w-full rounded-md border px-3 py-1.5 text-sm focus:outline-none focus:ring-2"
+                      className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue w-full rounded-md border px-3 py-1.5 text-sm focus:ring-2 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -587,14 +587,14 @@ const AdvancedSelectDialog = ({
                     value={namePattern}
                     onChange={(e) => setNamePattern(e.target.value)}
                     placeholder={patternMode === 'glob' ? '*.txt' : '.*\\.txt$'}
-                    className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue flex-1 rounded-md border px-3 py-1.5 font-mono text-sm focus:outline-none focus:ring-2"
+                    className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue flex-1 rounded-md border px-3 py-1.5 font-mono text-sm focus:ring-2 focus:outline-none"
                   />
                   <div className="border-xp-border flex overflow-hidden rounded-md border">
                     <button
                       onClick={() => setPatternMode('glob')}
                       className={`px-2 py-1.5 text-xs transition-colors ${
                         patternMode === 'glob'
-                          ? 'bg-xp-primary text-white'
+                          ? 'bg-xp-primary text-primary-foreground'
                           : 'bg-xp-bg text-xp-text hover:bg-xp-surface-light'
                       }`}
                     >
@@ -604,7 +604,7 @@ const AdvancedSelectDialog = ({
                       onClick={() => setPatternMode('regex')}
                       className={`px-2 py-1.5 text-xs transition-colors ${
                         patternMode === 'regex'
-                          ? 'bg-xp-primary text-white'
+                          ? 'bg-xp-primary text-primary-foreground'
                           : 'bg-xp-bg text-xp-text hover:bg-xp-surface-light'
                       }`}
                     >
@@ -640,7 +640,7 @@ const AdvancedSelectDialog = ({
                       onClick={() => setHiddenFileMode(opt.value)}
                       className={`flex-1 rounded-md border px-2 py-1.5 text-xs transition-colors ${
                         hiddenFileMode === opt.value
-                          ? 'bg-xp-primary border-xp-primary text-white'
+                          ? 'bg-xp-primary border-xp-primary text-primary-foreground'
                           : 'bg-xp-bg border-xp-border hover:bg-xp-surface-light text-xp-text'
                       }`}
                     >
@@ -682,7 +682,7 @@ const AdvancedSelectDialog = ({
             <button
               onClick={handleApply}
               disabled={matchCount === 0 && selectionMode !== 'deselect'}
-              className="bg-xp-primary hover:bg-xp-primary/90 rounded-md px-4 py-2 text-sm text-white transition-colors disabled:opacity-50"
+              className="bg-xp-primary hover:bg-xp-primary/90 text-primary-foreground rounded-md px-4 py-2 text-sm transition-colors disabled:opacity-50"
               aria-label={t('explorer.advancedSelect.applyAria')}
             >
               {t('explorer.advancedSelect.applySelection')}
@@ -710,7 +710,7 @@ const FilterSection = ({ title, enabled, onToggle, children }: FilterSectionProp
         enabled ? 'border-xp-primary/40 bg-xp-primary/5' : 'border-xp-border bg-xp-bg/30'
       }`}
     >
-      <label className="flex cursor-pointer select-none items-center gap-2 p-3">
+      <label className="flex cursor-pointer items-center gap-2 p-3 select-none">
         <input
           type="checkbox"
           checked={enabled}

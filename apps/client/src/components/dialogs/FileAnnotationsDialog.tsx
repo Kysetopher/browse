@@ -84,7 +84,7 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60"
+      className="bg-opacity-60 fixed inset-0 z-50 flex items-center justify-center bg-black"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -130,7 +130,7 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
                     >
                       <button
                         onClick={() => handleToggleResolved(a.id)}
-                        className="text-xp-text-muted mt-0.5 flex-shrink-0 transition-colors hover:text-green-400"
+                        className="text-xp-text-muted hover:text-good mt-0.5 flex-shrink-0 transition-colors"
                         title={t('dialogs.annotations.markResolved')}
                       >
                         <Circle className="h-4 w-4" />
@@ -143,7 +143,7 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
                       </div>
                       <button
                         onClick={() => handleDelete(a.id)}
-                        className="hover:bg-xp-surface-light text-xp-text-muted flex-shrink-0 rounded p-1 opacity-0 transition-all hover:text-red-400 group-hover:opacity-100"
+                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
                         title={t('common.delete')}
                       >
                         <Trash2 className="h-3 w-3" />
@@ -156,7 +156,7 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
               {/* Resolved annotations */}
               {resolvedAnnotations.length > 0 && (
                 <div className="space-y-1">
-                  <p className="text-xp-text-muted pt-1 text-xs font-medium uppercase tracking-wide">
+                  <p className="text-xp-text-muted pt-1 text-xs font-medium tracking-wide uppercase">
                     {t('dialogs.annotations.resolved', { count: resolvedAnnotations.length })}
                   </p>
                   {resolvedAnnotations.map((a) => (
@@ -166,7 +166,7 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
                     >
                       <button
                         onClick={() => handleToggleResolved(a.id)}
-                        className="hover:text-xp-text-muted mt-0.5 flex-shrink-0 text-green-400 transition-colors"
+                        className="hover:text-xp-text-muted text-good mt-0.5 flex-shrink-0 transition-colors"
                         title={t('dialogs.annotations.unresolve')}
                       >
                         <CheckCircle className="h-4 w-4" />
@@ -179,7 +179,7 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
                       </div>
                       <button
                         onClick={() => handleDelete(a.id)}
-                        className="hover:bg-xp-surface-light text-xp-text-muted flex-shrink-0 rounded p-1 opacity-0 transition-all hover:text-red-400 group-hover:opacity-100"
+                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
                         title={t('common.delete')}
                       >
                         <Trash2 className="h-3 w-3" />
@@ -193,7 +193,7 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
 
           {/* Error */}
           {error && (
-            <p className="rounded border border-red-400 border-opacity-30 bg-red-400 bg-opacity-10 px-2 py-1 text-xs text-red-400">
+            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
               {error}
             </p>
           )}
@@ -223,10 +223,10 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
             <button
               onClick={handleAdd}
               disabled={saving || !newText.trim()}
-              className="bg-xp-blue flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
             >
               {saving ? (
-                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <span className="border-border h-3.5 w-3.5 animate-spin rounded-full border-2 border-t-transparent" />
               ) : (
                 <Plus className="h-3.5 w-3.5" />
               )}

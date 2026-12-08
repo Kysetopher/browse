@@ -12,11 +12,11 @@ export interface SizePercentileInfo {
  * in the current directory, returning color-coded badge info.
  *
  * Color mapping:
- *   Top 10% (>=90th percentile) -> red (#ef4444) "Largest"
- *   Top 25% (>=75th)            -> orange (#f97316) "Large"
- *   Top 50% (>=50th)            -> yellow (#eab308) "Medium"
- *   Bottom 50%                  -> green (#22c55e) "Small"
- *   Directories without size    -> gray (#6b7280) (no label)
+ *   Top 10% (>=90th percentile) -> bad (red) "Largest"
+ *   Top 25% (>=75th)            -> warn (amber) "Large"
+ *   Top 50% (>=50th)            -> info "Medium"
+ *   Bottom 50%                  -> good (green) "Small"
+ *   Directories without size    -> muted (no label)
  */
 export const useSizePercentiles = (files: FileEntry[]): Map<string, SizePercentileInfo> => {
   // Memoize keyed on file count + total size to avoid recalculating
@@ -37,7 +37,7 @@ export const useSizePercentiles = (files: FileEntry[]): Map<string, SizePercenti
         // Directories get a gray badge (no computed size)
         result.set(file.path, {
           percentile: -1,
-          color: '#6b7280',
+          color: 'var(--color-muted-foreground)',
           label: 'Folder',
         });
       } else if (file.size > 0) {
@@ -46,7 +46,7 @@ export const useSizePercentiles = (files: FileEntry[]): Map<string, SizePercenti
         // Zero-size file
         result.set(file.path, {
           percentile: 0,
-          color: '#22c55e',
+          color: 'var(--color-good)',
           label: 'Small',
         });
       }
@@ -66,16 +66,16 @@ export const useSizePercentiles = (files: FileEntry[]): Map<string, SizePercenti
       let label: string;
 
       if (percentile >= 90) {
-        color = '#ef4444'; // red
+        color = 'var(--color-bad)'; // red
         label = 'Largest';
       } else if (percentile >= 75) {
-        color = '#f97316'; // orange
+        color = 'var(--color-warn)'; // orange
         label = 'Large';
       } else if (percentile >= 50) {
-        color = '#eab308'; // yellow
+        color = 'var(--color-info)'; // yellow
         label = 'Medium';
       } else {
-        color = '#22c55e'; // green
+        color = 'var(--color-good)'; // green
         label = 'Small';
       }
 

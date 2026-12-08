@@ -41,7 +41,7 @@ const UndoPositionMarker = React.forwardRef<HTMLDivElement>((_props, ref) => (
       alignItems: 'center',
       gap: '6px',
       padding: '2px 10px',
-      backgroundColor: 'rgba(var(--xp-blue-rgb, 96,165,250), 0.08)',
+      backgroundColor: 'color-mix(in srgb, var(--color-primary) 8%, transparent)',
     }}
   >
     <div
@@ -117,10 +117,12 @@ const UndoHistoryList = ({
             fontSize: '11px',
             borderBottom: isCurrentDivider
               ? 'none'
-              : '1px solid var(--xp-border, rgba(255,255,255,0.06))',
+              : '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
             backgroundColor: (() => {
-              if (inGroup) return 'rgba(255,255,255,0.015)';
-              if (isRedone) return 'rgba(255,255,255,0.02)';
+              if (inGroup)
+                {return 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';}
+              if (isRedone)
+                {return 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';}
               return 'transparent';
             })(),
             opacity: isRedone ? 0.45 : 1,
@@ -202,8 +204,8 @@ const UndoHistoryList = ({
               borderBottom:
                 hasMarker && !group.isExpanded
                   ? 'none'
-                  : '1px solid var(--xp-border, rgba(255,255,255,0.06))',
-              backgroundColor: 'rgba(255,255,255,0.03)',
+                  : '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
+              backgroundColor: 'color-mix(in srgb, var(--color-foreground) 3%, transparent)',
               opacity: isRedone ? 0.45 : 1,
               cursor: 'pointer',
               transition: 'opacity 200ms ease, background-color 200ms ease',
@@ -247,7 +249,7 @@ const UndoHistoryList = ({
                 fontSize: '9px',
                 fontWeight: 600,
                 color: 'var(--xp-text-muted)',
-                backgroundColor: 'rgba(255,255,255,0.06)',
+                backgroundColor: 'color-mix(in srgb, var(--color-foreground) 6%, transparent)',
                 padding: '1px 6px',
                 borderRadius: '8px',
                 flexShrink: 0,
@@ -262,7 +264,12 @@ const UndoHistoryList = ({
             )}
           </div>
           {group.isExpanded && (
-            <div style={{ borderBottom: '1px solid var(--xp-border, rgba(255,255,255,0.06))' }}>
+            <div
+              style={{
+                borderBottom:
+                  '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
+              }}
+            >
               {group.entries.map((entry) => renderEntry(entry, true))}
             </div>
           )}

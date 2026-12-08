@@ -228,7 +228,7 @@ const VersionHistoryDialog = ({
             <button
               onClick={handleDeleteAll}
               disabled={!!actionInProgress}
-              className="flex items-center gap-1.5 rounded-md bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-400 transition-colors hover:bg-red-500/20 disabled:opacity-50"
+              className="bg-bad/10 text-bad hover:bg-bad/20 flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-50"
             >
               <Trash size={14} />
               {t('dialogs.versionHistory.deleteAll')}
@@ -252,8 +252,8 @@ const VersionHistoryDialog = ({
           ) : // eslint-disable-next-line no-nested-ternary
           error ? (
             <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-              <AlertTriangle size={24} className="mb-2 text-red-400" />
-              <p className="text-sm text-red-400">{error}</p>
+              <AlertTriangle size={24} className="text-bad mb-2" />
+              <p className="text-bad text-sm">{error}</p>
               <button
                 onClick={loadVersions}
                 className="text-xp-accent mt-3 text-xs hover:underline"
@@ -322,7 +322,7 @@ const VersionHistoryDialog = ({
                         onClick={() => handleRestore(version.version_number)}
                         disabled={!!actionInProgress}
                         title={t('dialogs.versionHistory.restoreTitle')}
-                        className="text-xp-text-secondary flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-emerald-500/10 hover:text-emerald-400 disabled:opacity-50"
+                        className="text-xp-text-secondary hover:bg-good/10 hover:text-good flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-50"
                       >
                         <RotateCcw size={14} />
                       </button>
@@ -330,7 +330,7 @@ const VersionHistoryDialog = ({
                         onClick={() => handleDelete(version.version_number)}
                         disabled={!!actionInProgress}
                         title={t('dialogs.versionHistory.deleteTitle')}
-                        className="text-xp-text-secondary flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50"
+                        className="text-xp-text-secondary hover:bg-bad/10 hover:text-bad flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-50"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -341,7 +341,7 @@ const VersionHistoryDialog = ({
                   {previewVersion === version.version_number && previewContent !== null && (
                     <div className="border-xp-border/50 bg-xp-bg mt-3 overflow-hidden rounded-md border">
                       <div className="border-xp-border/30 bg-xp-surface/50 flex items-center justify-between border-b px-3 py-1.5">
-                        <span className="text-xp-text-secondary text-[10px] font-medium uppercase tracking-wider">
+                        <span className="text-xp-text-secondary text-[10px] font-medium tracking-wider uppercase">
                           {t('dialogs.versionHistory.previewLabel', { n: version.version_number })}
                         </span>
                         <button
@@ -354,7 +354,7 @@ const VersionHistoryDialog = ({
                           <X size={12} />
                         </button>
                       </div>
-                      <pre className="text-xp-text max-h-[200px] overflow-x-auto overflow-y-auto whitespace-pre-wrap break-words px-3 py-2 font-mono text-xs">
+                      <pre className="text-xp-text max-h-[200px] overflow-x-auto overflow-y-auto px-3 py-2 font-mono text-xs break-words whitespace-pre-wrap">
                         {previewContent.length > 10000
                           ? `${previewContent.slice(0, 10000)}\n\n${t('dialogs.versionHistory.truncated')}`
                           : previewContent}

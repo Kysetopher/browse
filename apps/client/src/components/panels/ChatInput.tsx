@@ -53,7 +53,7 @@ const ChatInput = ({
         {isAgentRunning ? (
           <button
             onClick={onCancel}
-            className="bg-xp-red flex items-center justify-center rounded px-4 py-2 text-xs font-medium text-white transition-colors hover:opacity-80"
+            className="bg-xp-red text-primary-foreground flex items-center justify-center rounded px-4 py-2 text-xs font-medium transition-colors hover:opacity-80"
             aria-label="Stop agent"
           >
             Stop
@@ -62,7 +62,7 @@ const ChatInput = ({
           <button
             onClick={onSendMessage}
             disabled={!chatInput.trim() || isAiLoading}
-            className="bg-xp-blue flex items-center justify-center rounded px-4 py-2 text-white transition-colors hover:bg-opacity-80 disabled:opacity-50"
+            className="bg-xp-blue text-primary-foreground hover:bg-opacity-80 flex items-center justify-center rounded px-4 py-2 transition-colors disabled:opacity-50"
             aria-label="Send message"
           >
             <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">

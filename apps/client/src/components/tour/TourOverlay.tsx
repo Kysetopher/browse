@@ -235,7 +235,7 @@ const TourOverlay = () => {
             height={spotlight.height}
             rx="8"
             fill="none"
-            stroke="var(--xp-blue, #7aa2f7)"
+            stroke="var(--xp-blue, var(--color-primary))"
             strokeWidth="2"
             className="tour-spotlight-glow"
             style={{ transition: 'all 0.5s ease-in-out' }}
@@ -321,7 +321,7 @@ const TourOverlay = () => {
             )}
             <button
               onClick={isLast ? () => endTour(true) : () => nextStep()}
-              className="bg-xp-blue flex items-center gap-1 rounded-md px-4 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              className="bg-xp-blue text-primary-foreground flex items-center gap-1 rounded-md px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-90"
             >
               {isLast ? t('tour.getStarted') : t('tour.next')}
               {!isLast && <ChevronRight size={14} />}

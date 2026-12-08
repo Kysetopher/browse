@@ -600,15 +600,15 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
         case 'exact':
           return { label: 'Exact', color: 'bg-xp-green' };
         case 'semantic':
-          return { label: 'Semantic', color: 'bg-indigo-500' };
+          return { label: 'Semantic', color: 'bg-primary' };
         case 'fuzzy':
-          return { label: 'Fuzzy', color: 'bg-yellow-500' };
+          return { label: 'Fuzzy', color: 'bg-warn' };
         case 'metadata':
-          return { label: 'Metadata', color: 'bg-teal-500' };
+          return { label: 'Metadata', color: 'bg-good' };
         case 'ai_description':
-          return { label: 'AI', color: 'bg-purple-500' };
+          return { label: 'AI', color: 'bg-primary' };
         case 'ai_reranked':
-          return { label: 'AI Ranked', color: 'bg-purple-500' };
+          return { label: 'AI Ranked', color: 'bg-primary' };
         default:
           return { label: relevanceType, color: 'bg-xp-blue' };
       }
@@ -636,7 +636,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
             );
             return isHighlighted ? (
               // eslint-disable-next-line react/no-array-index-key
-              <mark key={index} className="rounded bg-yellow-300 bg-opacity-30 px-1">
+              <mark key={index} className="bg-warn bg-opacity-30 rounded px-1">
                 {part}
               </mark>
             ) : (
@@ -697,11 +697,11 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
             onFocus={handleFocus}
             onBlur={handleBlur}
             placeholder={placeholder}
-            className="bg-xp-bg border-xp-border focus:ring-xp-blue w-full rounded-lg border px-4 py-2 pl-10 pr-28 text-sm focus:border-transparent focus:outline-none focus:ring-2"
+            className="bg-xp-bg border-xp-border focus:ring-xp-blue w-full rounded-lg border px-4 py-2 pr-28 pl-10 text-sm focus:border-transparent focus:ring-2 focus:outline-none"
           />
 
           {/* Search Icon */}
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 transform">
+          <div className="absolute top-1/2 left-3 -translate-y-1/2 transform">
             {isSearching ? (
               <div className="border-xp-blue h-4 w-4 animate-spin rounded-full border-2 border-t-transparent" />
             ) : (
@@ -717,7 +717,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
 
           {/* Right side controls — preventDefault on mouseDown keeps input focused */}
           <div
-            className="absolute right-2 top-1/2 flex -translate-y-1/2 transform items-center gap-1"
+            className="absolute top-1/2 right-2 flex -translate-y-1/2 transform items-center gap-1"
             onMouseDown={(e) => e.preventDefault()}
           >
             {/* Provider selector */}
@@ -726,7 +726,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                 onClick={() => setShowProviderMenu(!showProviderMenu)}
                 className={`flex items-center gap-0.5 rounded px-1.5 py-0.5 text-xs transition-colors ${
                   searchProvider !== 'local'
-                    ? 'border border-purple-500 border-opacity-30 bg-purple-500 bg-opacity-20 text-purple-400'
+                    ? 'border-primary border-opacity-30 bg-primary bg-opacity-20 text-primary border'
                     : 'text-xp-text-muted hover:text-xp-text'
                 }`}
                 title={`Search provider: ${PROVIDER_LABELS[searchProvider]}`}
@@ -738,7 +738,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
               {showProviderMenu && (
                 <>
                   <div
-                    className="bg-xp-popover border-xp-border absolute right-0 top-full z-50 mt-1 min-w-[120px] rounded border shadow-xl"
+                    className="bg-xp-popover border-xp-border absolute top-full right-0 z-50 mt-1 min-w-[120px] rounded border shadow-xl"
                     onMouseDown={(e) => e.preventDefault()}
                   >
                     {(Object.keys(PROVIDER_LABELS) as SearchProvider[]).map((p) => (
@@ -772,7 +772,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                 }}
                 className={`rounded px-1.5 py-0.5 text-xs transition-colors ${
                   searchScope === 'everywhere'
-                    ? 'border border-teal-500 border-opacity-30 bg-teal-500 bg-opacity-20 text-teal-400'
+                    ? 'border-good border-opacity-30 bg-good bg-opacity-20 text-good border'
                     : 'text-xp-text-muted hover:text-xp-text'
                 }`}
                 title={
@@ -795,7 +795,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
               }}
               className={`rounded px-1.5 py-0.5 text-xs transition-colors ${
                 searchContent
-                  ? 'border border-blue-500 border-opacity-30 bg-blue-500 bg-opacity-20 text-blue-400'
+                  ? 'border-primary border-opacity-30 bg-primary bg-opacity-20 text-primary border'
                   : 'text-xp-text-muted hover:text-xp-text'
               }`}
               title={
@@ -818,7 +818,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
             {query.trim() && (
               <button
                 onClick={handleSaveSearch}
-                className="text-xp-text-muted transition-colors hover:text-yellow-400"
+                className="text-xp-text-muted hover:text-warn transition-colors"
                 title={t('smartSearch.saveSearchTitle')}
               >
                 <Star size={14} />
@@ -833,7 +833,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                   setShowResults(false);
                 }}
                 className={`transition-colors ${
-                  showSavedSearches ? 'text-yellow-400' : 'text-xp-text-muted hover:text-xp-text'
+                  showSavedSearches ? 'text-warn' : 'text-xp-text-muted hover:text-xp-text'
                 }`}
                 title={t('smartSearch.savedSearchesTitle')}
               >
@@ -878,12 +878,12 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                 <span
                   key={`token-${chip.key}-${chip.rawValue}`}
                   className={`rounded-full px-2 py-0.5 text-xs font-medium ${(() => {
-                    if (chip.variant === 'kind') return 'bg-blue-500 bg-opacity-20 text-blue-400';
-                    if (chip.variant === 'size') return 'bg-green-500 bg-opacity-20 text-green-400';
+                    if (chip.variant === 'kind') return 'bg-primary bg-opacity-20 text-primary';
+                    if (chip.variant === 'size') return 'bg-good bg-opacity-20 text-good';
                     if (chip.variant === 'date') {
-                      return 'bg-orange-500 bg-opacity-20 text-orange-400';
+                      return 'bg-warn bg-opacity-20 text-warn';
                     }
-                    return 'bg-purple-500 bg-opacity-20 text-purple-400';
+                    return 'bg-primary bg-opacity-20 text-primary';
                   })()}`}
                 >
                   {chip.key}:{chip.rawValue}
@@ -895,12 +895,12 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                   <span
                     key={`nl-${chip.type}-${chip.label}`}
                     className={`rounded-full px-2 py-0.5 text-xs font-medium ${(() => {
-                      if (chip.type === 'type') return 'bg-blue-500 bg-opacity-20 text-blue-400';
-                      if (chip.type === 'size') return 'bg-green-500 bg-opacity-20 text-green-400';
+                      if (chip.type === 'type') return 'bg-primary bg-opacity-20 text-primary';
+                      if (chip.type === 'size') return 'bg-good bg-opacity-20 text-good';
                       if (chip.type === 'date') {
-                        return 'bg-orange-500 bg-opacity-20 text-orange-400';
+                        return 'bg-warn bg-opacity-20 text-warn';
                       }
-                      return 'bg-purple-500 bg-opacity-20 text-purple-400';
+                      return 'bg-primary bg-opacity-20 text-primary';
                     })()}`}
                   >
                     {chip.label}
@@ -918,7 +918,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
         {showResults && results.length > 0 && (
           <div
             ref={resultsRef}
-            className="bg-xp-popover border-xp-border absolute left-0 right-0 top-full z-50 mt-1 max-h-96 overflow-y-auto rounded-lg border shadow-xl backdrop-blur-xl"
+            className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-50 mt-1 max-h-96 overflow-y-auto rounded-lg border shadow-xl backdrop-blur-xl"
             style={{
               marginTop:
                 tokenChips.length > 0 || (parsedQuery && getFilterChips(parsedQuery).length > 0)
@@ -946,13 +946,13 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                           const badge = getRelevanceBadge(result.relevance_type);
                           return (
                             <span
-                              className={`text-xs ${badge.color} rounded bg-opacity-20 px-1.5 py-0.5 text-white`}
+                              className={`text-xs ${badge.color} bg-opacity-20 text-primary-foreground rounded px-1.5 py-0.5`}
                             >
                               {badge.label}
                             </span>
                           );
                         })()}
-                        <span className="bg-xp-blue text-xp-blue rounded bg-opacity-20 px-1.5 py-0.5 text-xs">
+                        <span className="bg-xp-blue text-xp-blue bg-opacity-20 rounded px-1.5 py-0.5 text-xs">
                           {result.score.toFixed(1)}
                         </span>
                       </div>
@@ -968,7 +968,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                         {result.matches.slice(0, 2).map((match) => (
                           <div key={match.token} className="text-xs">
                             <span className="text-xp-text-muted">Match: </span>
-                            <span className="rounded bg-yellow-300 bg-opacity-20 px-1">
+                            <span className="bg-warn bg-opacity-20 rounded px-1">
                               {match.token}
                             </span>
                             {match.context && (
@@ -985,7 +985,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                     )}
                     <button
                       onClick={(e) => handleFindSimilar(e, result.path)}
-                      className="mt-1 text-xs text-indigo-400 transition-colors hover:text-indigo-300"
+                      className="text-primary hover:text-primary mt-1 text-xs transition-colors"
                       title={t('smartSearch.findSimilarTitle')}
                     >
                       {t('smartSearch.findSimilar')}
@@ -1011,11 +1011,11 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
 
         {/* No Results / Grep Results */}
         {showResults && !isSearching && query.trim() && results.length === 0 && (
-          <div className="bg-xp-popover border-xp-border absolute left-0 right-0 top-full z-50 mt-1 max-h-96 overflow-y-auto rounded-lg border shadow-xl backdrop-blur-xl">
+          <div className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-50 mt-1 max-h-96 overflow-y-auto rounded-lg border shadow-xl backdrop-blur-xl">
             {/* Grep results */}
             {grepResults.length > 0 && (
               <div>
-                <div className="bg-xp-bg border-xp-border text-xp-text-muted border-b px-3 py-2 text-xs font-semibold uppercase tracking-wider">
+                <div className="bg-xp-bg border-xp-border text-xp-text-muted border-b px-3 py-2 text-xs font-semibold tracking-wider uppercase">
                   {t('smartSearch.contentMatches', { count: grepResults.length })}
                 </div>
                 {grepResults.map((match) => (
@@ -1050,7 +1050,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                         return parts.map((part, i) =>
                           part.toLowerCase() === queryLower ? (
                             // eslint-disable-next-line react/no-array-index-key
-                            <mark key={i} className="rounded bg-yellow-300 bg-opacity-30 px-0.5">
+                            <mark key={i} className="bg-warn bg-opacity-30 rounded px-0.5">
                               {part}
                             </mark>
                           ) : (
@@ -1090,7 +1090,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                       <button
                         onClick={handleGrepSearch}
                         disabled={isGrepSearching}
-                        className="border-xp-border text-xp-blue mt-3 flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs transition-colors hover:bg-blue-500 hover:bg-opacity-10 disabled:cursor-wait disabled:opacity-50"
+                        className="border-xp-border text-xp-blue hover:bg-primary hover:bg-opacity-10 mt-3 flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs transition-colors disabled:cursor-wait disabled:opacity-50"
                         style={{ margin: '12px auto 0' }}
                       >
                         {isGrepSearching ? (
@@ -1126,7 +1126,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                         setSearchProvider('claude');
                         debouncedSearch(query);
                       }}
-                      className="mt-2 text-xs text-purple-400 hover:text-purple-300"
+                      className="text-primary hover:text-primary mt-2 text-xs"
                     >
                       {t('smartSearch.tryAiSearch')}
                     </button>
@@ -1149,7 +1149,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                         setSearchProvider('claude');
                         debouncedSearch(query);
                       }}
-                      className="mt-2 text-xs text-purple-400 hover:text-purple-300"
+                      className="text-primary hover:text-primary mt-2 text-xs"
                     >
                       {t('smartSearch.tryAiSearch')}
                     </button>

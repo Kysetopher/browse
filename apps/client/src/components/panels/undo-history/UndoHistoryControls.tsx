@@ -44,7 +44,7 @@ const DetailsPopover = React.memo(
           top: Math.min(state.y, window.innerHeight - 300),
           width: '300px',
           maxHeight: '280px',
-          backgroundColor: 'var(--xp-surface, #1a1a2e)',
+          backgroundColor: 'var(--xp-surface, var(--color-primary))',
           border: '1px solid var(--xp-border)',
           borderRadius: '8px',
           boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
@@ -92,7 +92,8 @@ const DetailsPopover = React.memo(
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '1px',
-                borderBottom: '1px solid rgba(255,255,255,0.03)',
+                borderBottom:
+                  '1px solid color-mix(in srgb, var(--color-primary-foreground) 3%, transparent)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -227,7 +228,8 @@ const ContextMenu = React.memo(
     };
 
     const menuItemHover = (e: React.MouseEvent<HTMLButtonElement>) => {
-      (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.08)';
+      (e.currentTarget as HTMLElement).style.backgroundColor =
+        'color-mix(in srgb, var(--color-foreground) 8%, transparent)';
     };
     const menuItemLeave = (e: React.MouseEvent<HTMLButtonElement>) => {
       (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
@@ -241,7 +243,7 @@ const ContextMenu = React.memo(
           left: Math.min(state.x, window.innerWidth - 220),
           top: Math.min(state.y, window.innerHeight - 200),
           width: '210px',
-          backgroundColor: 'var(--xp-surface, #1a1a2e)',
+          backgroundColor: 'var(--xp-surface, var(--color-primary))',
           border: '1px solid var(--xp-border)',
           borderRadius: '6px',
           boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
@@ -382,7 +384,7 @@ const ContextMenu = React.memo(
         <div style={{ height: '1px', backgroundColor: 'var(--xp-border)', margin: '4px 8px' }} />
 
         <button
-          style={{ ...menuItemStyle, color: 'var(--xp-red, #f87171)' }}
+          style={{ ...menuItemStyle, color: 'var(--xp-red, var(--color-bad))' }}
           onMouseEnter={menuItemHover}
           onMouseLeave={menuItemLeave}
           onClick={() => {
@@ -450,7 +452,7 @@ const ReplayConfirmDialog = React.memo(
           ref={ref}
           style={{
             width: '380px',
-            backgroundColor: 'var(--xp-surface, #1a1a2e)',
+            backgroundColor: 'var(--xp-surface, var(--color-primary))',
             border: '1px solid var(--xp-border)',
             borderRadius: '10px',
             boxShadow: '0 16px 48px rgba(0,0,0,0.6)',
@@ -480,7 +482,7 @@ const ReplayConfirmDialog = React.memo(
             style={{
               fontSize: '11px',
               color: 'var(--xp-text)',
-              backgroundColor: 'rgba(255,255,255,0.04)',
+              backgroundColor: 'color-mix(in srgb, var(--color-foreground) 4%, transparent)',
               borderRadius: '6px',
               padding: '8px 10px',
               marginBottom: '16px',
@@ -519,7 +521,7 @@ const ReplayConfirmDialog = React.memo(
                 borderRadius: '5px',
                 border: 'none',
                 backgroundColor: operationColor(operationType),
-                color: '#fff',
+                color: 'var(--color-primary-foreground)',
                 cursor: 'pointer',
               }}
             >
@@ -586,7 +588,9 @@ const Toolbar = ({
         border: 'none',
         cursor: canUndo && !actionInProgress ? 'pointer' : 'default',
         color: canUndo ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
-        backgroundColor: canUndo ? 'rgba(var(--xp-blue-rgb, 96,165,250), 0.12)' : 'transparent',
+        backgroundColor: canUndo
+          ? 'color-mix(in srgb, var(--color-primary) 12%, transparent)'
+          : 'transparent',
         opacity: canUndo && !actionInProgress ? 1 : 0.5,
       }}
     >
@@ -620,8 +624,10 @@ const Toolbar = ({
         borderRadius: '4px',
         border: 'none',
         cursor: canRedo && !actionInProgress ? 'pointer' : 'default',
-        color: canRedo ? 'var(--xp-green, #34d399)' : 'var(--xp-text-muted)',
-        backgroundColor: canRedo ? 'rgba(52,211,153,0.12)' : 'transparent',
+        color: canRedo ? 'var(--xp-green, var(--color-good))' : 'var(--xp-text-muted)',
+        backgroundColor: canRedo
+          ? 'color-mix(in srgb, var(--color-good) 12%, transparent)'
+          : 'transparent',
         opacity: canRedo && !actionInProgress ? 1 : 0.5,
       }}
     >

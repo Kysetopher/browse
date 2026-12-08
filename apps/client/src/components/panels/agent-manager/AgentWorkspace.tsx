@@ -79,13 +79,13 @@ interface AgentWorkspaceProps {
 // ---------------------------------------------------------------------------
 
 const SESSION_STATUS_COLORS: Record<AgentSessionStatus, string> = {
-  idle: 'var(--xp-text-muted, #888)',
-  thinking: 'var(--xp-green, #73daca)',
-  executing: 'var(--xp-green, #73daca)',
-  waiting_approval: 'var(--xp-warning, #e0af68)',
-  done: 'var(--xp-blue, #7aa2f7)',
-  error: 'var(--xp-red, #f7768e)',
-  cancelled: 'var(--xp-text-muted, #888)',
+  idle: 'var(--xp-text-muted, var(--color-muted-foreground))',
+  thinking: 'var(--xp-green, var(--color-good))',
+  executing: 'var(--xp-green, var(--color-good))',
+  waiting_approval: 'var(--xp-warning, var(--color-warn))',
+  done: 'var(--xp-blue, var(--color-primary))',
+  error: 'var(--xp-red, var(--color-bad))',
+  cancelled: 'var(--xp-text-muted, var(--color-muted-foreground))',
 };
 
 const isSessionActive = (status: AgentSessionStatus): boolean =>
@@ -132,8 +132,12 @@ const AgentListItem = ({
         width: '100%',
         padding: '8px 12px',
         border: 'none',
-        borderLeft: isSelected ? '3px solid var(--xp-blue, #7aa2f7)' : '3px solid transparent',
-        background: isSelected ? 'var(--xp-surface-light, rgba(255,255,255,0.05))' : 'transparent',
+        borderLeft: isSelected
+          ? '3px solid var(--xp-blue, var(--color-primary))'
+          : '3px solid transparent',
+        background: isSelected
+          ? 'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 5%, transparent))'
+          : 'transparent',
         cursor: 'pointer',
         textAlign: 'left',
         color: 'var(--xp-text)',
@@ -205,7 +209,7 @@ const TerminalOutputSection = ({
     <div
       style={{
         borderTop: '1px solid var(--xp-border)',
-        background: 'var(--xp-bg, #1a1b26)',
+        background: 'var(--xp-bg, var(--color-primary))',
         flexShrink: 0,
       }}
     >
@@ -233,7 +237,8 @@ const TerminalOutputSection = ({
           <span
             style={{
               fontSize: '9px',
-              background: 'var(--xp-surface-light, rgba(255,255,255,0.05))',
+              background:
+                'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 5%, transparent))',
               padding: '1px 5px',
               borderRadius: '8px',
             }}
@@ -386,8 +391,8 @@ const AgentWorkspace = ({
         zIndex: 9999,
         display: 'flex',
         flexDirection: 'column',
-        background: 'var(--xp-bg, #1a1b26)',
-        color: 'var(--xp-text, #c0caf5)',
+        background: 'var(--xp-bg, var(--color-primary))',
+        color: 'var(--xp-text, var(--color-primary))',
       }}
       role="dialog"
       aria-modal="true"
@@ -401,11 +406,11 @@ const AgentWorkspace = ({
           gap: '12px',
           padding: '8px 16px',
           borderBottom: '1px solid var(--xp-border)',
-          background: 'var(--xp-surface, #24283b)',
+          background: 'var(--xp-surface, var(--color-primary))',
           flexShrink: 0,
         }}
       >
-        <Bot size={18} style={{ color: 'var(--xp-blue, #7aa2f7)', flexShrink: 0 }} />
+        <Bot size={18} style={{ color: 'var(--xp-blue, var(--color-primary))', flexShrink: 0 }} />
         <div style={{ flex: 1, minWidth: 0 }}>
           {selectedSession ? (
             <>
@@ -447,8 +452,8 @@ const AgentWorkspace = ({
         {activeCount > 0 && (
           <span
             style={{
-              background: 'var(--xp-green, #73daca)',
-              color: '#fff',
+              background: 'var(--xp-green, var(--color-good))',
+              color: 'var(--color-primary-foreground)',
               fontSize: '10px',
               fontWeight: 700,
               padding: '2px 8px',
@@ -472,10 +477,10 @@ const AgentWorkspace = ({
                 alignItems: 'center',
                 gap: '4px',
                 padding: '4px 10px',
-                background: 'rgba(224, 175, 104, 0.15)',
-                border: '1px solid var(--xp-warning, #e0af68)',
+                background: 'color-mix(in srgb, var(--color-warn) 15%, transparent)',
+                border: '1px solid var(--xp-warning, var(--color-warn))',
                 borderRadius: '4px',
-                color: 'var(--xp-warning, #e0af68)',
+                color: 'var(--xp-warning, var(--color-warn))',
                 cursor: 'pointer',
                 fontSize: '11px',
                 fontWeight: 500,
@@ -493,10 +498,10 @@ const AgentWorkspace = ({
                 alignItems: 'center',
                 gap: '4px',
                 padding: '4px 10px',
-                background: 'rgba(247, 118, 142, 0.15)',
-                border: '1px solid var(--xp-red, #f7768e)',
+                background: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
+                border: '1px solid var(--xp-red, var(--color-bad))',
                 borderRadius: '4px',
-                color: 'var(--xp-red, #f7768e)',
+                color: 'var(--xp-red, var(--color-bad))',
                 cursor: 'pointer',
                 fontSize: '11px',
                 fontWeight: 500,
@@ -548,7 +553,7 @@ const AgentWorkspace = ({
             borderRight: '1px solid var(--xp-border)',
             display: 'flex',
             flexDirection: 'column',
-            background: 'var(--xp-surface, #24283b)',
+            background: 'var(--xp-surface, var(--color-primary))',
           }}
         >
           <div
@@ -654,7 +659,7 @@ const AgentWorkspace = ({
             borderLeft: '1px solid var(--xp-border)',
             display: 'flex',
             flexDirection: 'column',
-            background: 'var(--xp-surface, #24283b)',
+            background: 'var(--xp-surface, var(--color-primary))',
           }}
         >
           <div

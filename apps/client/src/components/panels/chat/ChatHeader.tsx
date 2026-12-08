@@ -82,7 +82,7 @@ const ChatHeader = ({
           {sessionsCount > 0 && (
             <button
               onClick={onToggleHistory}
-              className={`rounded p-1 text-xs transition-colors ${showHistory ? 'bg-xp-blue text-white' : 'hover:bg-xp-surface-light'}`}
+              className={`rounded p-1 text-xs transition-colors ${showHistory ? 'bg-xp-blue text-primary-foreground' : 'hover:bg-xp-surface-light'}`}
               title="Chat history"
               aria-label="Toggle chat history"
             >
@@ -118,7 +118,7 @@ const ChatHeader = ({
             else if (state.ollamaStatus) dotClass = 'bg-xp-green';
             return <div className={`h-2 w-2 flex-shrink-0 rounded-full ${dotClass}`} />;
           })()}
-          <span className="text-xp-text-muted whitespace-nowrap text-xs">
+          <span className="text-xp-text-muted text-xs whitespace-nowrap">
             {(() => {
               if (state.agentEnabled) return 'Agent Mode';
               if (state.ollamaStatus) return 'AI Connected';
@@ -145,7 +145,7 @@ const ChatHeader = ({
               onClick={() => setAgentEnabled(!state.agentEnabled)}
               className={`rounded px-3 py-1 text-xs transition-colors ${
                 state.agentEnabled
-                  ? 'bg-xp-purple text-white hover:opacity-80'
+                  ? 'bg-xp-purple text-primary-foreground hover:opacity-80'
                   : 'bg-xp-border text-xp-text hover:bg-xp-surface-light'
               }`}
               aria-label={`Agent mode: ${state.agentEnabled ? 'enabled' : 'disabled'}`}
@@ -180,7 +180,7 @@ const ChatHeader = ({
                 }}
                 className={`rounded px-3 py-1 text-xs transition-colors ${
                   state.autoApprove
-                    ? 'bg-xp-orange text-white hover:opacity-80'
+                    ? 'bg-xp-orange text-primary-foreground hover:opacity-80'
                     : 'bg-xp-border text-xp-text hover:bg-xp-surface-light'
                 }`}
                 aria-label={`Auto-approve: ${state.autoApprove ? 'enabled' : 'disabled'}`}
@@ -214,7 +214,7 @@ const ChatHeader = ({
                 }}
                 className={`rounded px-3 py-1 text-xs transition-colors ${
                   state.thinkingEnabled
-                    ? 'bg-xp-cyan text-white hover:opacity-80'
+                    ? 'bg-xp-cyan text-primary-foreground hover:opacity-80'
                     : 'bg-xp-border text-xp-text hover:bg-xp-surface-light'
                 }`}
                 aria-label={`Thinking mode: ${state.thinkingEnabled ? 'enabled' : 'disabled'}`}
@@ -235,16 +235,16 @@ const ChatHeader = ({
           </span>
           {state.agentEnabled && (
             <div className="flex flex-shrink-0 items-center gap-1">
-              <span className="bg-xp-purple rounded px-1.5 py-0.5 text-[11px] text-white">
+              <span className="bg-xp-purple text-primary-foreground rounded px-1.5 py-0.5 text-[11px]">
                 Agent
               </span>
               {state.autoApprove && (
-                <span className="bg-xp-orange rounded px-1.5 py-0.5 text-[11px] text-white">
+                <span className="bg-xp-orange text-primary-foreground rounded px-1.5 py-0.5 text-[11px]">
                   Auto
                 </span>
               )}
               {state.thinkingEnabled && (
-                <span className="bg-xp-cyan rounded px-1.5 py-0.5 text-[11px] text-white">
+                <span className="bg-xp-cyan text-primary-foreground rounded px-1.5 py-0.5 text-[11px]">
                   Think
                 </span>
               )}
@@ -279,7 +279,7 @@ const ChatHeader = ({
         <div className="max-h-24 space-y-1 overflow-y-auto">
           {/* Current folder -- always shown, removable */}
           {state.includeCurrentFolder ? (
-            <div className="bg-xp-blue border-xp-blue flex items-center justify-between rounded border border-opacity-20 bg-opacity-10 p-1.5 text-xs">
+            <div className="bg-xp-blue border-xp-blue border-opacity-20 bg-opacity-10 flex items-center justify-between rounded border p-1.5 text-xs">
               <span className="flex flex-1 items-center gap-1.5 truncate">
                 <FolderOpen size={14} className="text-xp-blue flex-shrink-0" />
                 <span className="text-xp-text truncate">
@@ -331,7 +331,7 @@ const ChatHeader = ({
             <span>+ Add context files</span>
           </button>
           {state.isContextDropdownOpen && (
-            <div className="bg-xp-popover border-xp-border absolute left-0 right-0 top-full z-50 mt-1 max-h-60 rounded border shadow-xl backdrop-blur-xl">
+            <div className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-50 mt-1 max-h-60 rounded border shadow-xl backdrop-blur-xl">
               <div className="border-xp-border border-b p-2">
                 <input
                   type="text"

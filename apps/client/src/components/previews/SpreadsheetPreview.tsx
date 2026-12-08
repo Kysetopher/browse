@@ -114,9 +114,9 @@ const SpreadsheetPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 <button
                   key={sheet.name}
                   onClick={() => setActiveSheet(sheets.indexOf(sheet))}
-                  className={`whitespace-nowrap rounded px-2 py-1 text-xs ${
+                  className={`rounded px-2 py-1 text-xs whitespace-nowrap ${
                     sheets.indexOf(sheet) === activeSheet
-                      ? 'bg-xp-blue text-white'
+                      ? 'bg-xp-blue text-primary-foreground'
                       : 'bg-xp-bg border-xp-border hover:bg-xp-surface-light border'
                   }`}
                 >
@@ -138,7 +138,7 @@ const SpreadsheetPreview = ({ file, onError, onLoad }: PreviewProps) => {
                         <td
                           // eslint-disable-next-line react/no-array-index-key
                           key={cellIndex}
-                          className="border-xp-border text-xp-text max-w-20 truncate border-b border-r px-2 py-1"
+                          className="border-xp-border text-xp-text max-w-20 truncate border-r border-b px-2 py-1"
                           title={String(cell)}
                         >
                           {String(cell)}

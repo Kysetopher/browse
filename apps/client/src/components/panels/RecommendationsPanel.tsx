@@ -362,7 +362,7 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
           ) : (
             <button
               onClick={handleStartScan}
-              className="bg-xp-blue hover:bg-xp-blue/80 flex items-center gap-1 rounded px-2 py-1 text-[10px] font-medium text-white transition-colors"
+              className="bg-xp-blue hover:bg-xp-blue/80 text-primary-foreground flex items-center gap-1 rounded px-2 py-1 text-[10px] font-medium transition-colors"
             >
               <Search className="h-3 w-3" />
               {t('panels.recommendations.scan')}

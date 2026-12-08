@@ -26,13 +26,13 @@ const RuleToggle = ({
     type="button"
     role="switch"
     aria-checked={checked}
-    className={`focus-visible:ring-xp-accent relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+    className={`focus-visible:ring-xp-accent relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:outline-none ${
       checked ? 'bg-xp-accent' : 'bg-xp-border'
     }`}
     onClick={() => onChange(!checked)}
   >
     <span
-      className={`pointer-events-none inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform ${
+      className={`bg-foreground pointer-events-none inline-block h-3.5 w-3.5 rounded-full shadow-sm transition-transform ${
         checked ? 'translate-x-4' : 'translate-x-0.5'
       }`}
     />
@@ -215,7 +215,7 @@ const RuleForm = React.memo(
           <button
             onClick={handleSave}
             disabled={!form.matcherValue.trim() && form.matcherType !== 'is_directory'}
-            className="bg-xp-accent flex items-center gap-1 rounded px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="bg-xp-accent text-primary-foreground flex items-center gap-1 rounded px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Check size={12} />
             {t('common.save')}
@@ -419,7 +419,7 @@ const ContextMenuRulesCard = () => {
               setShowForm(true);
               setEditingId(null);
             }}
-            className="bg-xp-accent flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="bg-xp-accent text-primary-foreground flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-opacity hover:opacity-90"
           >
             <Plus size={14} />
             {t('settings.contextMenuRules.addRule')}

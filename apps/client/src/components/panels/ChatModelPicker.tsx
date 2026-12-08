@@ -142,7 +142,7 @@ const ChatModelPicker = ({ currentModel, onModelChange }: ChatModelPickerProps) 
             minWidth: '240px',
             maxHeight: '360px',
             overflowY: 'auto',
-            background: 'var(--xp-popover, #1a1b2e)',
+            background: 'var(--xp-popover, var(--color-primary))',
             backdropFilter: 'blur(20px) saturate(180%)',
             WebkitBackdropFilter: 'blur(20px) saturate(180%)',
             border: '1px solid var(--xp-border)',
@@ -177,7 +177,9 @@ const ChatModelPicker = ({ currentModel, onModelChange }: ChatModelPickerProps) 
                   width: '100%',
                   padding: '6px 8px',
                   fontSize: '12px',
-                  background: selected ? 'rgba(122, 162, 247, 0.12)' : 'transparent',
+                  background: selected
+                    ? 'color-mix(in srgb, var(--color-primary) 12%, transparent)'
+                    : 'transparent',
                   border: 'none',
                   borderRadius: '4px',
                   color: 'var(--xp-text)',
@@ -273,7 +275,9 @@ const ChatModelPicker = ({ currentModel, onModelChange }: ChatModelPickerProps) 
                   padding: '4px 8px',
                   fontSize: '11px',
                   background: customInput.trim() ? 'var(--xp-blue)' : 'var(--xp-surface-light)',
-                  color: customInput.trim() ? '#fff' : 'var(--xp-text-muted)',
+                  color: customInput.trim()
+                    ? 'var(--color-primary-foreground)'
+                    : 'var(--xp-text-muted)',
                   border: 'none',
                   borderRadius: '4px',
                   cursor: customInput.trim() ? 'pointer' : 'not-allowed',

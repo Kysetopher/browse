@@ -117,7 +117,7 @@ const XtensionInstallDialog = ({
           <button
             onClick={handleInstall}
             disabled={installing}
-            className="bg-xp-blue hover:bg-xp-blue/80 flex items-center gap-2 rounded-md px-4 py-2 text-sm text-white transition-colors disabled:opacity-50"
+            className="bg-xp-blue hover:bg-xp-blue/80 text-primary-foreground flex items-center gap-2 rounded-md px-4 py-2 text-sm transition-colors disabled:opacity-50"
           >
             {installing ? (
               <>

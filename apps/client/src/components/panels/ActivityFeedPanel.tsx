@@ -78,8 +78,13 @@ const TypeIcon: React.FC<{ type: ActivityEntry['type'] }> = React.memo(({ type }
     case 'created':
       return (
         <svg width="14" height="14" viewBox="0 0 20 20" fill="none" style={{ flexShrink: 0 }}>
-          <circle cx="10" cy="10" r="8" stroke="#4ade80" strokeWidth="2" />
-          <path d="M10 6v8M6 10h8" stroke="#4ade80" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="10" cy="10" r="8" stroke="var(--color-good)" strokeWidth="2" />
+          <path
+            d="M10 6v8M6 10h8"
+            stroke="var(--color-good)"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
         </svg>
       );
     case 'modified':
@@ -87,7 +92,7 @@ const TypeIcon: React.FC<{ type: ActivityEntry['type'] }> = React.memo(({ type }
         <svg width="14" height="14" viewBox="0 0 20 20" fill="none" style={{ flexShrink: 0 }}>
           <path
             d="M13.586 3.586a2 2 0 112.828 2.828l-8.914 8.914-3.5.5.5-3.5 8.914-8.914z"
-            stroke="#facc15"
+            stroke="var(--color-warn)"
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -99,7 +104,7 @@ const TypeIcon: React.FC<{ type: ActivityEntry['type'] }> = React.memo(({ type }
         <svg width="14" height="14" viewBox="0 0 20 20" fill="none" style={{ flexShrink: 0 }}>
           <path
             d="M6 6h8M7 6V5a1 1 0 011-1h4a1 1 0 011 1v1M8 9v5M12 9v5M5 6h10l-.867 9.736A2 2 0 0112.14 17H7.86a2 2 0 01-1.993-1.264L5 6z"
-            stroke="#f87171"
+            stroke="var(--color-bad)"
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -111,7 +116,7 @@ const TypeIcon: React.FC<{ type: ActivityEntry['type'] }> = React.memo(({ type }
         <svg width="14" height="14" viewBox="0 0 20 20" fill="none" style={{ flexShrink: 0 }}>
           <path
             d="M4 10h12M12 6l4 4-4 4"
-            stroke="#60a5fa"
+            stroke="var(--color-primary)"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -168,8 +173,10 @@ const QuickActions: React.FC<{ entry: ActivityEntry; onNavigate?: (path: string)
           onClick={handleOpen}
           title="Show in Explorer"
           style={{
-            background: 'var(--xp-surface-light, rgba(255,255,255,0.06))',
-            border: '1px solid var(--xp-border, rgba(255,255,255,0.08))',
+            background:
+              'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))',
+            border:
+              '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 8%, transparent))',
             borderRadius: '3px',
             padding: '1px 6px',
             fontSize: '10px',
@@ -184,8 +191,10 @@ const QuickActions: React.FC<{ entry: ActivityEntry; onNavigate?: (path: string)
           onClick={handleShowInExplorer}
           title="Show in Explorer"
           style={{
-            background: 'var(--xp-surface-light, rgba(255,255,255,0.06))',
-            border: '1px solid var(--xp-border, rgba(255,255,255,0.08))',
+            background:
+              'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))',
+            border:
+              '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 8%, transparent))',
             borderRadius: '3px',
             padding: '1px 6px',
             fontSize: '10px',
@@ -223,7 +232,8 @@ const ActivityRow: React.FC<{ entry: ActivityEntry; onNavigate?: (path: string) 
           padding: '4px 12px',
           cursor: entry.type !== 'deleted' ? 'pointer' : 'default',
           animation: 'activity-slide-in 0.25s ease-out',
-          borderBottom: '1px solid var(--xp-border, rgba(255,255,255,0.04))',
+          borderBottom:
+            '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 4%, transparent))',
           position: 'relative',
         }}
         className="activity-row"
@@ -235,7 +245,7 @@ const ActivityRow: React.FC<{ entry: ActivityEntry; onNavigate?: (path: string) 
             <span
               style={{
                 fontSize: '11px',
-                color: 'var(--xp-text, #cdd6f4)',
+                color: 'var(--xp-text, var(--color-primary))',
                 fontWeight: 500,
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -248,7 +258,7 @@ const ActivityRow: React.FC<{ entry: ActivityEntry; onNavigate?: (path: string) 
               <span
                 style={{
                   fontSize: '10px',
-                  color: 'var(--xp-text-muted, #6c7086)',
+                  color: 'var(--xp-text-muted, var(--color-muted-foreground))',
                   fontStyle: 'italic',
                 }}
               >
@@ -259,7 +269,7 @@ const ActivityRow: React.FC<{ entry: ActivityEntry; onNavigate?: (path: string) 
           <span
             style={{
               fontSize: '10px',
-              color: 'var(--xp-text-muted, #6c7086)',
+              color: 'var(--xp-text-muted, var(--color-muted-foreground))',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
@@ -272,7 +282,7 @@ const ActivityRow: React.FC<{ entry: ActivityEntry; onNavigate?: (path: string) 
         <span
           style={{
             fontSize: '10px',
-            color: 'var(--xp-text-muted, #6c7086)',
+            color: 'var(--xp-text-muted, var(--color-muted-foreground))',
             whiteSpace: 'nowrap',
             flexShrink: 0,
           }}
@@ -343,8 +353,10 @@ const ActivityFeedPanel: React.FC<ActivityFeedPanelProps> = React.memo(
             alignItems: 'center',
             gap: '6px',
             padding: '4px 12px',
-            borderBottom: '1px solid var(--xp-border, rgba(255,255,255,0.08))',
-            background: 'var(--xp-surface-light, rgba(255,255,255,0.03))',
+            borderBottom:
+              '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 8%, transparent))',
+            background:
+              'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 3%, transparent))',
             flexShrink: 0,
           }}
         >
@@ -361,11 +373,13 @@ const ActivityFeedPanel: React.FC<ActivityFeedPanelProps> = React.memo(
                 border: 'none',
                 cursor: 'pointer',
                 background:
-                  activeFilter === f.value ? 'var(--xp-blue, #89b4fa)' + '33' : 'transparent',
+                  activeFilter === f.value
+                    ? 'var(--xp-blue, var(--color-primary))' + '33'
+                    : 'transparent',
                 color:
                   activeFilter === f.value
-                    ? 'var(--xp-blue, #89b4fa)'
-                    : 'var(--xp-text-muted, #6c7086)',
+                    ? 'var(--xp-blue, var(--color-primary))'
+                    : 'var(--xp-text-muted, var(--color-muted-foreground))',
               }}
             >
               {f.label}
@@ -387,8 +401,12 @@ const ActivityFeedPanel: React.FC<ActivityFeedPanelProps> = React.memo(
               borderRadius: '3px',
               border: 'none',
               cursor: 'pointer',
-              background: isPaused ? 'rgba(250, 204, 21, 0.15)' : 'transparent',
-              color: isPaused ? '#facc15' : 'var(--xp-text-muted, #6c7086)',
+              background: isPaused
+                ? 'color-mix(in srgb, var(--color-warn) 15%, transparent)'
+                : 'transparent',
+              color: isPaused
+                ? 'var(--color-warn)'
+                : 'var(--xp-text-muted, var(--color-muted-foreground))',
             }}
           >
             {isPaused ? (
@@ -419,7 +437,7 @@ const ActivityFeedPanel: React.FC<ActivityFeedPanelProps> = React.memo(
               border: 'none',
               cursor: 'pointer',
               background: 'transparent',
-              color: 'var(--xp-text-muted, #6c7086)',
+              color: 'var(--xp-text-muted, var(--color-muted-foreground))',
             }}
           >
             <svg
@@ -444,10 +462,10 @@ const ActivityFeedPanel: React.FC<ActivityFeedPanelProps> = React.memo(
               justifyContent: 'center',
               gap: '6px',
               padding: '4px 12px',
-              background: 'rgba(250, 204, 21, 0.08)',
-              borderBottom: '1px solid rgba(250, 204, 21, 0.15)',
+              background: 'color-mix(in srgb, var(--color-warn) 8%, transparent)',
+              borderBottom: '1px solid color-mix(in srgb, var(--color-warn) 15%, transparent)',
               fontSize: '10px',
-              color: '#facc15',
+              color: 'var(--color-warn)',
               flexShrink: 0,
             }}
           >
@@ -469,7 +487,7 @@ const ActivityFeedPanel: React.FC<ActivityFeedPanelProps> = React.memo(
                 justifyContent: 'center',
                 height: '100%',
                 fontSize: '11px',
-                color: 'var(--xp-text-muted, #6c7086)',
+                color: 'var(--xp-text-muted, var(--color-muted-foreground))',
                 gap: '8px',
               }}
             >
@@ -499,11 +517,13 @@ const ActivityFeedPanel: React.FC<ActivityFeedPanelProps> = React.memo(
                       padding: '4px 12px 2px',
                       fontSize: '10px',
                       fontWeight: 600,
-                      color: 'var(--xp-text-muted, #6c7086)',
+                      color: 'var(--xp-text-muted, var(--color-muted-foreground))',
                       textTransform: 'uppercase',
                       letterSpacing: '0.5px',
-                      background: 'var(--xp-surface, rgba(255,255,255,0.02))',
-                      borderBottom: '1px solid var(--xp-border, rgba(255,255,255,0.06))',
+                      background:
+                        'var(--xp-surface, color-mix(in srgb, var(--color-foreground) 2%, transparent))',
+                      borderBottom:
+                        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
                       position: 'sticky',
                       top: 0,
                       zIndex: 1,
@@ -531,7 +551,7 @@ const ActivityFeedPanel: React.FC<ActivityFeedPanelProps> = React.memo(
           to { opacity: 1; transform: translateX(0); }
         }
         .activity-row:hover {
-          background: var(--xp-surface-light, rgba(255,255,255,0.04));
+          background: var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 4%, transparent));
         }
         .activity-row:hover .activity-quick-actions {
           opacity: 1 !important;

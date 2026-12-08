@@ -10,12 +10,12 @@ import {
 } from '@/components/ui/select';
 
 const PRESET_COLORS = [
-  { label: 'Blue', value: '#7aa2f7' },
-  { label: 'Green', value: '#9ece6a' },
-  { label: 'Red', value: '#f7768e' },
-  { label: 'Orange', value: '#ff9e64' },
-  { label: 'Purple', value: '#bb9af7' },
-  { label: 'Yellow', value: '#e0af68' },
+  { label: 'Blue', value: 'var(--color-primary)' },
+  { label: 'Green', value: 'var(--color-good)' },
+  { label: 'Red', value: 'var(--color-bad)' },
+  { label: 'Orange', value: 'var(--color-warn)' },
+  { label: 'Purple', value: 'var(--color-primary)' },
+  { label: 'Yellow', value: 'var(--color-warn)' },
 ];
 
 interface TagCategoryDialogProps {
@@ -185,7 +185,7 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60"
+      className="bg-opacity-60 fixed inset-0 z-50 flex items-center justify-center bg-black"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -226,7 +226,7 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
                   {editingId === node.category.id ? (
                     <div className="flex flex-1 items-center space-x-2">
                       <span
-                        className="h-3 w-3 flex-shrink-0 cursor-pointer rounded-full border border-black border-opacity-20"
+                        className="border-opacity-20 border-background h-3 w-3 flex-shrink-0 cursor-pointer rounded-full border"
                         style={{ backgroundColor: editColor }}
                         onClick={() => {
                           const idx = PRESET_COLORS.findIndex((c) => c.value === editColor);
@@ -243,12 +243,12 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
                           if (e.key === 'Enter') handleUpdate(node.category.id);
                           if (e.key === 'Escape') setEditingId(null);
                         }}
-                        className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue flex-1 rounded border px-2 py-0.5 text-sm focus:outline-none focus:ring-2"
+                        className="bg-xp-bg border-xp-border text-xp-text focus:ring-xp-blue focus:border-xp-blue flex-1 rounded border px-2 py-0.5 text-sm focus:ring-2 focus:outline-none"
                         autoFocus
                       />
                       <button
                         onClick={() => handleUpdate(node.category.id)}
-                        className="hover:bg-xp-surface-light rounded p-1 text-green-400 transition-colors"
+                        className="hover:bg-xp-surface-light text-good rounded p-1 transition-colors"
                       >
                         <Check className="h-3 w-3" />
                       </button>
@@ -266,7 +266,7 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
                           <ChevronRight className="text-xp-text-muted h-3 w-3 flex-shrink-0" />
                         )}
                         <span
-                          className="h-3 w-3 flex-shrink-0 rounded-full border border-black border-opacity-20"
+                          className="border-opacity-20 border-background h-3 w-3 flex-shrink-0 rounded-full border"
                           style={{ backgroundColor: node.category.color }}
                         />
                         <span className="text-xp-text truncate text-sm">{node.category.name}</span>
@@ -282,7 +282,7 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
                         </button>
                         <button
                           onClick={() => handleDelete(node.category.id)}
-                          className="hover:bg-xp-surface-light text-xp-text-muted rounded p-1 transition-colors hover:text-red-400"
+                          className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1 transition-colors"
                           title="Delete"
                           aria-label={`Delete category ${node.category.name}`}
                         >
@@ -298,7 +298,7 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
 
           {/* Add form */}
           {showAddForm && (
-            <div className="border-xp-blue space-y-2 rounded-md border border-opacity-50 p-3">
+            <div className="border-xp-blue border-opacity-50 space-y-2 rounded-md border p-3">
               <input
                 ref={nameInputRef}
                 type="text"
@@ -311,7 +311,7 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
                   if (e.key === 'Enter') handleAdd();
                   if (e.key === 'Escape') setShowAddForm(false);
                 }}
-                className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none focus:ring-2"
+                className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:ring-2 focus:outline-none"
                 placeholder="Category name..."
                 maxLength={50}
               />
@@ -332,7 +332,7 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
                     aria-label={`Select ${c.label} color`}
                   >
                     {newColor === c.value && (
-                      <Check className="h-2.5 w-2.5 text-white drop-shadow" />
+                      <Check className="text-primary-foreground h-2.5 w-2.5 drop-shadow" />
                     )}
                   </button>
                 ))}
@@ -366,10 +366,10 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
                 <button
                   onClick={handleAdd}
                   disabled={saving || !newName.trim()}
-                  className="bg-xp-blue flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-opacity-90 disabled:opacity-40"
+                  className="bg-xp-blue hover:bg-opacity-90 text-primary-foreground flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
                 >
                   {saving ? (
-                    <span className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
                   ) : (
                     <Plus className="h-3 w-3" />
                   )}
@@ -381,7 +381,7 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
 
           {/* Error */}
           {error && (
-            <p className="rounded border border-red-400 border-opacity-30 bg-red-400 bg-opacity-10 px-2 py-1 text-xs text-red-400">
+            <p className="border-opacity-30 bg-opacity-10 border-bad bg-bad text-bad rounded border px-2 py-1 text-xs">
               {error}
             </p>
           )}
@@ -396,7 +396,7 @@ const TagCategoryDialog = ({ isOpen, onClose }: TagCategoryDialogProps) => {
             {!showAddForm && (
               <button
                 onClick={() => setShowAddForm(true)}
-                className="bg-xp-blue flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-opacity-90"
+                className="bg-xp-blue hover:bg-opacity-90 text-primary-foreground flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Category</span>

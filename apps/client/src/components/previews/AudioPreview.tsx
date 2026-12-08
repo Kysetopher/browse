@@ -123,7 +123,7 @@ const AudioPreview = ({ file, onError, onLoad }: PreviewProps) => {
       // Get xp-primary color from CSS variable
       const primaryColor =
         getComputedStyle(document.documentElement).getPropertyValue('--xp-primary').trim() ||
-        '#7aa2f7';
+        'var(--color-primary)';
 
       for (let i = 0; i < bufferLength; i++) {
         const barHeight = (dataArray[i] / 255) * height;
@@ -283,7 +283,7 @@ const AudioPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 onChange={handleProgressChange}
                 className="h-1 flex-1 cursor-pointer appearance-none rounded-full"
                 style={{
-                  background: `linear-gradient(to right, #7aa2f7 0%, #7aa2f7 ${progressPercent}%, #1a1b26 ${progressPercent}%, #1a1b26 100%)`,
+                  background: `linear-gradient(to right, var(--color-primary) 0%, var(--color-primary) ${progressPercent}%, var(--color-primary) ${progressPercent}%, var(--color-primary) 100%)`,
                 }}
               />
               <span>{formatTime(safeDuration)}</span>
@@ -359,7 +359,7 @@ const AudioPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 onChange={handleVolumeChange}
                 className="h-1 w-24 cursor-pointer appearance-none rounded-full"
                 style={{
-                  background: `linear-gradient(to right, #7aa2f7 0%, #7aa2f7 ${volume * 100}%, #1a1b26 ${volume * 100}%, #1a1b26 100%)`,
+                  background: `linear-gradient(to right, var(--color-primary) 0%, var(--color-primary) ${volume * 100}%, var(--color-primary) ${volume * 100}%, var(--color-primary) 100%)`,
                 }}
               />
               <span className="text-xp-text-muted w-8 text-xs">{Math.round(volume * 100)}%</span>

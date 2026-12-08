@@ -324,8 +324,8 @@ const TerminalAgentDetector = ({ hidden }: TerminalAgentDetectorProps) => {
           {activeCount > 0 && (
             <span
               style={{
-                background: 'var(--xp-cyan, #7dcfff)',
-                color: '#fff',
+                background: 'var(--xp-cyan, var(--color-info))',
+                color: 'var(--color-primary-foreground)',
                 fontSize: '9px',
                 fontWeight: 700,
                 padding: '1px 5px',
@@ -354,7 +354,9 @@ const TerminalAgentDetector = ({ hidden }: TerminalAgentDetectorProps) => {
             borderRadius: '4px',
             padding: '2px 6px',
             cursor: 'pointer',
-            color: monitoringEnabled ? 'var(--xp-green, #73daca)' : 'var(--xp-text-muted)',
+            color: monitoringEnabled
+              ? 'var(--xp-green, var(--color-good))'
+              : 'var(--xp-text-muted)',
             display: 'flex',
             alignItems: 'center',
             gap: '4px',
@@ -383,9 +385,9 @@ const TerminalAgentDetector = ({ hidden }: TerminalAgentDetectorProps) => {
         agentList.map((agent) => {
           const statusColor =
             agent.status === 'active'
-              ? 'var(--xp-green, #73daca)'
+              ? 'var(--xp-green, var(--color-good))'
               : agent.status === 'idle'
-                ? 'var(--xp-warning, #e0af68)'
+                ? 'var(--xp-warning, var(--color-warn))'
                 : 'var(--xp-text-muted)';
 
           return (

@@ -309,8 +309,8 @@ const AgentManagerPanel = () => {
               {totalActiveCount > 0 && (
                 <span
                   style={{
-                    background: 'var(--xp-green, #73daca)',
-                    color: '#fff',
+                    background: 'var(--xp-green, var(--color-good))',
+                    color: 'var(--color-primary-foreground)',
                     fontSize: '9px',
                     fontWeight: 700,
                     padding: '1px 5px',
@@ -403,8 +403,8 @@ const AgentManagerPanel = () => {
               <span
                 style={{
                   marginLeft: 'auto',
-                  background: 'var(--xp-blue, #7aa2f7)',
-                  color: '#fff',
+                  background: 'var(--xp-blue, var(--color-primary))',
+                  color: 'var(--color-primary-foreground)',
                   fontSize: '9px',
                   fontWeight: 700,
                   padding: '1px 5px',
@@ -494,7 +494,7 @@ const AgentManagerPanel = () => {
                   fontSize: '10px',
                   padding: '1px 6px',
                   borderRadius: '8px',
-                  background: 'rgba(122, 162, 247, 0.2)',
+                  background: 'color-mix(in srgb, var(--color-primary) 20%, transparent)',
                   color: 'var(--xp-blue)',
                 }}
               >
@@ -569,8 +569,8 @@ const AgentManagerPanel = () => {
               <span
                 style={{
                   marginLeft: 'auto',
-                  background: 'var(--xp-warning, #e0af68)',
-                  color: '#fff',
+                  background: 'var(--xp-warning, var(--color-warn))',
+                  color: 'var(--color-primary-foreground)',
                   fontSize: '9px',
                   fontWeight: 700,
                   padding: '1px 5px',
@@ -658,8 +658,8 @@ const AgentManagerPanel = () => {
               <span
                 style={{
                   marginLeft: 'auto',
-                  background: 'var(--xp-purple, #bb9af7)',
-                  color: '#fff',
+                  background: 'var(--xp-purple, var(--color-primary))',
+                  color: 'var(--color-primary-foreground)',
                   fontSize: '9px',
                   fontWeight: 700,
                   padding: '1px 5px',
@@ -696,7 +696,7 @@ const AgentManagerPanel = () => {
                 style={{
                   marginLeft: 'auto',
                   background: 'var(--xp-text-muted)',
-                  color: '#fff',
+                  color: 'var(--color-primary-foreground)',
                   fontSize: '9px',
                   fontWeight: 700,
                   padding: '1px 5px',

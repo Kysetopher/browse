@@ -66,7 +66,7 @@ const ExtensionCard = React.memo(
               <h4 className="text-xp-text truncate text-sm font-medium">{extension.displayName}</h4>
               <div className="flex-shrink-0">
                 {isDev ? (
-                  <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
+                  <span className="border-good/30 bg-good/10 text-good rounded border px-2 py-0.5 text-[10px] font-medium">
                     Dev Mode
                   </span>
                 ) : isInstalled ? (
@@ -92,7 +92,7 @@ const ExtensionCard = React.memo(
                       onInstall(extension);
                     }}
                     disabled={isInstalling}
-                    className="bg-xp-blue hover:bg-xp-blue/80 flex items-center gap-1 rounded px-2 py-0.5 text-[11px] text-white transition-colors disabled:opacity-50"
+                    className="bg-xp-blue hover:bg-xp-blue/80 text-primary-foreground flex items-center gap-1 rounded px-2 py-0.5 text-[11px] transition-colors disabled:opacity-50"
                   >
                     {isInstalling ? (
                       <>

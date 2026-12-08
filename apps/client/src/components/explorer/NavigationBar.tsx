@@ -391,11 +391,11 @@ const NavigationBar = ({ currentPath, navigateToPath, refetch: _refetch }: Navig
   const validationBorderColor = (() => {
     switch (validation) {
       case 'valid':
-        return 'var(--xp-success, #4ade80)';
+        return 'var(--xp-success, var(--color-good))';
       case 'invalid':
-        return 'var(--xp-error, #f87171)';
+        return 'var(--xp-error, var(--color-bad))';
       case 'checking':
-        return 'var(--xp-warning, #facc15)';
+        return 'var(--xp-warning, var(--color-warn))';
       default:
         return undefined;
     }
@@ -495,10 +495,12 @@ const NavigationBar = ({ currentPath, navigateToPath, refetch: _refetch }: Navig
                       marginTop: 4,
                       maxHeight: MAX_VISIBLE_SUGGESTIONS * 30,
                       overflowY: 'auto',
-                      background: 'var(--xp-surface, rgba(30, 30, 46, 0.95))',
+                      background:
+                        'var(--xp-surface, color-mix(in srgb, var(--color-primary) 95%, transparent))',
                       backdropFilter: 'blur(12px)',
                       WebkitBackdropFilter: 'blur(12px)',
-                      border: '1px solid var(--xp-border, rgba(255,255,255,0.1))',
+                      border:
+                        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 10%, transparent))',
                       borderRadius: 6,
                       zIndex: 9999,
                       boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
@@ -527,11 +529,11 @@ const NavigationBar = ({ currentPath, navigateToPath, refetch: _refetch }: Navig
                           fontSize: 13,
                           color:
                             idx === selectedIndex
-                              ? 'var(--xp-text, #e0e0e0)'
-                              : 'var(--xp-text-muted, #a0a0a0)',
+                              ? 'var(--xp-text, var(--color-foreground))'
+                              : 'var(--xp-text-muted, var(--color-muted-foreground))',
                           backgroundColor:
                             idx === selectedIndex
-                              ? 'var(--xp-accent, rgba(100, 108, 255, 0.25))'
+                              ? 'var(--xp-accent, color-mix(in srgb, var(--color-primary) 25%, transparent))'
                               : 'transparent',
                           borderRadius: 4,
                           margin: '0 4px',
@@ -545,7 +547,7 @@ const NavigationBar = ({ currentPath, navigateToPath, refetch: _refetch }: Navig
                           size={14}
                           style={{
                             flexShrink: 0,
-                            color: 'var(--xp-accent, #646cff)',
+                            color: 'var(--xp-accent, var(--color-primary))',
                             opacity: 0.8,
                           }}
                         />
@@ -556,7 +558,7 @@ const NavigationBar = ({ currentPath, navigateToPath, refetch: _refetch }: Navig
                           style={{
                             marginLeft: 'auto',
                             fontSize: 11,
-                            color: 'var(--xp-text-muted, #666)',
+                            color: 'var(--xp-text-muted, var(--color-muted-foreground))',
                             opacity: 0.6,
                             flexShrink: 0,
                           }}

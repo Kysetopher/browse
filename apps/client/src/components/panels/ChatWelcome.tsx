@@ -252,8 +252,8 @@ const ChatWelcome = ({
                       gap: '4px',
                       padding: '2px 8px',
                       borderRadius: '10px',
-                      background: 'rgba(255, 183, 77, 0.12)',
-                      color: 'var(--xp-yellow, #e0af68)',
+                      background: 'color-mix(in srgb, var(--color-warn) 12%, transparent)',
+                      color: 'var(--xp-yellow, var(--color-warn))',
                       fontSize: '11px',
                     }}
                   >
@@ -269,7 +269,7 @@ const ChatWelcome = ({
                     gap: '4px',
                     padding: '2px 8px',
                     borderRadius: '10px',
-                    background: 'rgba(122, 162, 247, 0.1)',
+                    background: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
                     color: 'var(--xp-blue)',
                     fontSize: '11px',
                   }}

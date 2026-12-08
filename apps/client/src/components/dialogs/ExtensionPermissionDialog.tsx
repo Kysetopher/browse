@@ -319,8 +319,8 @@ const ExtensionPermissionDialog = () => {
           maxWidth: '90vw',
           maxHeight: '80vh',
           borderRadius: '16px',
-          backgroundColor: 'var(--xp-surface, #1a1b26)',
-          border: '1px solid var(--xp-border, #292e42)',
+          backgroundColor: 'var(--xp-surface, var(--color-primary))',
+          border: '1px solid var(--xp-border, var(--color-primary))',
           boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(24px)',
           WebkitBackdropFilter: 'blur(24px)',
@@ -338,7 +338,7 @@ const ExtensionPermissionDialog = () => {
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '18px 20px 14px',
-            borderBottom: '1px solid var(--xp-border, #292e42)',
+            borderBottom: '1px solid var(--xp-border, var(--color-primary))',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -348,8 +348,8 @@ const ExtensionPermissionDialog = () => {
                 height: '36px',
                 borderRadius: '10px',
                 background:
-                  'linear-gradient(135deg, rgba(122, 162, 247, 0.2), rgba(122, 162, 247, 0.08))',
-                border: '1px solid rgba(122, 162, 247, 0.2)',
+                  'linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 20%, transparent), color-mix(in srgb, var(--color-primary) 8%, transparent))',
+                border: '1px solid color-mix(in srgb, var(--color-primary) 20%, transparent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -361,7 +361,7 @@ const ExtensionPermissionDialog = () => {
                 height={18}
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="rgba(122, 162, 247, 0.9)"
+                stroke="color-mix(in srgb, var(--color-primary) 90%, transparent)"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -370,10 +370,18 @@ const ExtensionPermissionDialog = () => {
               </svg>
             </div>
             <div>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--xp-text, #c0caf5)' }}>
+              <div
+                style={{
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  color: 'var(--xp-text, var(--color-primary))',
+                }}
+              >
                 {t('permissions.title')}
               </div>
-              <div style={{ fontSize: '11px', color: 'var(--xp-text-muted, #565f89)' }}>
+              <div
+                style={{ fontSize: '11px', color: 'var(--xp-text-muted, var(--color-primary))' }}
+              >
                 {t('dialogs.permissions.reviewBeforeActivating')}
               </div>
             </div>
@@ -384,7 +392,7 @@ const ExtensionPermissionDialog = () => {
               borderRadius: '6px',
               border: 'none',
               backgroundColor: 'transparent',
-              color: 'var(--xp-text-muted, #565f89)',
+              color: 'var(--xp-text-muted, var(--color-primary))',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -392,12 +400,13 @@ const ExtensionPermissionDialog = () => {
             }}
             onClick={handleDeny}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.06)';
-              e.currentTarget.style.color = 'var(--xp-text, #c0caf5)';
+              e.currentTarget.style.backgroundColor =
+                'color-mix(in srgb, var(--color-foreground) 6%, transparent)';
+              e.currentTarget.style.color = 'var(--xp-text, var(--color-primary))';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'transparent';
-              e.currentTarget.style.color = 'var(--xp-text-muted, #565f89)';
+              e.currentTarget.style.color = 'var(--xp-text-muted, var(--color-primary))';
             }}
             aria-label={t('permissions.denyClose')}
           >
@@ -421,13 +430,19 @@ const ExtensionPermissionDialog = () => {
         <div style={{ padding: '14px 20px', overflowY: 'auto' as const, flex: 1 }}>
           {/* Extension info */}
           <div style={{ marginBottom: '14px' }}>
-            <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--xp-text, #c0caf5)' }}>
+            <div
+              style={{
+                fontSize: '15px',
+                fontWeight: 600,
+                color: 'var(--xp-text, var(--color-primary))',
+              }}
+            >
               {displayName}
             </div>
             <div
               style={{
                 fontSize: '11px',
-                color: 'var(--xp-text-muted, #565f89)',
+                color: 'var(--xp-text-muted, var(--color-primary))',
                 marginTop: '2px',
                 display: 'flex',
                 alignItems: 'center',
@@ -449,8 +464,8 @@ const ExtensionPermissionDialog = () => {
                 gap: '8px',
                 padding: '8px 10px',
                 borderRadius: '8px',
-                backgroundColor: 'rgba(239, 68, 68, 0.08)',
-                border: '1px solid rgba(239, 68, 68, 0.15)',
+                backgroundColor: 'color-mix(in srgb, var(--color-bad) 8%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--color-bad) 15%, transparent)',
                 marginBottom: '12px',
               }}
             >
@@ -459,7 +474,7 @@ const ExtensionPermissionDialog = () => {
                 height={14}
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#f87171"
+                stroke="var(--color-bad)"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -472,12 +487,12 @@ const ExtensionPermissionDialog = () => {
               <span
                 style={{
                   fontSize: '12px',
-                  color: 'var(--xp-text-muted, #a9b1d6)',
+                  color: 'var(--xp-text-muted, var(--color-primary))',
                   lineHeight: 1.4,
                 }}
               >
                 {t('dialogs.permissions.dangerWarningPrefix')}{' '}
-                <span style={{ color: '#f87171', fontWeight: 500 }}>
+                <span style={{ color: 'var(--color-bad)', fontWeight: 500 }}>
                   {t('dialogs.permissions.sensitivePermCount', { count: dangerousCount })}
                 </span>
                 {t('dialogs.permissions.dangerWarningTrustSuffix')}
@@ -490,7 +505,7 @@ const ExtensionPermissionDialog = () => {
             style={{
               fontSize: '10px',
               fontWeight: 600,
-              color: 'var(--xp-text-muted, #565f89)',
+              color: 'var(--xp-text-muted, var(--color-primary))',
               textTransform: 'uppercase' as const,
               letterSpacing: '0.06em',
               marginBottom: '8px',
@@ -524,9 +539,9 @@ const ExtensionPermissionDialog = () => {
                     padding: '7px 10px',
                     borderRadius: '8px',
                     backgroundColor: isDangerous
-                      ? 'rgba(249, 115, 22, 0.06)'
-                      : 'rgba(255, 255, 255, 0.02)',
-                    border: `1px solid ${isDangerous ? 'rgba(249, 115, 22, 0.15)' : 'rgba(var(--xp-border-rgb, 41, 46, 66), 0.3)'}`,
+                      ? 'color-mix(in srgb, var(--color-warn) 6%, transparent)'
+                      : 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)',
+                    border: `1px solid ${isDangerous ? 'rgba(249, 115, 22, 0.15)' : 'color-mix(in srgb, var(--color-border) 30%, transparent)'}`,
                   }}
                 >
                   <div
@@ -535,13 +550,15 @@ const ExtensionPermissionDialog = () => {
                       height: '28px',
                       borderRadius: '7px',
                       backgroundColor: isDangerous
-                        ? 'rgba(249, 115, 22, 0.1)'
-                        : 'rgba(122, 162, 247, 0.08)',
+                        ? 'color-mix(in srgb, var(--color-warn) 10%, transparent)'
+                        : 'color-mix(in srgb, var(--color-primary) 8%, transparent)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
-                      color: isDangerous ? '#fb923c' : 'rgba(122, 162, 247, 0.7)',
+                      color: isDangerous
+                        ? 'var(--color-warn)'
+                        : 'color-mix(in srgb, var(--color-primary) 70%, transparent)',
                     }}
                   >
                     <PermIcon perm={perm} />
@@ -551,12 +568,19 @@ const ExtensionPermissionDialog = () => {
                       style={{
                         fontSize: '12px',
                         fontWeight: 500,
-                        color: isDangerous ? '#fb923c' : 'var(--xp-text, #c0caf5)',
+                        color: isDangerous
+                          ? 'var(--color-warn)'
+                          : 'var(--xp-text, var(--color-primary))',
                       }}
                     >
                       {perm}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--xp-text-muted, #565f89)' }}>
+                    <div
+                      style={{
+                        fontSize: '11px',
+                        color: 'var(--xp-text-muted, var(--color-primary))',
+                      }}
+                    >
                       {description}
                     </div>
                   </div>
@@ -582,11 +606,11 @@ const ExtensionPermissionDialog = () => {
               style={{
                 width: '14px',
                 height: '14px',
-                accentColor: 'var(--xp-blue, #7aa2f7)',
+                accentColor: 'var(--xp-blue, var(--color-primary))',
                 cursor: 'pointer',
               }}
             />
-            <span style={{ fontSize: '12px', color: 'var(--xp-text-muted, #565f89)' }}>
+            <span style={{ fontSize: '12px', color: 'var(--xp-text-muted, var(--color-primary))' }}>
               {t('permissions.remember')}
             </span>
           </label>
@@ -600,7 +624,7 @@ const ExtensionPermissionDialog = () => {
             justifyContent: 'flex-end',
             gap: '8px',
             padding: '12px 20px',
-            borderTop: '1px solid var(--xp-border, #292e42)',
+            borderTop: '1px solid var(--xp-border, var(--color-primary))',
           }}
         >
           <button
@@ -610,14 +634,15 @@ const ExtensionPermissionDialog = () => {
               fontWeight: 500,
               borderRadius: '8px',
               cursor: 'pointer',
-              border: '1px solid rgba(var(--xp-border-rgb, 41, 46, 66), 0.5)',
+              border: '1px solid color-mix(in srgb, var(--color-border) 50%, transparent)',
               backgroundColor: 'transparent',
-              color: 'var(--xp-text, #c0caf5)',
+              color: 'var(--xp-text, var(--color-primary))',
               transition: 'background-color 0.15s',
             }}
             onClick={handleDeny}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.05)';
+              e.currentTarget.style.backgroundColor =
+                'color-mix(in srgb, var(--color-foreground) 5%, transparent)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'transparent';
@@ -634,9 +659,9 @@ const ExtensionPermissionDialog = () => {
               cursor: 'pointer',
               border: 'none',
               backgroundColor: hasDangerous
-                ? 'rgba(249, 115, 22, 0.85)'
-                : 'rgba(122, 162, 247, 0.85)',
-              color: '#fff',
+                ? 'color-mix(in srgb, var(--color-warn) 85%, transparent)'
+                : 'color-mix(in srgb, var(--color-primary) 85%, transparent)',
+              color: 'var(--color-primary-foreground)',
               transition: 'opacity 0.15s',
             }}
             onClick={handleAllow}

@@ -595,7 +595,7 @@ const BatchMetadataDialog = React.memo(
                   padding: '6px 14px',
                   fontSize: '12px',
                   fontWeight: 600,
-                  color: '#fff',
+                  color: 'var(--color-primary-foreground)',
                   backgroundColor:
                     hasChanges && !applying ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
                   border: 'none',
@@ -631,9 +631,9 @@ const BatchMetadataDialog = React.memo(
               <p
                 style={{
                   fontSize: '11px',
-                  color: '#f7768e',
-                  backgroundColor: 'rgba(247, 118, 142, 0.1)',
-                  border: '1px solid rgba(247, 118, 142, 0.3)',
+                  color: 'var(--color-bad)',
+                  backgroundColor: 'color-mix(in srgb, var(--color-bad) 10%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
                   borderRadius: '4px',
                   padding: '4px 8px',
                   margin: 0,

@@ -251,7 +251,7 @@ const BackupRestoreSettings = () => {
       >
         <button
           onClick={handleExport}
-          className="bg-xp-accent flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="bg-xp-accent text-primary-foreground flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-opacity hover:opacity-90"
         >
           <Download size={14} />
           {t('settings.backup.exportButton')}
@@ -294,17 +294,17 @@ const BackupRestoreSettings = () => {
       />
 
       {importStatus.type === 'error' && (
-        <div className="mx-4 mt-2 flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3">
-          <AlertTriangle size={16} className="mt-0.5 shrink-0 text-red-400" />
+        <div className="border-bad/30 bg-bad/10 mx-4 mt-2 flex items-start gap-2 rounded-lg border p-3">
+          <AlertTriangle size={16} className="text-bad mt-0.5 shrink-0" />
           <div>
-            <div className="text-sm font-medium text-red-400">
+            <div className="text-bad text-sm font-medium">
               {t('settings.backup.importErrorTitle')}
             </div>
-            <div className="mt-0.5 text-xs text-red-400/80">{importStatus.message}</div>
+            <div className="text-bad/80 mt-0.5 text-xs">{importStatus.message}</div>
           </div>
           <button
             onClick={handleCancelImport}
-            className="ml-auto shrink-0 text-xs text-red-400/60 transition-colors hover:text-red-400"
+            className="text-bad/60 hover:text-bad ml-auto shrink-0 text-xs transition-colors"
           >
             {t('settings.backup.dismiss')}
           </button>
@@ -353,11 +353,9 @@ const BackupRestoreSettings = () => {
             ))}
           </div>
 
-          <div className="mb-4 flex items-center gap-2 rounded-md border border-amber-500/20 bg-amber-500/10 p-2">
-            <AlertTriangle size={14} className="shrink-0 text-amber-400" />
-            <span className="text-xs text-amber-400/90">
-              {t('settings.backup.overwriteWarning')}
-            </span>
+          <div className="border-warn/20 bg-warn/10 mb-4 flex items-center gap-2 rounded-md border p-2">
+            <AlertTriangle size={14} className="text-warn shrink-0" />
+            <span className="text-warn/90 text-xs">{t('settings.backup.overwriteWarning')}</span>
           </div>
 
           <div className="flex justify-end gap-2">
@@ -369,7 +367,7 @@ const BackupRestoreSettings = () => {
             </button>
             <button
               onClick={handleApplyImport}
-              className="bg-xp-accent flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              className="bg-xp-accent text-primary-foreground flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-opacity hover:opacity-90"
             >
               <CheckCircle size={14} />
               {t('settings.backup.applyImport')}
@@ -379,13 +377,13 @@ const BackupRestoreSettings = () => {
       )}
 
       {importStatus.type === 'success' && (
-        <div className="mx-4 mt-2 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3">
-          <CheckCircle size={16} className="shrink-0 text-emerald-400" />
+        <div className="border-good/30 bg-good/10 mx-4 mt-2 flex items-center gap-2 rounded-lg border p-3">
+          <CheckCircle size={16} className="text-good shrink-0" />
           <div>
-            <div className="text-sm font-medium text-emerald-400">
+            <div className="text-good text-sm font-medium">
               {t('settings.backup.importSuccessTitle')}
             </div>
-            <div className="mt-0.5 text-xs text-emerald-400/80">
+            <div className="text-good/80 mt-0.5 text-xs">
               {t('settings.backup.importSuccessDesc', { count: importStatus.count })}
             </div>
           </div>

@@ -104,7 +104,7 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
             onClick={() => setViewMode('rendered')}
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'rendered'
-                ? 'bg-xp-blue text-white'
+                ? 'bg-xp-blue text-primary-foreground'
                 : 'bg-xp-bg border-xp-border hover:bg-xp-surface-light border'
             }`}
           >
@@ -114,7 +114,7 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
             onClick={() => setViewMode('raw')}
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'raw'
-                ? 'bg-xp-blue text-white'
+                ? 'bg-xp-blue text-primary-foreground'
                 : 'bg-xp-bg border-xp-border hover:bg-xp-surface-light border'
             }`}
           >
@@ -154,7 +154,7 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 dangerouslySetInnerHTML={{ __html: htmlContent }}
               />
             ) : (
-              <pre className="text-xp-text whitespace-pre-wrap break-words font-mono text-xs">
+              <pre className="text-xp-text font-mono text-xs break-words whitespace-pre-wrap">
                 {content}
               </pre>
             )}

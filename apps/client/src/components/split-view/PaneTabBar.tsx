@@ -798,7 +798,8 @@ const PaneTabBar = ({
               alignItems: 'center',
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'rgba(239, 68, 68, 0.2)';
+              (e.currentTarget as HTMLElement).style.background =
+                'color-mix(in srgb, var(--color-bad) 20%, transparent)';
               (e.currentTarget as HTMLElement).style.color = 'var(--xp-red)';
             }}
             onMouseLeave={(e) => {

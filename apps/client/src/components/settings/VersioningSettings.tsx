@@ -96,7 +96,7 @@ const VersioningSettings = () => {
       />
 
       {error && (
-        <div className="mx-4 mb-2 rounded-md border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+        <div className="border-bad/20 bg-bad/10 text-bad mx-4 mb-2 rounded-md border px-3 py-2 text-xs">
           {error}
         </div>
       )}
@@ -167,7 +167,7 @@ const VersioningSettings = () => {
               if (e.key === 'Enter') addDirectory();
             }}
             placeholder={t('settings.versioning.dirPlaceholder')}
-            className="border-xp-border bg-xp-bg text-xp-text placeholder:text-xp-text-secondary/50 focus:ring-xp-accent h-9 flex-1 rounded-md border px-3 text-sm focus:outline-none focus:ring-1"
+            className="border-xp-border bg-xp-bg text-xp-text placeholder:text-xp-text-secondary/50 focus:ring-xp-accent h-9 flex-1 rounded-md border px-3 text-sm focus:ring-1 focus:outline-none"
           />
           <button
             onClick={addDirectory}
@@ -203,7 +203,7 @@ const VersioningSettings = () => {
               </div>
               <button
                 onClick={() => removeDirectory(dir)}
-                className="text-xp-text-secondary flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-red-500/10 hover:text-red-400"
+                className="text-xp-text-secondary hover:bg-bad/10 hover:text-bad flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors"
                 title={t('settings.versioning.stopTracking')}
               >
                 <Trash2 size={13} />

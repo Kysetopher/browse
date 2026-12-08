@@ -185,7 +185,9 @@ const ScheduleCard = ({ sched, onRunNow, onEdit, onDelete, onToggle }: ScheduleC
         <button
           onClick={onToggle}
           title={sched.enabled ? 'Pause schedule' : 'Resume schedule'}
-          style={iconBtnStyle(sched.enabled ? 'var(--xp-green, #73daca)' : 'var(--xp-text-muted)')}
+          style={iconBtnStyle(
+            sched.enabled ? 'var(--xp-green, var(--color-good))' : 'var(--xp-text-muted)',
+          )}
         >
           <Power size={11} />
         </button>
@@ -195,7 +197,11 @@ const ScheduleCard = ({ sched, onRunNow, onEdit, onDelete, onToggle }: ScheduleC
         <button onClick={onEdit} title="Edit" style={iconBtnStyle('var(--xp-text-muted)')}>
           <Pencil size={11} />
         </button>
-        <button onClick={onDelete} title="Delete" style={iconBtnStyle('var(--xp-red, #f7768e)')}>
+        <button
+          onClick={onDelete}
+          title="Delete"
+          style={iconBtnStyle('var(--xp-red, var(--color-bad))')}
+        >
           <Trash2 size={11} />
         </button>
       </div>

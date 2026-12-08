@@ -162,7 +162,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         {currentPath && (
           <button
             onClick={runAnalysis}
-            className="bg-xp-blue rounded-lg px-4 py-2 text-sm text-white transition-colors hover:opacity-90"
+            className="bg-xp-blue text-primary-foreground rounded-lg px-4 py-2 text-sm transition-colors hover:opacity-90"
           >
             Analyze Storage
           </button>
@@ -202,7 +202,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         </div>
         <button
           onClick={runAnalysis}
-          className="bg-xp-surface-light hover:bg-xp-blue border-xp-border ml-2 shrink-0 rounded border px-2 py-1 text-xs transition-colors hover:text-white"
+          className="bg-xp-surface-light hover:bg-xp-blue border-xp-border hover:text-primary-foreground ml-2 shrink-0 rounded border px-2 py-1 text-xs transition-colors"
           title="Refresh analysis"
         >
           Refresh
@@ -215,7 +215,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         <div
           className="border-xp-border rounded-xl border p-2.5"
           style={{
-            backgroundColor: 'rgba(var(--xp-surface-rgb, 36, 40, 59), 0.5)',
+            backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
@@ -233,7 +233,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         <div
           className="border-xp-border rounded-xl border p-2.5"
           style={{
-            backgroundColor: 'rgba(var(--xp-surface-rgb, 36, 40, 59), 0.5)',
+            backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
@@ -247,7 +247,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         <div
           className="border-xp-border rounded-xl border p-2.5"
           style={{
-            backgroundColor: 'rgba(var(--xp-surface-rgb, 36, 40, 59), 0.5)',
+            backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
@@ -264,7 +264,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         <div
           className="border-xp-border rounded-xl border p-3"
           style={{
-            backgroundColor: 'rgba(var(--xp-surface-rgb, 36, 40, 59), 0.5)',
+            backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
@@ -276,7 +276,9 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
           </div>
           <div
             className="h-3 w-full overflow-hidden rounded-full"
-            style={{ backgroundColor: 'rgba(var(--xp-overlay-rgb, 86, 90, 110), 0.3)' }}
+            style={{
+              backgroundColor: 'color-mix(in srgb, var(--color-muted-foreground) 30%, transparent)',
+            }}
           >
             <div
               className="h-full rounded-full transition-all duration-500"
@@ -308,7 +310,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         <div
           className="border-xp-border rounded-xl border p-3"
           style={{
-            backgroundColor: 'rgba(var(--xp-surface-rgb, 36, 40, 59), 0.5)',
+            backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
@@ -337,7 +339,10 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
                   </div>
                   <div
                     className="h-1.5 w-full overflow-hidden rounded-full"
-                    style={{ backgroundColor: 'rgba(var(--xp-overlay-rgb, 86, 90, 110), 0.2)' }}
+                    style={{
+                      backgroundColor:
+                        'color-mix(in srgb, var(--color-muted-foreground) 20%, transparent)',
+                    }}
                   >
                     <div
                       className="h-full rounded-full transition-all duration-300"
@@ -359,7 +364,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         <div
           className="border-xp-border rounded-xl border p-3"
           style={{
-            backgroundColor: 'rgba(var(--xp-surface-rgb, 36, 40, 59), 0.5)',
+            backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
@@ -378,7 +383,10 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
                   </div>
                   <div
                     className="h-1.5 w-full overflow-hidden rounded-full"
-                    style={{ backgroundColor: 'rgba(var(--xp-overlay-rgb, 86, 90, 110), 0.2)' }}
+                    style={{
+                      backgroundColor:
+                        'color-mix(in srgb, var(--color-muted-foreground) 20%, transparent)',
+                    }}
                   >
                     <div
                       className="h-full rounded-full transition-all duration-300"
@@ -397,7 +405,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         <div
           className="border-xp-border rounded-xl border p-3"
           style={{
-            backgroundColor: 'rgba(var(--xp-surface-rgb, 36, 40, 59), 0.5)',
+            backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >

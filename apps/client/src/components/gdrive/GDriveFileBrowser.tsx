@@ -457,7 +457,7 @@ const GDriveFileBrowser = ({
             <p className="text-xp-text-muted mb-4">{error}</p>
             <button
               onClick={handleRefresh}
-              className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue rounded px-4 py-2 text-white transition-colors focus:ring-1 focus:outline-none"
+              className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue text-primary-foreground rounded px-4 py-2 transition-colors focus:ring-1 focus:outline-none"
               aria-label={t('settings.gdrive.ariaRetryLoading')}
             >
               {t('settings.gdrive.tryAgain')}

@@ -182,21 +182,21 @@ const DiffRowEnhanced = ({
 
   if (row.type === 'removed') {
     if (side === 'left') {
-      bgColor = 'rgba(248, 113, 113, 0.08)';
-      gutterBg = 'rgba(248, 113, 113, 0.15)';
+      bgColor = 'color-mix(in srgb, var(--color-bad) 8%, transparent)';
+      gutterBg = 'color-mix(in srgb, var(--color-bad) 15%, transparent)';
       gutterMarker = '-';
       gutterColor = 'var(--xp-red)';
     } else {
-      bgColor = 'rgba(255, 255, 255, 0.02)';
+      bgColor = 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';
     }
   } else if (row.type === 'added') {
     if (side === 'right') {
-      bgColor = 'rgba(52, 211, 153, 0.08)';
-      gutterBg = 'rgba(52, 211, 153, 0.15)';
+      bgColor = 'color-mix(in srgb, var(--color-good) 8%, transparent)';
+      gutterBg = 'color-mix(in srgb, var(--color-good) 15%, transparent)';
       gutterMarker = '+';
       gutterColor = 'var(--xp-green)';
     } else {
-      bgColor = 'rgba(255, 255, 255, 0.02)';
+      bgColor = 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';
     }
   }
 
@@ -281,14 +281,14 @@ const UnifiedDiffRow = ({
   let content = '';
 
   if (row.type === 'removed') {
-    bgColor = 'rgba(248, 113, 113, 0.08)';
-    gutterBg = 'rgba(248, 113, 113, 0.15)';
+    bgColor = 'color-mix(in srgb, var(--color-bad) 8%, transparent)';
+    gutterBg = 'color-mix(in srgb, var(--color-bad) 15%, transparent)';
     marker = '-';
     markerColor = 'var(--xp-red)';
     content = row.contentLeft;
   } else if (row.type === 'added') {
-    bgColor = 'rgba(52, 211, 153, 0.08)';
-    gutterBg = 'rgba(52, 211, 153, 0.15)';
+    bgColor = 'color-mix(in srgb, var(--color-good) 8%, transparent)';
+    gutterBg = 'color-mix(in srgb, var(--color-good) 15%, transparent)';
     marker = '+';
     markerColor = 'var(--xp-green)';
     content = row.contentRight;
@@ -379,17 +379,19 @@ const CollapsedSection = ({ count, onExpand }: { count: number; onExpand: () => 
         padding: '2px 0',
         minHeight: 24,
         cursor: 'pointer',
-        backgroundColor: 'rgba(99, 102, 241, 0.06)',
-        borderTop: '1px solid rgba(99, 102, 241, 0.15)',
-        borderBottom: '1px solid rgba(99, 102, 241, 0.15)',
+        backgroundColor: 'color-mix(in srgb, var(--color-primary) 6%, transparent)',
+        borderTop: '1px solid color-mix(in srgb, var(--color-primary) 15%, transparent)',
+        borderBottom: '1px solid color-mix(in srgb, var(--color-primary) 15%, transparent)',
         transition: 'background-color 0.15s',
       }}
       onClick={onExpand}
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(99, 102, 241, 0.12)';
+        (e.currentTarget as HTMLElement).style.backgroundColor =
+          'color-mix(in srgb, var(--color-primary) 12%, transparent)';
       }}
       onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(99, 102, 241, 0.06)';
+        (e.currentTarget as HTMLElement).style.backgroundColor =
+          'color-mix(in srgb, var(--color-primary) 6%, transparent)';
       }}
       title={`Click to expand ${count} unchanged lines`}
     >

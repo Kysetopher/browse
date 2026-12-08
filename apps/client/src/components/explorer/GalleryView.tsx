@@ -47,7 +47,7 @@ const GalleryStripThumb = React.memo(
       padding: '1px 3px',
       borderRadius: 3,
       background: 'rgba(0,0,0,0.6)',
-      color: '#fff',
+      color: 'var(--color-primary-foreground)',
       pointerEvents: 'none',
       whiteSpace: 'nowrap',
     };
@@ -308,7 +308,7 @@ const GalleryView = ({
                 <img
                   src={getThumbnailUrl(displayFile.path)}
                   alt={displayFile.name}
-                  className="max-h-full max-w-full select-none object-contain"
+                  className="max-h-full max-w-full object-contain select-none"
                   draggable={false}
                   onLoad={(e) => {
                     const img = e.currentTarget;
@@ -327,7 +327,7 @@ const GalleryView = ({
                       padding: '3px 8px',
                       borderRadius: 4,
                       background: 'rgba(0,0,0,0.55)',
-                      color: '#fff',
+                      color: 'var(--color-primary-foreground)',
                       pointerEvents: 'none',
                       backdropFilter: 'blur(4px)',
                       fontVariantNumeric: 'tabular-nums',
@@ -352,24 +352,26 @@ const GalleryView = ({
 
         {/* File info overlay */}
         {displayFile && (
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent px-4 py-2">
-            <div className="truncate text-sm font-medium text-white">{displayFile.name}</div>
-            <div className="text-xs text-white/70">
+          <div className="from-background/50 absolute right-0 bottom-0 left-0 bg-gradient-to-t to-transparent px-4 py-2">
+            <div className="text-primary-foreground truncate text-sm font-medium">
+              {displayFile.name}
+            </div>
+            <div className="text-primary-foreground/70 text-xs">
               {displayFile.is_dir ? 'Folder' : formatFileSize(displayFile.size)}
               {displayFile.modified > 0 && <> &middot; {formatDate(displayFile.modified)}</>}
             </div>
             {(() => {
               if (aiDescription) {
                 return (
-                  <div className="mt-1 line-clamp-2 text-xs italic text-white/60">
+                  <div className="text-primary-foreground/60 mt-1 line-clamp-2 text-xs italic">
                     {aiDescription}
                   </div>
                 );
               }
               if (indexingStatus === 'indexing' && isDisplayImage) {
                 return (
-                  <div className="mt-1 flex items-center gap-1.5 text-xs italic text-white/50">
-                    <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-white/30 border-t-white/70" />
+                  <div className="text-primary-foreground/50 mt-1 flex items-center gap-1.5 text-xs italic">
+                    <span className="border-border/30 inline-block h-3 w-3 animate-spin rounded-full border-2 border-t-white/70" />
                     Generating description...
                   </div>
                 );

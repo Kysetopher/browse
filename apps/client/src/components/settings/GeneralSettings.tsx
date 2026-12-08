@@ -180,7 +180,7 @@ const GeneralSettings = ({ settings, updateSetting, setSettings }: GeneralSettin
             setLocation('/');
             setTimeout(() => startTour(), 300);
           }}
-          className="bg-xp-blue flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="bg-xp-blue text-primary-foreground flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-opacity hover:opacity-90"
         >
           {t('settings.general.replayTour')}
         </button>
@@ -195,7 +195,7 @@ const GeneralSettings = ({ settings, updateSetting, setSettings }: GeneralSettin
             resetBetaWarning();
             setLocation('/');
           }}
-          className="flex items-center gap-2 rounded-md bg-amber-500 px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="bg-warn text-primary-foreground flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-opacity hover:opacity-90"
         >
           {t('settings.general.showWarning')}
         </button>

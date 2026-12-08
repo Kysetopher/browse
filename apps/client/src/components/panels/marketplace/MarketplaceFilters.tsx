@@ -59,7 +59,7 @@ const MarketplaceFilters = React.memo(
               onClick={() => setSelectedCategory('')}
               className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
                 selectedCategory === ''
-                  ? 'bg-xp-blue border-xp-blue text-white'
+                  ? 'bg-xp-blue border-xp-blue text-primary-foreground'
                   : 'bg-xp-surface border-xp-border text-xp-text-muted hover:bg-xp-surface-light hover:text-xp-text'
               }`}
             >
@@ -71,7 +71,7 @@ const MarketplaceFilters = React.memo(
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
                   selectedCategory === cat.slug
-                    ? 'bg-xp-blue border-xp-blue text-white'
+                    ? 'bg-xp-blue border-xp-blue text-primary-foreground'
                     : 'bg-xp-surface border-xp-border text-xp-text-muted hover:bg-xp-surface-light hover:text-xp-text'
                 }`}
               >
@@ -95,7 +95,7 @@ const MarketplaceFilters = React.memo(
             </button>
             {showSortDropdown && (
               <>
-                <div className="bg-xp-popover border-xp-border absolute right-0 top-full z-20 mt-1 min-w-[140px] rounded-md border py-1 shadow-xl backdrop-blur-xl">
+                <div className="bg-xp-popover border-xp-border absolute top-full right-0 z-20 mt-1 min-w-[140px] rounded-md border py-1 shadow-xl backdrop-blur-xl">
                   {(Object.keys(SORT_LABELS) as SortOption[]).map((option) => (
                     <button
                       key={option}

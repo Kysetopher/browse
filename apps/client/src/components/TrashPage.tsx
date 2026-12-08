@@ -237,7 +237,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           <button
             onClick={() => handleRestore()}
             disabled={selectedItems.size === 0}
-            className="bg-xp-blue rounded px-3 py-1 text-sm text-white hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-xp-blue text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaRestoreCount', { count: selectedItems.size })}
           >
             {t('pages.trash.restoreCount', { count: selectedItems.size })}
@@ -245,7 +245,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           <button
             onClick={() => handlePermanentDelete()}
             disabled={selectedItems.size === 0}
-            className="bg-xp-red rounded px-3 py-1 text-sm text-white hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-xp-red text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaDeleteCount', { count: selectedItems.size })}
           >
             {t('pages.trash.deletePermanentlyCount', { count: selectedItems.size })}
@@ -253,7 +253,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           <button
             onClick={handleEmptyTrash}
             disabled={trashItems.length === 0}
-            className="bg-xp-red rounded px-3 py-1 text-sm text-white hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-xp-red text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaEmptyBin')}
           >
             {t('pages.trash.emptyRecycleBin')}
@@ -333,7 +333,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                           e.stopPropagation();
                           handleRestore(item.original_path);
                         }}
-                        className="bg-xp-blue rounded px-2 py-1 text-xs text-white hover:opacity-80"
+                        className="bg-xp-blue text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
                         aria-label={t('pages.trash.ariaRestoreItem', { name: item.name })}
                       >
                         {t('pages.trash.restore')}
@@ -343,7 +343,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                           e.stopPropagation();
                           handlePermanentDelete(item.original_path);
                         }}
-                        className="bg-xp-red rounded px-2 py-1 text-xs text-white hover:opacity-80"
+                        className="bg-xp-red text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
                         aria-label={t('pages.trash.ariaDeleteItem', { name: item.name })}
                       >
                         {t('common.delete')}

@@ -80,7 +80,7 @@ const VerticalExtensionsBar = ({
   const btnClass = (id: string) =>
     `w-10 h-10 mx-1 mb-1 rounded flex items-center justify-center text-lg transition-colors ${
       rightPanelTab === id && !rightSidebarCollapsed
-        ? 'bg-xp-blue text-white'
+        ? 'bg-xp-blue text-primary-foreground'
         : 'hover:bg-xp-surface-light'
     }`;
 

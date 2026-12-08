@@ -71,7 +71,7 @@ export const PasswordPromptDialog = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+      className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black"
       role="presentation"
     >
       <div
@@ -156,7 +156,7 @@ export const PasswordPromptDialog = ({
                     onSubmit(password, remember);
                   }
                 }}
-                className="bg-xp-bg border-xp-border focus:ring-xp-blue w-full rounded border px-3 py-2 pr-10 text-sm focus:border-transparent focus:outline-none focus:ring-2"
+                className="bg-xp-bg border-xp-border focus:ring-xp-blue w-full rounded border px-3 py-2 pr-10 text-sm focus:border-transparent focus:ring-2 focus:outline-none"
                 placeholder="Enter your password"
                 autoFocus
                 required
@@ -165,7 +165,7 @@ export const PasswordPromptDialog = ({
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-xp-text-muted hover:text-xp-text absolute right-3 top-1/2 -translate-y-1/2 transform transition-colors"
+                className="text-xp-text-muted hover:text-xp-text absolute top-1/2 right-3 -translate-y-1/2 transform transition-colors"
                 disabled={isLoading}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
@@ -209,12 +209,12 @@ export const PasswordPromptDialog = ({
           )}
 
           <div
-            className="rounded border border-yellow-500 border-opacity-20 bg-yellow-500 bg-opacity-10 p-3"
+            className="border-warn border-opacity-20 bg-warn bg-opacity-10 rounded border p-3"
             role="note"
           >
             <div className="flex items-start space-x-2">
               <svg
-                className="mt-0.5 h-5 w-5 flex-shrink-0 text-yellow-500"
+                className="text-warn mt-0.5 h-5 w-5 flex-shrink-0"
                 fill="currentColor"
                 viewBox="0 0 20 20"
                 aria-hidden="true"
@@ -226,8 +226,8 @@ export const PasswordPromptDialog = ({
                 />
               </svg>
               <div className="text-sm">
-                <p className="font-medium text-yellow-400">Security Notice</p>
-                <p className="mt-1 text-xs text-yellow-300">
+                <p className="text-warn font-medium">Security Notice</p>
+                <p className="text-warn mt-1 text-xs">
                   Passwords are stored securely in memory and are not saved to disk unless you
                   explicitly save the connection with a password.
                 </p>
@@ -248,11 +248,11 @@ export const PasswordPromptDialog = ({
             <button
               type="submit"
               disabled={isLoading || !password.trim()}
-              className="bg-xp-blue hover:bg-xp-blue-dark flex items-center space-x-2 rounded px-4 py-2 text-sm text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground flex items-center space-x-2 rounded px-4 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50"
               aria-label={isLoading ? 'Authenticating' : 'Continue with authentication'}
             >
               {isLoading && (
-                <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-white" />
+                <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
               )}
               <span>{isLoading ? 'Authenticating...' : 'Continue'}</span>
             </button>

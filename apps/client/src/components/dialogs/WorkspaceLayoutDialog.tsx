@@ -116,7 +116,7 @@ const s = {
     borderRadius: '6px',
     border: 'none',
     backgroundColor: 'var(--xp-blue)',
-    color: '#fff',
+    color: 'var(--color-primary-foreground)',
     cursor: 'pointer',
     transition: 'opacity 150ms',
     whiteSpace: 'nowrap' as const,
@@ -696,7 +696,7 @@ const WorkspaceLayoutDialog = ({
                         onClick={() => handleDelete(wl.id)}
                         onMouseEnter={(e) => {
                           e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
-                          e.currentTarget.style.color = '#ef4444';
+                          e.currentTarget.style.color = 'var(--color-bad)';
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.backgroundColor = 'transparent';

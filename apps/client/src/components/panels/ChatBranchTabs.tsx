@@ -108,9 +108,11 @@ const ChatBranchTabs = ({
               borderRadius: '4px 4px 0 0',
               border: '1px solid var(--xp-border)',
               borderBottom: isActive
-                ? '2px solid var(--xp-purple, #bb9af7)'
+                ? '2px solid var(--xp-purple, var(--color-primary))'
                 : '1px solid var(--xp-border)',
-              background: isActive ? 'rgba(187, 154, 247, 0.1)' : 'transparent',
+              background: isActive
+                ? 'color-mix(in srgb, var(--color-primary) 10%, transparent)'
+                : 'transparent',
               color: isActive ? 'var(--xp-text)' : 'var(--xp-text-muted)',
               cursor: 'pointer',
               whiteSpace: 'nowrap',
@@ -121,7 +123,10 @@ const ChatBranchTabs = ({
               if (!isEditing) onSwitchBranch(branch.id);
             }}
           >
-            <GitBranch size={10} style={{ flexShrink: 0, color: 'var(--xp-purple, #bb9af7)' }} />
+            <GitBranch
+              size={10}
+              style={{ flexShrink: 0, color: 'var(--xp-purple, var(--color-primary))' }}
+            />
 
             {isEditing ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
@@ -158,7 +163,7 @@ const ChatBranchTabs = ({
                     border: 'none',
                     cursor: 'pointer',
                     padding: '1px',
-                    color: 'var(--xp-green, #9ece6a)',
+                    color: 'var(--xp-green, var(--color-good))',
                     display: 'flex',
                     alignItems: 'center',
                   }}
@@ -228,7 +233,7 @@ const ChatBranchTabs = ({
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.opacity = '1';
-                e.currentTarget.style.color = 'var(--xp-red, #f7768e)';
+                e.currentTarget.style.color = 'var(--xp-red, var(--color-bad))';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.opacity = '0.5';
@@ -297,8 +302,8 @@ export const BranchForkIndicator = ({ branchCount, onBranch }: BranchForkIndicat
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.opacity = '1';
-        e.currentTarget.style.borderColor = 'var(--xp-purple, #bb9af7)';
-        e.currentTarget.style.color = 'var(--xp-purple, #bb9af7)';
+        e.currentTarget.style.borderColor = 'var(--xp-purple, var(--color-primary))';
+        e.currentTarget.style.color = 'var(--xp-purple, var(--color-primary))';
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.opacity = '0.6';
@@ -313,7 +318,7 @@ export const BranchForkIndicator = ({ branchCount, onBranch }: BranchForkIndicat
       <span
         style={{
           fontSize: '10px',
-          color: 'var(--xp-purple, #bb9af7)',
+          color: 'var(--xp-purple, var(--color-primary))',
           display: 'inline-flex',
           alignItems: 'center',
           gap: '2px',

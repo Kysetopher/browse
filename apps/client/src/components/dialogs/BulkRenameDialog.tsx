@@ -313,7 +313,7 @@ const DialogFooter = ({
                 borderRadius: 6,
                 border: 'none',
                 backgroundColor: 'var(--xp-blue)',
-                color: '#fff',
+                color: 'var(--color-primary-foreground)',
                 cursor: renameDisabled ? 'not-allowed' : 'pointer',
                 opacity: renameDisabled ? 0.5 : 1,
                 fontSize: 13,
@@ -330,7 +330,7 @@ const DialogFooter = ({
                     width: 14,
                     height: 14,
                     border: '2px solid transparent',
-                    borderTopColor: '#fff',
+                    borderTopColor: 'var(--color-primary-foreground)',
                     borderRadius: '50%',
                     animation: 'spin 0.8s linear infinite',
                   }}

@@ -192,7 +192,7 @@ const AuditLogSettings = () => {
         <div className="border-xp-border overflow-hidden rounded-lg border">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-xp-surface-light/50 text-xp-text-secondary text-xs uppercase tracking-wider">
+              <tr className="bg-xp-surface-light/50 text-xp-text-secondary text-xs tracking-wider uppercase">
                 <th className="px-3 py-2 text-left font-medium">
                   {t('settings.audit.colTimestamp')}
                 </th>
@@ -218,7 +218,7 @@ const AuditLogSettings = () => {
                     key={entry.id}
                     className="border-xp-border/30 hover:bg-xp-surface-light/30 border-t transition-colors"
                   >
-                    <td className="text-xp-text-secondary whitespace-nowrap px-3 py-2 text-xs">
+                    <td className="text-xp-text-secondary px-3 py-2 text-xs whitespace-nowrap">
                       {formatTimestamp(entry.timestamp)}
                     </td>
                     <td className="px-3 py-2">
@@ -242,9 +242,9 @@ const AuditLogSettings = () => {
                     </td>
                     <td className="px-3 py-2 text-center">
                       {entry.success ? (
-                        <CheckCircle size={16} className="inline text-emerald-400" />
+                        <CheckCircle size={16} className="text-good inline" />
                       ) : (
-                        <XCircle size={16} className="inline text-red-400" />
+                        <XCircle size={16} className="text-bad inline" />
                       )}
                     </td>
                   </tr>
@@ -298,8 +298,8 @@ const AuditLogSettings = () => {
           onBlur={() => setConfirmClear(false)}
           className={`flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
             confirmClear
-              ? 'border border-red-500/40 bg-red-500/20 text-red-400'
-              : 'bg-red-500/10 text-red-400/70 hover:bg-red-500/20'
+              ? 'border-bad/40 bg-bad/20 text-bad border'
+              : 'bg-bad/10 text-bad/70 hover:bg-bad/20'
           }`}
         >
           <Trash2 size={16} />
@@ -321,23 +321,23 @@ const AuditLogSettings = () => {
 const operationBadgeClass = (operation: string): string => {
   switch (operation) {
     case 'copy':
-      return 'bg-blue-500/15 text-blue-400';
+      return 'bg-primary/15 text-primary';
     case 'move':
-      return 'bg-purple-500/15 text-purple-400';
+      return 'bg-primary/15 text-primary';
     case 'rename':
-      return 'bg-cyan-500/15 text-cyan-400';
+      return 'bg-info/15 text-info';
     case 'delete':
-      return 'bg-red-500/15 text-red-400';
+      return 'bg-bad/15 text-bad';
     case 'secure_delete':
-      return 'bg-red-600/20 text-red-500';
+      return 'bg-bad/20 text-bad';
     case 'compress':
-      return 'bg-amber-500/15 text-amber-400';
+      return 'bg-warn/15 text-warn';
     case 'extract':
-      return 'bg-amber-500/15 text-amber-400';
+      return 'bg-warn/15 text-warn';
     case 'encrypt':
-      return 'bg-emerald-500/15 text-emerald-400';
+      return 'bg-good/15 text-good';
     case 'decrypt':
-      return 'bg-emerald-500/15 text-emerald-400';
+      return 'bg-good/15 text-good';
     default:
       return 'bg-xp-surface text-xp-text-secondary';
   }
