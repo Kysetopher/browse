@@ -27,11 +27,11 @@ importers:
   .:
     dependencies:
       '@chris/tokens':
-        specifier: https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz
-        version: https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz
+        specifier: https://github.com/Kysetopher/design-system/archive/968ba0e2753216a130ca6e3472c1e227596cb3b1.tar.gz
+        version: https://github.com/Kysetopher/design-system/archive/968ba0e2753216a130ca6e3472c1e227596cb3b1.tar.gz
       '@chris/ui':
-        specifier: https://github.com/Kysetopher/ui/archive/2373c26.tar.gz
-        version: https://github.com/Kysetopher/ui/archive/2373c26.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        specifier: https://github.com/Kysetopher/ui/archive/229e41e.tar.gz
+        version: https://github.com/Kysetopher/ui/archive/229e41e.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@crabnebula/tauri-plugin-drag':
         specifier: ^2.1.0
         version: 2.1.0
@@ -950,12 +950,12 @@ packages:
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
 
-  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz':
-    resolution: {integrity: sha512-/JRw8XYK94fVq69cJp4H1RkoD/For2vYIQ8AHzGg7dvpin1KyTLtuY/zuDkYki/Fsf+RhKIazV3t6/S1H0NCUg==, tarball: https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz}
+  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/968ba0e2753216a130ca6e3472c1e227596cb3b1.tar.gz':
+    resolution: {integrity: sha512-9S4GfyZ/pG7Q2DqgVQfOwt774ulriP266Jx2ausgVMhjYWEZ1eK40+meVWWCWCdXghO4RPImIS4SV7oXoeXd+A==, tarball: https://github.com/Kysetopher/design-system/archive/968ba0e2753216a130ca6e3472c1e227596cb3b1.tar.gz}
     version: 0.2.0
 
-  '@chris/ui@https://github.com/Kysetopher/ui/archive/2373c26.tar.gz':
-    resolution: {integrity: sha512-7oEarnBwWNIaEM0Ad4h+IPi/eAmDszYiUgxfPl2MiGmT949L2g/c8z2zyhcGFBiQTlKXRnxTfQPuY4EHu+M5HQ==, tarball: https://github.com/Kysetopher/ui/archive/2373c26.tar.gz}
+  '@chris/ui@https://github.com/Kysetopher/ui/archive/229e41e.tar.gz':
+    resolution: {integrity: sha512-zTlFURoi3IJctd+4f7z9CrPUh7pUWIYknc7WFKbk8qxs9k+43gxLFwKR9GlGvPFDYZfDbsSq+qHslabvg025sg==, tarball: https://github.com/Kysetopher/ui/archive/229e41e.tar.gz}
     version: 0.1.0
     peerDependencies:
       react: '>=18'
@@ -7131,9 +7131,9 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
-  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz': {}
+  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/968ba0e2753216a130ca6e3472c1e227596cb3b1.tar.gz': {}
 
-  '@chris/ui@https://github.com/Kysetopher/ui/archive/2373c26.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+  '@chris/ui@https://github.com/Kysetopher/ui/archive/229e41e.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
     dependencies:
       '@iconify/react': 6.0.5(react@19.2.4)
       '@radix-ui/react-checkbox': 1.4.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
