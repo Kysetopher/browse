@@ -80,14 +80,10 @@ html.theme-system *::after {
   -webkit-backdrop-filter: none !important;
 }
 
-/* selection + focus */
+/* selection (no focus outline: rows/items show their own selected state) */
 html.theme-system ::selection {
   background: var(--ui-selection, #3f3f46);
   color: var(--ui-text, #f4f4f5);
-}
-html.theme-system :focus-visible {
-  outline: 1px solid var(--ui-focus, #3f3f46) !important;
-  outline-offset: -1px;
 }
 
 /* scrollbars: thin, no track */
