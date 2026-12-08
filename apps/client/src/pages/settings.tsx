@@ -10,7 +10,6 @@ import {
   SidebarSection,
   type IconName,
 } from '@chris/ui';
-import { STORAGE_KEYS } from '@/lib/storage-keys';
 import { useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import {
@@ -20,14 +19,12 @@ import {
   Accessibility,
   Shield,
   Keyboard,
-  Store,
   HardDrive,
   ClipboardList,
   History,
   MousePointerClick,
   Settings2,
   FileCode,
-  RefreshCw,
 } from 'lucide-react';
 import {
   AgentService,
@@ -48,13 +45,7 @@ import PermissionsSettings from '@/components/settings/PermissionsSettings';
 import AccessibilitySettings from '@/components/settings/AccessibilitySettings';
 import FileAssociationsSettings from '@/components/settings/FileAssociationsSettings';
 import { loadFontSize } from '@/lib/utils';
-import {
-  AppSettings,
-  DEFAULT_SETTINGS,
-  SETTINGS_KEY,
-  Toggle,
-  SettingRow,
-} from '@/components/settings/shared';
+import { AppSettings, DEFAULT_SETTINGS, SETTINGS_KEY } from '@/components/settings/shared';
 
 export type SettingsTab =
   | 'general'
@@ -66,7 +57,6 @@ export type SettingsTab =
   | 'indexing'
   | 'shortcuts'
   | 'accessibility'
-  | 'marketplace'
   | 'backup'
   | 'audit'
   | 'versioning';
@@ -82,7 +72,6 @@ export const SETTINGS_SECTIONS: { id: SettingsTab; labelKey: string; icon: IconN
   { id: 'permissions', labelKey: 'settings.tabs.permissions', icon: 'circle-slash' },
   { id: 'indexing', labelKey: 'settings.tabs.indexing', icon: 'search' },
   { id: 'shortcuts', labelKey: 'settings.tabs.shortcuts', icon: 'code' },
-  { id: 'marketplace', labelKey: 'settings.tabs.marketplace', icon: 'box' },
   { id: 'accessibility', labelKey: 'settings.tabs.accessibility', icon: 'eye' },
   { id: 'backup', labelKey: 'settings.tabs.backup', icon: 'hard-drive' },
   { id: 'audit', labelKey: 'settings.tabs.audit', icon: 'clipboard-check' },
@@ -151,12 +140,6 @@ const buildTabs = (t: (key: string) => string): TabDef[] => [
     description: t('settings.tabs.shortcutsDesc'),
   },
   {
-    id: 'marketplace',
-    label: t('settings.tabs.marketplace'),
-    icon: Store,
-    description: t('settings.tabs.marketplaceDesc'),
-  },
-  {
     id: 'accessibility',
     label: t('settings.tabs.accessibility'),
     icon: Accessibility,
@@ -182,36 +165,6 @@ const buildTabs = (t: (key: string) => string): TabDef[] => [
   },
 ];
 
-const MarketplaceSettings = ({
-  autoUpdateExtensions,
-  setAutoUpdateExtensions,
-  t,
-}: {
-  autoUpdateExtensions: boolean;
-  setAutoUpdateExtensions: (v: boolean) => void;
-  t: (key: string) => string;
-}) => (
-  <div className="space-y-1">
-    <div className="mb-1 px-4 pt-2 pb-1">
-      <h3 className="text-xp-text-secondary text-xs font-semibold tracking-wider uppercase">
-        {t('settings.marketplace.updatesSection')}
-      </h3>
-    </div>
-    <SettingRow
-      icon={RefreshCw}
-      label={t('extensions.autoUpdate')}
-      description={t('extensions.autoUpdateDescription')}
-    >
-      <Toggle
-        id="autoUpdateExtensions"
-        label={t('extensions.autoUpdate')}
-        checked={autoUpdateExtensions}
-        onChange={setAutoUpdateExtensions}
-      />
-    </SettingRow>
-  </div>
-);
-
 /** `section` given = shown inside the explorer's main view: just that section's page (the sidebar
  * lists the sections). Without it: the old full-window page at /settings, with its own section list. */
 const Settings = ({ section }: { section?: SettingsTab } = {}) => {
@@ -230,20 +183,6 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
     }
     return DEFAULT_SETTINGS;
   });
-
-  const [autoUpdateExtensions, setAutoUpdateExtensions] = useState(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.AUTO_UPDATE_EXTENSIONS);
-      // Default to true if not explicitly set
-      return raw === null || raw === 'true';
-    } catch {
-      return true;
-    }
-  });
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.AUTO_UPDATE_EXTENSIONS, String(autoUpdateExtensions));
-  }, [autoUpdateExtensions]);
 
   const [agentSettings, setAgentSettings] = useState<SafeAgentSettings>({
     enabled: true,
@@ -405,14 +344,6 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
         );
       case 'shortcuts':
         return <ShortcutsSettingsPanel />;
-      case 'marketplace':
-        return (
-          <MarketplaceSettings
-            autoUpdateExtensions={autoUpdateExtensions}
-            setAutoUpdateExtensions={setAutoUpdateExtensions}
-            t={t}
-          />
-        );
       case 'accessibility':
         return <AccessibilitySettings settings={settings} updateSetting={updateSetting} />;
       case 'backup':
