@@ -120,3 +120,7 @@ export const usePaneSyncContext = (): PaneSyncContextValue => {
 export const useClipboardContext = (): ClipboardContextValue => {
   return useExplorerContext().clipboard;
 };
+
+/** Like useExplorerContext, but null outside an ExplorerProvider (pages also shown standalone). */
+export const useOptionalExplorerContext = (): ExplorerContextValue | null =>
+  useContext(ExplorerContext);

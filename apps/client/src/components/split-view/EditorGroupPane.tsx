@@ -681,7 +681,7 @@ const EditorGroupPane = ({
       )}
 
       {/* Navigation / Address Bar */}
-      {!isEditorTab && (
+      {!isEditorTab && !currentPath.startsWith('xplorer://settings') && (
         <NavigationBar
           currentPath={currentPath}
           navigateToPath={sharedActions.navigateToPath}

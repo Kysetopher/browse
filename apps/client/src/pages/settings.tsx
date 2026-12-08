@@ -1,3 +1,4 @@
+import { useOptionalExplorerContext } from '@/contexts/ExplorerContext';
 import { useState, useEffect } from 'react';
 import {
   NavHeader,
@@ -424,12 +425,39 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
   };
 
   const current = tabs.find((x) => x.id === activeTab);
+  const explorer = useOptionalExplorerContext();
+  /** Settings › Section, shown in the header; clicking Settings goes to the General page. */
+  const crumbs = (goHome?: ((path: string) => void) | (() => void)) => [
+    {
+      id: 'general',
+      label: t('settings.title'),
+      icon: 'settings-2' as const,
+      onSelect: () => (goHome as (path: string) => void)?.(settingsPath('general')),
+    },
+    ...(activeTab === 'general' ? [] : [{ id: activeTab, label: current?.label ?? '' }]),
+  ];
   // Shown inside the explorer's main view: just that section's page, scrolling under the explorer's own header.
   if (section) {
     return (
       <div className="bg-background text-foreground flex min-h-0 flex-1 flex-col">
-        <Page>
-          <div className="mx-auto max-w-3xl">{renderTabContent()}</div>
+        <Page
+          header={
+            <NavHeader
+              crumbs={crumbs(explorer?.splitActions.sharedActions.navigateToPath)}
+              onBack={explorer?.navigation.back}
+              onForward={explorer?.navigation.forward}
+              canBack={explorer?.navigation.canBack()}
+              canForward={explorer?.navigation.canForward()}
+            />
+          }
+        >
+          <div className="mx-auto max-w-3xl">
+            <div className="mb-4">
+              <h2 className="text-xl font-semibold">{current?.label}</h2>
+              <p className="text-muted-foreground mt-0.5 text-sm">{current?.description}</p>
+            </div>
+            {renderTabContent()}
+          </div>
         </Page>
       </div>
     );
@@ -461,19 +489,8 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
         <Page
           header={
             <NavHeader
-              crumbs={[
-                {
-                  id: 'general',
-                  label: t('settings.title'),
-                  icon: 'settings-2',
-                  onSelect: () => setActiveTab('general'),
-                },
-                ...(activeTab === 'general'
-                  ? []
-                  : [{ id: activeTab, label: current?.label ?? '' }]),
-              ]}
+              crumbs={crumbs(() => setActiveTab('general'))}
               onBack={() => setLocation('/')}
-              onUp={activeTab === 'general' ? undefined : () => setActiveTab('general')}
             />
           }
         >
