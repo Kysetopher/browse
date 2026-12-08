@@ -1,4 +1,5 @@
 import React, { useMemo, useCallback, useEffect, useRef } from 'react';
+import { selectByClick } from '@chris/ui';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { sortFiles, groupFilesByDate, type FileGroup, type SortField } from '@/lib/utils';
@@ -348,46 +349,20 @@ const EditorGroupPane = ({
 
       const currentFiles = sortedFilesRef.current;
       const clickedIndex = currentFiles.findIndex((f) => f.path === file.path);
+      if (clickedIndex < 0) return;
 
-      if (event && event.shiftKey && lastClickedIndexRef.current >= 0) {
-        // Shift+click: select range from last clicked to current
-        const start = Math.min(lastClickedIndexRef.current, clickedIndex);
-        const end = Math.max(lastClickedIndexRef.current, clickedIndex);
-        const rangePaths = currentFiles.slice(start, end + 1).map((f) => f.path);
-
-        if (event.ctrlKey || event.metaKey) {
-          // Shift+Ctrl: add range to existing selection
-          setSelectedFiles((prev) => {
-            const next = new Set(prev);
-            for (const p of rangePaths) next.add(p);
-
-            return next;
-          });
-        } else {
-          // Shift only: replace selection with range
-          const newSet = new Set(rangePaths);
-          setSelectedFiles(newSet);
-        }
-        return;
-      }
-
-      if (event && (event.ctrlKey || event.metaKey)) {
-        // Ctrl+click: toggle individual file
-        lastClickedIndexRef.current = clickedIndex;
-        setSelectedFiles((prev) => {
-          const next = new Set(prev);
-          if (next.has(file.path)) next.delete(file.path);
-          else next.add(file.path);
-
-          return next;
+      // Click / Ctrl / Shift / Shift+Ctrl rules are shared with the other apps (@chris/ui).
+      setSelectedFiles((prev) => {
+        const result = selectByClick({
+          ids: currentFiles.map((f) => f.path),
+          index: clickedIndex,
+          anchor: lastClickedIndexRef.current,
+          current: prev,
+          modifiers: event,
         });
-        return;
-      }
-
-      // Normal click: select single file
-      lastClickedIndexRef.current = clickedIndex;
-      const newSet = new Set([file.path]);
-      setSelectedFiles(newSet);
+        lastClickedIndexRef.current = result.anchor;
+        return result.selected;
+      });
     },
     [setSelectedFiles, setSelectedFile],
   );
