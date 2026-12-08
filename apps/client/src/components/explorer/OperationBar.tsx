@@ -86,7 +86,7 @@ const OperationBar = ({
   sortOptions,
   groupByDate,
   setGroupByDate,
-  handleCreateFolder,
+  handleCreateFolder: _handleCreateFolder,
   handleDelete,
   selectedFiles,
   setBottomPanelCollapsed,
@@ -327,21 +327,6 @@ const OperationBar = ({
 
         <div className="flex items-center space-x-1">
           {/* Action Buttons */}
-          <button
-            onClick={handleCreateFolder}
-            className="hover:bg-xp-surface-light rounded p-1.5 transition-colors"
-            title={t('operationBar.createFolder')}
-            aria-label={t('operationBar.createFolder')}
-          >
-            <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
-              <path
-                fillRule="evenodd"
-                d="M10 9a1 1 0 00-1 1v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1v-1a1 1 0 00-1-1z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
 
           {selectedFiles.size > 0 && (
             <button
