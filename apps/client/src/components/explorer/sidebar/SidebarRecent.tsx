@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { FolderClosed, File, Clock, ChevronDown, ChevronRight, GripHorizontal } from 'lucide-react';
+import { Clock, ChevronDown, ChevronRight, GripHorizontal } from 'lucide-react';
+import { NavItem } from '@chris/ui';
 import { TauriAPI, RecentFile } from '@/lib/tauri-api';
 import { useWindowEvent } from '@/hooks/use-window-event';
 
@@ -40,7 +41,7 @@ const SidebarRecent = ({
       data-sidebar-section="recent"
     >
       <button
-        className="text-xp-text-muted hover:bg-xp-surface-light/50 flex w-full items-center px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest transition-colors"
+        className="text-xp-text-muted hover:bg-xp-surface-light/50 flex w-full items-center px-3 py-1.5 text-[10px] font-semibold tracking-widest uppercase transition-colors"
         onClick={onToggleCollapsed}
         aria-expanded={!collapsed}
         aria-label="Toggle recent files"
@@ -62,9 +63,9 @@ const SidebarRecent = ({
             <p className="text-xp-text-secondary py-1 text-xs">No recent files</p>
           ) : (
             recentFiles.map((rf) => (
-              <div
+              <NavItem
                 key={rf.path}
-                className="hover:bg-xp-surface-light flex w-full cursor-pointer items-center rounded px-2 py-1 text-xs transition-colors"
+                icon={rf.file_type === 'folder' ? 'folder' : 'file'}
                 onClick={() => {
                   if (rf.file_type === 'folder') {
                     navigateToPath(rf.path);
@@ -78,13 +79,8 @@ const SidebarRecent = ({
                 }}
                 title={rf.path}
               >
-                {rf.file_type === 'folder' ? (
-                  <FolderClosed size={14} className="text-xp-blue mr-2 flex-shrink-0" />
-                ) : (
-                  <File size={14} className="text-xp-text-secondary mr-2 flex-shrink-0" />
-                )}
-                <span className="flex-1 truncate">{rf.name}</span>
-              </div>
+                {rf.name}
+              </NavItem>
             ))
           )}
         </div>

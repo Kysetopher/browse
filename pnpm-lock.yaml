@@ -26,6 +26,12 @@ importers:
 
   .:
     dependencies:
+      '@chris/tokens':
+        specifier: https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz
+        version: https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz
+      '@chris/ui':
+        specifier: https://github.com/Kysetopher/ui/archive/0bd3927.tar.gz
+        version: https://github.com/Kysetopher/ui/archive/0bd3927.tar.gz(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@crabnebula/tauri-plugin-drag':
         specifier: ^2.1.0
         version: 2.1.0
@@ -944,6 +950,17 @@ packages:
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
 
+  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz':
+    resolution: {integrity: sha512-/JRw8XYK94fVq69cJp4H1RkoD/For2vYIQ8AHzGg7dvpin1KyTLtuY/zuDkYki/Fsf+RhKIazV3t6/S1H0NCUg==, tarball: https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz}
+    version: 0.2.0
+
+  '@chris/ui@https://github.com/Kysetopher/ui/archive/0bd3927.tar.gz':
+    resolution: {integrity: sha512-va3e3x9xy7F8im+a5dNqyqMNZddUH/A/PGoxloW5YJET+b6BT2N9FggcyAo6B3gk4A+wXRVboY96cE9/ErWONg==, tarball: https://github.com/Kysetopher/ui/archive/0bd3927.tar.gz}
+    version: 0.1.0
+    peerDependencies:
+      react: '>=18'
+      react-dom: '>=18'
+
   '@codemirror/autocomplete@6.20.1':
     resolution: {integrity: sha512-1cvg3Vz1dSSToCNlJfRA2WSI4ht3K+WplO0UMOgmUYPivCyy2oueZY6Lx7M9wThm7SDUBViRmuT+OG/i8+ON9A==}
 
@@ -1268,6 +1285,14 @@ packages:
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
+
+  '@iconify/react@6.0.5':
+    resolution: {integrity: sha512-0NVoAnrV5d+yx0uDZysI7cJp8/7WItJOz0TUZknKosgNNVsGF+WLChhWrosxyCKWa8LfWrq7eXJZSUT95LKKMA==}
+    peerDependencies:
+      react: '>=18.0.0'
+
+  '@iconify/types@2.0.0':
+    resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -5962,6 +5987,9 @@ packages:
   tailwind-merge@2.6.0:
     resolution: {integrity: sha512-P+Vu1qXfzediirmHOC3xKGAYeZtPcV9g76X+xg2FD4tYgR71ewMA35Y3sCz3zhiN/dwefRpJX0yBcgwi1fXNQA==}
 
+  tailwind-merge@3.7.3:
+    resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
+
   tailwindcss-animate@1.0.7:
     resolution: {integrity: sha512-bl6mpH3T7I3UFxuvDEXLxy/VuFxBk5bbzplh7tXI68mwMokNYd1t9qPBHlnyTwfa4JGC4zP516I1hYYtQ/vspA==}
     peerDependencies:
@@ -6773,6 +6801,16 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
+  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz': {}
+
+  '@chris/ui@https://github.com/Kysetopher/ui/archive/0bd3927.tar.gz(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+    dependencies:
+      '@iconify/react': 6.0.5(react@19.2.4)
+      clsx: 2.1.1
+      react: 19.2.4
+      react-dom: 19.2.4(react@19.2.4)
+      tailwind-merge: 3.7.3
+
   '@codemirror/autocomplete@6.20.1':
     dependencies:
       '@codemirror/language': 6.12.3
@@ -7096,6 +7134,13 @@ snapshots:
   '@humanwhocodes/module-importer@1.0.1': {}
 
   '@humanwhocodes/retry@0.4.3': {}
+
+  '@iconify/react@6.0.5(react@19.2.4)':
+    dependencies:
+      '@iconify/types': 2.0.0
+      react: 19.2.4
+
+  '@iconify/types@2.0.0': {}
 
   '@img/colour@1.1.0':
     optional: true
@@ -8585,7 +8630,7 @@ snapshots:
       sirv: 3.0.1
       tinyglobby: 0.2.14
       tinyrainbow: 1.2.0
-      vitest: 2.1.9(@types/node@20.16.11)(@vitest/ui@2.1.9)(jsdom@25.0.1)(lightningcss@1.33.0)(terser@5.46.0)
+      vitest: 2.1.9(@types/node@22.19.13)(@vitest/ui@2.1.9)(jsdom@25.0.1)(lightningcss@1.33.0)(terser@5.46.0)
 
   '@vitest/utils@2.1.9':
     dependencies:
@@ -12595,6 +12640,8 @@ snapshots:
   symbol-tree@3.2.4: {}
 
   tailwind-merge@2.6.0: {}
+
+  tailwind-merge@3.7.3: {}
 
   tailwindcss-animate@1.0.7(tailwindcss@4.3.5):
     dependencies:

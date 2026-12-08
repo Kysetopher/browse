@@ -1,14 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Home,
-  Github,
-  Download,
-  Settings,
-  Cloud,
-  ChevronDown,
-  ChevronRight,
-  GripHorizontal,
-} from 'lucide-react';
+import { ChevronDown, ChevronRight, GripHorizontal } from 'lucide-react';
+import { NavItem, type IconName } from '@chris/ui';
 import { TauriAPI } from '@/lib/tauri-api';
 import { PATH_SEPARATOR, isWindows, isMac } from '@/lib/constants';
 import { useTranslation } from 'react-i18next';
@@ -79,7 +71,7 @@ const SidebarQuickAccess = ({
       data-sidebar-section="quickAccess"
     >
       <button
-        className="text-xp-text-muted hover:bg-xp-surface-light/50 flex w-full items-center px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest transition-colors"
+        className="text-xp-text-muted hover:bg-xp-surface-light/50 flex w-full items-center px-3 py-1.5 text-[10px] font-semibold tracking-widest uppercase transition-colors"
         onClick={onToggleCollapsed}
         aria-expanded={!collapsed}
       >
@@ -99,65 +91,44 @@ const SidebarQuickAccess = ({
             // Chris's quick access: just these three (no Desktop/Documents/Pictures folders on this machine)
             (
               [
-                { path: 'xplorer://home', Icon: Home, label: t('sidebar.home') },
+                { path: 'xplorer://home', icon: 'house', label: t('sidebar.home') },
                 {
                   path: `${userDirectories.home + PATH_SEPARATOR}GitHub`,
-                  Icon: Github,
+                  icon: 'folder-git',
                   label: 'GitHub',
                 },
-                { path: userDirectories.downloads, Icon: Download, label: t('sidebar.downloads') },
+                {
+                  path: userDirectories.downloads,
+                  icon: 'download',
+                  label: t('sidebar.downloads'),
+                },
                 {
                   path: 'xplorer://settings',
-                  Icon: Settings,
+                  icon: 'settings',
                   label: t('sidebar.settings', 'Settings'),
                 },
               ] as const
-            ).map(({ path, Icon, label }) => {
-              const isActive = currentPath === path;
-              return (
-                <button
-                  key={path}
-                  onClick={() => navigateToPath(path)}
-                  className={`flex w-full items-center rounded px-2 py-1.5 text-xs transition-colors ${
-                    isActive
-                      ? 'bg-xp-blue/15 text-xp-blue'
-                      : 'hover:bg-xp-surface-light text-xp-text'
-                  }`}
-                  aria-label={t('sidebar.navigateTo', { label })}
-                >
-                  <Icon
-                    size={15}
-                    className={`mr-2.5 flex-shrink-0 ${isActive ? 'text-xp-blue' : 'text-xp-text-muted'}`}
-                    aria-hidden="true"
-                  />
-                  {label}
-                </button>
-              );
-            })}
-          {iCloudPath &&
-            (() => {
-              const isActive = currentPath === iCloudPath;
-              const label = t('sidebar.icloudDrive');
-              return (
-                <button
-                  key="icloud"
-                  onClick={() => navigateToPath(iCloudPath)}
-                  className={`flex w-full items-center rounded px-2 py-1.5 text-xs transition-colors ${
-                    isActive
-                      ? 'bg-xp-blue/15 text-xp-blue'
-                      : 'hover:bg-xp-surface-light text-xp-text'
-                  }`}
-                  aria-label={t('sidebar.navigateTo', { label })}
-                >
-                  <Cloud
-                    size={15}
-                    className={`mr-2.5 flex-shrink-0 ${isActive ? 'text-xp-blue' : 'text-xp-cyan'}`}
-                    aria-hidden="true"
-                  />
-                  {label}
-                </button>
-              );
-            })()}
+            ).map(({ path, icon, label }) => (
+              <NavItem
+                key={path}
+                icon={icon as IconName}
+                active={currentPath === path}
+                onClick={() => navigateToPath(path)}
+                aria-label={t('sidebar.navigateTo', { label })}
+              >
+                {label}
+              </NavItem>
+            ))}
+          {iCloudPath && (
+            <NavItem
+              icon="cloud"
+              active={currentPath === iCloudPath}
+              onClick={() => navigateToPath(iCloudPath)}
+              aria-label={t('sidebar.navigateTo', { label: t('sidebar.icloudDrive') })}
+            >
+              {t('sidebar.icloudDrive')}
+            </NavItem>
+          )}
         </div>
       )}
       {/* Resize handle */}

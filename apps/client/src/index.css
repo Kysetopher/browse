@@ -3,6 +3,10 @@
 
 @import "tailwindcss";
 @config "../../../tailwind.config.ts";
+/* Shared type scale, icon sizes and primitives (github.com/Kysetopher/design-system, /ui). Colours stay
+   browse's own theme variables (tailwind.config.ts) so every browse theme keeps working. */
+@import "@chris/tokens/scale.css";
+@import "@chris/ui/ui.css";
 
 /* Full height chain — #root styles are inline in index.html */
 html,
