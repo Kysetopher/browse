@@ -52,10 +52,9 @@ describe('ContextMenu', () => {
         { id: 'sep1', label: '', separator: true },
         { id: 'delete', label: 'Delete', action: vi.fn() },
       ];
-      const { container } = render(<ContextMenu {...defaultProps} items={itemsWithSeparator} />);
+      render(<ContextMenu {...defaultProps} items={itemsWithSeparator} />);
 
-      const separators = container.querySelectorAll('.border-t.border-xp-border');
-      expect(separators.length).toBeGreaterThan(0);
+      expect(screen.getAllByRole('separator').length).toBeGreaterThan(0);
     });
 
     it('hides items with visible set to false', () => {
@@ -110,14 +109,14 @@ describe('ContextMenu', () => {
       expect(action).not.toHaveBeenCalled();
     });
 
-    it('disabled items have cursor-not-allowed styling', () => {
+    it('disabled items are marked disabled', () => {
       const items: ContextMenuItem[] = [
         { id: 'disabled-item', label: 'Disabled', action: vi.fn(), disabled: true },
       ];
       render(<ContextMenu {...defaultProps} items={items} />);
 
-      const disabledEl = screen.getByText('Disabled').closest('div[class*="cursor"]');
-      expect(disabledEl?.className).toContain('cursor-not-allowed');
+      const disabledEl = screen.getByText('Disabled').closest('[role="menuitem"]');
+      expect(disabledEl).toHaveAttribute('data-disabled');
     });
   });
 
@@ -140,28 +139,19 @@ describe('ContextMenu', () => {
   });
 
   describe('Click Outside', () => {
-    it('closes menu when backdrop is clicked', () => {
-      const { container } = render(<ContextMenu {...defaultProps} />);
-
-      // The backdrop is the first child with class "fixed inset-0 z-40"
-      const backdrop = container.querySelector('.fixed.inset-0.z-40');
-      expect(backdrop).toBeInTheDocument();
-      fireEvent.click(backdrop!);
-
-      expect(mockOnClose).toHaveBeenCalledTimes(1);
-    });
-
-    it('closes menu when clicking outside via mousedown', () => {
+    it('closes menu when clicking outside', async () => {
       render(<ContextMenu {...defaultProps} />);
 
-      fireEvent.mouseDown(document.body);
+      // Radix starts listening for outside presses on the next tick
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      fireEvent.pointerDown(document.body);
 
       expect(mockOnClose).toHaveBeenCalled();
     });
   });
 
   describe('Submenu Items', () => {
-    it('renders submenu arrow indicator for items with submenu', () => {
+    it('marks items with a submenu', () => {
       const itemsWithSubmenu: ContextMenuItem[] = [
         {
           id: 'sort',
@@ -172,12 +162,14 @@ describe('ContextMenu', () => {
           ],
         },
       ];
-      const { container } = render(<ContextMenu {...defaultProps} items={itemsWithSubmenu} />);
+      render(<ContextMenu {...defaultProps} items={itemsWithSubmenu} />);
 
       expect(screen.getByText('Sort By')).toBeInTheDocument();
-      // Should have an SVG arrow indicator
-      const arrow = container.querySelector('svg.w-3.h-3');
-      expect(arrow).toBeInTheDocument();
+      // A submenu trigger announces that it opens a menu
+      expect(screen.getByText('Sort By').closest('[role="menuitem"]')).toHaveAttribute(
+        'aria-haspopup',
+        'menu',
+      );
     });
 
     it('does not call onClose when clicking a submenu parent item', () => {
