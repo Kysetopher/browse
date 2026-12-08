@@ -30,8 +30,8 @@ importers:
         specifier: https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz
         version: https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz
       '@chris/ui':
-        specifier: https://github.com/Kysetopher/ui/archive/c9c9463.tar.gz
-        version: https://github.com/Kysetopher/ui/archive/c9c9463.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        specifier: https://github.com/Kysetopher/ui/archive/2373c26.tar.gz
+        version: https://github.com/Kysetopher/ui/archive/2373c26.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@crabnebula/tauri-plugin-drag':
         specifier: ^2.1.0
         version: 2.1.0
@@ -954,8 +954,8 @@ packages:
     resolution: {integrity: sha512-/JRw8XYK94fVq69cJp4H1RkoD/For2vYIQ8AHzGg7dvpin1KyTLtuY/zuDkYki/Fsf+RhKIazV3t6/S1H0NCUg==, tarball: https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz}
     version: 0.2.0
 
-  '@chris/ui@https://github.com/Kysetopher/ui/archive/c9c9463.tar.gz':
-    resolution: {integrity: sha512-9Ib3rKxw5k2sAw4jWLoJOHb+Iquxip+5eKVmFRcHXyhvHgqR76ZVrzZnr2bBoG40ZsEGuFG2uMWmfxZL4Ctx3g==, tarball: https://github.com/Kysetopher/ui/archive/c9c9463.tar.gz}
+  '@chris/ui@https://github.com/Kysetopher/ui/archive/2373c26.tar.gz':
+    resolution: {integrity: sha512-7oEarnBwWNIaEM0Ad4h+IPi/eAmDszYiUgxfPl2MiGmT949L2g/c8z2zyhcGFBiQTlKXRnxTfQPuY4EHu+M5HQ==, tarball: https://github.com/Kysetopher/ui/archive/2373c26.tar.gz}
     version: 0.1.0
     peerDependencies:
       react: '>=18'
@@ -1947,6 +1947,19 @@ packages:
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
     peerDependenciesMeta:
       '@types/react':
+        optional: true
+
+  '@radix-ui/react-dialog@1.3.4':
+    resolution: {integrity: sha512-Fr9dJRSQRE/gz1v3z54V0IaUMumfkAPfK/fMuhMyp7/xIuhZHWuTKZg+8km2wb69OtsjRnkCoPRai59fe9gaSQ==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
         optional: true
 
   '@radix-ui/react-direction@1.1.1':
@@ -7120,10 +7133,11 @@ snapshots:
 
   '@chris/tokens@https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz': {}
 
-  '@chris/ui@https://github.com/Kysetopher/ui/archive/c9c9463.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+  '@chris/ui@https://github.com/Kysetopher/ui/archive/2373c26.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
     dependencies:
       '@iconify/react': 6.0.5(react@19.2.4)
       '@radix-ui/react-checkbox': 1.4.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@radix-ui/react-dialog': 1.3.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@radix-ui/react-select': 2.4.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@radix-ui/react-tabs': 1.2.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@radix-ui/react-tooltip': 1.4.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -8159,6 +8173,28 @@ snapshots:
       react: 19.2.4
     optionalDependencies:
       '@types/react': 19.2.14
+
+  '@radix-ui/react-dialog@1.3.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+    dependencies:
+      '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.2.14)(react@19.2.4)
+      '@radix-ui/react-context': 1.3.2(@types/react@19.2.14)(react@19.2.4)
+      '@radix-ui/react-dismissable-layer': 1.2.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@radix-ui/react-focus-guards': 1.2.2(@types/react@19.2.14)(react@19.2.4)
+      '@radix-ui/react-focus-scope': 1.3.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@radix-ui/react-id': 1.1.6(@types/react@19.2.14)(react@19.2.4)
+      '@radix-ui/react-portal': 1.2.3(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@radix-ui/react-presence': 1.1.13(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@radix-ui/react-slot': 1.5.3(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@radix-ui/react-use-controllable-state': 1.3.3(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.2.14)(react@19.2.4)
+      '@radix-ui/utils': 0.0.5(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      react: 19.2.4
+      react-dom: 19.2.4(react@19.2.4)
+      react-remove-scroll: 2.7.2(@types/react@19.2.14)(react@19.2.4)
+    optionalDependencies:
+      '@types/react': 19.2.14
+      '@types/react-dom': 19.2.3(@types/react@19.2.14)
 
   '@radix-ui/react-direction@1.1.1(@types/react@19.2.14)(react@19.2.4)':
     dependencies:

@@ -38,7 +38,7 @@ const PermissionReviewDialog = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="bg-xp-bg border-xp-border max-w-lg">
+      <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-xp-text flex items-center gap-2">
             <Puzzle className="text-xp-blue h-5 w-5" />
@@ -95,7 +95,7 @@ const PermissionReviewDialog = ({
         {/* Permissions */}
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <h4 className="text-xp-text text-xs font-semibold uppercase tracking-wider">
+            <h4 className="text-xp-text text-xs font-semibold tracking-wider uppercase">
               Permissions ({permissions.length})
             </h4>
             {hasDanger && (

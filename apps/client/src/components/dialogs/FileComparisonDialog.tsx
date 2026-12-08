@@ -356,7 +356,7 @@ const FileComparisonDialog = ({
               {lines1.map((line, idx) => (
                 // eslint-disable-next-line react/no-array-index-key
                 <div key={idx} className="flex">
-                  <span className="w-8 select-none text-gray-400">{idx + 1}</span>
+                  <span className="w-8 text-gray-400 select-none">{idx + 1}</span>
                   <span className="pl-2">{line}</span>
                 </div>
               ))}
@@ -375,7 +375,7 @@ const FileComparisonDialog = ({
               {lines2.map((line, idx) => (
                 // eslint-disable-next-line react/no-array-index-key
                 <div key={idx} className="flex">
-                  <span className="w-8 select-none text-gray-400">{idx + 1}</span>
+                  <span className="w-8 text-gray-400 select-none">{idx + 1}</span>
                   <span className="pl-2">{line}</span>
                 </div>
               ))}
@@ -388,7 +388,7 @@ const FileComparisonDialog = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-h-[90vh] max-w-6xl">
+      <DialogContent hideClose className="max-w-6xl">
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-2">
