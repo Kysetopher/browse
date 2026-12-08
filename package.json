@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@chris/tokens": "https://github.com/Kysetopher/design-system/archive/f82aae22951843449c9562ad9ebcf4be29351ccb.tar.gz",
-    "@chris/ui": "https://github.com/Kysetopher/ui/archive/5460038.tar.gz",
+    "@chris/ui": "https://github.com/Kysetopher/ui/archive/c9c9463.tar.gz",
     "@crabnebula/tauri-plugin-drag": "^2.1.0",
     "@radix-ui/react-checkbox": "^1.1.5",
     "@radix-ui/react-select": "^2.1.7",
