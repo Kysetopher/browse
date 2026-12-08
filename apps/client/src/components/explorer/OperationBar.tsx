@@ -5,13 +5,6 @@ import {
   ChevronDown,
   Rows3,
   BarChart3,
-  Settings,
-  FolderPlus,
-  FilePlus,
-  Package,
-  PackageOpen,
-  Info,
-  Terminal,
   Copy,
   Scissors,
   Clipboard,
@@ -99,11 +92,6 @@ const OperationBar = ({
   onToggleSizeBadges,
   isAutoDetected: _isAutoDetected,
   onClearAutoDetect: _onClearAutoDetect,
-  onCreateFile,
-  onCompress,
-  onExtract,
-  onProperties,
-  onCopyPath,
   currentPath: _currentPath,
   onCopy,
   onCut,
@@ -113,28 +101,20 @@ const OperationBar = ({
   const { t } = useTranslation();
   const [isViewDropdownOpen, setIsViewDropdownOpen] = useState(false);
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false);
-  const [isActionsDropdownOpen, setIsActionsDropdownOpen] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const anyOpen = isViewDropdownOpen || isSortDropdownOpen || isActionsDropdownOpen;
+    const anyOpen = isViewDropdownOpen || isSortDropdownOpen;
     if (!anyOpen) return;
     const onMouseDown = (e: MouseEvent) => {
       if (barRef.current && !barRef.current.contains(e.target as Node)) {
         setIsViewDropdownOpen(false);
         setIsSortDropdownOpen(false);
-        setIsActionsDropdownOpen(false);
       }
     };
     document.addEventListener('mousedown', onMouseDown);
     return () => document.removeEventListener('mousedown', onMouseDown);
-  }, [isViewDropdownOpen, isSortDropdownOpen, isActionsDropdownOpen]);
-
-  const handleOpenTerminal = () => {
-    setBottomPanelCollapsed(false);
-    setBottomPanelTab('terminal');
-    setIsActionsDropdownOpen(false);
-  };
+  }, [isViewDropdownOpen, isSortDropdownOpen]);
 
   return (
     <div ref={barRef} className="bg-xp-surface border-xp-border border-b px-3 py-1.5">
@@ -155,7 +135,7 @@ const OperationBar = ({
             </button>
 
             {isSortDropdownOpen && sortOptions && (
-              <div className="bg-xp-popover border-xp-border absolute left-0 top-full z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
+              <div className="bg-xp-popover border-xp-border absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
                 {Object.values(sortOptions).map((option) => (
                   <button
                     key={option.id}
@@ -227,7 +207,7 @@ const OperationBar = ({
             </button>
 
             {isViewDropdownOpen && (
-              <div className="bg-xp-popover border-xp-border absolute left-0 top-full z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
+              <div className="bg-xp-popover border-xp-border absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
                 {Object.values(viewModes).map((mode) => (
                   <button
                     key={mode.id}
@@ -371,121 +351,6 @@ const OperationBar = ({
               />
             </svg>
           </button>
-
-          {/* Gear / Actions dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setIsActionsDropdownOpen(!isActionsDropdownOpen)}
-              className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1.5 transition-colors"
-              title={t('operationBar.actionsMenu')}
-              aria-label={t('operationBar.actionsMenu')}
-              aria-haspopup="menu"
-              aria-expanded={isActionsDropdownOpen}
-            >
-              <Settings size={16} />
-            </button>
-
-            {isActionsDropdownOpen && (
-              <div className="bg-xp-popover border-xp-border absolute right-0 top-full z-50 mt-1 min-w-[180px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
-                {/* New Folder */}
-                <button
-                  onClick={() => {
-                    handleCreateFolder();
-                    setIsActionsDropdownOpen(false);
-                  }}
-                  className="hover:bg-xp-surface-light flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors"
-                >
-                  <FolderPlus size={14} className="text-xp-text-muted shrink-0" />
-                  <span>{t('operationBar.newFolder')}</span>
-                </button>
-
-                {/* New File */}
-                {onCreateFile && (
-                  <button
-                    onClick={() => {
-                      onCreateFile();
-                      setIsActionsDropdownOpen(false);
-                    }}
-                    className="hover:bg-xp-surface-light flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors"
-                  >
-                    <FilePlus size={14} className="text-xp-text-muted shrink-0" />
-                    <span>{t('operationBar.newFile')}</span>
-                  </button>
-                )}
-
-                <div className="border-xp-border my-1 border-t" />
-
-                {/* Compress */}
-                {onCompress && (
-                  <button
-                    onClick={() => {
-                      onCompress();
-                      setIsActionsDropdownOpen(false);
-                    }}
-                    className="hover:bg-xp-surface-light flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors"
-                  >
-                    <Package size={14} className="text-xp-text-muted shrink-0" />
-                    <span>{t('operationBar.compress')}</span>
-                  </button>
-                )}
-
-                {/* Extract */}
-                {onExtract && (
-                  <button
-                    onClick={() => {
-                      onExtract();
-                      setIsActionsDropdownOpen(false);
-                    }}
-                    className="hover:bg-xp-surface-light flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors"
-                  >
-                    <PackageOpen size={14} className="text-xp-text-muted shrink-0" />
-                    <span>{t('operationBar.extract')}</span>
-                  </button>
-                )}
-
-                <div className="border-xp-border my-1 border-t" />
-
-                {/* Open in Terminal */}
-                <button
-                  onClick={handleOpenTerminal}
-                  className="hover:bg-xp-surface-light flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors"
-                >
-                  <Terminal size={14} className="text-xp-text-muted shrink-0" />
-                  <span>{t('operationBar.openInTerminal')}</span>
-                </button>
-
-                {/* Copy Path */}
-                {onCopyPath && (
-                  <button
-                    onClick={() => {
-                      onCopyPath();
-                      setIsActionsDropdownOpen(false);
-                    }}
-                    className="hover:bg-xp-surface-light flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors"
-                  >
-                    <Copy size={14} className="text-xp-text-muted shrink-0" />
-                    <span>{t('operationBar.copyPath')}</span>
-                  </button>
-                )}
-
-                <div className="border-xp-border my-1 border-t" />
-
-                {/* Properties */}
-                {onProperties && (
-                  <button
-                    onClick={() => {
-                      onProperties();
-                      setIsActionsDropdownOpen(false);
-                    }}
-                    className="hover:bg-xp-surface-light flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors"
-                  >
-                    <Info size={14} className="text-xp-text-muted shrink-0" />
-                    <span>{t('operationBar.properties')}</span>
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </div>
