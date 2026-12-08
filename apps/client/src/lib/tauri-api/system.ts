@@ -52,7 +52,7 @@ export const listenToEvent = async <T>(
 /** browse: desktop design tokens CSS (~/.config/ui/build/browse.css), or null. */
 export const openNewWindow = async (path?: string): Promise<void> =>
   await transport('open_new_window', { path: path ?? null });
-export const readUiTokens = async (): Promise<string | null> => await transport('read_ui_tokens');
+export const readSystemTheme = async (): Promise<string> => await transport('read_system_theme');
 
 export const getAppVersion = async (): Promise<string> => await transport('get_app_version');
 

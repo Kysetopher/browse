@@ -22,7 +22,6 @@ import {
   applyFontSize,
   loadFontSize,
   applyTheme,
-  applyCustomThemeVars,
   type CustomThemeColors,
   type SortField,
 } from '@/lib/utils';
@@ -405,17 +404,10 @@ describe('groupFilesByDate', () => {
 // ── themes ────────────────────────────────────────────────────────────────
 
 describe('themes', () => {
-  it('has glass and light themes', () => {
-    expect(themes).toHaveProperty('glass');
-    expect(themes).toHaveProperty('light');
-  });
-
-  it('glass theme has expected structure', () => {
-    expect(themes.glass.name).toBe('Xplorer Glass');
-    expect(themes.glass.primary).toBeTruthy();
-    expect(themes.glass.bg).toBeDefined();
-    expect(themes.glass.surface).toBeDefined();
-    expect(themes.glass.text).toBeDefined();
+  it('only offers the system theme (colours come from the shared tokens)', () => {
+    expect(Object.keys(themes)).toEqual(['system']);
+    expect(themes.system.name).toBe('System');
+    expect(themes.system.bg).toContain('var(--color-');
   });
 });
 
@@ -517,66 +509,9 @@ describe('loadFontSize', () => {
 // ── applyTheme ────────────────────────────────────────────────────────────
 
 describe('applyTheme', () => {
-  it('adds the theme class to document root', () => {
-    applyTheme('glass');
-    expect(document.documentElement.classList.add).toHaveBeenCalledWith('theme-glass');
-  });
-
-  it('sets CSS custom properties for built-in themes', () => {
-    applyTheme('glass');
-    expect(document.documentElement.style.setProperty).toHaveBeenCalledWith(
-      '--xp-bg',
-      themes.glass.bg,
-    );
-    expect(document.documentElement.style.setProperty).toHaveBeenCalledWith(
-      '--xp-text',
-      themes.glass.text,
-    );
-  });
-
-  it('adds theme class for extension themes without setting CSS vars', () => {
+  it('adds no theme class and clears inline palette overrides', () => {
     applyTheme('dracula');
-    expect(document.documentElement.classList.add).toHaveBeenCalledWith('theme-dracula');
-  });
-});
-
-// ── applyCustomThemeVars ──────────────────────────────────────────────────
-
-describe('applyCustomThemeVars', () => {
-  it('sets all expected CSS custom properties', () => {
-    const theme: CustomThemeColors = {
-      name: 'Test Theme',
-      background: '#000',
-      backgroundSecondary: '#111',
-      text: '#fff',
-      textSecondary: '#ccc',
-      accent: '#00f',
-      accentHover: '#33f',
-      border: '#333',
-      surface: '#222',
-      surfaceHover: '#444',
-      sidebarBg: '#1a1a1a',
-      success: '#0f0',
-      warning: '#ff0',
-      error: '#f00',
-    };
-
-    applyCustomThemeVars(theme);
-
-    const setProperty = document.documentElement.style.setProperty;
-    expect(setProperty).toHaveBeenCalledWith('--xp-bg', '#000');
-    expect(setProperty).toHaveBeenCalledWith('--xp-bg-secondary', '#111');
-    expect(setProperty).toHaveBeenCalledWith('--xp-text', '#fff');
-    expect(setProperty).toHaveBeenCalledWith('--xp-text-secondary', '#ccc');
-    expect(setProperty).toHaveBeenCalledWith('--xp-blue', '#00f');
-    expect(setProperty).toHaveBeenCalledWith('--xp-accent', '#00f');
-    expect(setProperty).toHaveBeenCalledWith('--xp-accent-hover', '#33f');
-    expect(setProperty).toHaveBeenCalledWith('--xp-border', '#333');
-    expect(setProperty).toHaveBeenCalledWith('--xp-surface', '#222');
-    expect(setProperty).toHaveBeenCalledWith('--xp-surface-light', '#444');
-    expect(setProperty).toHaveBeenCalledWith('--xp-sidebar-bg', '#1a1a1a');
-    expect(setProperty).toHaveBeenCalledWith('--xp-green', '#0f0');
-    expect(setProperty).toHaveBeenCalledWith('--xp-yellow', '#ff0');
-    expect(setProperty).toHaveBeenCalledWith('--xp-red', '#f00');
+    expect(document.documentElement.classList.add).not.toHaveBeenCalled();
+    expect(document.documentElement.style.setProperty).not.toHaveBeenCalled();
   });
 });

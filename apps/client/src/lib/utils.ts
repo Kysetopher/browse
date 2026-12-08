@@ -529,20 +529,13 @@ export interface ThemeDef {
 }
 
 export const themes: Record<string, ThemeDef> = {
-  // browse: follows the desktop's design tokens (styles/system.css, lib/ui-tokens.ts)
+  // browse has no palette of its own: it follows the desktop theme (`ui-theme <name>`, lib/system-theme.ts)
   system: {
     name: 'System',
-    primary: 'var(--ui-text, #f4f4f5)',
-    bg: 'var(--ui-surface, #1e1e21)',
-    surface: 'var(--ui-surface-dim, #141416)',
-    text: 'var(--ui-text, #f4f4f5)',
-  },
-  light: {
-    name: 'Light',
-    primary: '#3b82f6',
-    bg: '#ffffff',
-    surface: '#f8fafc',
-    text: '#1e293b',
+    primary: 'var(--color-foreground)',
+    bg: 'var(--color-surface)',
+    surface: 'var(--color-surface-dim)',
+    text: 'var(--color-foreground)',
   },
 };
 
@@ -642,49 +635,11 @@ export const slugifyThemeName = (name: string): string => {
     .replace(/^-|-$/g, '');
 };
 
-export const applyCustomThemeVars = (theme: CustomThemeColors): void => {
+// Theme utility function. Colours always come from the shared design tokens (data-theme is set by
+// lib/system-theme.ts), so any requested key means "system"; inline palette overrides are cleared.
+export const applyTheme = (_requestedKey?: string) => {
   const root = document.documentElement;
-  root.style.setProperty('--xp-bg', theme.background);
-  root.style.setProperty('--xp-bg-secondary', theme.backgroundSecondary);
-  root.style.setProperty('--xp-text', theme.text);
-  root.style.setProperty('--xp-text-secondary', theme.textSecondary);
-  root.style.setProperty('--xp-blue', theme.accent);
-  root.style.setProperty('--xp-accent', theme.accent);
-  root.style.setProperty('--xp-accent-hover', theme.accentHover);
-  root.style.setProperty('--xp-border', theme.border);
-  root.style.setProperty('--xp-surface', theme.surface);
-  root.style.setProperty('--xp-surface-light', theme.surfaceHover);
-  root.style.setProperty('--xp-sidebar-bg', theme.sidebarBg);
-  root.style.setProperty('--xp-green', theme.success);
-  root.style.setProperty('--xp-yellow', theme.warning);
-  root.style.setProperty('--xp-red', theme.error);
-};
-
-// Theme utility function — works for both built-in and extension-provided themes
-export const applyTheme = (requestedKey: string) => {
-  // browse: the Xplorer Glass theme was replaced by "system" (saved settings may still name it)
-  const themeKey = requestedKey === 'glass' ? 'system' : requestedKey;
-  // Remove all theme-* classes from root element
-  const root = document.documentElement;
-  root.classList.forEach((cls) => {
-    if (cls.startsWith('theme-')) root.classList.remove(cls);
-  });
-  // Add the active theme class (extension themes inject their own .theme-{id} CSS)
-  root.classList.add(`theme-${themeKey}`);
-
-  // Set inline style properties for built-in themes (backward compat)
-  const themeData = themes[themeKey];
-  if (themeData) {
-    root.style.setProperty('--xp-bg', themeData.bg);
-    root.style.setProperty('--xp-surface', themeData.surface);
-    root.style.setProperty('--xp-text', themeData.text);
-    root.style.setProperty('--xp-blue', themeData.primary);
-  } else {
-    // Extension theme — clear inline overrides so CSS class variables take effect
-    root.style.removeProperty('--xp-bg');
-    root.style.removeProperty('--xp-bg-gradient');
-    root.style.removeProperty('--xp-surface');
-    root.style.removeProperty('--xp-text');
-    root.style.removeProperty('--xp-blue');
-  }
+  ['--xp-bg', '--xp-bg-gradient', '--xp-surface', '--xp-text', '--xp-blue'].forEach((v) =>
+    root.style.removeProperty(v),
+  );
 };

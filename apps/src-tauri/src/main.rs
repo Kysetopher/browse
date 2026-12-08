@@ -244,7 +244,7 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            operations::read_ui_tokens,
+            operations::read_system_theme,
             operations::open_new_window,
             // File system operations (modular)
             operations::read_directory,

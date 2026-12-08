@@ -17,9 +17,9 @@ import * as XplorerSDK from '@xplorer/extension-sdk';
 import { installThemeEventBridge } from './lib/theme-registry';
 installThemeEventBridge();
 
-// browse: desktop design tokens for the "system" theme
-import { installUiTokens } from './lib/ui-tokens';
-installUiTokens();
+// browse follows the desktop-wide theme (`ui-theme <name>`)
+import { installSystemTheme } from './lib/system-theme';
+installSystemTheme();
 
 import { toast } from './hooks/use-toast';
 window.addEventListener('xplorer:extension-toast', ((e: CustomEvent) => {

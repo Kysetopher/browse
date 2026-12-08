@@ -1,8 +1,8 @@
 import { transport, listenToEvent } from '../transport';
 
-/** browse: desktop design tokens CSS (~/.config/ui/build/browse.css), or null. */
-export const readUiTokens = async (): Promise<string | null> => {
-  return await transport('read_ui_tokens');
+/** browse: name of the desktop's system-wide theme (~/.config/ui/theme). */
+export const readSystemTheme = async (): Promise<string> => {
+  return await transport('read_system_theme');
 };
 
 /** browse: open a folder (or Home) in a new browse window — the desktop shows it as a tab. */

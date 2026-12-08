@@ -1,4 +1,4 @@
-import { themes as builtinThemes, type ThemeDef, loadCustomThemes } from './utils';
+import { themes as builtinThemes, type ThemeDef } from './utils';
 import { useSyncExternalStore } from 'react';
 
 // ── Extension theme registry ──────────────────────────────────────
@@ -19,24 +19,8 @@ export const unregisterTheme = (id: string) => {
   notify();
 };
 
-const getCustomThemeDefs = (): Record<string, ThemeDef> => {
-  const custom = loadCustomThemes();
-  const defs: Record<string, ThemeDef> = {};
-  for (const [slug, ct] of Object.entries(custom)) {
-    defs[`custom:${slug}`] = {
-      name: ct.name,
-      primary: ct.accent,
-      bg: ct.background,
-      surface: ct.surface,
-      text: ct.text,
-    };
-  }
-  return defs;
-};
-
-export const getAllThemes = (): Record<string, ThemeDef> => {
-  return { ...builtinThemes, ...extensionThemes, ...getCustomThemeDefs() };
-};
+// browse has no palette of its own: extension / custom themes are accepted but not offered or applied.
+export const getAllThemes = (): Record<string, ThemeDef> => ({ ...builtinThemes });
 
 export const notifyCustomThemesChanged = (): void => {
   notify();
