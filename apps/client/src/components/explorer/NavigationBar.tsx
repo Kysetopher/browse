@@ -119,10 +119,6 @@ const parseBreadcrumbSegments = (path: string): PathSegment[] => {
   return segments;
 };
 
-// ── Validation state type ──────────────────────────────────────────────────────
-
-type PathValidation = 'idle' | 'valid' | 'invalid' | 'checking';
-
 const NavigationBar = ({
   currentPath,
   navigateToPath,
