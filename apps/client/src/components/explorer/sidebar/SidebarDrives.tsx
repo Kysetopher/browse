@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { HardDrive, ArrowUpFromLine, HeartPulse } from 'lucide-react';
+import { HardDrive, ArrowUpFromLine, Laptop, Server, Usb, Disc } from 'lucide-react';
 import { SidebarSection } from '@chris/ui';
 import ResizeGrip from './ResizeGrip';
 import { TauriAPI } from '@/lib/tauri-api';
@@ -9,6 +9,24 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 
 type Drive = DriveEntry;
+
+/** One icon per kind of drive: the system disk, internal SSD/NVMe, spinning disk, USB stick, disc. */
+const KIND_ICONS = {
+  system: Laptop,
+  nvme: Server,
+  ssd: Server,
+  hdd: HardDrive,
+  usb: Usb,
+  optical: Disc,
+} as const;
+const KIND_NAMES: Record<string, string> = {
+  system: 'System disk',
+  nvme: 'NVMe SSD',
+  ssd: 'SSD',
+  hdd: 'Hard disk',
+  usb: 'USB drive',
+  optical: 'Disc',
+};
 
 interface SidebarDrivesProps {
   navigateToPath: (path: string) => void;
@@ -42,6 +60,7 @@ const SidebarDrives = ({
               path: ROOT_PATH,
               total_space: 0,
               free_space: 0,
+              kind: '',
               device: '',
               fstype: '',
               mounted: true,
@@ -107,27 +126,24 @@ const SidebarDrives = ({
             <button
               onClick={() => navigateToPath(drive.path)}
               className={`hover:bg-xp-surface-light w-full rounded px-2 py-1.5 text-left text-xs transition-colors ${drive.mounted ? '' : 'opacity-60'}`}
-              title={
-                drive.mounted ? drive.path : `${drive.device}: not mounted. Opens its health page.`
-              }
+              title={`${KIND_NAMES[drive.kind] ?? 'Drive'} · ${
+                drive.mounted ? drive.path : `${drive.device}, not mounted. Opens its health page.`
+              }`}
               aria-label={t('navigation.navigateTo', {
                 name: drive.letter ? `${drive.letter}:` : drive.label,
               })}
             >
               <div className="flex items-center">
-                {drive.mounted ? (
-                  <HardDrive
-                    size={15}
-                    className="text-xp-text-muted mr-2.5 flex-shrink-0"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <HeartPulse
-                    size={15}
-                    className="text-xp-text-muted mr-2.5 flex-shrink-0"
-                    aria-hidden="true"
-                  />
-                )}
+                {(() => {
+                  const KindIcon = KIND_ICONS[drive.kind as keyof typeof KIND_ICONS] ?? HardDrive;
+                  return (
+                    <KindIcon
+                      size={15}
+                      className="text-xp-text-muted mr-2.5 flex-shrink-0"
+                      aria-hidden="true"
+                    />
+                  );
+                })()}
                 <span className="text-xp-text flex-1 truncate">
                   {drive.letter ? `${drive.letter}:` : drive.label}
                 </span>

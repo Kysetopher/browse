@@ -95,6 +95,8 @@ export interface DriveEntry {
   device: string;
   fstype: string;
   mounted: boolean;
+  /** `system` | `nvme` | `ssd` | `hdd` | `usb` | `optical`; empty when unknown. */
+  kind: string;
 }
 
 export const listDrives = async (): Promise<DriveEntry[]> => await transport('list_drives');

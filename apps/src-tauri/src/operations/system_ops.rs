@@ -29,6 +29,8 @@ pub struct DriveInfo {
     pub fstype: String,
     /// False for a partition that is not mounted: it has no files to browse, only a health page.
     pub mounted: bool,
+    /// What kind of drive: `system` (the one `/` is on), `nvme`, `ssd`, `hdd`, `usb` (removable), `optical`; empty if unknown.
+    pub kind: String,
 }
 
 #[command]
@@ -1818,7 +1820,7 @@ else echo "Node.js required for full CLI features."; exit 1; fi
 #[cfg(target_os = "linux")]
 fn linux_drives() -> Vec<DriveInfo> {
     let Ok(out) = std::process::Command::new("lsblk")
-        .args(["-J", "-b", "-o", "NAME,PATH,SIZE,FSTYPE,LABEL,MOUNTPOINTS,TYPE"])
+        .args(["-J", "-b", "-o", "NAME,PATH,SIZE,FSTYPE,LABEL,MOUNTPOINTS,TYPE,TRAN,ROTA,RM"])
         .output()
     else {
         return Vec::new();
@@ -1826,11 +1828,19 @@ fn linux_drives() -> Vec<DriveInfo> {
     let Ok(root) = serde_json::from_slice::<serde_json::Value>(&out.stdout) else {
         return Vec::new();
     };
-    fn walk(nodes: &serde_json::Value, out: &mut Vec<DriveInfo>) {
+    // lsblk fills tran (usb, nvme, sata) on the disk only; rota and rm also on its partitions. Booleans may be printed as 0/1 or true/false.
+    let flag = |n: &serde_json::Value, k: &str| match n.get(k) {
+        Some(serde_json::Value::Bool(b)) => *b,
+        Some(serde_json::Value::String(s)) => s == "1" || s == "true",
+        Some(serde_json::Value::Number(x)) => x.as_u64() == Some(1),
+        _ => false,
+    };
+    fn walk(nodes: &serde_json::Value, tran: &str, flag: &dyn Fn(&serde_json::Value, &str) -> bool, out: &mut Vec<DriveInfo>) {
         for n in nodes.as_array().into_iter().flatten() {
+            let tran_here = n.get("tran").and_then(|v| v.as_str()).unwrap_or(tran).to_string();
             let kids = n.get("children").filter(|c| c.as_array().is_some_and(|a| !a.is_empty()));
             if let Some(kids) = kids {
-                walk(kids, out);
+                walk(kids, &tran_here, flag, out);
                 continue;
             }
             let s = |k: &str| n.get(k).and_then(|v| v.as_str()).unwrap_or("").to_string();
@@ -1844,7 +1854,7 @@ fn linux_drives() -> Vec<DriveInfo> {
                 .flatten()
                 .filter_map(|m| m.as_str().map(String::from))
                 .collect();
-            if matches!(kind.as_str(), "loop" | "rom") || fstype == "swap" || mounts.iter().any(|m| m == "[SWAP]") || size < 1 << 20 {
+            if kind == "loop" || (kind == "rom" && mounts.is_empty()) || fstype == "swap" || mounts.iter().any(|m| m == "[SWAP]") || size < 1 << 20 {
                 continue;
             }
             let device = s("name");
@@ -1854,6 +1864,19 @@ fn linux_drives() -> Vec<DriveInfo> {
                 .and_then(|m| crate::operations::get_disk_space(std::path::Path::new(m)))
                 .unwrap_or((size, 0));
             let label = s("label");
+            let kind = if mount.as_deref() == Some("/") {
+                "system"
+            } else if tran_here == "usb" || flag(n, "rm") {
+                "usb"
+            } else if kind == "rom" {
+                "optical"
+            } else if tran_here == "nvme" || device.starts_with("nvme") {
+                "nvme"
+            } else if flag(n, "rota") {
+                "hdd"
+            } else {
+                "ssd"
+            };
             out.push(DriveInfo {
                 letter: String::new(),
                 label: if !label.is_empty() { label } else if mount.as_deref() == Some("/") { "Root".into() } else { device.clone() },
@@ -1863,11 +1886,12 @@ fn linux_drives() -> Vec<DriveInfo> {
                 device,
                 fstype,
                 mounted: mount.is_some(),
+                kind: kind.to_string(),
             });
         }
     }
     let mut drives = Vec::new();
-    walk(root.get("blockdevices").unwrap_or(&serde_json::Value::Null), &mut drives);
+    walk(root.get("blockdevices").unwrap_or(&serde_json::Value::Null), "", &flag, &mut drives);
     // "/" first, then the other mounted ones, then the unmounted, each in device order.
     drives.sort_by_key(|d| (d.path != "/", !d.mounted));
     drives
