@@ -60,8 +60,6 @@ export type {
   ImageInfo,
   ImageOperations,
   BatchImageResult,
-  BackupManifest,
-  BackupFileEntry,
   SqliteTableInfo,
   SqliteColumnInfo,
   SqliteQueryResult,

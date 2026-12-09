@@ -17,14 +17,12 @@ import {
   Search,
   Accessibility,
   Keyboard,
-  HardDrive,
   ClipboardList,
   History,
   Settings2,
   FileCode,
 } from 'lucide-react';
 import TokenizerSettings from '@/components/TokenizerSettings';
-import BackupRestoreSettings from '@/components/settings/BackupRestoreSettings';
 import AuditLogSettings from '@/components/settings/AuditLogSettings';
 import VersioningSettings from '@/components/settings/VersioningSettings';
 import ShortcutsSettingsPanel from '@/components/settings/ShortcutsSettings';
@@ -42,7 +40,6 @@ export type SettingsTab =
   | 'indexing'
   | 'shortcuts'
   | 'accessibility'
-  | 'backup'
   | 'audit'
   | 'versioning';
 
@@ -55,7 +52,6 @@ export const SETTINGS_SECTIONS: { id: SettingsTab; labelKey: string; icon: IconN
   { id: 'indexing', labelKey: 'settings.tabs.indexing', icon: 'search' },
   { id: 'shortcuts', labelKey: 'settings.tabs.shortcuts', icon: 'code' },
   { id: 'accessibility', labelKey: 'settings.tabs.accessibility', icon: 'eye' },
-  { id: 'backup', labelKey: 'settings.tabs.backup', icon: 'hard-drive' },
   { id: 'audit', labelKey: 'settings.tabs.audit', icon: 'clipboard-check' },
   { id: 'versioning', labelKey: 'settings.tabs.versioning', icon: 'history' },
 ];
@@ -110,12 +106,6 @@ const buildTabs = (t: (key: string) => string): TabDef[] => [
     description: t('settings.tabs.accessibilityDesc'),
   },
   {
-    id: 'backup',
-    label: t('settings.tabs.backup'),
-    icon: HardDrive,
-    description: t('settings.tabs.backupDesc'),
-  },
-  {
     id: 'audit',
     label: t('settings.tabs.audit'),
     icon: ClipboardList,
@@ -154,7 +144,6 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
 
   useEffect(() => {
     loadFontSize();
-    if (settings.reducedMotion) document.documentElement.classList.add('reduce-motion');
     if (settings.enhancedFocus) document.documentElement.classList.add('enhanced-focus');
     if (settings.highContrast) document.documentElement.classList.add('high-contrast');
     // Mount-only: apply persisted accessibility settings on init
@@ -189,8 +178,6 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
         return <ShortcutsSettingsPanel />;
       case 'accessibility':
         return <AccessibilitySettings settings={settings} updateSetting={updateSetting} />;
-      case 'backup':
-        return <BackupRestoreSettings />;
       case 'audit':
         return <AuditLogSettings />;
       case 'versioning':

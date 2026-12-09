@@ -245,13 +245,11 @@ export interface AppSettings {
   showHiddenFiles: boolean;
   enableMarkdownPreview: boolean;
   defaultView: string;
-  enableAnimations: boolean;
   showFileExtensions: boolean;
   enableNotifications: boolean;
   autoSave: boolean;
   fontSize: string;
   sidebarWidth: string;
-  reducedMotion: boolean;
   enhancedFocus: boolean;
   highContrast: boolean;
   autoCalculateFolderSizes: boolean;
@@ -272,13 +270,11 @@ export const DEFAULT_SETTINGS: AppSettings = {
   showHiddenFiles: false,
   enableMarkdownPreview: true,
   defaultView: 'grid',
-  enableAnimations: true,
   showFileExtensions: true,
   enableNotifications: true,
   autoSave: true,
   fontSize: 'medium',
   sidebarWidth: 'medium',
-  reducedMotion: false,
   enhancedFocus: false,
   highContrast: false,
   autoCalculateFolderSizes: false,

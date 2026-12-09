@@ -105,10 +105,6 @@ vi.mock('@/components/KeyboardShortcutsSettings', () => ({
   default: () => <div data-testid="keyboard-shortcuts-settings">Keyboard Shortcuts Settings</div>,
 }));
 
-vi.mock('@/components/settings/BackupRestoreSettings', () => ({
-  default: () => <div data-testid="backup-restore-settings">Backup Restore Settings</div>,
-}));
-
 vi.mock('@/components/settings/AuditLogSettings', () => ({
   default: () => <div data-testid="audit-log-settings">Audit Log Settings</div>,
 }));
@@ -190,7 +186,6 @@ describe('Settings Page', () => {
         expect(navSection.getByText('Shortcuts')).toBeInTheDocument();
         expect(navSection.getByText('Marketplace')).toBeInTheDocument();
         expect(navSection.getByText('Accessibility')).toBeInTheDocument();
-        expect(navSection.getByText('Backup & Restore')).toBeInTheDocument();
         expect(navSection.getByText('Audit Log')).toBeInTheDocument();
         expect(navSection.getByText('Versioning')).toBeInTheDocument();
       });
@@ -203,7 +198,6 @@ describe('Settings Page', () => {
       const navSection = within(nav);
 
       await waitFor(() => {
-        expect(navSection.getByText('Appearance, layout & system')).toBeInTheDocument();
         expect(navSection.getByText('Views & file display')).toBeInTheDocument();
       });
     });
@@ -237,24 +231,6 @@ describe('Settings Page', () => {
       await waitFor(() => {
         expect(mainSection.getByText('Default View')).toBeInTheDocument();
         expect(mainSection.getByText('Show Hidden Files')).toBeInTheDocument();
-      });
-    });
-
-    it('switches to AI Agent tab when clicked', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('AI Agent');
-
-      const mainContent = document.querySelector('main')!;
-      const mainSection = within(mainContent);
-
-      await waitFor(() => {
-        expect(mainSection.getByText('Enable Agent')).toBeInTheDocument();
-        expect(mainSection.getByText('Auto-Approve Actions')).toBeInTheDocument();
       });
     });
 
@@ -333,20 +309,6 @@ describe('Settings Page', () => {
       });
     });
 
-    it('switches to Backup tab and shows BackupRestoreSettings', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Backup & Restore');
-
-      await waitFor(() => {
-        expect(screen.getByTestId('backup-restore-settings')).toBeInTheDocument();
-      });
-    });
-
     it('switches to Audit Log tab and shows AuditLogSettings', async () => {
       render(<Settings />);
 
@@ -377,51 +339,6 @@ describe('Settings Page', () => {
   });
 
   describe('General Tab - Settings Controls', () => {
-    it('renders the Theme setting row', async () => {
-      render(<Settings />);
-
-      const mainContent = document.querySelector('main')!;
-      const mainSection = within(mainContent);
-
-      await waitFor(() => {
-        expect(mainSection.getByText('Theme')).toBeInTheDocument();
-        expect(mainSection.getByText('Color scheme for the application')).toBeInTheDocument();
-      });
-    });
-
-    it('renders the Font Size setting row', async () => {
-      render(<Settings />);
-
-      const mainContent = document.querySelector('main')!;
-      const mainSection = within(mainContent);
-
-      await waitFor(() => {
-        expect(mainSection.getByText('Font Size')).toBeInTheDocument();
-        expect(mainSection.getByText('Base font size across the UI')).toBeInTheDocument();
-      });
-    });
-
-    it('renders Animations toggle with correct initial state', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        const animToggle = document.getElementById('animations') as HTMLButtonElement;
-        expect(animToggle).toBeInTheDocument();
-        expect(animToggle.getAttribute('aria-checked')).toBe('true');
-      });
-    });
-
-    it('renders the Sidebar Width setting', async () => {
-      render(<Settings />);
-
-      const mainContent = document.querySelector('main')!;
-      const mainSection = within(mainContent);
-
-      await waitFor(() => {
-        expect(mainSection.getByText('Sidebar Width')).toBeInTheDocument();
-      });
-    });
-
     it('renders the Notifications toggle', async () => {
       render(<Settings />);
 
@@ -444,22 +361,6 @@ describe('Settings Page', () => {
       });
     });
 
-    it('renders the Replay Tour button', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(screen.getByText('Replay Tour')).toBeInTheDocument();
-      });
-    });
-
-    it('renders the Show Warning button for beta warning', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(screen.getByText('Show Warning')).toBeInTheDocument();
-      });
-    });
-
     it('renders the Reset button', async () => {
       render(<Settings />);
 
@@ -470,28 +371,6 @@ describe('Settings Page', () => {
   });
 
   describe('General Tab - Toggle Interactions', () => {
-    it('toggles Animations setting when clicked', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        const animToggle = document.getElementById('animations') as HTMLButtonElement;
-        expect(animToggle).toBeInTheDocument();
-      });
-
-      const animToggle = document.getElementById('animations') as HTMLButtonElement;
-      // Initially true (checked)
-      expect(animToggle.getAttribute('aria-checked')).toBe('true');
-
-      // Click to toggle off
-      fireEvent.click(animToggle);
-
-      // After click: the component re-renders with the new value
-      await waitFor(() => {
-        const updatedToggle = document.getElementById('animations') as HTMLButtonElement;
-        expect(updatedToggle.getAttribute('aria-checked')).toBe('false');
-      });
-    });
-
     it('toggles Notifications setting when clicked', async () => {
       render(<Settings />);
 
@@ -578,96 +457,6 @@ describe('Settings Page', () => {
         expect(mainSection.getByText('Enhanced Focus Indicators')).toBeInTheDocument();
       });
     });
-
-    it('toggles Reduce Motion setting', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Accessibility');
-
-      await waitFor(() => {
-        const toggle = document.getElementById('reducedMotion') as HTMLButtonElement;
-        expect(toggle).toBeInTheDocument();
-      });
-
-      const toggle = document.getElementById('reducedMotion') as HTMLButtonElement;
-      expect(toggle.getAttribute('aria-checked')).toBe('false');
-
-      fireEvent.click(toggle);
-
-      await waitFor(() => {
-        const updatedToggle = document.getElementById('reducedMotion') as HTMLButtonElement;
-        expect(updatedToggle.getAttribute('aria-checked')).toBe('true');
-      });
-    });
-  });
-
-  describe('Permissions Tab', () => {
-    it('renders permissions settings with tool listings', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Permissions');
-
-      const mainContent = document.querySelector('main')!;
-      const mainSection = within(mainContent);
-
-      await waitFor(() => {
-        expect(mainSection.getByText('Block Internet Access')).toBeInTheDocument();
-        expect(mainSection.getByText('Read Tools')).toBeInTheDocument();
-        expect(mainSection.getByText('Write Tools')).toBeInTheDocument();
-      });
-    });
-
-    it('lists individual read tools', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Permissions');
-
-      const mainContent = document.querySelector('main')!;
-      const mainSection = within(mainContent);
-
-      await waitFor(() => {
-        expect(mainSection.getByText('Read File')).toBeInTheDocument();
-        expect(mainSection.getByText('List Directory')).toBeInTheDocument();
-        expect(mainSection.getByText('Search Files')).toBeInTheDocument();
-      });
-    });
-
-    it('lists individual write tools', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Permissions');
-
-      const mainContent = document.querySelector('main')!;
-      const mainSection = within(mainContent);
-
-      await waitFor(() => {
-        // Use getAllByText since some labels appear in both tool list and auto-approve list
-        const writeFileElements = mainSection.getAllByText('Write File');
-        expect(writeFileElements.length).toBeGreaterThanOrEqual(1);
-
-        const createDirElements = mainSection.getAllByText('Create Directory');
-        expect(createDirElements.length).toBeGreaterThanOrEqual(1);
-
-        expect(mainSection.getAllByText('Rename').length).toBeGreaterThanOrEqual(1);
-        expect(mainSection.getAllByText('Execute Command').length).toBeGreaterThanOrEqual(1);
-      });
-    });
   });
 
   describe('LocalStorage Persistence', () => {
@@ -697,13 +486,10 @@ describe('Settings Page', () => {
           showHiddenFiles: true,
           enableMarkdownPreview: true,
           defaultView: 'list',
-          enableAnimations: false,
           showFileExtensions: true,
           enableNotifications: false,
           autoSave: true,
           fontSize: 'large',
-          sidebarWidth: 'wide',
-          reducedMotion: false,
           enhancedFocus: false,
           autoCalculateFolderSizes: false,
         }),

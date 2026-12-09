@@ -7,7 +7,6 @@ import type {
   ShortcutSettings,
   FileVersion,
   VersioningConfig,
-  BackupManifest,
   AuditLogQuery,
   DockerContainerInfo,
   DockerImageInfo,
@@ -200,30 +199,6 @@ export const resetShortcuts = async (profileId?: string): Promise<void> =>
 
 export const resetSingleShortcut = async (shortcutId: string): Promise<ShortcutBinding> =>
   await transport('reset_single_shortcut', { shortcutId });
-
-// ── Backup operations ───────────────────────────────────────────────────────
-
-export const createBackup = async (
-  sourceDir: string,
-  backupDir: string,
-  name: string,
-): Promise<BackupManifest> => await transport('create_backup', { sourceDir, backupDir, name });
-
-export const listBackups = async (backupDir: string, name: string): Promise<BackupManifest[]> =>
-  await transport('list_backups', { backupDir, name });
-
-export const restoreBackup = async (
-  backupId: string,
-  backupDir: string,
-  name: string,
-  restoreTo: string,
-): Promise<void> => await transport('restore_backup', { backupId, backupDir, name, restoreTo });
-
-export const deleteBackup = async (
-  backupId: string,
-  backupDir: string,
-  name: string,
-): Promise<void> => await transport('delete_backup', { backupId, backupDir, name });
 
 // ── Audit log operations ────────────────────────────────────────────────────
 

@@ -283,10 +283,6 @@ export class TauriAPI {
   static toggleGlobalShortcuts = system.toggleGlobalShortcuts;
   static resetShortcuts = system.resetShortcuts;
   static resetSingleShortcut = system.resetSingleShortcut;
-  static createBackup = system.createBackup;
-  static listBackups = system.listBackups;
-  static restoreBackup = system.restoreBackup;
-  static deleteBackup = system.deleteBackup;
   static getAuditLog = system.getAuditLog;
   static clearAuditLog = system.clearAuditLog;
   static exportAuditLog = system.exportAuditLog;

@@ -2,7 +2,6 @@ pub mod error;
 pub mod utils;
 
 pub mod audit_log;
-pub mod backup;
 pub mod document_extractor;
 pub mod duplicate_finder;
 pub mod extensions;

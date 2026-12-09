@@ -181,25 +181,6 @@ export interface ExtensionLifecycle {
   deactivate(): Promise<void> | void;
 }
 
-// Backup types
-export interface BackupFileEntry {
-  path: string;
-  size: number;
-  modified: number;
-  hash: string;
-  is_new: boolean;
-  is_modified: boolean;
-}
-
-export interface BackupManifest {
-  backup_id: string;
-  timestamp: string;
-  source_dir: string;
-  files: BackupFileEntry[];
-  total_size: number;
-  backup_type: 'full' | 'incremental';
-}
-
 // API interfaces for interacting with Xplorer
 export interface XplorerAPI {
   // File operations
@@ -326,23 +307,6 @@ export interface XplorerAPI {
     adjustBrightness(path: string, value: number, outputPath: string): Promise<string>;
     adjustContrast(path: string, value: number, outputPath: string): Promise<string>;
     grayscale(path: string, outputPath: string): Promise<string>;
-  };
-
-  // Backup operations
-  backup: {
-    create(sourceDir: string, backupDir: string, name: string): Promise<BackupManifest>;
-    list(backupDir: string, name: string): Promise<BackupManifest[]>;
-    restore(backupId: string, backupDir: string, name: string, restoreTo: string): Promise<void>;
-    delete(backupId: string, backupDir: string, name: string): Promise<void>;
-    onProgress(
-      callback: (progress: {
-        phase: string;
-        current: number;
-        total: number;
-        current_file: string;
-        percentage: number;
-      }) => void,
-    ): { dispose(): void };
   };
 
   // Docker operations

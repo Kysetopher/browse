@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Sparkles, Monitor, Eye } from 'lucide-react';
+import { Monitor, Eye } from 'lucide-react';
 import { Toggle, SettingRow, SectionTitle, Divider, type AppSettings } from './shared';
 
 interface AccessibilitySettingsProps {
@@ -12,24 +12,6 @@ const AccessibilitySettings = ({ settings, updateSetting }: AccessibilitySetting
 
   return (
     <div className="space-y-1">
-      <SectionTitle title="Motion" />
-      <SettingRow
-        icon={Sparkles}
-        label="Reduce Motion"
-        description="Disable animations and transitions for comfort"
-      >
-        <Toggle
-          id="reducedMotion"
-          label="Reduce Motion"
-          checked={settings.reducedMotion}
-          onChange={(v) => {
-            updateSetting('reducedMotion', v);
-            document.documentElement.classList.toggle('reduce-motion', v);
-          }}
-        />
-      </SettingRow>
-
-      <Divider />
       <SectionTitle title="Focus" />
       <SettingRow
         icon={Monitor}

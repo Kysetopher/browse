@@ -37,12 +37,14 @@ html.font-xl {
 
 /* ═══════════════════════════════════════════════════════════════════
    REDUCED MOTION
-   Collapses all animations/transitions for motion-sensitive users.
+   Follows the system: when the OS asks for reduced motion, animations/transitions collapse.
    ═══════════════════════════════════════════════════════════════════ */
 
-html.reduce-motion * {
-  animation-duration: 0.001ms !important;
-  transition-duration: 0.001ms !important;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════════

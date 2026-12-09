@@ -19,7 +19,6 @@ use xplorer::storage;
 use xplorer::user_info;
 // git_integration is consolidated into git module
 use xplorer::audit_log;
-use xplorer::backup;
 use xplorer::file_versions;
 use xplorer::sync;
 
@@ -553,11 +552,6 @@ fn main() {
             audit_log::get_audit_log,
             audit_log::clear_audit_log,
             audit_log::export_audit_log,
-            // Backup operations
-            backup::create_backup,
-            backup::list_backups,
-            backup::restore_backup,
-            backup::delete_backup,
             // Docker operations
             operations::docker_ops::docker_is_available,
             operations::docker_ops::docker_list_containers,

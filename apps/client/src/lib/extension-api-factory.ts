@@ -425,57 +425,6 @@ export const createExtensionApi = (manifest: ExtensionManifest, deps: ExtensionA
         return TauriAPI.executeSqliteQuery(path, query);
       },
     },
-    backup: {
-      create: async (sourceDir: string, backupDir: string, name: string) => {
-        if (!hasPermission(manifest, 'file:read') && !hasPermission(manifest, 'files:read')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: file:read`);
-        }
-        if (!hasPermission(manifest, 'file:write') && !hasPermission(manifest, 'files:write')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: file:write`);
-        }
-        return TauriAPI.createBackup(sourceDir, backupDir, name);
-      },
-      list: async (backupDir: string, name: string) => {
-        if (!hasPermission(manifest, 'file:read') && !hasPermission(manifest, 'files:read')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: file:read`);
-        }
-        return TauriAPI.listBackups(backupDir, name);
-      },
-      restore: async (backupId: string, backupDir: string, name: string, restoreTo: string) => {
-        if (!hasPermission(manifest, 'file:read') && !hasPermission(manifest, 'files:read')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: file:read`);
-        }
-        if (!hasPermission(manifest, 'file:write') && !hasPermission(manifest, 'files:write')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: file:write`);
-        }
-        return TauriAPI.restoreBackup(backupId, backupDir, name, restoreTo);
-      },
-      delete: async (backupId: string, backupDir: string, name: string) => {
-        if (!hasPermission(manifest, 'file:write') && !hasPermission(manifest, 'files:write')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: file:write`);
-        }
-        return TauriAPI.deleteBackup(backupId, backupDir, name);
-      },
-      onProgress: (
-        callback: (progress: {
-          phase: string;
-          current: number;
-          total: number;
-          current_file: string;
-          percentage: number;
-        }) => void,
-      ): { dispose: () => void } => {
-        let unlisten: (() => void) | null = null;
-        TauriAPI.listenToEvent('backup-progress', callback).then((fn) => {
-          unlisten = fn;
-        });
-        return {
-          dispose: () => {
-            if (unlisten) unlisten();
-          },
-        };
-      },
-    },
     docker: {
       isAvailable: async () => {
         if (!hasPermission(manifest, 'system:exec')) {

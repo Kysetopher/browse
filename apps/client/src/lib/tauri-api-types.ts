@@ -1200,34 +1200,6 @@ export interface BatchImageResult {
   new_size: number;
 }
 
-// ── Backup types ─────────────────────────────────────────────────────────────
-
-export interface BackupFileEntry {
-  path: string;
-  size: number;
-  modified: number;
-  hash: string;
-  is_new: boolean;
-  is_modified: boolean;
-}
-
-export interface BackupManifest {
-  backup_id: string;
-  timestamp: string;
-  source_dir: string;
-  files: BackupFileEntry[];
-  total_size: number;
-  backup_type: 'full' | 'incremental';
-}
-
-export interface BackupProgress {
-  phase: string;
-  current: number;
-  total: number;
-  current_file: string;
-  percentage: number;
-}
-
 // ── Audit types ──────────────────────────────────────────────────────────────
 
 export interface AuditEntry {
