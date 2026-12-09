@@ -40,18 +40,4 @@ body {
   color: var(--color-foreground);
 }
 
-/* scrollbars: thin, no track */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track,
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-focus);
-}
+/* scrollbars: one style for every app, in @chris/ui/ui.css */
