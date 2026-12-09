@@ -293,12 +293,15 @@ export class TauriAPI {
   static listenToEvent = system.listenToEvent;
   static getAppVersion = system.getAppVersion;
   static readSystemTheme = system.readSystemTheme;
+  static readThemeOverrides = system.readThemeOverrides;
   static openNewWindow = system.openNewWindow;
   static getSystemInfo = system.getSystemInfo;
   static getUserDirectories = system.getUserDirectories;
   static getRecentFolders = system.getRecentFolders;
   static addToRecentFolders = system.addToRecentFolders;
   static listDrives = system.listDrives;
+  static driveHealth = system.driveHealth;
+  static mountDrive = system.mountDrive;
   static ejectVolume = system.ejectVolume;
   static getShortcuts = system.getShortcuts;
   static getShortcutsByCategory = system.getShortcutsByCategory;

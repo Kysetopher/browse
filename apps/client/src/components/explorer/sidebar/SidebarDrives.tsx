@@ -1,19 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { HardDrive, ArrowUpFromLine } from 'lucide-react';
-import { NavItem, SidebarSection } from '@chris/ui';
+import { HardDrive, ArrowUpFromLine, HeartPulse } from 'lucide-react';
+import { SidebarSection } from '@chris/ui';
 import ResizeGrip from './ResizeGrip';
 import { TauriAPI } from '@/lib/tauri-api';
+import type { DriveEntry } from '@/lib/tauri-api/system';
 import { isWindows, ROOT_PATH } from '@/lib/constants';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 
-interface Drive {
-  letter: string;
-  label: string;
-  path: string;
-  total_space: number;
-  free_space: number;
-}
+type Drive = DriveEntry;
 
 interface SidebarDrivesProps {
   navigateToPath: (path: string) => void;
@@ -33,29 +28,35 @@ const SidebarDrives = ({
   const { t } = useTranslation();
   const { toast } = useToast();
   const [drives, setDrives] = useState<Drive[]>([]);
-  const [homePath, setHomePath] = useState<string | null>(null);
 
   useEffect(() => {
-    TauriAPI.listDrives()
-      .then((list) => setDrives(list))
-      .catch((error) => {
-        console.error('Failed to load drives:', error);
-        setDrives([
-          {
-            letter: isWindows ? 'C' : '',
-            label: isWindows ? 'Local Disk' : 'Macintosh HD',
-            path: ROOT_PATH,
-            total_space: 0,
-            free_space: 0,
-          },
-        ]);
-      });
+    const load = () =>
+      TauriAPI.listDrives()
+        .then((list) => setDrives(list))
+        .catch((error) => {
+          console.error('Failed to load drives:', error);
+          setDrives([
+            {
+              letter: isWindows ? 'C' : '',
+              label: isWindows ? 'Local Disk' : 'Macintosh HD',
+              path: ROOT_PATH,
+              total_space: 0,
+              free_space: 0,
+              device: '',
+              fstype: '',
+              mounted: true,
+            },
+          ]);
+        });
 
-    if (!isWindows) {
-      TauriAPI.getUserDirectories()
-        .then((dirs) => setHomePath(dirs.home))
-        .catch((error) => console.error('Failed to load user directories:', error));
-    }
+    load();
+    // Mounting or plugging in a drive elsewhere shows up without reopening the app.
+    const timer = window.setInterval(load, 10000);
+    window.addEventListener('focus', load);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', load);
+    };
   }, []);
 
   const handleEjectVolume = useCallback(
@@ -105,27 +106,43 @@ const SidebarDrives = ({
           <div key={drive.path} className="group relative">
             <button
               onClick={() => navigateToPath(drive.path)}
-              className="hover:bg-xp-surface-light w-full rounded px-2 py-1.5 text-left text-xs transition-colors"
+              className={`hover:bg-xp-surface-light w-full rounded px-2 py-1.5 text-left text-xs transition-colors ${drive.mounted ? '' : 'opacity-60'}`}
+              title={
+                drive.mounted ? drive.path : `${drive.device}: not mounted. Opens its health page.`
+              }
               aria-label={t('navigation.navigateTo', {
                 name: drive.letter ? `${drive.letter}:` : drive.label,
               })}
             >
               <div className="flex items-center">
-                <HardDrive
-                  size={15}
-                  className="text-xp-text-muted mr-2.5 flex-shrink-0"
-                  aria-hidden="true"
-                />
+                {drive.mounted ? (
+                  <HardDrive
+                    size={15}
+                    className="text-xp-text-muted mr-2.5 flex-shrink-0"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <HeartPulse
+                    size={15}
+                    className="text-xp-text-muted mr-2.5 flex-shrink-0"
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="text-xp-text flex-1 truncate">
                   {drive.letter ? `${drive.letter}:` : drive.label}
                 </span>
-                {totalGB > 0 && (
+                {drive.mounted && totalGB > 0 && (
                   <span className="text-xp-text-muted ml-2 flex-shrink-0 pr-5">
                     {freeGB} GB free
                   </span>
                 )}
+                {!drive.mounted && (
+                  <span className="text-xp-text-muted ml-2 flex-shrink-0 pr-1">
+                    {totalGB} GB · not mounted
+                  </span>
+                )}
               </div>
-              {totalGB > 0 && (
+              {drive.mounted && totalGB > 0 && (
                 <div className="bg-xp-border mt-1 ml-[25px] h-1 overflow-hidden rounded-full">
                   <div
                     className={`h-full rounded-full transition-all ${usedPct > 90 ? 'bg-xp-red' : 'bg-xp-blue'}`}
@@ -135,24 +152,22 @@ const SidebarDrives = ({
               )}
             </button>
             {/* Eject button — only shown for non-root/removable volumes */}
-            {drive.path !== '/' && drive.path !== 'C:\\' && (
-              <button
-                className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light absolute top-1/2 right-1 -translate-y-1/2 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100"
-                onClick={(e) => handleEjectVolume(drive.path, e)}
-                title={t('drives.eject')}
-                aria-label={t('drives.eject')}
-              >
-                <ArrowUpFromLine size={12} />
-              </button>
-            )}
+            {drive.mounted &&
+              drive.path !== '/' &&
+              drive.path !== 'C:\\' &&
+              !/^\/(boot|home|nix|var|usr)(\/|$)/.test(drive.path) && (
+                <button
+                  className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light absolute top-1/2 right-1 -translate-y-1/2 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100"
+                  onClick={(e) => handleEjectVolume(drive.path, e)}
+                  title={t('drives.eject')}
+                  aria-label={t('drives.eject')}
+                >
+                  <ArrowUpFromLine size={12} />
+                </button>
+              )}
           </div>
         );
       })}
-      {!isWindows && homePath && (
-        <NavItem icon="circle-user" onClick={() => navigateToPath(homePath)}>
-          {homePath.split('/').pop()}
-        </NavItem>
-      )}
     </SidebarSection>
   );
 };

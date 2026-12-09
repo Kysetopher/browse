@@ -85,15 +85,42 @@ export const addToRecentFolders = async (path: string): Promise<void> =>
 
 // ── Drives ──────────────────────────────────────────────────────────────────
 
-export const listDrives = async (): Promise<
-  {
-    letter: string;
-    label: string;
-    path: string;
-    total_space: number;
-    free_space: number;
-  }[]
-> => await transport('list_drives');
+export interface DriveEntry {
+  letter: string;
+  label: string;
+  /** The mount point, or `xplorer://drive/<device>` for a partition that is not mounted. */
+  path: string;
+  total_space: number;
+  free_space: number;
+  device: string;
+  fstype: string;
+  mounted: boolean;
+}
+
+export const listDrives = async (): Promise<DriveEntry[]> => await transport('list_drives');
+
+/** `lsblk` JSON for one node (all columns); fields are snake/lowercase as lsblk prints them. */
+export type BlockInfo = Record<
+  string,
+  string | number | boolean | null | (string | null)[] | undefined
+>;
+
+/** Details of one partition and the disk it is on; `smart` is smartctl's JSON report when readable. */
+export interface DriveHealth {
+  device: string;
+  disk_device: string;
+  partition: BlockInfo;
+  disk: BlockInfo;
+  smart: Record<string, any> | null; // eslint-disable-line @typescript-eslint/no-explicit-any
+  smart_error: string | null;
+}
+
+export const driveHealth = async (device: string): Promise<DriveHealth> =>
+  await transport('drive_health', { device });
+
+/** Mount a partition (no password); resolves to the folder it was mounted at. */
+export const mountDrive = async (device: string): Promise<string> =>
+  await transport('mount_drive', { device });
 
 export const ejectVolume = async (path: string): Promise<void> =>
   await transport('eject_volume', { path });

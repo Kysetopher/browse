@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { PathBar, type PathBarStatus, type PathSuggestion } from '@chris/ui';
-import { ArrowLeft, ArrowRight, ArrowUp, Home, Trash2, Cloud } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, Home, Trash2, Cloud, HardDrive } from 'lucide-react';
 import { PATH_SEPARATOR, isWindows } from '@/lib/constants';
 import { TauriAPI } from '@/lib/tauri-api';
 import { getCollection } from '@/lib/collections';
@@ -22,7 +22,10 @@ interface PathSegment {
   fullPath: string;
 }
 
-const SPECIAL_PATHS_CONFIG: Record<string, { labelKey: string; icon: React.ReactNode }> = {
+const SPECIAL_PATHS_CONFIG: Record<
+  string,
+  { labelKey: string; label?: string; icon: React.ReactNode }
+> = {
   'xplorer://home': { labelKey: 'navigation.home', icon: <Home size={14} /> },
   'xplorer://trash': { labelKey: 'navigation.trash', icon: <Trash2 size={14} /> },
   'xplorer://gdrive-manager': { labelKey: 'navigation.googleDrive', icon: <Cloud size={14} /> },
@@ -202,7 +205,16 @@ const NavigationBar = ({
     [navigateToPath],
   );
 
-  const specialConfig = SPECIAL_PATHS_CONFIG[currentPath];
+  // xplorer://drive/<device>: the health page of a partition that is not mounted
+  const specialConfig =
+    SPECIAL_PATHS_CONFIG[currentPath] ??
+    (currentPath.startsWith('xplorer://drive/')
+      ? {
+          labelKey: '',
+          label: currentPath.slice('xplorer://drive/'.length),
+          icon: <HardDrive size={14} />,
+        }
+      : undefined);
 
   // collection:// paths show the collection's name
   const collectionLabel = useMemo((): React.ReactNode | null => {
@@ -222,7 +234,7 @@ const NavigationBar = ({
     display = (
       <>
         <span className="text-muted-foreground">{specialConfig.icon}</span>
-        {t(specialConfig.labelKey)}
+        {specialConfig.label ?? t(specialConfig.labelKey)}
       </>
     );
   } else if (collectionLabel) {

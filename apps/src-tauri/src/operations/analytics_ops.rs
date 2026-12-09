@@ -119,10 +119,13 @@ pub(crate) fn get_disk_space(path: &Path) -> Option<(u64, u64)> {
 }
 
 #[cfg(not(windows))]
-pub(crate) fn get_disk_space(_path: &Path) -> Option<(u64, u64)> {
-    // On Unix-like systems we could use statvfs, but for simplicity
-    // we return None and fall back to directory-only metrics.
-    None
+pub(crate) fn get_disk_space(path: &Path) -> Option<(u64, u64)> {
+    // `df` (POSIX, in coreutils and on macOS) gives the filesystem holding `path`: size and space available, in bytes.
+    let out = std::process::Command::new("df").args(["-kP", "--"]).arg(path).output().ok()?;
+    let text = String::from_utf8(out.stdout).ok()?;
+    let cols: Vec<&str> = text.lines().nth(1)?.split_whitespace().collect();
+    let kib = |s: &str| s.parse::<u64>().ok().map(|k| k * 1024);
+    Some((kib(cols.get(1)?)?, kib(cols.get(3)?)?))
 }
 
 #[command]

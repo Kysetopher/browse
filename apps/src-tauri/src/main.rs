@@ -299,6 +299,8 @@ fn main() {
             operations::install_cli,
             operations::show_in_folder,
             operations::list_drives,
+            operations::drive_health,
+            operations::mount_drive,
             operations::eject_volume,
             operations::get_dir_size,
             // AI operations

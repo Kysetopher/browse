@@ -16,13 +16,19 @@ pub struct CommandExecutionResult {
     pub exit_code: i32,
 }
 
-#[derive(serde::Serialize, Clone)]
+#[derive(serde::Serialize, Clone, Default)]
 pub struct DriveInfo {
     pub letter: String,
     pub label: String,
+    /// Where to browse it: the mount point, or `xplorer://drive/<device>` when it is not mounted.
     pub path: String,
     pub total_space: u64,
     pub free_space: u64,
+    /// Linux: kernel name of the partition (`sda1`, `nvme0n1p2`); empty elsewhere.
+    pub device: String,
+    pub fstype: String,
+    /// False for a partition that is not mounted: it has no files to browse, only a health page.
+    pub mounted: bool,
 }
 
 #[command]
@@ -52,6 +58,8 @@ pub async fn list_drives() -> Result<Vec<DriveInfo>, String> {
                     path,
                     total_space: total,
                     free_space: free,
+                    mounted: true,
+                    ..Default::default()
                 });
             }
         }
@@ -68,6 +76,8 @@ pub async fn list_drives() -> Result<Vec<DriveInfo>, String> {
             path: "/".to_string(),
             total_space: 0,
             free_space: 0,
+            mounted: true,
+            ..Default::default()
         });
         // List /Volumes for external drives
         if let Ok(entries) = std::fs::read_dir("/Volumes") {
@@ -83,6 +93,8 @@ pub async fn list_drives() -> Result<Vec<DriveInfo>, String> {
                     path,
                     total_space: 0,
                     free_space: 0,
+                    mounted: true,
+                    ..Default::default()
                 });
             }
         }
@@ -91,13 +103,15 @@ pub async fn list_drives() -> Result<Vec<DriveInfo>, String> {
 
     #[cfg(target_os = "linux")]
     {
-        let drives = vec![DriveInfo {
-            letter: String::new(),
-            label: "Root".to_string(),
-            path: "/".to_string(),
-            total_space: 0,
-            free_space: 0,
-        }];
+        let drives = linux_drives();
+        if drives.is_empty() {
+            return Ok(vec![DriveInfo {
+                label: "Root".to_string(),
+                path: "/".to_string(),
+                mounted: true,
+                ..Default::default()
+            }]);
+        }
         Ok(drives)
     }
 }
@@ -1797,4 +1811,124 @@ else echo "Node.js required for full CLI features."; exit 1; fi
     })
     .await
     .map_err(|e| e.to_string())?
+}
+
+/// Linux: every partition (and whole disk without partitions) from `lsblk`, mounted ones first. Swap, loop and zram are left out.
+/// A partition that is not mounted gets the path `xplorer://drive/<device>`, which opens its health page.
+#[cfg(target_os = "linux")]
+fn linux_drives() -> Vec<DriveInfo> {
+    let Ok(out) = std::process::Command::new("lsblk")
+        .args(["-J", "-b", "-o", "NAME,PATH,SIZE,FSTYPE,LABEL,MOUNTPOINTS,TYPE"])
+        .output()
+    else {
+        return Vec::new();
+    };
+    let Ok(root) = serde_json::from_slice::<serde_json::Value>(&out.stdout) else {
+        return Vec::new();
+    };
+    fn walk(nodes: &serde_json::Value, out: &mut Vec<DriveInfo>) {
+        for n in nodes.as_array().into_iter().flatten() {
+            let kids = n.get("children").filter(|c| c.as_array().is_some_and(|a| !a.is_empty()));
+            if let Some(kids) = kids {
+                walk(kids, out);
+                continue;
+            }
+            let s = |k: &str| n.get(k).and_then(|v| v.as_str()).unwrap_or("").to_string();
+            let kind = s("type");
+            let fstype = s("fstype");
+            let size = n.get("size").and_then(|v| v.as_u64()).or_else(|| n.get("size").and_then(|v| v.as_str()?.parse().ok())).unwrap_or(0);
+            let mounts: Vec<String> = n
+                .get("mountpoints")
+                .and_then(|m| m.as_array())
+                .into_iter()
+                .flatten()
+                .filter_map(|m| m.as_str().map(String::from))
+                .collect();
+            if matches!(kind.as_str(), "loop" | "rom") || fstype == "swap" || mounts.iter().any(|m| m == "[SWAP]") || size < 1 << 20 {
+                continue;
+            }
+            let device = s("name");
+            let mount = mounts.into_iter().next();
+            let (total, free) = mount
+                .as_deref()
+                .and_then(|m| crate::operations::get_disk_space(std::path::Path::new(m)))
+                .unwrap_or((size, 0));
+            let label = s("label");
+            out.push(DriveInfo {
+                letter: String::new(),
+                label: if !label.is_empty() { label } else if mount.as_deref() == Some("/") { "Root".into() } else { device.clone() },
+                path: mount.clone().unwrap_or_else(|| format!("xplorer://drive/{device}")),
+                total_space: if mount.is_some() { total } else { size },
+                free_space: if mount.is_some() { free } else { 0 },
+                device,
+                fstype,
+                mounted: mount.is_some(),
+            });
+        }
+    }
+    let mut drives = Vec::new();
+    walk(root.get("blockdevices").unwrap_or(&serde_json::Value::Null), &mut drives);
+    // "/" first, then the other mounted ones, then the unmounted, each in device order.
+    drives.sort_by_key(|d| (d.path != "/", !d.mounted));
+    drives
+}
+
+/// Everything the health page shows for one partition (`sda1`, `nvme0n1p2`): its own and its disk's `lsblk` details,
+/// and the disk's SMART report when `smartctl` can read it (it needs root: tried with `sudo -n`, then plainly).
+#[command]
+pub async fn drive_health(device: String) -> Result<serde_json::Value, String> {
+    use serde_json::{json, Value};
+    if device.is_empty() || !device.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') {
+        return Err("not a device name".into());
+    }
+    let lsblk = |dev: &str| -> Option<Value> {
+        let out = std::process::Command::new("lsblk").args(["-J", "-b", "-O", &format!("/dev/{dev}")]).output().ok()?;
+        serde_json::from_slice::<Value>(&out.stdout).ok()?.get("blockdevices")?.get(0).cloned()
+    };
+    let part = lsblk(&device).ok_or_else(|| format!("{device}: no such device"))?;
+    // The disk a partition sits on (pkname); a whole disk is its own disk.
+    let disk_name = part.get("pkname").and_then(|v| v.as_str()).map(String::from).unwrap_or_else(|| device.clone());
+    let disk = if disk_name == device { part.clone() } else { lsblk(&disk_name).unwrap_or(Value::Null) };
+
+    let dev_path = format!("/dev/{disk_name}");
+    let run_smart = |sudo: bool| -> Option<Value> {
+        let mut cmd = if sudo {
+            let mut c = std::process::Command::new("sudo");
+            c.args(["-n", "smartctl"]);
+            c
+        } else {
+            std::process::Command::new("smartctl")
+        };
+        let out = cmd.args(["-j", "-a", &dev_path]).output().ok()?;
+        // smartctl's exit code is a bit mask of warnings, so judge by whether it printed a report.
+        let v = serde_json::from_slice::<Value>(&out.stdout).ok()?;
+        v.get("device").map(|_| v.clone())
+    };
+    let smart = run_smart(true).or_else(|| run_smart(false));
+    let smart_error = if smart.is_none() {
+        Some("smartctl is not installed or may not read this drive (it needs root).")
+    } else {
+        None
+    };
+    Ok(json!({ "device": device, "disk_device": disk_name, "partition": part, "disk": disk, "smart": smart, "smart_error": smart_error }))
+}
+
+/// Mount a partition the way a desktop does (udisks, no password) and return where it appeared.
+#[command]
+pub async fn mount_drive(device: String) -> Result<String, String> {
+    if device.is_empty() || !device.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') {
+        return Err("not a device name".into());
+    }
+    let out = std::process::Command::new("udisksctl")
+        .args(["mount", "--no-user-interaction", "-b", &format!("/dev/{device}")])
+        .output()
+        .map_err(|e| format!("udisksctl is not available ({e}); enable services.udisks2 in the system config"))?;
+    let text = String::from_utf8_lossy(&out.stdout).to_string();
+    if !out.status.success() {
+        return Err(String::from_utf8_lossy(&out.stderr).trim().to_string());
+    }
+    // "Mounted /dev/sdb1 at /run/media/chris/LABEL."
+    text.rsplit_once(" at ")
+        .map(|(_, p)| p.trim().trim_end_matches('.').to_string())
+        .ok_or_else(|| format!("mounted, but could not read where: {text}"))
 }

@@ -22,6 +22,7 @@ import { useFolderViewSettings } from '@/hooks/use-folder-view-settings';
 
 // Re-export components needed by the pane content
 import HomePage from '@/pages/HomePage';
+import DriveHealthPage from '@/pages/DriveHealthPage';
 import TrashPage from '@/components/TrashPage';
 import Settings, { settingsSectionOf } from '@/pages/settings';
 import FileComparisonPage from '@/pages/FileComparisonPage';
@@ -251,6 +252,7 @@ const EditorGroupPane = ({
       activeTab?.type !== 'editor' &&
       currentPath !== 'xplorer://home' &&
       currentPath !== 'xplorer://trash' &&
+      !currentPath.startsWith('xplorer://drive/') &&
       !currentPath.startsWith('xplorer://settings') &&
       currentPath !== 'xplorer://gdrive-manager' &&
       !currentPath.startsWith('comparison://') &&
@@ -506,6 +508,22 @@ const EditorGroupPane = ({
       return (
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <Settings section={settingsSectionOf(currentPath)} />
+        </div>
+      );
+    }
+
+    // A partition that is not mounted has no files to show: its health page, with a Mount button
+    if (currentPath.startsWith('xplorer://drive/')) {
+      const device = currentPath.slice('xplorer://drive/'.length);
+      return (
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+          <DriveHealthPage
+            key={device}
+            device={device}
+            onMounted={(mountPath: string) =>
+              onNavigate(group.id, mountPath, mountPath.split('/').pop() || mountPath)
+            }
+          />
         </div>
       );
     }
