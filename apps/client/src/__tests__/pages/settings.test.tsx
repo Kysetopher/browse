@@ -180,12 +180,10 @@ describe('Settings Page', () => {
 
       await waitFor(() => {
         expect(navSection.getByText('General')).toBeInTheDocument();
-        expect(navSection.getByText('File Explorer')).toBeInTheDocument();
         expect(navSection.getByText('Context Menu')).toBeInTheDocument();
         expect(navSection.getByText('Indexing')).toBeInTheDocument();
         expect(navSection.getByText('Shortcuts')).toBeInTheDocument();
         expect(navSection.getByText('Marketplace')).toBeInTheDocument();
-        expect(navSection.getByText('Accessibility')).toBeInTheDocument();
         expect(navSection.getByText('Audit Log')).toBeInTheDocument();
         expect(navSection.getByText('Versioning')).toBeInTheDocument();
       });
@@ -216,14 +214,12 @@ describe('Settings Page', () => {
   });
 
   describe('Tab Navigation', () => {
-    it('switches to File Explorer tab when clicked', async () => {
+    it('shows the file explorer settings on the General page', async () => {
       render(<Settings />);
 
       await waitFor(() => {
         expect(document.querySelector('nav')).toBeInTheDocument();
       });
-
-      clickSidebarTab('File Explorer');
 
       const mainContent = document.querySelector('main')!;
       const mainSection = within(mainContent);
@@ -231,24 +227,6 @@ describe('Settings Page', () => {
       await waitFor(() => {
         expect(mainSection.getByText('Default View')).toBeInTheDocument();
         expect(mainSection.getByText('Show Hidden Files')).toBeInTheDocument();
-      });
-    });
-
-    it('switches to Accessibility tab when clicked', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Accessibility');
-
-      const mainContent = document.querySelector('main')!;
-      const mainSection = within(mainContent);
-
-      await waitFor(() => {
-        expect(mainSection.getByText('Reduce Motion')).toBeInTheDocument();
-        expect(mainSection.getByText('Enhanced Focus Indicators')).toBeInTheDocument();
       });
     });
 
@@ -391,15 +369,13 @@ describe('Settings Page', () => {
     });
   });
 
-  describe('File Explorer Tab', () => {
-    it('renders file explorer settings when that tab is active', async () => {
+  describe('File Explorer settings (on General)', () => {
+    it('renders file explorer settings on the General page', async () => {
       render(<Settings />);
 
       await waitFor(() => {
         expect(document.querySelector('nav')).toBeInTheDocument();
       });
-
-      clickSidebarTab('File Explorer');
 
       const mainContent = document.querySelector('main')!;
       const mainSection = within(mainContent);
@@ -420,8 +396,6 @@ describe('Settings Page', () => {
         expect(document.querySelector('nav')).toBeInTheDocument();
       });
 
-      clickSidebarTab('File Explorer');
-
       await waitFor(() => {
         const toggle = document.getElementById('hiddenFiles') as HTMLButtonElement;
         expect(toggle).toBeInTheDocument();
@@ -435,26 +409,6 @@ describe('Settings Page', () => {
       await waitFor(() => {
         const updatedToggle = document.getElementById('hiddenFiles') as HTMLButtonElement;
         expect(updatedToggle.getAttribute('aria-checked')).toBe('true');
-      });
-    });
-  });
-
-  describe('Accessibility Tab', () => {
-    it('renders accessibility settings', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Accessibility');
-
-      const mainContent = document.querySelector('main')!;
-      const mainSection = within(mainContent);
-
-      await waitFor(() => {
-        expect(mainSection.getByText('Reduce Motion')).toBeInTheDocument();
-        expect(mainSection.getByText('Enhanced Focus Indicators')).toBeInTheDocument();
       });
     });
   });
@@ -490,7 +444,6 @@ describe('Settings Page', () => {
           enableNotifications: false,
           autoSave: true,
           fontSize: 'large',
-          enhancedFocus: false,
           autoCalculateFolderSizes: false,
         }),
       );

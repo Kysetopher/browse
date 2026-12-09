@@ -47,17 +47,6 @@ html.font-xl {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   ENHANCED FOCUS INDICATORS
-   Strong, visible outlines for keyboard navigation accessibility.
-   ═══════════════════════════════════════════════════════════════════ */
-
-html.enhanced-focus *:focus-visible {
-  outline: 3px solid var(--xp-blue) !important;
-  outline-offset: 2px !important;
-  border-radius: 2px;
-}
-
 @layer base {
   * {
     @apply border-border;
@@ -488,42 +477,11 @@ html.enhanced-focus *:focus-visible {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   HIGH CONTRAST ACCESSIBILITY MODE
-   Applied to html element via .high-contrast class.
-   Also activated automatically via prefers-contrast: more media query.
+   HIGH CONTRAST
+   Follows the system: activated by the prefers-contrast: more media query.
    ═══════════════════════════════════════════════════════════════════ */
 
-html.high-contrast {
-  --xp-border: var(--color-handle);
-  --xp-border-light: var(--color-text-muted);
-  --xp-text-muted: var(--color-text-muted);
-  --xp-text-secondary: var(--color-foreground);
-}
-
-html.high-contrast .border-xp-border {
-  border-color: var(--color-handle);
-}
-
-html.high-contrast .text-xp-text-muted {
-  color: var(--color-text-muted);
-}
-
-html.high-contrast .text-xp-text-secondary {
-  color: var(--color-foreground);
-}
-
-html.high-contrast button,
-html.high-contrast a,
-html.high-contrast [role="button"] {
-  border-color: var(--color-handle);
-}
-
-html.high-contrast *:focus-visible {
-  outline: 2px solid var(--xp-blue) !important;
-  outline-offset: 2px !important;
-}
-
-/* Honour system preference automatically (without explicit toggle) */
+/* Honour the system preference */
 @media (prefers-contrast: more) {
   :root {
     --xp-border: var(--color-handle);

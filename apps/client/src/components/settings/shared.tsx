@@ -250,8 +250,6 @@ export interface AppSettings {
   autoSave: boolean;
   fontSize: string;
   sidebarWidth: string;
-  enhancedFocus: boolean;
-  highContrast: boolean;
   autoCalculateFolderSizes: boolean;
   rememberViewPerFolder: boolean;
   aiSearchProvider: string;
@@ -275,8 +273,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
   autoSave: true,
   fontSize: 'medium',
   sidebarWidth: 'medium',
-  enhancedFocus: false,
-  highContrast: false,
   autoCalculateFolderSizes: false,
   rememberViewPerFolder: false,
   aiSearchProvider: 'auto',

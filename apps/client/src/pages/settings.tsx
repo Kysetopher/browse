@@ -12,34 +12,22 @@ import {
 } from '@chris/ui';
 import { useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
-import {
-  FolderOpen,
-  Search,
-  Accessibility,
-  Keyboard,
-  ClipboardList,
-  History,
-  Settings2,
-  FileCode,
-} from 'lucide-react';
+import { Search, Keyboard, ClipboardList, History, Settings2, FileCode } from 'lucide-react';
 import TokenizerSettings from '@/components/TokenizerSettings';
 import AuditLogSettings from '@/components/settings/AuditLogSettings';
 import VersioningSettings from '@/components/settings/VersioningSettings';
 import ShortcutsSettingsPanel from '@/components/settings/ShortcutsSettings';
 import GeneralSettings from '@/components/settings/GeneralSettings';
 import ExplorerSettings from '@/components/settings/ExplorerSettings';
-import AccessibilitySettings from '@/components/settings/AccessibilitySettings';
 import FileAssociationsSettings from '@/components/settings/FileAssociationsSettings';
 import { loadFontSize } from '@/lib/utils';
 import { AppSettings, DEFAULT_SETTINGS, SETTINGS_KEY } from '@/components/settings/shared';
 
 export type SettingsTab =
   | 'general'
-  | 'explorer'
   | 'file-associations'
   | 'indexing'
   | 'shortcuts'
-  | 'accessibility'
   | 'audit'
   | 'versioning';
 
@@ -47,11 +35,9 @@ export type SettingsTab =
  * Application Harness nav). Icons are @chris/ui IconNames. */
 export const SETTINGS_SECTIONS: { id: SettingsTab; labelKey: string; icon: IconName }[] = [
   { id: 'general', labelKey: 'settings.tabs.general', icon: 'settings-2' },
-  { id: 'explorer', labelKey: 'settings.tabs.explorer', icon: 'folder' },
   { id: 'file-associations', labelKey: 'settings.tabs.fileAssociations', icon: 'file' },
   { id: 'indexing', labelKey: 'settings.tabs.indexing', icon: 'search' },
   { id: 'shortcuts', labelKey: 'settings.tabs.shortcuts', icon: 'code' },
-  { id: 'accessibility', labelKey: 'settings.tabs.accessibility', icon: 'eye' },
   { id: 'audit', labelKey: 'settings.tabs.audit', icon: 'clipboard-check' },
   { id: 'versioning', labelKey: 'settings.tabs.versioning', icon: 'history' },
 ];
@@ -76,12 +62,6 @@ const buildTabs = (t: (key: string) => string): TabDef[] => [
     description: t('settings.tabs.generalDesc'),
   },
   {
-    id: 'explorer',
-    label: t('settings.tabs.explorer'),
-    icon: FolderOpen,
-    description: t('settings.tabs.explorerDesc'),
-  },
-  {
     id: 'file-associations',
     label: t('settings.tabs.fileAssociations'),
     icon: FileCode,
@@ -98,12 +78,6 @@ const buildTabs = (t: (key: string) => string): TabDef[] => [
     label: t('settings.tabs.shortcuts'),
     icon: Keyboard,
     description: t('settings.tabs.shortcutsDesc'),
-  },
-  {
-    id: 'accessibility',
-    label: t('settings.tabs.accessibility'),
-    icon: Accessibility,
-    description: t('settings.tabs.accessibilityDesc'),
   },
   {
     id: 'audit',
@@ -144,10 +118,8 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
 
   useEffect(() => {
     loadFontSize();
-    if (settings.enhancedFocus) document.documentElement.classList.add('enhanced-focus');
-    if (settings.highContrast) document.documentElement.classList.add('high-contrast');
-    // Mount-only: apply persisted accessibility settings on init
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Mount-only: apply the persisted font size on init
+     
   }, []);
 
   const updateSetting = (key: string, value: string | boolean | number) => {
@@ -157,15 +129,17 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
   const renderTabContent = () => {
     switch (activeTab) {
       case 'general':
+        // General and File Explorer are one page
         return (
-          <GeneralSettings
-            settings={settings}
-            updateSetting={updateSetting}
-            setSettings={setSettings}
-          />
+          <div className="space-y-1">
+            <ExplorerSettings settings={settings} updateSetting={updateSetting} />
+            <GeneralSettings
+              settings={settings}
+              updateSetting={updateSetting}
+              setSettings={setSettings}
+            />
+          </div>
         );
-      case 'explorer':
-        return <ExplorerSettings settings={settings} updateSetting={updateSetting} />;
       case 'file-associations':
         return <FileAssociationsSettings />;
       case 'indexing':
@@ -176,8 +150,6 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
         );
       case 'shortcuts':
         return <ShortcutsSettingsPanel />;
-      case 'accessibility':
-        return <AccessibilitySettings settings={settings} updateSetting={updateSetting} />;
       case 'audit':
         return <AuditLogSettings />;
       case 'versioning':
