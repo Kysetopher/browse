@@ -27,8 +27,8 @@ importers:
   .:
     dependencies:
       '@chris/tokens':
-        specifier: https://github.com/Kysetopher/design-system/archive/836828b34fc3d5ef95aef720453d380caab08b38.tar.gz
-        version: https://github.com/Kysetopher/design-system/archive/836828b34fc3d5ef95aef720453d380caab08b38.tar.gz
+        specifier: https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz
+        version: https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz
       '@chris/ui':
         specifier: https://github.com/Kysetopher/ui/archive/c41b73c.tar.gz
         version: https://github.com/Kysetopher/ui/archive/c41b73c.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -950,8 +950,8 @@ packages:
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
 
-  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/836828b34fc3d5ef95aef720453d380caab08b38.tar.gz':
-    resolution: {integrity: sha512-xVa+fUTo8eZ7zqHMbh3qbzdIEEVjylHUf3x/d5Pc4YmQFFc2TtbyOBJ+p1InV5TUNmczg+2HUJb29D+Y6zoJhQ==, tarball: https://github.com/Kysetopher/design-system/archive/836828b34fc3d5ef95aef720453d380caab08b38.tar.gz}
+  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz':
+    resolution: {integrity: sha512-4CPLzJuxzdCB+kvDu0MmTot9EYvubw0keGK0WqkQ/tjveHbhm8ZAQMn/zL++d6hgDzqaXFvsWceTo7ewQQanwQ==, tarball: https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz}
     version: 0.2.0
 
   '@chris/ui@https://github.com/Kysetopher/ui/archive/c41b73c.tar.gz':
@@ -7326,7 +7326,7 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
-  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/836828b34fc3d5ef95aef720453d380caab08b38.tar.gz': {}
+  '@chris/tokens@https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz': {}
 
   '@chris/ui@https://github.com/Kysetopher/ui/archive/c41b73c.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
     dependencies:
