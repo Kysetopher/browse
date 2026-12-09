@@ -836,7 +836,7 @@ packages:
     version: 0.2.0
 
   '@chris/ui@https://github.com/Kysetopher/ui/archive/0363d0a.tar.gz':
-    resolution: {integrity: sha512-GqbnE25DFl/NC6h4/Y/6N+qtn6UVWklGnYjivI6w4Xa97FbMF1o9+gQhwW8Up/rD6gX1N0hMTx5HR7nUazcFNQ==, tarball: https://github.com/Kysetopher/ui/archive/0363d0a.tar.gz}
+    resolution: {integrity: sha512-irvgPdayMxHELVycVd9idM3OoGgt7fUlizYVGoGKMq15EN+OLLVpcPcsbBmNnG3z3kY5NH95yJwQAMZgIW/1ZQ==, tarball: https://github.com/Kysetopher/ui/archive/0363d0a.tar.gz}
     version: 0.1.0
     peerDependencies:
       d3: ^7
