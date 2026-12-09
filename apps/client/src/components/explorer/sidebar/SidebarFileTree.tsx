@@ -261,7 +261,7 @@ const SidebarFileTree = ({
       collapsible
       open={!collapsed}
       onOpenChange={onToggleCollapsed}
-      className="min-h-0 flex-1"
+      className="min-h-48 flex-1"
       bodyClassName="min-h-0 flex-1 overflow-y-auto pb-1"
       role="region"
       aria-label="File tree"
