@@ -17,8 +17,6 @@
     "extensions:build": "node scripts/build-extensions.mjs",
     "extensions:sign": "node scripts/sign-all-extensions.mjs",
     "extensions:dev": "node scripts/build-extensions.mjs --watch",
-    "marketplace:dev": "pnpm --filter xplorer-web run dev",
-    "marketplace:db": "docker compose -f infra/docker-compose.yml up -d postgres",
     "build": "pnpm frontend:build && pnpm tauri:build",
     "tauri": "tauri",
     "tauri:dev": "cd apps && tauri dev",

@@ -12,5 +12,3 @@ apps/src-tauri/src/operations/secure_delete_ops.rs @kimlimjustin
 # Extension SDK
 packages/extension-sdk/src/ @kimlimjustin
 
-# Marketplace
-apps/web/ @kimlimjustin
