@@ -2,8 +2,6 @@ import { transport } from '../transport';
 import type {
   SearchResult,
   EnhancedSearchResult,
-  AISearchResult,
-  SmartSearchResult,
   AIIndexStatus,
   AIIndexEntry,
   TokenIndex,
@@ -85,42 +83,6 @@ export const setSearchContext = async (path: string): Promise<void> =>
 
 export const addWhitelistedPath = async (path: string): Promise<void> =>
   await transport('add_whitelisted_path', { path });
-
-// ── AI-powered search ───────────────────────────────────────────────────────
-
-export const aiSearch = async (
-  query: string,
-  provider: string,
-  apiKey?: string,
-  model?: string,
-  limit?: number,
-): Promise<AISearchResult> =>
-  await transport('ai_search', {
-    query,
-    provider,
-    apiKey: apiKey || null,
-    model: model || null,
-    limit: limit || null,
-  });
-
-// ── LLM-powered smart search ────────────────────────────────────────────────
-
-export const smartSearch = async (
-  query: string,
-  currentDirectory: string,
-  limit?: number,
-  provider?: string,
-  apiKey?: string,
-  model?: string,
-): Promise<SmartSearchResult> =>
-  await transport('smart_search', {
-    query,
-    currentDirectory,
-    limit: limit || null,
-    provider: provider || null,
-    apiKey: apiKey || null,
-    model: model || null,
-  });
 
 // ── Structured / enhanced search ────────────────────────────────────────────
 

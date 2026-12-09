@@ -13,8 +13,6 @@ import {
   type CommandHandler,
 } from './extension-host-types';
 import { BLOCKED_TAURI_COMMANDS } from './extension-sandbox';
-import { AIService } from './ai-service';
-import { AgentService } from './agent-service';
 
 /** Dependencies injected by the ExtensionHost instance */
 export interface ExtensionApiDeps {
@@ -585,65 +583,6 @@ export const createExtensionApi = (manifest: ExtensionManifest, deps: ExtensionA
       isLoaded: async () => {
         const status = await TauriAPI.extensionBackendStatus(manifest.id);
         return status.loaded;
-      },
-    },
-    ai: {
-      chat: async (messages: Array<{ role: string; content: string }>): Promise<string> => {
-        if (!hasPermission(manifest, 'ai:chat')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: ai:chat`);
-        }
-        const settings = await AgentService.getSettings();
-        const chatMessages = messages.map((m) => ({
-          role: m.role as 'user' | 'assistant' | 'system',
-          content: m.content,
-        }));
-        return AIService.chatWithAI(settings.model, chatMessages);
-      },
-      getProvider: async (): Promise<{ model: string; provider: string }> => {
-        if (!hasPermission(manifest, 'ai:read')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: ai:read`);
-        }
-        const settings = await AgentService.getSettings();
-        const m = settings.model;
-        const provider = m.startsWith('claude')
-          ? 'anthropic'
-          : m.startsWith('gpt') ||
-              m.startsWith('o3') ||
-              m.startsWith('o4') ||
-              m.startsWith('chatgpt')
-            ? 'openai'
-            : m.startsWith('gemini')
-              ? 'google'
-              : m.startsWith('deepseek')
-                ? 'deepseek'
-                : m.startsWith('mistral') || m.startsWith('codestral')
-                  ? 'mistral'
-                  : m.startsWith('llama')
-                    ? 'meta'
-                    : 'ollama';
-        return { model: settings.model, provider };
-      },
-      startAgent: async (
-        messages: Array<{ role: string; content: string }>,
-        currentPath: string,
-        onEvent: (event: unknown) => void,
-      ): Promise<string> => {
-        if (!hasPermission(manifest, 'ai:chat')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: ai:chat`);
-        }
-        return AgentService.startAgentChat(messages, currentPath, onEvent);
-      },
-      respondToApproval: async (toolCallId: string, response: string): Promise<void> => {
-        if (!hasPermission(manifest, 'ai:chat')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: ai:chat`);
-        }
-        return AgentService.respondToApproval(toolCallId, response);
-      },
-      cancelAgent: async (): Promise<void> => {
-        if (!hasPermission(manifest, 'ai:chat')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: ai:chat`);
-        }
-        return AgentService.cancelSession();
       },
     },
     analytics: {

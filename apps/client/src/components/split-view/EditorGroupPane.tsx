@@ -28,7 +28,6 @@ import Settings, { settingsSectionOf } from '@/pages/settings';
 import FileComparisonPage from '@/pages/FileComparisonPage';
 import PaneFileExplorer from './PaneFileExplorer';
 
-const ChatFileView = React.lazy(() => import('@/pages/ChatFileView'));
 const FileEditorView = React.lazy(() => import('@/pages/FileEditorView'));
 
 export interface SharedPaneActions {
@@ -556,22 +555,6 @@ const EditorGroupPane = ({
     }
 
     // Chat file view
-    if (activeTab?.path?.endsWith('.chat')) {
-      return (
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-          <React.Suspense
-            fallback={
-              <div className="text-xp-text-muted flex h-full items-center justify-center">
-                Loading chat...
-              </div>
-            }
-          >
-            <ChatFileView filePath={activeTab.path} />
-          </React.Suspense>
-        </div>
-      );
-    }
-
     // Editor tab (text/code files) — check extension editors first, fallback to built-in
     if (activeTab?.type === 'editor' && activeTab.path) {
       const extEditor = extensionHost.getEditorForFile(activeTab.path);

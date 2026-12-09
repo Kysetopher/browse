@@ -9,7 +9,6 @@ import * as search from './search';
 import * as git from './git';
 import * as extensions from './extensions';
 import * as ai from './ai';
-import * as agentSessions from './agent-sessions';
 import * as storage from './storage';
 import * as system from './system';
 
@@ -22,7 +21,6 @@ export * from './search';
 export * from './git';
 export * from './extensions';
 export * from './ai';
-export * from './agent-sessions';
 export * from './storage';
 export * from './system';
 
@@ -143,8 +141,6 @@ export class TauriAPI {
   static indexDirectory = search.indexDirectory;
   static setSearchContext = search.setSearchContext;
   static addWhitelistedPath = search.addWhitelistedPath;
-  static aiSearch = search.aiSearch;
-  static smartSearch = search.smartSearch;
   static parseSearchQuery = search.parseSearchQuery;
   static enhancedSearch = search.enhancedSearch;
   static getAIIndexStatus = search.getAIIndexStatus;
@@ -199,29 +195,7 @@ export class TauriAPI {
   static downloadExtensionUpdate = extensions.downloadExtensionUpdate;
   static sshReadDirectory = extensions.sshReadDirectory;
 
-  // ── AI ──────────────────────────────────────────────────────────────────
-  static getAiModels = ai.getAiModels;
-  static checkOllamaStatus = ai.checkOllamaStatus;
-  static chatWithAI = ai.chatWithAI;
-  static analyzeFileWithAI = ai.analyzeFileWithAI;
-  static getFileHelp = ai.getFileHelp;
-  static suggestFilename = ai.suggestFilename;
-  static autoTagFiles = ai.autoTagFiles;
-  static agentReadFileTree = ai.agentReadFileTree;
-  static agentRequestWritePermission = ai.agentRequestWritePermission;
   static agentWriteFileWithPermission = ai.agentWriteFileWithPermission;
-  static agentRespondApproval = ai.agentRespondApproval;
-  static agentCancelSession = ai.agentCancelSession;
-  static getAgentSettings = ai.getAgentSettings;
-  static updateAgentSettings = ai.updateAgentSettings;
-  static updateAgentApiKeys = ai.updateAgentApiKeys;
-
-  // ── Agent Sessions ──────────────────────────────────────────────────────
-  static createAgentSession = agentSessions.createAgentSession;
-  static listAgentSessions = agentSessions.listAgentSessions;
-  static getAgentSession = agentSessions.getAgentSession;
-  static stopAgentSession = agentSessions.stopAgentSession;
-  static removeAgentSession = agentSessions.removeAgentSession;
 
   // ── Storage ─────────────────────────────────────────────────────────────
   static getBookmarks = storage.getBookmarks;

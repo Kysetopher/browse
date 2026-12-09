@@ -647,35 +647,6 @@ export const createExtensionApi = (
         return TauriAPI.deleteExtensionStorage(manifest.id, key);
       },
     },
-    ai: {
-      getModels: async () => {
-        if (!hasPermission(manifest, 'ai:read')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: ai:read`);
-        }
-        return TauriAPI.getAiModels();
-      },
-      chat: async (
-        model: string,
-        messages: Array<{ role: string; content: string }>,
-        fileContext?: { path: string; content?: string; language?: string },
-      ) => {
-        if (!hasPermission(manifest, 'ai:chat')) {
-          throw new Error(`Extension "${manifest.id}" missing permission: ai:chat`);
-        }
-        const ctx = fileContext
-          ? {
-              name: fileContext.path.split(/[\\/]/).pop() || '',
-              path: fileContext.path,
-              file_type: fileContext.language || '',
-              content: fileContext.content,
-            }
-          : undefined;
-        return TauriAPI.chatWithAI(model, messages, ctx);
-      },
-      checkOllamaStatus: async () => {
-        return TauriAPI.checkOllamaStatus();
-      },
-    },
     search: {
       query: async (query: string, limit?: number) => {
         if (!hasPermission(manifest, 'search:read')) {

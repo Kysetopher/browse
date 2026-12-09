@@ -5,9 +5,6 @@ use tauri::{Emitter, Listener, Manager, WindowEvent};
 
 // All modules are declared in lib.rs (the `xplorer` library crate).
 // Import them here so the binary can register Tauri commands.
-use xplorer::agent;
-use xplorer::agent_sessions;
-use xplorer::ai;
 use xplorer::duplicate_finder;
 use xplorer::extensions;
 use xplorer::file_organizer;
@@ -19,6 +16,7 @@ use xplorer::mcp_server;
 use xplorer::operations;
 use xplorer::shortcuts;
 use xplorer::storage;
+use xplorer::user_info;
 // git_integration is consolidated into git module
 use xplorer::audit_log;
 use xplorer::backup;
@@ -302,22 +300,13 @@ fn main() {
             operations::mount_drive,
             operations::eject_volume,
             operations::get_dir_size,
-            // AI operations
-            ai::get_ai_models,
-            ai::check_ollama_status,
-            ai::chat_with_ai,
-            ai::analyze_file_with_ai,
-            ai::get_file_help,
             operations::folder_ops::calculate_folder_size,
             operations::folder_ops::get_cached_folder_sizes,
             operations::folder_ops::clear_folder_size_cache,
-            ai::get_user_directories,
-            ai::get_recent_folders,
-            ai::add_to_recent_folders,
-            ai::get_system_info,
-            // AI-powered rename & auto-tag
-            ai::suggest_filename,
-            ai::auto_tag_files,
+            user_info::get_user_directories,
+            user_info::get_recent_folders,
+            user_info::add_to_recent_folders,
+            user_info::get_system_info,
             // Undo/Redo
             operations::undo_redo::undo_operation,
             operations::undo_redo::redo_operation,
@@ -352,8 +341,6 @@ fn main() {
             xplorer::search::compat_commands::index_directory,
             xplorer::search::compat_commands::set_search_context,
             xplorer::search::compat_commands::add_whitelisted_path,
-            xplorer::search::compat_commands::ai_search,
-            xplorer::search::compat_commands::smart_search,
             // AI indexing (new search engine v2 pipeline)
             xplorer::search::compat_commands::get_ai_index_status,
             xplorer::search::compat_commands::trigger_ai_indexing,
@@ -450,29 +437,9 @@ fn main() {
             file_organizer::analyze_directory,
             file_organizer::preview_organization,
             file_organizer::execute_organization,
-            // Claude Agent operations
-            agent::agent_chat,
-            agent::agent_respond_approval,
-            agent::agent_cancel_session,
-            agent::get_agent_settings,
-            agent::update_agent_settings,
-            agent::update_agent_api_keys,
-            agent::agent_approve_plan,
-            agent::agent_get_plan,
-            agent::get_agent_memory,
-            agent::clear_agent_memory,
-            agent::delete_agent_memory,
-            agent::get_agent_permissions,
-            agent::update_agent_permissions,
             // MCP Host — tool provider for external AI clients
             mcp_host::mcp_list_tools,
             mcp_host::mcp_call_tool,
-            // Agent session management
-            agent_sessions::create_agent_session,
-            agent_sessions::list_agent_sessions,
-            agent_sessions::get_agent_session,
-            agent_sessions::stop_agent_session,
-            agent_sessions::remove_agent_session,
             // Recent files operations
             storage::add_recent_file,
             storage::get_recent_files,

@@ -77,36 +77,6 @@ vi.mock('@/lib/theme-registry', () => ({
   })),
 }));
 
-// Mock agent-service
-vi.mock('@/lib/agent-service', () => ({
-  AgentService: {
-    getSettings: vi.fn(() =>
-      Promise.resolve({
-        enabled: true,
-        api_key: '',
-        openai_api_key: '',
-        model: 'claude-sonnet-4-6',
-        max_turns: 25,
-        auto_approve: false,
-        thinking_enabled: false,
-        thinking_budget: 10000,
-      }),
-    ),
-    updateSettings: vi.fn(() => Promise.resolve()),
-    getPermissions: vi.fn(() =>
-      Promise.resolve({
-        disabled_tools: [],
-        auto_approve_tools: [],
-        allowed_paths: [],
-        blocked_paths: [],
-        custom_blocked_commands: [],
-        block_internet: true,
-      }),
-    ),
-    updatePermissions: vi.fn(() => Promise.resolve()),
-  },
-}));
-
 // Mock vim-mode hooks
 vi.mock('@/hooks/use-vim-mode', () => ({
   isVimModeEnabled: vi.fn(() => false),
@@ -216,8 +186,6 @@ describe('Settings Page', () => {
         expect(navSection.getByText('General')).toBeInTheDocument();
         expect(navSection.getByText('File Explorer')).toBeInTheDocument();
         expect(navSection.getByText('Context Menu')).toBeInTheDocument();
-        expect(navSection.getByText('AI Agent')).toBeInTheDocument();
-        expect(navSection.getByText('Permissions')).toBeInTheDocument();
         expect(navSection.getByText('Indexing')).toBeInTheDocument();
         expect(navSection.getByText('Shortcuts')).toBeInTheDocument();
         expect(navSection.getByText('Marketplace')).toBeInTheDocument();
@@ -237,7 +205,6 @@ describe('Settings Page', () => {
       await waitFor(() => {
         expect(navSection.getByText('Appearance, layout & system')).toBeInTheDocument();
         expect(navSection.getByText('Views & file display')).toBeInTheDocument();
-        expect(navSection.getByText('AI provider settings')).toBeInTheDocument();
       });
     });
 

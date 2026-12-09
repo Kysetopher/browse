@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { TauriAPI, type SearchResult, type FileEntry } from '@/lib/tauri-api';
 import { SEARCH_DEBOUNCE_MS } from '@/lib/constants';
-import { STORAGE_KEYS } from '@/lib/storage-keys';
 
 /** Emit a message to the Activity Log */
 const logOutput = (msg: string) => {
@@ -68,68 +67,11 @@ export const useAiSearch = (basePath: string) => {
           // BM25F unavailable — skip fast phase
         }
 
-        // Phase 2: Call AI for smart results (runs in parallel feel)
+        // Local text search only: no model is called.
         if (!signal.aborted) {
-          setAiParsedInfo((prev) => (prev ? `${prev} — waiting for AI...` : 'Waiting for AI...'));
-          logOutput('[INFO] AI Search: querying LLM for smart interpretation...');
-
-          // Read AI search provider settings from localStorage
-          let searchProvider: string | undefined;
-          let searchApiKey: string | undefined;
-          let searchModel: string | undefined;
-          try {
-            const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-            if (raw) {
-              const s = JSON.parse(raw) as Record<string, unknown>;
-
-              // If explicit search provider is set, use it
-              if (s.aiSearchProvider && s.aiSearchProvider !== 'auto') {
-                searchProvider = s.aiSearchProvider as string;
-                if (s.aiSearchModel) searchModel = s.aiSearchModel as string;
-                if (s.aiSearchApiKey) searchApiKey = s.aiSearchApiKey as string;
-              } else {
-                // Fall back to the AI service mode settings
-                const mode = (s.aiServiceMode as string) || 'cloud';
-                if (mode === 'cloud') {
-                  searchProvider = 'openrouter';
-                  searchModel = (s.aiCloudModel as string) || 'anthropic/claude-sonnet-4';
-                  // No API key — backend uses its own
-                } else if (mode === 'custom') {
-                  const cp = (s.aiCustomProvider as string) || 'ollama';
-                  searchProvider = cp;
-                  if (s.aiCustomModel) searchModel = s.aiCustomModel as string;
-                  if (s.aiCustomApiKey) searchApiKey = s.aiCustomApiKey as string;
-                }
-              }
-            }
-          } catch {
-            /* ignore parse errors */
-          }
-
-          const response = await TauriAPI.smartSearch(
-            trimmed,
-            basePath,
-            50,
-            searchProvider,
-            searchApiKey,
-            searchModel,
-          );
-
-          if (!signal.aborted) {
-            setAiResults(response.results);
-            setAiParsedInfo(response.explanation ?? null);
-            setMatchedItems(response.matched_items);
-            setProvider(response.provider);
-            setSearchTermsUsed(response.search_terms_used);
-            setIsAiSearching(false);
-            logOutput(
-              `[INFO] AI Search: ${response.results.length} results via ${response.provider}${
-                response.search_terms_used.length > 0
-                  ? ` (terms: ${response.search_terms_used.join(', ')})`
-                  : ''
-              }`,
-            );
-          }
+          setMatchedItems([]);
+          setSearchTermsUsed([]);
+          setIsAiSearching(false);
         }
       } catch (err: unknown) {
         if (!signal.aborted) {
