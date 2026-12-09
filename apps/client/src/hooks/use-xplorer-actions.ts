@@ -8,7 +8,6 @@ import type { TabItem, EditorGroup } from '@/types/split-view';
 import type { SharedPaneActions } from '@/components/split-view/EditorGroupPane';
 import type { WorkspaceLayoutUiState } from '@/lib/workspace-layouts';
 import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog';
-import type { BottomPanelTabId } from '@/hooks/use-layout-state';
 import type { SplitLayoutHook } from '@/hooks/use-split-layout';
 import type { Toast } from '@/hooks/use-toast';
 import type { ClipboardState } from '@/hooks/use-context-menu';
@@ -61,11 +60,8 @@ export interface XplorerActionsDeps {
   viewMode: string;
   leftSidebarCollapsed: boolean;
   rightSidebarCollapsed: boolean;
-  bottomPanelCollapsed: boolean;
   setLeftSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   setRightSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  setBottomPanelCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  setBottomPanelTab: React.Dispatch<React.SetStateAction<BottomPanelTabId>>;
   setViewMode: React.Dispatch<React.SetStateAction<string>>;
 
   // Dialog state setters
@@ -122,11 +118,8 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     viewMode,
     leftSidebarCollapsed,
     rightSidebarCollapsed,
-    bottomPanelCollapsed,
     setLeftSidebarCollapsed,
     setRightSidebarCollapsed,
-    setBottomPanelCollapsed,
-    setBottomPanelTab,
     setViewMode,
     setShowChangeSummaryToast,
     setFileConflict,
@@ -181,9 +174,7 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
 
   const handleReviewChanges = useCallback(() => {
     setShowChangeSummaryToast(false);
-    setBottomPanelCollapsed(false);
-    setBottomPanelTab('changes');
-  }, [setShowChangeSummaryToast, setBottomPanelCollapsed, setBottomPanelTab]);
+  }, [setShowChangeSummaryToast]);
 
   const handleDismissChangesToast = useCallback(() => {
     setShowChangeSummaryToast(false);
@@ -202,9 +193,8 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
       theme,
       leftSidebarCollapsed,
       rightSidebarCollapsed,
-      bottomPanelCollapsed,
     }),
-    [viewMode, theme, leftSidebarCollapsed, rightSidebarCollapsed, bottomPanelCollapsed],
+    [viewMode, theme, leftSidebarCollapsed, rightSidebarCollapsed],
   );
 
   const handleApplyLayout = useCallback(
@@ -214,15 +204,8 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
       setTheme(uiState.theme);
       setLeftSidebarCollapsed(uiState.leftSidebarCollapsed);
       setRightSidebarCollapsed(uiState.rightSidebarCollapsed);
-      setBottomPanelCollapsed(uiState.bottomPanelCollapsed);
     },
-    [
-      setTheme,
-      setViewMode,
-      setLeftSidebarCollapsed,
-      setRightSidebarCollapsed,
-      setBottomPanelCollapsed,
-    ],
+    [setTheme, setViewMode, setLeftSidebarCollapsed, setRightSidebarCollapsed],
   );
 
   // ── Dialog close/action callbacks ─────────────────────────────────────────
@@ -374,8 +357,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
       },
       theme,
       setTheme,
-      setBottomPanelCollapsed,
-      setBottomPanelTab: (tab: string) => setBottomPanelTab(tab as BottomPanelTabId),
       onNavigateFromHome: (path: string, groupId: string) => {
         const newTab: TabItem = {
           id: path,
@@ -418,8 +399,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     [
       theme,
       setTheme,
-      setBottomPanelCollapsed,
-      setBottomPanelTab,
       setPaneFiles,
       setSelectedFiles,
       paneRefetchRef,

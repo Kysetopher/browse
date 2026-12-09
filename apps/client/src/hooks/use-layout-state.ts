@@ -20,42 +20,26 @@ const loadUiState = <T>(key: string, fallback: T): T => {
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
-export type BottomPanelTabId =
-  | 'terminal'
-  | 'activity-log'
-  | 'notifications'
-  | 'clipboard'
-  | 'changes'
-  | 'properties'
-  | (string & Record<never, never>); // Allow extension-registered tab IDs
-
 export interface LayoutState {
   // Panel collapse states
   leftSidebarCollapsed: boolean;
   setLeftSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   rightSidebarCollapsed: boolean;
   setRightSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  bottomPanelCollapsed: boolean;
-  setBottomPanelCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
 
   // Panel sizes
   leftSidebarWidth: number;
   setLeftSidebarWidth: React.Dispatch<React.SetStateAction<number>>;
   rightSidebarWidth: number;
   setRightSidebarWidth: React.Dispatch<React.SetStateAction<number>>;
-  bottomPanelHeight: number;
-  setBottomPanelHeight: React.Dispatch<React.SetStateAction<number>>;
 
   // Resize handlers
   handleLeftResize: (delta: number) => void;
   handleRightResize: (delta: number) => void;
-  handleBottomResize: (delta: number) => void;
 
   // Panel tabs
   rightPanelTab: string;
   setRightPanelTab: React.Dispatch<React.SetStateAction<string>>;
-  bottomPanelTab: BottomPanelTabId;
-  setBottomPanelTab: React.Dispatch<React.SetStateAction<BottomPanelTabId>>;
 
   // Search panel
 
@@ -80,33 +64,11 @@ export const useLayoutState = (): LayoutState => {
   const [rightSidebarCollapsed, setRightSidebarCollapsed] = useState(() =>
     loadUiState('rightSidebarCollapsed', false),
   );
-  const [bottomPanelCollapsed, setBottomPanelCollapsed] = useState(() =>
-    loadUiState('bottomPanelCollapsed', true),
-  );
 
   // Panel tabs
   const [rightPanelTab, setRightPanelTab] = useState<string>(() =>
     loadUiState('rightPanelTab', 'preview'),
   );
-  const [bottomPanelTab, _setBottomPanelTabRaw] = useState<BottomPanelTabId>(() => {
-    const stored = loadUiState<string>('bottomPanelTab', 'terminal');
-    // Migrate old tab IDs that were merged into 'activity-log'
-    if (stored === 'output' || stored === 'activity' || stored === 'history') return 'activity-log';
-    return stored as BottomPanelTabId;
-  });
-
-  // Wrapped setter: switching the bottom panel tab automatically expands the panel
-  // so that context menu actions (Properties, Open in Terminal, etc.) reveal the panel.
-  const setBottomPanelTab: React.Dispatch<React.SetStateAction<BottomPanelTabId>> = useCallback(
-    (action: React.SetStateAction<BottomPanelTabId>) => {
-      _setBottomPanelTabRaw(action);
-      setBottomPanelCollapsed(false);
-    },
-    // setBottomPanelCollapsed is a stable useState setter
-
-    [],
-  );
-
   // Search panel
 
   // Panel sizes
@@ -116,9 +78,6 @@ export const useLayoutState = (): LayoutState => {
   const [rightSidebarWidth, setRightSidebarWidth] = useState(() =>
     loadUiState('rightSidebarWidth', 320),
   );
-  const [bottomPanelHeight, setBottomPanelHeight] = useState(() =>
-    loadUiState('bottomPanelHeight', 192),
-  );
 
   // Resize handlers
   const handleLeftResize = useCallback((delta: number) => {
@@ -126,9 +85,6 @@ export const useLayoutState = (): LayoutState => {
   }, []);
   const handleRightResize = useCallback((delta: number) => {
     setRightSidebarWidth((w) => Math.min(560, Math.max(240, w - delta)));
-  }, []);
-  const handleBottomResize = useCallback((delta: number) => {
-    setBottomPanelHeight((h) => Math.min(500, Math.max(120, h - delta)));
   }, []);
 
   // View mode
@@ -143,21 +99,14 @@ export const useLayoutState = (): LayoutState => {
     setLeftSidebarCollapsed,
     rightSidebarCollapsed,
     setRightSidebarCollapsed,
-    bottomPanelCollapsed,
-    setBottomPanelCollapsed,
     leftSidebarWidth,
     setLeftSidebarWidth,
     rightSidebarWidth,
     setRightSidebarWidth,
-    bottomPanelHeight,
-    setBottomPanelHeight,
     handleLeftResize,
     handleRightResize,
-    handleBottomResize,
     rightPanelTab,
     setRightPanelTab,
-    bottomPanelTab,
-    setBottomPanelTab,
     viewMode,
     setViewMode,
     sortBy,

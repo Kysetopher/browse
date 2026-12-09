@@ -17,7 +17,6 @@ use xplorer::google_drive;
 use xplorer::mcp_host;
 use xplorer::mcp_server;
 use xplorer::operations;
-use xplorer::pty;
 use xplorer::shortcuts;
 use xplorer::storage;
 // git_integration is consolidated into git module
@@ -620,11 +619,6 @@ fn main() {
             file_versions::delete_all_versions,
             file_versions::read_version_content,
             // PTY (interactive terminal) operations
-            pty::pty_spawn,
-            pty::pty_write,
-            pty::pty_resize,
-            pty::pty_kill,
-            pty::pty_kill_all,
             // Cloud sync operations
             sync::sync_bookmarks_to_cloud,
             sync::sync_tags_to_cloud,
@@ -645,7 +639,6 @@ fn main() {
                 file_watcher::stop_all_watchers();
                 extensions::dev_watcher::stop_all_dev_watchers();
                 sync::stop_auto_sync_blocking();
-                let _ = pty::pty_kill_all();
             }
         })
         .run(tauri::generate_context!())

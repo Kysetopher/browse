@@ -44,8 +44,6 @@ export interface SharedPaneActions {
   setTheme: (theme: string) => void;
 
   // Bottom panel controls
-  setBottomPanelCollapsed: (collapsed: boolean) => void;
-  setBottomPanelTab: (tab: string) => void;
 
   // Navigation from home
   onNavigateFromHome: (path: string, groupId: string) => void;
@@ -189,8 +187,6 @@ const EditorGroupPane = ({
   const {
     theme,
     setTheme,
-    setBottomPanelCollapsed,
-    setBottomPanelTab,
     onNavigateFromHome,
     handleFileOpen,
     handleFileRightClick,
@@ -632,8 +628,6 @@ const EditorGroupPane = ({
         getFolderSize={getFolderSize}
         isCalculatingSize={isCalculatingSize}
         calculateFolderSize={calculateFolderSize}
-        setBottomPanelCollapsed={setBottomPanelCollapsed}
-        setBottomPanelTab={setBottomPanelTab}
         onAdvancedSelection={onAdvancedSelection}
         onQuickLook={onQuickLook}
         onRenameFile={renameFileInline}

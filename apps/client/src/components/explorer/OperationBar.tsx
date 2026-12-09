@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { TauriAPI } from '@/lib/tauri-api';
 import {
   ArrowUp,
   ArrowDown,
@@ -42,8 +43,6 @@ interface OperationBarProps {
   handleCreateFolder: () => void;
   handleDelete: () => void;
   selectedFiles: Set<string>;
-  setBottomPanelCollapsed: (collapsed: boolean) => void;
-  setBottomPanelTab: (tab: 'terminal' | 'output' | 'git' | string) => void;
   onSelectAll?: () => void;
   onSelectNone?: () => void;
   onInvertSelection?: () => void;
@@ -89,8 +88,6 @@ const OperationBar = ({
   handleCreateFolder: _handleCreateFolder,
   handleDelete,
   selectedFiles,
-  setBottomPanelCollapsed,
-  setBottomPanelTab,
   onSelectAll: _onSelectAll,
   onSelectNone: _onSelectNone,
   onInvertSelection: _onInvertSelection,
@@ -99,7 +96,7 @@ const OperationBar = ({
   onToggleSizeBadges,
   isAutoDetected: _isAutoDetected,
   onClearAutoDetect: _onClearAutoDetect,
-  currentPath: _currentPath,
+  currentPath,
   onCopy,
   onCut,
   onPaste,
@@ -347,8 +344,7 @@ const OperationBar = ({
 
           <button
             onClick={() => {
-              setBottomPanelCollapsed(false);
-              setBottomPanelTab('terminal');
+              if (currentPath) TauriAPI.openInTerminal(currentPath).catch(() => {});
             }}
             className="hover:bg-xp-surface-light rounded p-1.5 transition-colors"
             title={t('operationBar.openTerminal')}

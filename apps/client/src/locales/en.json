@@ -1322,7 +1322,7 @@
     "galleryView": "Gallery View",
     "treeView": "Tree View",
     "togglePreview": "Toggle Preview Panel",
-    "toggleTerminal": "Toggle Terminal",
+    "openTerminal": "Open terminal here",
     "toggleSidebar": "Toggle Left Sidebar",
     "newFolder": "New Folder",
     "selectAll": "Select All",

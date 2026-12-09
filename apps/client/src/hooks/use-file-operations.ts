@@ -17,7 +17,6 @@ import {
   type ClipboardState,
 } from '@/lib/file-operation-helpers';
 import { executePaste, showPasteResultToast } from '@/lib/paste-helpers';
-import type { BottomPanelTabId } from '@/hooks/use-layout-state';
 import type { SortField } from '@/lib/utils';
 
 // ── Re-exports (preserve public API) ─────────────────────────────────────────
@@ -76,9 +75,6 @@ interface UseFileOperationsDeps {
     ) => void;
     openBatchMetadataDialog: (files: FileEntry[]) => void;
   };
-  setBottomPanelCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  setBottomPanelTab: React.Dispatch<React.SetStateAction<BottomPanelTabId>>;
-  setTerminalCwd: React.Dispatch<React.SetStateAction<string>>;
   setViewMode: React.Dispatch<React.SetStateAction<string>>;
   setSortBy: React.Dispatch<React.SetStateAction<SortField>>;
   setSortOrder: React.Dispatch<React.SetStateAction<'asc' | 'desc'>>;
@@ -111,9 +107,6 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
     activeGroupId,
     fileComparison,
     dialogs,
-    setBottomPanelCollapsed,
-    setBottomPanelTab,
-    setTerminalCwd,
     setViewMode,
     setSortBy,
     setSortOrder,
@@ -143,12 +136,6 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
   selectedFilesRef.current = selectedFiles;
   const setSelectedFilesRef = useRef(setSelectedFiles);
   setSelectedFilesRef.current = setSelectedFiles;
-  const setBottomPanelCollapsedRef = useRef(setBottomPanelCollapsed);
-  setBottomPanelCollapsedRef.current = setBottomPanelCollapsed;
-  const setBottomPanelTabRef = useRef(setBottomPanelTab);
-  setBottomPanelTabRef.current = setBottomPanelTab;
-  const setTerminalCwdRef = useRef(setTerminalCwd);
-  setTerminalCwdRef.current = setTerminalCwd;
   const setViewModeRef = useRef(setViewMode);
   setViewModeRef.current = setViewMode;
   const setSortByRef = useRef(setSortBy);
@@ -446,8 +433,6 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
       // ── Simple dialog / action delegates ───────────────────────────────
       properties: (file: FileEntry) => {
         dialogsRef.current.openPropertiesDialog(file.path);
-        setBottomPanelCollapsedRef.current(false);
-        setBottomPanelTabRef.current('properties');
       },
       refresh: () => {
         emitFilesChangedRef.current();
@@ -487,9 +472,9 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
       },
       openInTerminal: (path: string) => {
         // Always open the built-in terminal panel immediately
-        setBottomPanelCollapsedRef.current(false);
-        setBottomPanelTabRef.current('terminal');
-        setTerminalCwdRef.current(path);
+        TauriAPI.openInTerminal(path).catch((error) => {
+          console.error('Failed to open terminal:', error);
+        });
         toastRef.current({
           title: tRef.current('toast.terminalOpened'),
           description: tRef.current('toast.terminalOpenedDesc', { path }),

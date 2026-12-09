@@ -15,7 +15,6 @@ export interface WorkspaceLayoutUiState {
   theme: string;
   leftSidebarCollapsed: boolean;
   rightSidebarCollapsed: boolean;
-  bottomPanelCollapsed: boolean;
 }
 
 export interface WorkspaceLayout {

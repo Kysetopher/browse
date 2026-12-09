@@ -4,7 +4,7 @@ import {
   useCommandPaletteCommands,
   type UseCommandPaletteCommandsOptions,
 } from '@/hooks/use-command-palette-commands';
-import type { FileEntry } from '@/lib/tauri-api';
+import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 
 const makeFile = (name: string, path: string): FileEntry => {
   return { name, path, is_dir: false, size: 100, modified: Date.now(), file_type: 'file' };
@@ -20,10 +20,6 @@ const makeOptions = (overrides: Record<string, unknown> = {}) => {
     refetch: vi.fn(),
     setViewMode: vi.fn(),
     setRightSidebarCollapsed: vi.fn(),
-    setBottomPanelCollapsed: vi.fn(),
-    setBottomPanelTab: vi.fn(),
-    bottomPanelTab: 'terminal',
-    bottomPanelCollapsed: true,
     setLeftSidebarCollapsed: vi.fn(),
     setSelectedFiles: vi.fn(),
     setShortcutsDialogOpen: vi.fn(),
@@ -255,42 +251,14 @@ describe('useCommandPaletteCommands', () => {
       expect(setRightSidebarCollapsed).toHaveBeenCalledWith(expect.any(Function));
     });
 
-    it('Toggle Terminal opens bottom panel and switches to terminal tab when collapsed', () => {
-      const setBottomPanelCollapsed = vi.fn();
-      const setBottomPanelTab = vi.fn();
-      const opts = makeOptions({
-        setBottomPanelCollapsed,
-        setBottomPanelTab,
-        bottomPanelCollapsed: true,
-        bottomPanelTab: 'activity-log',
-      });
+    it('Open Terminal launches the terminal in the current folder', () => {
+      const openInTerminal = vi.mocked(TauriAPI.openInTerminal);
       const { result } = renderHook(() =>
-        useCommandPaletteCommands(opts as UseCommandPaletteCommandsOptions),
+        useCommandPaletteCommands(makeOptions() as UseCommandPaletteCommandsOptions),
       );
 
-      const cmd = result.current.find((c) => c.id === 'toggle-terminal');
-      cmd!.action();
-      expect(setBottomPanelCollapsed).toHaveBeenCalledWith(false);
-      expect(setBottomPanelTab).toHaveBeenCalledWith('terminal');
-    });
-
-    it('Toggle Terminal collapses bottom panel when already showing terminal', () => {
-      const setBottomPanelCollapsed = vi.fn();
-      const setBottomPanelTab = vi.fn();
-      const opts = makeOptions({
-        setBottomPanelCollapsed,
-        setBottomPanelTab,
-        bottomPanelCollapsed: false,
-        bottomPanelTab: 'terminal',
-      });
-      const { result } = renderHook(() =>
-        useCommandPaletteCommands(opts as UseCommandPaletteCommandsOptions),
-      );
-
-      const cmd = result.current.find((c) => c.id === 'toggle-terminal');
-      cmd!.action();
-      expect(setBottomPanelCollapsed).toHaveBeenCalledWith(true);
-      expect(setBottomPanelTab).not.toHaveBeenCalled();
+      result.current.find((c) => c.id === 'open-terminal')!.action();
+      expect(openInTerminal).toHaveBeenCalledWith('/home/user');
     });
 
     it('Toggle Left Sidebar toggles left sidebar', () => {

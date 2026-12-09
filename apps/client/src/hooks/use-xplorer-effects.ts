@@ -17,7 +17,6 @@ import { useShortcuts } from '@/hooks/use-shortcuts';
 import { useVimMode, isVimModeEnabled, type VimModeActions } from '@/hooks/use-vim-mode';
 import { useCommandPaletteCommands } from '@/hooks/use-command-palette-commands';
 import type { TabItem, EditorGroup } from '@/types/split-view';
-import type { BottomPanelTabId } from '@/hooks/use-layout-state';
 import type { SortField } from '@/lib/utils';
 import type { SplitLayoutHook } from '@/hooks/use-split-layout';
 import type { Toast } from '@/hooks/use-toast';
@@ -97,15 +96,10 @@ export interface XplorerEffectsDeps {
   setLeftSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   rightSidebarCollapsed: boolean;
   setRightSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  bottomPanelCollapsed: boolean;
-  setBottomPanelCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   rightPanelTab: string;
   setRightPanelTab: React.Dispatch<React.SetStateAction<string>>;
-  bottomPanelTab: BottomPanelTabId;
-  setBottomPanelTab: React.Dispatch<React.SetStateAction<BottomPanelTabId>>;
   leftSidebarWidth: number;
   rightSidebarWidth: number;
-  bottomPanelHeight: number;
   sortBy: SortField;
   sortOrder: 'asc' | 'desc';
   theme: string;
@@ -180,15 +174,10 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     setLeftSidebarCollapsed,
     rightSidebarCollapsed,
     setRightSidebarCollapsed,
-    bottomPanelCollapsed,
-    setBottomPanelCollapsed,
     rightPanelTab,
     setRightPanelTab,
-    bottomPanelTab,
-    setBottomPanelTab,
     leftSidebarWidth,
     rightSidebarWidth,
-    bottomPanelHeight,
     sortBy,
     sortOrder,
     theme,
@@ -345,16 +334,12 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
       onToggleRightSidebar: () => {
         setRightSidebarCollapsed((prev) => !prev);
       },
-      onToggleBottomPanel: () => {
-        setBottomPanelCollapsed((prev) => !prev);
-      },
       onTogglePreview: () => {
         setRightSidebarCollapsed(!rightSidebarCollapsed);
         if (rightSidebarCollapsed) setRightPanelTab('preview');
       },
       onOpenTerminal: () => {
-        setBottomPanelCollapsed(false);
-        setBottomPanelTab('terminal');
+        TauriAPI.openInTerminal(currentPath).catch(() => {});
       },
       onSearch: () => {
         leftSidebarRef?.current?.focusSearch();
@@ -732,12 +717,9 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
         viewMode,
         leftSidebarCollapsed,
         rightSidebarCollapsed,
-        bottomPanelCollapsed,
         rightPanelTab,
-        bottomPanelTab,
         leftSidebarWidth,
         rightSidebarWidth,
-        bottomPanelHeight,
         theme,
         sortBy,
         sortOrder,
@@ -760,12 +742,9 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     viewMode,
     leftSidebarCollapsed,
     rightSidebarCollapsed,
-    bottomPanelCollapsed,
     rightPanelTab,
-    bottomPanelTab,
     leftSidebarWidth,
     rightSidebarWidth,
-    bottomPanelHeight,
     theme,
     sortBy,
     sortOrder,
@@ -848,10 +827,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     refetch,
     setViewMode,
     setRightSidebarCollapsed,
-    setBottomPanelCollapsed,
-    setBottomPanelTab,
-    bottomPanelTab,
-    bottomPanelCollapsed,
     setLeftSidebarCollapsed,
     setSelectedFiles,
     setShortcutsDialogOpen,

@@ -693,25 +693,12 @@ pub async fn open_in_terminal(path: String) -> Result<(), String> {
 
     #[cfg(target_os = "linux")]
     {
-        // Try different terminal emulators
-        let terminals = ["gnome-terminal", "konsole", "xterm", "alacritty", "kitty"];
-        let mut success = false;
-
-        for terminal in &terminals {
-            if std::process::Command::new(terminal)
-                .arg("--working-directory")
-                .arg(dir_path)
-                .spawn()
-                .is_ok()
-            {
-                success = true;
-                break;
-            }
-        }
-
-        if !success {
-            return Err("No suitable terminal emulator found".to_string());
-        }
+        // This desktop's terminal is kitty (it opens as its own window, shown as a tab by the window manager).
+        std::process::Command::new("kitty")
+            .arg("--directory")
+            .arg(dir_path)
+            .spawn()
+            .map_err(|e| format!("Failed to open kitty: {}", e))?;
     }
 
     Ok(())

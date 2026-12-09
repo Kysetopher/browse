@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Command } from '@/components/CommandPalette';
-import type { FileEntry } from '@/lib/tauri-api';
+import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 
 export interface UseCommandPaletteCommandsOptions {
   currentPath: string;
@@ -12,10 +12,6 @@ export interface UseCommandPaletteCommandsOptions {
   refetch: () => void;
   setViewMode: (mode: string) => void;
   setRightSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  setBottomPanelCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  setBottomPanelTab: React.Dispatch<React.SetStateAction<string>>;
-  bottomPanelTab: string;
-  bottomPanelCollapsed: boolean;
   setLeftSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   setSelectedFiles: React.Dispatch<React.SetStateAction<Set<string>>>;
   setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -32,10 +28,6 @@ export const useCommandPaletteCommands = ({
   refetch,
   setViewMode,
   setRightSidebarCollapsed,
-  setBottomPanelCollapsed,
-  setBottomPanelTab,
-  bottomPanelTab,
-  bottomPanelCollapsed,
   setLeftSidebarCollapsed,
   setSelectedFiles,
   setShortcutsDialogOpen,
@@ -132,19 +124,12 @@ export const useCommandPaletteCommands = ({
         action: () => setRightSidebarCollapsed((prev) => !prev),
       },
       {
-        id: 'toggle-terminal',
-        title: t('commands.toggleTerminal'),
+        id: 'open-terminal',
+        title: t('commands.openTerminal'),
         shortcut: 'Ctrl+`',
         category: t('commands.categories.panels'),
         action: () => {
-          // If panel is open and already showing terminal, collapse it
-          if (!bottomPanelCollapsed && bottomPanelTab === 'terminal') {
-            setBottomPanelCollapsed(true);
-          } else {
-            // Otherwise open and switch to terminal
-            setBottomPanelCollapsed(false);
-            setBottomPanelTab('terminal');
-          }
+          TauriAPI.openInTerminal(currentPath).catch(() => {});
         },
       },
       {
@@ -211,10 +196,6 @@ export const useCommandPaletteCommands = ({
       handleCreateFolder,
       setViewMode,
       setRightSidebarCollapsed,
-      setBottomPanelCollapsed,
-      setBottomPanelTab,
-      bottomPanelTab,
-      bottomPanelCollapsed,
       setLeftSidebarCollapsed,
       setSelectedFiles,
       setShortcutsDialogOpen,

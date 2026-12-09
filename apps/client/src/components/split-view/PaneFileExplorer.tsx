@@ -45,8 +45,6 @@ interface PaneFileExplorerProps {
   getFolderSize: (path: string) => import('@/lib/tauri-api').FolderSizeInfo | null;
   isCalculatingSize: (path: string) => boolean;
   calculateFolderSize: (path: string) => void;
-  setBottomPanelCollapsed: (collapsed: boolean) => void;
-  setBottomPanelTab: (tab: string) => void;
   onAdvancedSelection: () => void;
   onQuickLook?: (file: import('@/lib/tauri-api').FileEntry) => void;
   /** Inline rename handler: called with (oldPath, newName), returns true on success */
@@ -91,8 +89,6 @@ const PaneFileExplorer = React.memo(
     getFolderSize,
     isCalculatingSize,
     calculateFolderSize,
-    setBottomPanelCollapsed,
-    setBottomPanelTab,
     onAdvancedSelection,
     onQuickLook,
     onRenameFile,
@@ -208,8 +204,6 @@ const PaneFileExplorer = React.memo(
           handleCreateFolder={handleCreateFolder}
           handleDelete={handleDelete}
           selectedFiles={selectedFiles}
-          setBottomPanelCollapsed={setBottomPanelCollapsed}
-          setBottomPanelTab={setBottomPanelTab}
           onSelectAll={() => {
             const newSet = new Set(sortedFiles.map((f) => f.path));
             setSelectedFiles(newSet);

@@ -9,7 +9,6 @@ import { getFileIcon, type ThemeDef, type SortField } from '@/lib/utils';
 import type { TabItem, SplitLayoutState } from '@/types/split-view';
 import type { FileCollection } from '@/lib/collections';
 import type { SharedPaneActions } from '@/components/split-view/EditorGroupPane';
-import type { BottomPanelTabId } from '@/hooks/use-layout-state';
 import type { SplitLayoutHook } from '@/hooks/use-split-layout';
 import type { DialogManagerResult } from '@/hooks/use-dialog-manager';
 import type { useFileComparison } from '@/hooks/use-file-comparison';
@@ -25,11 +24,8 @@ import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog
 import TopBar, { TopBarHandle } from '@/components/explorer/TopBar';
 import LeftSidebar, { type LeftSidebarHandle } from '@/components/explorer/LeftSidebar';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import BottomPanel from '@/components/panels/BottomPanel';
 import ContextMenu, { type ContextMenuItem } from '@/components/ui/ContextMenu';
 import DialogsOverlay from '@/components/explorer/DialogsOverlay';
-import PanelToggleButtons from '@/components/explorer/PanelToggleButtons';
-import ResizeHandle from '@/components/ui/ResizeHandle';
 import StatusBar from '@/components/StatusBar';
 import SplitContainer from '@/components/split-view/SplitContainer';
 import { DragDropProvider } from '@/contexts/DragDropContext';
@@ -69,18 +65,12 @@ export interface MainLayoutProps {
   setLeftSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   rightSidebarCollapsed: boolean;
   setRightSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  bottomPanelCollapsed: boolean;
-  setBottomPanelCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   leftSidebarWidth: number;
   rightSidebarWidth: number;
-  bottomPanelHeight: number;
   handleLeftResize: (delta: number) => void;
   handleRightResize: (delta: number) => void;
-  handleBottomResize: (delta: number) => void;
   rightPanelTab: string;
   setRightPanelTab: React.Dispatch<React.SetStateAction<string>>;
-  bottomPanelTab: BottomPanelTabId;
-  setBottomPanelTab: React.Dispatch<React.SetStateAction<BottomPanelTabId>>;
   viewMode: string;
   setViewMode: React.Dispatch<React.SetStateAction<string>>;
   sortBy: SortField;
@@ -124,9 +114,6 @@ export interface MainLayoutProps {
     destInfo?: ConflictFileInfo | null;
     resolve: (resolution: ConflictResolution, applyToAll: boolean) => void;
   } | null;
-
-  // Terminal
-  terminal: ReturnType<typeof import('@/hooks/use-terminal').useTerminal>;
 
   // Theme
   themes: Record<string, ThemeDef>;
@@ -218,15 +205,8 @@ const MainLayout = (props: MainLayoutProps) => {
     sharedActions,
     leftSidebarCollapsed,
     setLeftSidebarCollapsed,
-    setRightSidebarCollapsed,
-    bottomPanelCollapsed,
-    setBottomPanelCollapsed,
     leftSidebarWidth,
-    bottomPanelHeight,
     handleLeftResize,
-    handleBottomResize,
-    bottomPanelTab,
-    setBottomPanelTab,
     viewMode,
     setViewMode,
     sortBy,
@@ -246,9 +226,6 @@ const MainLayout = (props: MainLayoutProps) => {
     dialogManager,
     fileComparison,
     fileConflict,
-    terminal,
-    themes,
-    theme,
     vimState,
     crossTabSelection,
     setCrossTabDialogOpen,
@@ -293,7 +270,6 @@ const MainLayout = (props: MainLayoutProps) => {
     collectionEditorOpen,
     handleCloseCollectionEditor,
     editingCollection,
-    handleDismissAllChanges,
   } = props;
 
   const activeTabObj = activeGroup.tabs.find((t: TabItem) => t.id === activeGroup.activeTabId);
@@ -552,41 +528,6 @@ const MainLayout = (props: MainLayoutProps) => {
             {/* browse: no right sidebar (preview / chat / agents / extensions panels removed) */}
           </div>
 
-          {/* Bottom Panel */}
-          {!bottomPanelCollapsed && (
-            <ResizeHandle direction="vertical" onResize={handleBottomResize} />
-          )}
-          <ErrorBoundary>
-            <BottomPanel
-              bottomPanelCollapsed={bottomPanelCollapsed}
-              setBottomPanelCollapsed={setBottomPanelCollapsed}
-              bottomPanelTab={bottomPanelTab}
-              setBottomPanelTab={setBottomPanelTab}
-              height={bottomPanelHeight}
-              terminalHistory={terminal.terminalHistory}
-              terminalInput={terminal.terminalInput}
-              setTerminalInput={terminal.setTerminalInput}
-              terminalCwd={terminal.terminalCwd}
-              executeTerminalCommand={terminal.executeTerminalCommand}
-              files={files}
-              currentPath={currentPath}
-              themes={themes}
-              theme={theme}
-              selectedFiles={selectedFiles}
-              selectedFile={selectedFile}
-              outputMessages={terminal.outputMessages}
-              onNavigate={navigateWithHistory}
-              onPasteFromHistory={(entry) => {
-                if (fileOps.contextMenuActions.pasteFromHistory) {
-                  fileOps.contextMenuActions.pasteFromHistory(currentPath, entry);
-                }
-              }}
-              fileChanges={fileChanges}
-              onDismissChanges={handleDismissAllChanges}
-              propertiesFilePath={dialogManager.propertiesDialogFile || selectedFile?.path || ''}
-            />
-          </ErrorBoundary>
-
           {/* Global Status Bar */}
           <StatusBar
             files={files}
@@ -594,14 +535,6 @@ const MainLayout = (props: MainLayoutProps) => {
             currentPath={currentPath}
             activeTab={activeTabObj}
             vimState={vimState}
-          />
-
-          {/* Panel Toggle Buttons */}
-          <PanelToggleButtons
-            rightSidebarCollapsed={false}
-            bottomPanelCollapsed={bottomPanelCollapsed}
-            onToggleRightSidebar={() => setRightSidebarCollapsed(false)}
-            onToggleBottomPanel={() => setBottomPanelCollapsed(false)}
           />
 
           {/* Context Menu */}

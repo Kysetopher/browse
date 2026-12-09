@@ -12,7 +12,6 @@ import { useWindowEvent } from '@/hooks/use-window-event';
 import { useFileOperations } from '@/hooks/use-file-operations';
 import { useContextMenu } from '@/hooks/use-context-menu';
 import { useDialogManager } from '@/hooks/use-dialog-manager';
-import { useTerminal } from '@/hooks/use-terminal';
 import { useThemeManager } from '@/hooks/use-theme-manager';
 import { useFocusChangeTracker } from '@/hooks/use-focus-change-tracker';
 import { useLayoutState } from '@/hooks/use-layout-state';
@@ -99,15 +98,6 @@ const ExplorerUnified = () => {
     refetch: () => refetch(),
   });
 
-  // Terminal
-  const terminal = useTerminal({
-    currentPath,
-    setCurrentPath: (path: string) => {
-      splitLayout.navigate(activeGroup.id, path, path.split(/[/\\]/).pop() || path);
-    },
-    refetch: () => refetch(),
-  });
-
   // Sorted + filtered files
   const sortedFiles = useMemo(
     () => sortFiles(files, layout.sortBy, layout.sortOrder),
@@ -155,9 +145,6 @@ const ExplorerUnified = () => {
       openBatchConfirmDialog: dialogManager.openBatchConfirmDialog,
       openBatchMetadataDialog: dialogManager.openBatchMetadataDialog,
     },
-    setBottomPanelCollapsed: layout.setBottomPanelCollapsed,
-    setBottomPanelTab: layout.setBottomPanelTab,
-    setTerminalCwd: terminal.setTerminalCwd,
     setViewMode: layout.setViewMode,
     setSortBy: layout.setSortBy,
     setSortOrder: layout.setSortOrder,
@@ -222,11 +209,8 @@ const ExplorerUnified = () => {
     viewMode: layout.viewMode,
     leftSidebarCollapsed: layout.leftSidebarCollapsed,
     rightSidebarCollapsed: layout.rightSidebarCollapsed,
-    bottomPanelCollapsed: layout.bottomPanelCollapsed,
     setLeftSidebarCollapsed: layout.setLeftSidebarCollapsed,
     setRightSidebarCollapsed: layout.setRightSidebarCollapsed,
-    setBottomPanelCollapsed: layout.setBottomPanelCollapsed,
-    setBottomPanelTab: layout.setBottomPanelTab,
     setViewMode: layout.setViewMode,
     setShowChangeSummaryToast: dialogManager.setShowChangeSummaryToast,
     setFileConflict,
@@ -279,15 +263,10 @@ const ExplorerUnified = () => {
     setLeftSidebarCollapsed: layout.setLeftSidebarCollapsed,
     rightSidebarCollapsed: layout.rightSidebarCollapsed,
     setRightSidebarCollapsed: layout.setRightSidebarCollapsed,
-    bottomPanelCollapsed: layout.bottomPanelCollapsed,
-    setBottomPanelCollapsed: layout.setBottomPanelCollapsed,
     rightPanelTab: layout.rightPanelTab,
     setRightPanelTab: layout.setRightPanelTab,
-    bottomPanelTab: layout.bottomPanelTab,
-    setBottomPanelTab: layout.setBottomPanelTab,
     leftSidebarWidth: layout.leftSidebarWidth,
     rightSidebarWidth: layout.rightSidebarWidth,
-    bottomPanelHeight: layout.bottomPanelHeight,
     sortBy: layout.sortBy,
     sortOrder: layout.sortOrder,
     theme,
@@ -353,7 +332,6 @@ const ExplorerUnified = () => {
       dialogManager={dialogManager}
       fileComparison={fileComparison}
       fileConflict={fileConflict}
-      terminal={terminal}
       themes={themes}
       theme={theme}
       handleApplyTheme={handleApplyTheme}

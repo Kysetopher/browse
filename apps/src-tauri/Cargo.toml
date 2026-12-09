@@ -70,7 +70,6 @@ sevenz-rust2 = { version = "0.20", features = ["compress", "util"] }
 unrar = "0.5"
 wasmi = "0.40"
 ed25519-dalek = { version = "2.2.0", features = ["rand_core"] }
-portable-pty = "0.8"
 moka = { version = "0.12", features = ["sync"] }
 
 [dev-dependencies]

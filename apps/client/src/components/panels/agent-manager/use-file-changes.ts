@@ -11,7 +11,21 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { TauriAPI } from '@/lib/tauri-api';
 import type { AgentSessionSummary } from '@/lib/tauri-api-types';
-import type { ExternalAgent } from './TerminalAgentDetector';
+/** An agent running in a terminal, announced with the `xplorer-external-agent` window event. */
+type ExternalAgentType = 'claude-code' | 'codex' | 'aider' | 'unknown';
+type ExternalAgentStatus = 'active' | 'idle' | 'exited';
+interface ExternalAgent {
+  id: string;
+  type: ExternalAgentType;
+  displayName: string;
+  terminalSessionId: string;
+  terminalLabel: string;
+  workingDirectory: string;
+  status: ExternalAgentStatus;
+  detectedAt: number;
+  lastActivityAt: number;
+  filesChanged: string[];
+}
 
 // ---------------------------------------------------------------------------
 // Types

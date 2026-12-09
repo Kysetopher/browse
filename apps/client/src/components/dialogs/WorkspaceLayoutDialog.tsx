@@ -479,7 +479,6 @@ const WorkspaceLayoutDialog = ({
       theme: currentUiState.theme,
       leftSidebarCollapsed: false,
       rightSidebarCollapsed: false,
-      bottomPanelCollapsed: true,
     };
     onApplyLayout(defaultLayout, defaultUi);
     onClose();

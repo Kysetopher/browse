@@ -75,6 +75,7 @@ vi.mock('@/lib/tauri-api', () => ({
     formatFileSize: vi.fn(() => '1 KB'),
     formatDate: vi.fn(() => '2024-01-01'),
     openTrash: vi.fn(() => Promise.resolve()),
+    openInTerminal: vi.fn(() => Promise.resolve()),
     restoreFromTrash: vi.fn(() => Promise.resolve()),
     permanentlyDeleteFromTrash: vi.fn(() => Promise.resolve()),
     getTrashItems: vi.fn(() => Promise.resolve([])),
