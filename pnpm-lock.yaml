@@ -30,8 +30,8 @@ importers:
         specifier: https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz
         version: https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz
       '@chris/ui':
-        specifier: https://github.com/Kysetopher/ui/archive/0363d0a.tar.gz
-        version: https://github.com/Kysetopher/ui/archive/0363d0a.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        specifier: https://github.com/Kysetopher/ui/archive/6a1e1b7.tar.gz
+        version: https://github.com/Kysetopher/ui/archive/6a1e1b7.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@crabnebula/tauri-plugin-drag':
         specifier: ^2.1.0
         version: 2.1.0
@@ -835,8 +835,8 @@ packages:
     resolution: {integrity: sha512-4CPLzJuxzdCB+kvDu0MmTot9EYvubw0keGK0WqkQ/tjveHbhm8ZAQMn/zL++d6hgDzqaXFvsWceTo7ewQQanwQ==, tarball: https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz}
     version: 0.2.0
 
-  '@chris/ui@https://github.com/Kysetopher/ui/archive/0363d0a.tar.gz':
-    resolution: {integrity: sha512-irvgPdayMxHELVycVd9idM3OoGgt7fUlizYVGoGKMq15EN+OLLVpcPcsbBmNnG3z3kY5NH95yJwQAMZgIW/1ZQ==, tarball: https://github.com/Kysetopher/ui/archive/0363d0a.tar.gz}
+  '@chris/ui@https://github.com/Kysetopher/ui/archive/6a1e1b7.tar.gz':
+    resolution: {integrity: sha512-irvgPdayMxHELVycVd9idM3OoGgt7fUlizYVGoGKMq15EN+OLLVpcPcsbBmNnG3z3kY5NH95yJwQAMZgIW/1ZQ==, tarball: https://github.com/Kysetopher/ui/archive/6a1e1b7.tar.gz}
     version: 0.1.0
     peerDependencies:
       d3: ^7
@@ -6397,7 +6397,7 @@ snapshots:
 
   '@chris/tokens@https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz': {}
 
-  '@chris/ui@https://github.com/Kysetopher/ui/archive/0363d0a.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+  '@chris/ui@https://github.com/Kysetopher/ui/archive/6a1e1b7.tar.gz(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
     dependencies:
       '@iconify/react': 6.0.5(react@19.2.4)
       '@radix-ui/react-accordion': 1.3.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
