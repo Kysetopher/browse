@@ -23,6 +23,8 @@ export interface FileActionsDeps {
   crossTabSelection: CrossTabSelectionState;
   refetch: () => void;
   openOpenWithDialog?: (path: string, onChoose?: (handler: OpenHandler) => void) => void;
+  /** Opens a file in the preview sheet (browse's own way of showing a file). */
+  openPreview: (file: FileEntry) => void;
 }
 
 export const useFileActions = (deps: FileActionsDeps) => {
@@ -36,6 +38,7 @@ export const useFileActions = (deps: FileActionsDeps) => {
     crossTabSelection,
     refetch,
     openOpenWithDialog,
+    openPreview,
   } = deps;
 
   const addTab = useCallback(
@@ -83,16 +86,9 @@ export const useFileActions = (deps: FileActionsDeps) => {
     async (file: FileEntry, handler: OpenHandler) => {
       try {
         switch (handler) {
-          case 'xplorer-editor': {
-            const editorTab: TabItem = {
-              id: `editor-${file.path}-${Date.now()}`,
-              name: file.name,
-              path: file.path,
-              type: 'editor',
-            };
-            splitLayoutRef.current.addTab(activeGroupRef.current.id, editorTab, true);
+          case 'xplorer-editor':
+            openPreview(file);
             break;
-          }
           case 'vscode': {
             const dir = file.path.replace(/[/\\][^/\\]*$/, '');
             await TauriAPI.executeCommand(`code "${file.path}"`, dir);
@@ -111,7 +107,7 @@ export const useFileActions = (deps: FileActionsDeps) => {
         });
       }
     },
-    [splitLayoutRef, activeGroupRef, toast],
+    [openPreview, toast],
   );
 
   const handleFileDoubleClick = useCallback(

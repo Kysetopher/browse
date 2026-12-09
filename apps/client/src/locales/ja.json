@@ -1255,8 +1255,8 @@
   },
   "openWith": {
     "title": "プログラムから開く",
-    "xplorerEditor": "Xplorer エディタ",
-    "xplorerEditorDesc": "内蔵コードエディタで開く",
+    "xplorerEditor": "browse でプレビュー",
+    "xplorerEditorDesc": "プレビューパネルに表示",
     "vscode": "VS Code",
     "vscodeDesc": "Visual Studio Code で開く",
     "systemDefault": "システムデフォルト",

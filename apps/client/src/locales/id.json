@@ -1255,8 +1255,8 @@
   },
   "openWith": {
     "title": "Buka Dengan",
-    "xplorerEditor": "Editor Xplorer",
-    "xplorerEditorDesc": "Buka di editor kode bawaan",
+    "xplorerEditor": "Pratinjau di browse",
+    "xplorerEditorDesc": "Tampilkan di panel pratinjau",
     "vscode": "VS Code",
     "vscodeDesc": "Buka di Visual Studio Code",
     "systemDefault": "Default Sistem",

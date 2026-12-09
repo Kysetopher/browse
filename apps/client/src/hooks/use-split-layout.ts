@@ -378,6 +378,18 @@ const splitLayoutReducer = (
       const group = state.groups[groupId];
       if (!group || path === group.currentPath) return state;
 
+      // A file view (editor, comparison) can't show a folder: navigating from it opens a folder view in its
+      // place, like opening anything else (Back returns to the file). Without this the editor tried to read
+      // the folder as a file ("Is a directory") and the view never went back to the file list.
+      const active = group.tabs.find((t) => t.id === group.activeTabId);
+      if (active && (active.type === 'editor' || active.type === 'comparison')) {
+        return splitLayoutReducer(state, {
+          type: 'ADD_TAB',
+          groupId,
+          tab: { id: `folder-${Date.now()}`, name: name || path, path, type: 'folder' },
+        });
+      }
+
       // Trim forward history and push (cap to MAX_PATH_HISTORY)
       let newHistory = group.pathHistory.slice(0, group.historyIndex + 1);
       newHistory.push(path);

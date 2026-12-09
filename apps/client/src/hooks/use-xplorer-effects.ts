@@ -106,6 +106,8 @@ export interface XplorerEffectsDeps {
 
   // Dialog state setters
   setCommandPaletteOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  /** Opens a file in the preview sheet. */
+  setQuickLookFile: React.Dispatch<React.SetStateAction<FileEntry | null>>;
   commandPaletteOpen: boolean;
   setWorkspaceLayoutDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -182,6 +184,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     sortOrder,
     theme,
     setCommandPaletteOpen,
+    setQuickLookFile,
     commandPaletteOpen,
     setWorkspaceLayoutDialogOpen,
     setPathBookmarksDialogOpen,
@@ -757,32 +760,15 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     (e: Event) => {
       const { path } = (e as CustomEvent).detail;
       if (!path) return;
-      // Check if path is a directory — if so, navigate instead of opening editor
-      TauriAPI.readDirectory(path)
-        .then(() => {
-          // Success means it's a directory — navigate to it
-          window.__xplorer_state__?.navigateTo?.(path);
+      // A folder is navigated to; a file opens in the preview sheet (browse has no editor view).
+      TauriAPI.getFileProperties(path)
+        .then((info) => {
+          if (info.is_dir) window.__xplorer_state__?.navigateTo?.(path);
+          else setQuickLookFile({ ...info, is_readonly: info.readonly });
         })
-        .catch(() => {
-          // Not a directory — open as editor tab
-          const name = path.split(/[/\\]/).pop() || path;
-          const sl = splitLayoutRef.current;
-          const group = sl.state.groups[sl.state.activeGroupId];
-          const existing = group?.tabs.find((t: TabItem) => t.type === 'editor' && t.path === path);
-          if (existing) {
-            sl.switchTab(group.id, existing.id);
-            return;
-          }
-          const tab: TabItem = {
-            id: `editor-${path}-${Date.now()}`,
-            name,
-            path,
-            type: 'editor',
-          };
-          sl.addTab(sl.state.activeGroupId, tab, true);
-        });
+        .catch((err) => console.error('Failed to open file:', err));
     },
-    [splitLayoutRef],
+    [setQuickLookFile],
   );
 
   // ── AI Chat request bridge ───────────────────────────────────────────────

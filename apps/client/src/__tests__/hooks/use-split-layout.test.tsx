@@ -98,6 +98,34 @@ describe('useSplitLayout', () => {
       expect(result.current.activeGroup.currentPath).toBe('xplorer://home');
     });
 
+    it('leaves a file view (editor) for a folder view when navigating, and Back returns to the file', () => {
+      const { result } = renderHook(() => useSplitLayout());
+      const groupId = result.current.state.activeGroupId;
+
+      act(() => {
+        result.current.addTab(groupId, {
+          id: 'editor-1',
+          name: 'notes.txt',
+          path: '/home/u/notes.txt',
+          type: 'editor',
+        });
+      });
+      act(() => {
+        result.current.navigate(groupId, '/home/u/Downloads', 'Downloads');
+      });
+
+      const active = result.current.activeGroup.tabs.find(
+        (t) => t.id === result.current.activeGroup.activeTabId,
+      );
+      expect(active?.type).toBe('folder');
+      expect(result.current.activeGroup.currentPath).toBe('/home/u/Downloads');
+
+      act(() => {
+        result.current.navigateBack(groupId);
+      });
+      expect(result.current.activeGroup.currentPath).toBe('/home/u/notes.txt');
+    });
+
     it('can navigate forward after going back', () => {
       const { result } = renderHook(() => useSplitLayout());
       const groupId = result.current.state.activeGroupId;

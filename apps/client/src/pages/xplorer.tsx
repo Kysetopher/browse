@@ -135,6 +135,7 @@ const ExplorerUnified = () => {
       openSecureDeleteDialog: dialogManager.openSecureDeleteDialog,
       openVersionHistoryDialog: dialogManager.openVersionHistoryDialog,
       openSymlinkDialog: dialogManager.openSymlinkDialog,
+      openPreview: dialogManager.setQuickLookFile,
       openPasteRenameDialog: dialogManager.openPasteRenameDialog,
       openTemplatePicker: () => dialogManager.setTemplatePickerOpen(true),
       openFolderCompare: (leftPath: string, rightPath: string) => {
@@ -272,6 +273,7 @@ const ExplorerUnified = () => {
     theme,
     setCommandPaletteOpen: dialogManager.setCommandPaletteOpen,
     commandPaletteOpen: dialogManager.commandPaletteOpen,
+    setQuickLookFile: dialogManager.setQuickLookFile,
     setWorkspaceLayoutDialogOpen: dialogManager.setWorkspaceLayoutDialogOpen,
     setPathBookmarksDialogOpen: dialogManager.setPathBookmarksDialogOpen,
     setShortcutsDialogOpen: dialogManager.setShortcutsDialogOpen,

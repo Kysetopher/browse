@@ -168,6 +168,7 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     crossTabSelection,
     refetch,
     openOpenWithDialog: (...args) => dialogManagerRef.current.openOpenWithDialog(...args),
+    openPreview: setQuickLookFile,
   });
 
   // ── Change summary toast handlers ──────────────────────────────────────────
@@ -277,22 +278,8 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     () => ({
       handleFileOpen: async (file: FileEntry) => {
         if (isEditableFile(file)) {
-          const sl = splitLayoutRef.current;
-          const group = sl.state.groups[sl.state.activeGroupId];
-          const existing = group?.tabs.find(
-            (t: TabItem) => t.type === 'editor' && t.path === file.path,
-          );
-          if (existing) {
-            sl.switchTab(group.id, existing.id);
-            return;
-          }
-          const editorTab: TabItem = {
-            id: `editor-${file.path}-${Date.now()}`,
-            name: file.name,
-            path: file.path,
-            type: 'editor',
-          };
-          sl.addTab(sl.state.activeGroupId, editorTab, true);
+          // browse shows text/code in the preview sheet; the file list stays where it was.
+          setQuickLookFile(file);
         } else {
           try {
             await TauriAPI.openFile(file.path);
@@ -399,6 +386,7 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     [
       theme,
       setTheme,
+      setQuickLookFile,
       setPaneFiles,
       setSelectedFiles,
       paneRefetchRef,

@@ -63,6 +63,8 @@ interface UseFileOperationsDeps {
     openSecureDeleteDialog: (files: FileEntry[]) => void;
     openVersionHistoryDialog: (path: string) => void;
     openSymlinkDialog: (targetPath: string) => void;
+    /** Opens a file in the preview sheet (browse has no editor view). */
+    openPreview: (file: FileEntry) => void;
     openPasteRenameDialog: (files: FileEntry[]) => void;
     openTemplatePicker: () => void;
     openFolderCompare: (leftPath: string, rightPath: string) => void;
@@ -254,13 +256,7 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
         splitLayoutRef.current.addTab(activeGroupIdRef.current, newTab, true);
       },
       openInEditor: (file: FileEntry) => {
-        const editorTab: TabItem = {
-          id: `editor-${file.path}-${Date.now()}`,
-          name: file.name,
-          path: file.path,
-          type: 'editor',
-        };
-        splitLayoutRef.current.addTab(activeGroupIdRef.current, editorTab, true);
+        dialogsRef.current.openPreview(file);
       },
 
       // ── Clipboard operations ───────────────────────────────────────────

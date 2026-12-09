@@ -1255,8 +1255,8 @@
   },
   "openWith": {
     "title": "打开方式",
-    "xplorerEditor": "Xplorer 编辑器",
-    "xplorerEditorDesc": "在内置代码编辑器中打开",
+    "xplorerEditor": "在 browse 中预览",
+    "xplorerEditorDesc": "在预览面板中显示",
     "vscode": "VS Code",
     "vscodeDesc": "在 Visual Studio Code 中打开",
     "systemDefault": "系统默认",

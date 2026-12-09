@@ -1255,8 +1255,8 @@
   },
   "openWith": {
     "title": "Open With",
-    "xplorerEditor": "Xplorer Editor",
-    "xplorerEditorDesc": "Open in the built-in code editor",
+    "xplorerEditor": "Preview in browse",
+    "xplorerEditorDesc": "Show it in the preview panel",
     "vscode": "VS Code",
     "vscodeDesc": "Open in Visual Studio Code",
     "systemDefault": "System Default",
