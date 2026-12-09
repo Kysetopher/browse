@@ -29,6 +29,9 @@ export interface PreviewCapability {
 }
 
 // Preview component props
+/** Audio above this size gets a drawn pattern, not real peaks: decoding them downloads the whole file. */
+export const WAVEFORM_MAX_BYTES = 50 * 1024 * 1024;
+
 export interface PreviewProps {
   file: FileEntry;
   onError?: (error: Error) => void;

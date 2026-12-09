@@ -1973,12 +1973,7 @@
   "previews": {
     "audio": {
       "cannotPreview": "Cannot preview audio",
-      "formatNotSupported": "The audio format may not be supported",
-      "loading": "Loading audio...",
-      "previousTrack": "Previous track",
-      "nextTrack": "Next track",
-      "play": "Play",
-      "pause": "Pause"
+      "formatNotSupported": "The audio format may not be supported"
     },
     "text": {
       "title": "Text Preview",
@@ -2077,22 +2072,7 @@
       "calculateTitle": "Click to calculate folder size"
     },
     "quickLook": {
-      "loadingImage": "Loading image...",
-      "failedToLoadImage": "Failed to load image",
-      "fileTooLarge": "File too large for quick preview",
-      "failedToReadFile": "Failed to read file",
-      "itemCount": "{{count}} item",
-      "itemCount_plural": "{{count}} items",
-      "video": "Video",
-      "audio": "Audio",
-      "pdfDocument": "PDF Document",
-      "size": "Size: {{size}}",
-      "modified": "Modified: {{date}}",
-      "extension": "Extension: .{{ext}}",
-      "closeTitle": "Close (Space / Escape)",
-      "pressKey": "Press",
-      "orKey": "or",
-      "toClose": "to close"
+      "noPreview": "无预览"
     }
   },
   "search": {
