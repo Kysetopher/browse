@@ -10,6 +10,21 @@ pub fn read_system_theme() -> String {
         .unwrap_or_else(|| "mono".to_string())
 }
 
+/// The person's own colour edits to the active theme (Settings → Colours), as css names: `{"surface": "#112233"}`.
+/// Asks `ui-theme` so the file format stays in one place; no edits (or no ui-theme) is `{}`.
+#[tauri::command]
+pub fn read_theme_overrides() -> String {
+    let Some(bin) = dirs::home_dir().map(|h| h.join(".local/bin/ui-theme")) else { return "{}".into() };
+    std::process::Command::new(bin)
+        .arg("overrides")
+        .output()
+        .ok()
+        .filter(|o| o.status.success())
+        .and_then(|o| String::from_utf8(o.stdout).ok())
+        .filter(|s| s.trim_start().starts_with('{'))
+        .unwrap_or_else(|| "{}".into())
+}
+
 /// browse has no tabs of its own: "open in new tab" starts another browse window, which the
 /// desktop shows as a tab in its window panel. `path` must be a folder (else the window opens Home).
 /// The child inherits this process's environment (the Nix wrapper's GStreamer/WebKit settings).

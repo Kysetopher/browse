@@ -53,6 +53,8 @@ export const listenToEvent = async <T>(
 export const openNewWindow = async (path?: string): Promise<void> =>
   await transport('open_new_window', { path: path ?? null });
 export const readSystemTheme = async (): Promise<string> => await transport('read_system_theme');
+export const readThemeOverrides = async (): Promise<Record<string, string>> =>
+  JSON.parse(await transport<string>('read_theme_overrides'));
 
 export const getAppVersion = async (): Promise<string> => await transport('get_app_version');
 
