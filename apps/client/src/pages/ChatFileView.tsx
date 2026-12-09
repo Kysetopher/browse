@@ -9,6 +9,7 @@ import {
   EmptyState,
 } from '@/components/panels/ChatMessage';
 import ChatInput from '@/components/panels/ChatInput';
+import { ScrollArea } from '@chris/ui';
 
 // ── Props ─────────────────────────────────────────────────────────────────────
 
@@ -219,9 +220,9 @@ const ChatFileView = ({ filePath }: ChatFileViewProps) => {
                   <div className="bg-xp-cyan h-1.5 w-1.5 animate-pulse rounded-full" />
                   <span>Thinking...</span>
                 </summary>
-                <div className="text-xp-text-muted border-xp-border max-h-48 overflow-y-auto border-t px-3 py-2 text-xs whitespace-pre-wrap">
-                  {streamingThinking}
-                </div>
+                <ScrollArea className="text-xp-text-muted border-xp-border max-h-48 border-t text-xs whitespace-pre-wrap">
+                  <div className="px-3 py-2">{streamingThinking}</div>
+                </ScrollArea>
               </details>
             </div>
           )}

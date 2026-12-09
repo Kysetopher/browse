@@ -1,4 +1,4 @@
-import { SearchField } from '@chris/ui';
+import { SearchField, ScrollArea } from '@chris/ui';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -154,12 +154,6 @@ const TokenizerStatusPanel = () => {
       });
     } finally {
       setIsSearching(false);
-    }
-  };
-
-  const handleSearchKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      handleSearch();
     }
   };
 
@@ -381,7 +375,7 @@ const TokenizerStatusPanel = () => {
       </div>
 
       {/* Search Results */}
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1">
         {searchResults.length > 0 ? (
           <div>
             <div className="text-xp-text-muted bg-xp-surface px-4 py-2 text-xs">
@@ -431,7 +425,7 @@ const TokenizerStatusPanel = () => {
             {t('panels.tokenizerStatus.noResults')}
           </div>
         )}
-      </div>
+      </ScrollArea>
 
       {/* Indexed Paths List */}
       {settings &&
@@ -442,7 +436,7 @@ const TokenizerStatusPanel = () => {
             <div className="text-xp-text-muted bg-xp-surface px-4 py-2 text-xs">
               {t('panels.tokenizerStatus.indexedDirectories')}
             </div>
-            <div className="max-h-32 overflow-y-auto">
+            <ScrollArea className="max-h-32">
               {settings.whitelisted_paths.map((path) => (
                 <div
                   key={path}
@@ -452,7 +446,7 @@ const TokenizerStatusPanel = () => {
                   {path}
                 </div>
               ))}
-            </div>
+            </ScrollArea>
           </div>
         )}
     </div>

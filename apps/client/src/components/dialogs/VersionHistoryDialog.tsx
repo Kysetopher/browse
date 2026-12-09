@@ -15,6 +15,7 @@ import {
   Trash,
 } from 'lucide-react';
 import { formatFileSize } from '@/lib/utils';
+import { ScrollArea } from '@chris/ui';
 
 interface VersionHistoryDialogProps {
   isOpen: boolean;
@@ -240,7 +241,7 @@ const VersionHistoryDialog = ({
         </div>
 
         {/* Content */}
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <ScrollArea className="min-h-0 flex-1">
           {/* eslint-disable-next-line no-nested-ternary */}
           {loading ? (
             <div className="flex items-center justify-center py-12">
@@ -365,7 +366,7 @@ const VersionHistoryDialog = ({
               ))}
             </div>
           )}
-        </div>
+        </ScrollArea>
 
         {/* Footer */}
         <div className="border-xp-border/50 flex items-center justify-end gap-2 border-t px-5 py-3">

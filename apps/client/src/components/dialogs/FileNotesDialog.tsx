@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileNote } from '@/lib/tauri-api';
+import { ScrollArea } from '@chris/ui';
 import {
   StickyNote,
   X,
@@ -152,162 +153,166 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
-          {/* eslint-disable-next-line no-nested-ternary */}
-          {loading ? (
-            <p className="text-xp-text-muted text-sm">{t('common.loading')}</p>
-          ) : notes.length === 0 && !showAddForm ? (
-            <p className="text-xp-text-muted text-sm italic">{t('dialogs.notes.empty')}</p>
-          ) : (
-            notes.map((note) => (
-              <div key={note.id} className="border-xp-border overflow-hidden rounded-md border">
-                {/* Note header */}
-                <button
-                  className="hover:bg-xp-surface-light flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
-                  onClick={() => setExpandedNoteId(expandedNoteId === note.id ? null : note.id)}
-                >
-                  <div className="flex min-w-0 items-center space-x-2">
-                    {expandedNoteId === note.id ? (
-                      <ChevronDown className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
-                    ) : (
-                      <ChevronRight className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
-                    )}
-                    <span className="text-xp-text truncate text-sm font-medium">{note.title}</span>
-                  </div>
-                  <div className="ml-2 flex flex-shrink-0 items-center space-x-1">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        startEditing(note);
-                      }}
-                      className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-blue rounded p-1 transition-colors"
-                      title={t('common.edit')}
-                    >
-                      <Pencil className="h-3 w-3" />
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleDeleteNote(note.id);
-                      }}
-                      className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1 transition-colors"
-                      title={t('common.delete')}
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </button>
-                  </div>
-                </button>
+        <ScrollArea className="flex-1">
+          <div className="space-y-3 px-4 py-3">
+            {/* eslint-disable-next-line no-nested-ternary */}
+            {loading ? (
+              <p className="text-xp-text-muted text-sm">{t('common.loading')}</p>
+            ) : notes.length === 0 && !showAddForm ? (
+              <p className="text-xp-text-muted text-sm italic">{t('dialogs.notes.empty')}</p>
+            ) : (
+              notes.map((note) => (
+                <div key={note.id} className="border-xp-border overflow-hidden rounded-md border">
+                  {/* Note header */}
+                  <button
+                    className="hover:bg-xp-surface-light flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
+                    onClick={() => setExpandedNoteId(expandedNoteId === note.id ? null : note.id)}
+                  >
+                    <div className="flex min-w-0 items-center space-x-2">
+                      {expandedNoteId === note.id ? (
+                        <ChevronDown className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                      ) : (
+                        <ChevronRight className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                      )}
+                      <span className="text-xp-text truncate text-sm font-medium">
+                        {note.title}
+                      </span>
+                    </div>
+                    <div className="ml-2 flex flex-shrink-0 items-center space-x-1">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          startEditing(note);
+                        }}
+                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-blue rounded p-1 transition-colors"
+                        title={t('common.edit')}
+                      >
+                        <Pencil className="h-3 w-3" />
+                      </button>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDeleteNote(note.id);
+                        }}
+                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1 transition-colors"
+                        title={t('common.delete')}
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    </div>
+                  </button>
 
-                {/* Expanded content */}
-                {expandedNoteId === note.id && (
-                  <div className="border-xp-border border-t px-3 pb-3">
-                    {editingNoteId === note.id ? (
-                      <div className="space-y-2 pt-2">
-                        <input
-                          type="text"
-                          value={editTitle}
-                          onChange={(e) => setEditTitle(e.target.value)}
-                          className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
-                          placeholder={t('dialogs.notes.titlePlaceholder')}
-                        />
-                        <textarea
-                          value={editContent}
-                          onChange={(e) => setEditContent(e.target.value)}
-                          rows={5}
-                          className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
-                          placeholder={t('dialogs.notes.contentPlaceholder')}
-                        />
-                        <div className="flex items-center justify-end space-x-2">
-                          <button
-                            onClick={() => setEditingNoteId(null)}
-                            className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
-                          >
-                            {t('common.cancel')}
-                          </button>
-                          <button
-                            onClick={() => handleUpdateNote(note.id)}
-                            disabled={saving || !editTitle.trim()}
-                            className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
-                          >
-                            <Check className="h-3 w-3" />
-                            <span>{t('common.save')}</span>
-                          </button>
+                  {/* Expanded content */}
+                  {expandedNoteId === note.id && (
+                    <div className="border-xp-border border-t px-3 pb-3">
+                      {editingNoteId === note.id ? (
+                        <div className="space-y-2 pt-2">
+                          <input
+                            type="text"
+                            value={editTitle}
+                            onChange={(e) => setEditTitle(e.target.value)}
+                            className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                            placeholder={t('dialogs.notes.titlePlaceholder')}
+                          />
+                          <textarea
+                            value={editContent}
+                            onChange={(e) => setEditContent(e.target.value)}
+                            rows={5}
+                            className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                            placeholder={t('dialogs.notes.contentPlaceholder')}
+                          />
+                          <div className="flex items-center justify-end space-x-2">
+                            <button
+                              onClick={() => setEditingNoteId(null)}
+                              className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
+                            >
+                              {t('common.cancel')}
+                            </button>
+                            <button
+                              onClick={() => handleUpdateNote(note.id)}
+                              disabled={saving || !editTitle.trim()}
+                              className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
+                            >
+                              <Check className="h-3 w-3" />
+                              <span>{t('common.save')}</span>
+                            </button>
+                          </div>
                         </div>
-                      </div>
-                    ) : (
-                      <div className="pt-2">
-                        <p className="text-xp-text text-sm whitespace-pre-wrap">
-                          {note.content || (
-                            <span className="text-xp-text-muted italic">
-                              {t('dialogs.notes.noContent')}
-                            </span>
-                          )}
-                        </p>
-                        <p className="text-xp-text-muted mt-2 text-xs">
-                          {t('dialogs.notes.updated', {
-                            date: new Date(note.updated_at).toLocaleString(),
-                          })}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))
-          )}
-
-          {/* Add note form */}
-          {showAddForm && (
-            <div className="border-xp-blue border-opacity-50 space-y-2 rounded-md border p-3">
-              <input
-                ref={titleInputRef}
-                type="text"
-                value={newTitle}
-                onChange={(e) => setNewTitle(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') setShowAddForm(false);
-                }}
-                className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
-                placeholder={t('dialogs.notes.titlePlaceholder')}
-                maxLength={100}
-              />
-              <textarea
-                value={newContent}
-                onChange={(e) => setNewContent(e.target.value)}
-                rows={4}
-                className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
-                placeholder={t('dialogs.notes.contentPlaceholder')}
-              />
-              <div className="flex items-center justify-end space-x-2">
-                <button
-                  onClick={() => setShowAddForm(false)}
-                  className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
-                >
-                  {t('common.cancel')}
-                </button>
-                <button
-                  onClick={handleAddNote}
-                  disabled={saving || !newTitle.trim()}
-                  className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
-                >
-                  {saving ? (
-                    <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
-                  ) : (
-                    <Check className="h-3 w-3" />
+                      ) : (
+                        <div className="pt-2">
+                          <p className="text-xp-text text-sm whitespace-pre-wrap">
+                            {note.content || (
+                              <span className="text-xp-text-muted italic">
+                                {t('dialogs.notes.noContent')}
+                              </span>
+                            )}
+                          </p>
+                          <p className="text-xp-text-muted mt-2 text-xs">
+                            {t('dialogs.notes.updated', {
+                              date: new Date(note.updated_at).toLocaleString(),
+                            })}
+                          </p>
+                        </div>
+                      )}
+                    </div>
                   )}
-                  <span>{t('dialogs.notes.addNote')}</span>
-                </button>
-              </div>
-            </div>
-          )}
+                </div>
+              ))
+            )}
 
-          {/* Error */}
-          {error && (
-            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
-              {error}
-            </p>
-          )}
-        </div>
+            {/* Add note form */}
+            {showAddForm && (
+              <div className="border-xp-blue border-opacity-50 space-y-2 rounded-md border p-3">
+                <input
+                  ref={titleInputRef}
+                  type="text"
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') setShowAddForm(false);
+                  }}
+                  className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                  placeholder={t('dialogs.notes.titlePlaceholder')}
+                  maxLength={100}
+                />
+                <textarea
+                  value={newContent}
+                  onChange={(e) => setNewContent(e.target.value)}
+                  rows={4}
+                  className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                  placeholder={t('dialogs.notes.contentPlaceholder')}
+                />
+                <div className="flex items-center justify-end space-x-2">
+                  <button
+                    onClick={() => setShowAddForm(false)}
+                    className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
+                  >
+                    {t('common.cancel')}
+                  </button>
+                  <button
+                    onClick={handleAddNote}
+                    disabled={saving || !newTitle.trim()}
+                    className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
+                  >
+                    {saving ? (
+                      <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
+                    ) : (
+                      <Check className="h-3 w-3" />
+                    )}
+                    <span>{t('dialogs.notes.addNote')}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Error */}
+            {error && (
+              <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
+                {error}
+              </p>
+            )}
+          </div>
+        </ScrollArea>
 
         {/* Footer */}
         <div className="border-xp-border flex flex-shrink-0 items-center justify-between border-t px-4 py-3">

@@ -16,6 +16,7 @@ import {
 } from '@/lib/tauri-api';
 import { useToast } from '@/hooks/use-toast';
 import { getSavedSearches, saveSearch, type SavedSearch } from '@/lib/saved-searches';
+import { ScrollArea } from '@chris/ui';
 import {
   parseSearchTokens,
   loadSearchScope,
@@ -1011,7 +1012,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
 
         {/* No Results / Grep Results */}
         {showResults && !isSearching && query.trim() && results.length === 0 && (
-          <div className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-50 mt-1 max-h-96 overflow-y-auto rounded-lg border shadow-xl backdrop-blur-xl">
+          <ScrollArea className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-50 mt-1 max-h-96 rounded-lg border shadow-xl backdrop-blur-xl">
             {/* Grep results */}
             {grepResults.length > 0 && (
               <div>
@@ -1167,7 +1168,7 @@ const SmartSearch = forwardRef<SmartSearchHandle, SmartSearchProps>(
                 </span>
               </div>
             )}
-          </div>
+          </ScrollArea>
         )}
       </div>
     );

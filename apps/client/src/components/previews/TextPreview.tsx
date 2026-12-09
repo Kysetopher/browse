@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PreviewProps } from '@/lib/preview-factory';
 import { TauriAPI } from '@/lib/tauri-api';
+import { ScrollArea } from '@chris/ui';
 
 const TextPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const { t } = useTranslation();
@@ -72,11 +73,13 @@ const TextPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </div>
       ) : null}
       {!error && content && (
-        <div className="bg-xp-surface border-xp-border max-h-64 overflow-y-auto rounded border p-3">
-          <pre className="text-xp-text whitespace-pre-wrap break-words font-mono text-xs">
-            {content}
-          </pre>
-        </div>
+        <ScrollArea className="bg-xp-surface border-xp-border max-h-64 rounded border">
+          <div className="p-3">
+            <pre className="text-xp-text font-mono text-xs break-words whitespace-pre-wrap">
+              {content}
+            </pre>
+          </div>
+        </ScrollArea>
       )}
     </div>
   );

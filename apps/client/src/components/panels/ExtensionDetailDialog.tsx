@@ -3,6 +3,7 @@ import { TauriAPI } from '@/lib/tauri-api';
 import React from 'react';
 import { X, Download, Star, ExternalLink, Shield, Loader2, User, Tag } from 'lucide-react';
 import type { MarketplaceExtension } from './MarketplacePanel';
+import { ScrollArea } from '@chris/ui';
 
 interface ExtensionDetailDialogProps {
   isOpen: boolean;
@@ -92,71 +93,73 @@ const ExtensionDetailDialog = ({
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-4 overflow-y-auto p-5">
-          {/* Stats row */}
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1">
-              {renderStars(extension.averageRating)}
-              <span className="text-xp-text ml-1 text-sm">
-                {extension.averageRating.toFixed(1)}
-              </span>
-              <span className="text-xp-text-muted text-xs">
-                ({extension.reviewCount} review{extension.reviewCount !== 1 ? 's' : ''})
-              </span>
-            </div>
-            <span className="text-xp-text-muted flex items-center gap-1 text-sm">
-              <Download className="h-4 w-4" />
-              {extension.downloadCount.toLocaleString()} downloads
-            </span>
-          </div>
-
-          {/* Description */}
-          <div>
-            <h3 className="text-xp-text mb-1.5 text-sm font-medium">Description</h3>
-            <p className="text-xp-text-muted text-sm leading-relaxed">{extension.description}</p>
-          </div>
-
-          {/* Categories */}
-          {extension.categories && extension.categories.length > 0 && (
-            <div>
-              <h3 className="text-xp-text mb-1.5 flex items-center gap-1 text-sm font-medium">
-                <Tag className="h-3.5 w-3.5" />
-                Categories
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {extension.categories.map((cat) => (
-                  <span
-                    key={cat.slug}
-                    className="bg-xp-blue/10 text-xp-blue border-xp-blue/20 rounded-full border px-2 py-0.5 text-xs"
-                  >
-                    {cat.name}
-                  </span>
-                ))}
+        <ScrollArea className="flex-1">
+          <div className="space-y-4 p-5">
+            {/* Stats row */}
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-1">
+                {renderStars(extension.averageRating)}
+                <span className="text-xp-text ml-1 text-sm">
+                  {extension.averageRating.toFixed(1)}
+                </span>
+                <span className="text-xp-text-muted text-xs">
+                  ({extension.reviewCount} review{extension.reviewCount !== 1 ? 's' : ''})
+                </span>
               </div>
+              <span className="text-xp-text-muted flex items-center gap-1 text-sm">
+                <Download className="h-4 w-4" />
+                {extension.downloadCount.toLocaleString()} downloads
+              </span>
             </div>
-          )}
 
-          {/* Permissions */}
-          {extension.permissions && extension.permissions.length > 0 && (
+            {/* Description */}
             <div>
-              <h3 className="text-xp-text mb-1.5 flex items-center gap-1 text-sm font-medium">
-                <Shield className="h-3.5 w-3.5" />
-                Permissions
-              </h3>
-              <div className="space-y-1">
-                {extension.permissions.map((perm) => (
-                  <div
-                    key={perm}
-                    className="bg-xp-bg border-xp-border text-xp-text-muted flex items-center gap-2 rounded border px-2.5 py-1.5 text-xs"
-                  >
-                    <Shield className="text-xp-yellow h-3 w-3 flex-shrink-0" />
-                    {perm}
-                  </div>
-                ))}
-              </div>
+              <h3 className="text-xp-text mb-1.5 text-sm font-medium">Description</h3>
+              <p className="text-xp-text-muted text-sm leading-relaxed">{extension.description}</p>
             </div>
-          )}
-        </div>
+
+            {/* Categories */}
+            {extension.categories && extension.categories.length > 0 && (
+              <div>
+                <h3 className="text-xp-text mb-1.5 flex items-center gap-1 text-sm font-medium">
+                  <Tag className="h-3.5 w-3.5" />
+                  Categories
+                </h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {extension.categories.map((cat) => (
+                    <span
+                      key={cat.slug}
+                      className="bg-xp-blue/10 text-xp-blue border-xp-blue/20 rounded-full border px-2 py-0.5 text-xs"
+                    >
+                      {cat.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Permissions */}
+            {extension.permissions && extension.permissions.length > 0 && (
+              <div>
+                <h3 className="text-xp-text mb-1.5 flex items-center gap-1 text-sm font-medium">
+                  <Shield className="h-3.5 w-3.5" />
+                  Permissions
+                </h3>
+                <div className="space-y-1">
+                  {extension.permissions.map((perm) => (
+                    <div
+                      key={perm}
+                      className="bg-xp-bg border-xp-border text-xp-text-muted flex items-center gap-2 rounded border px-2.5 py-1.5 text-xs"
+                    >
+                      <Shield className="text-xp-yellow h-3 w-3 flex-shrink-0" />
+                      {perm}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </ScrollArea>
 
         {/* Footer */}
         <div className="border-xp-border flex items-center justify-between border-t p-4">

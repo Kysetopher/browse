@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileAnnotation } from '@/lib/tauri-api';
 import { MessageSquare, X, Plus, Trash2, CheckCircle, Circle } from 'lucide-react';
+import { ScrollArea } from '@chris/ui';
 
 interface FileAnnotationsDialogProps {
   isOpen: boolean;
@@ -112,92 +113,94 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
-          {/* eslint-disable-next-line no-nested-ternary */}
-          {loading ? (
-            <p className="text-xp-text-muted text-sm">{t('common.loading')}</p>
-          ) : annotations.length === 0 ? (
-            <p className="text-xp-text-muted text-sm italic">{t('dialogs.annotations.empty')}</p>
-          ) : (
-            <>
-              {/* Active annotations */}
-              {activeAnnotations.length > 0 && (
-                <div className="space-y-1.5">
-                  {activeAnnotations.map((a) => (
-                    <div
-                      key={a.id}
-                      className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 transition-colors"
-                    >
-                      <button
-                        onClick={() => handleToggleResolved(a.id)}
-                        className="text-xp-text-muted hover:text-good mt-0.5 flex-shrink-0 transition-colors"
-                        title={t('dialogs.annotations.markResolved')}
+        <ScrollArea className="flex-1">
+          <div className="space-y-3 px-4 py-3">
+            {/* eslint-disable-next-line no-nested-ternary */}
+            {loading ? (
+              <p className="text-xp-text-muted text-sm">{t('common.loading')}</p>
+            ) : annotations.length === 0 ? (
+              <p className="text-xp-text-muted text-sm italic">{t('dialogs.annotations.empty')}</p>
+            ) : (
+              <>
+                {/* Active annotations */}
+                {activeAnnotations.length > 0 && (
+                  <div className="space-y-1.5">
+                    {activeAnnotations.map((a) => (
+                      <div
+                        key={a.id}
+                        className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 transition-colors"
                       >
-                        <Circle className="h-4 w-4" />
-                      </button>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xp-text text-sm">{a.text}</p>
-                        <p className="text-xp-text-muted mt-0.5 text-xs">
-                          {a.author} &middot; {new Date(a.created_at).toLocaleString()}
-                        </p>
+                        <button
+                          onClick={() => handleToggleResolved(a.id)}
+                          className="text-xp-text-muted hover:text-good mt-0.5 flex-shrink-0 transition-colors"
+                          title={t('dialogs.annotations.markResolved')}
+                        >
+                          <Circle className="h-4 w-4" />
+                        </button>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xp-text text-sm">{a.text}</p>
+                          <p className="text-xp-text-muted mt-0.5 text-xs">
+                            {a.author} &middot; {new Date(a.created_at).toLocaleString()}
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => handleDelete(a.id)}
+                          className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          title={t('common.delete')}
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
                       </div>
-                      <button
-                        onClick={() => handleDelete(a.id)}
-                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
-                        title={t('common.delete')}
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
 
-              {/* Resolved annotations */}
-              {resolvedAnnotations.length > 0 && (
-                <div className="space-y-1">
-                  <p className="text-xp-text-muted pt-1 text-xs font-medium tracking-wide uppercase">
-                    {t('dialogs.annotations.resolved', { count: resolvedAnnotations.length })}
-                  </p>
-                  {resolvedAnnotations.map((a) => (
-                    <div
-                      key={a.id}
-                      className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 opacity-60 transition-colors"
-                    >
-                      <button
-                        onClick={() => handleToggleResolved(a.id)}
-                        className="hover:text-xp-text-muted text-good mt-0.5 flex-shrink-0 transition-colors"
-                        title={t('dialogs.annotations.unresolve')}
+                {/* Resolved annotations */}
+                {resolvedAnnotations.length > 0 && (
+                  <div className="space-y-1">
+                    <p className="text-xp-text-muted pt-1 text-xs font-medium tracking-wide uppercase">
+                      {t('dialogs.annotations.resolved', { count: resolvedAnnotations.length })}
+                    </p>
+                    {resolvedAnnotations.map((a) => (
+                      <div
+                        key={a.id}
+                        className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 opacity-60 transition-colors"
                       >
-                        <CheckCircle className="h-4 w-4" />
-                      </button>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xp-text text-sm line-through">{a.text}</p>
-                        <p className="text-xp-text-muted mt-0.5 text-xs">
-                          {a.author} &middot; {new Date(a.created_at).toLocaleString()}
-                        </p>
+                        <button
+                          onClick={() => handleToggleResolved(a.id)}
+                          className="hover:text-xp-text-muted text-good mt-0.5 flex-shrink-0 transition-colors"
+                          title={t('dialogs.annotations.unresolve')}
+                        >
+                          <CheckCircle className="h-4 w-4" />
+                        </button>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xp-text text-sm line-through">{a.text}</p>
+                          <p className="text-xp-text-muted mt-0.5 text-xs">
+                            {a.author} &middot; {new Date(a.created_at).toLocaleString()}
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => handleDelete(a.id)}
+                          className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          title={t('common.delete')}
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
                       </div>
-                      <button
-                        onClick={() => handleDelete(a.id)}
-                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
-                        title={t('common.delete')}
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
 
-          {/* Error */}
-          {error && (
-            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
-              {error}
-            </p>
-          )}
-        </div>
+            {/* Error */}
+            {error && (
+              <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
+                {error}
+              </p>
+            )}
+          </div>
+        </ScrollArea>
 
         {/* Add annotation form */}
         <div className="border-xp-border flex-shrink-0 border-t px-4 py-3">

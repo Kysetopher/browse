@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { FileEntry } from '@/lib/tauri-api';
 import { DATE_RANGE_PRESETS } from './types';
 import { getFileDateRange } from './selection-utils';
+import { ScrollArea } from '@chris/ui';
 
 interface SelectByDateDialogProps {
   isOpen: boolean;
@@ -85,80 +86,82 @@ export const SelectByDateDialog = ({
         </div>
 
         {/* Content */}
-        <div className="flex-1 space-y-4 overflow-y-auto p-4">
-          {/* File Date Info */}
-          <div className="bg-xp-bg rounded-md p-3 text-sm">
-            <div className="text-xp-text-muted flex justify-between">
-              <span>Oldest file:</span>
-              <span>{dateRange.oldest.toLocaleDateString()}</span>
-            </div>
-            <div className="text-xp-text-muted flex justify-between">
-              <span>Newest file:</span>
-              <span>{dateRange.newest.toLocaleDateString()}</span>
-            </div>
-          </div>
-
-          {/* Presets */}
-          <div>
-            <h3 className="text-xp-text-muted mb-2 text-sm font-medium">Quick Select</h3>
-            <div className="grid grid-cols-2 gap-2">
-              {DATE_RANGE_PRESETS.map((preset) => (
-                <button
-                  key={preset.label}
-                  onClick={() => applyPreset(preset)}
-                  className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                    selectedPreset === preset.label
-                      ? 'bg-xp-primary text-primary-foreground'
-                      : 'bg-xp-bg hover:bg-xp-surface-light border-xp-border border'
-                  }`}
-                >
-                  {preset.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Custom Date Range */}
-          <div>
-            <h3 className="text-xp-text-muted mb-2 text-sm font-medium">Custom Range</h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-xp-text-muted mb-1 block text-xs">From</label>
-                <input
-                  type="date"
-                  value={dateFrom}
-                  onChange={(e) => {
-                    setDateFrom(e.target.value);
-                    setSelectedPreset(null);
-                  }}
-                  max={dateTo || undefined}
-                  className="bg-xp-bg border-xp-border w-full rounded-md border px-3 py-2 text-sm"
-                />
+        <ScrollArea className="flex-1">
+          <div className="space-y-4 p-4">
+            {/* File Date Info */}
+            <div className="bg-xp-bg rounded-md p-3 text-sm">
+              <div className="text-xp-text-muted flex justify-between">
+                <span>Oldest file:</span>
+                <span>{dateRange.oldest.toLocaleDateString()}</span>
               </div>
-              <div>
-                <label className="text-xp-text-muted mb-1 block text-xs">To</label>
-                <input
-                  type="date"
-                  value={dateTo}
-                  onChange={(e) => {
-                    setDateTo(e.target.value);
-                    setSelectedPreset(null);
-                  }}
-                  min={dateFrom || undefined}
-                  className="bg-xp-bg border-xp-border w-full rounded-md border px-3 py-2 text-sm"
-                />
+              <div className="text-xp-text-muted flex justify-between">
+                <span>Newest file:</span>
+                <span>{dateRange.newest.toLocaleDateString()}</span>
               </div>
             </div>
-          </div>
 
-          {/* Preview Count */}
-          {dateFrom && dateTo && (
-            <div className="bg-xp-primary/10 border-xp-primary/30 flex items-center justify-between rounded-md border p-3">
-              <span className="text-xp-text text-sm">Files matching:</span>
-              <span className="text-xp-primary text-lg font-semibold">{matchCount}</span>
+            {/* Presets */}
+            <div>
+              <h3 className="text-xp-text-muted mb-2 text-sm font-medium">Quick Select</h3>
+              <div className="grid grid-cols-2 gap-2">
+                {DATE_RANGE_PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    onClick={() => applyPreset(preset)}
+                    className={`rounded-md px-3 py-2 text-sm transition-colors ${
+                      selectedPreset === preset.label
+                        ? 'bg-xp-primary text-primary-foreground'
+                        : 'bg-xp-bg hover:bg-xp-surface-light border-xp-border border'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          )}
-        </div>
+
+            {/* Custom Date Range */}
+            <div>
+              <h3 className="text-xp-text-muted mb-2 text-sm font-medium">Custom Range</h3>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xp-text-muted mb-1 block text-xs">From</label>
+                  <input
+                    type="date"
+                    value={dateFrom}
+                    onChange={(e) => {
+                      setDateFrom(e.target.value);
+                      setSelectedPreset(null);
+                    }}
+                    max={dateTo || undefined}
+                    className="bg-xp-bg border-xp-border w-full rounded-md border px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="text-xp-text-muted mb-1 block text-xs">To</label>
+                  <input
+                    type="date"
+                    value={dateTo}
+                    onChange={(e) => {
+                      setDateTo(e.target.value);
+                      setSelectedPreset(null);
+                    }}
+                    min={dateFrom || undefined}
+                    className="bg-xp-bg border-xp-border w-full rounded-md border px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Preview Count */}
+            {dateFrom && dateTo && (
+              <div className="bg-xp-primary/10 border-xp-primary/30 flex items-center justify-between rounded-md border p-3">
+                <span className="text-xp-text text-sm">Files matching:</span>
+                <span className="text-xp-primary text-lg font-semibold">{matchCount}</span>
+              </div>
+            )}
+          </div>
+        </ScrollArea>
 
         {/* Footer */}
         <div className="border-xp-border flex items-center justify-between border-t p-4">

@@ -1,5 +1,5 @@
 import React, { useMemo, useCallback, useEffect, useRef } from 'react';
-import { selectByClick } from '@chris/ui';
+import { selectByClick, ScrollArea } from '@chris/ui';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { sortFiles, groupFilesByDate, type FileGroup, type SortField } from '@/lib/utils';
@@ -530,9 +530,9 @@ const EditorGroupPane = ({
 
     if (currentPath === 'xplorer://trash') {
       return (
-        <div className="flex-1 overflow-auto">
+        <ScrollArea className="flex-1">
           <TrashPage onClose={() => onNavigate(group.id, 'xplorer://home', 'Home')} />
-        </div>
+        </ScrollArea>
       );
     }
 
@@ -541,9 +541,11 @@ const EditorGroupPane = ({
       (activeTab?.type === 'gdrive' && activeTab.gdriveData)
     ) {
       return (
-        <div className="text-xp-text-muted flex flex-1 items-center justify-center overflow-auto text-sm">
-          Install the Google Drive extension
-        </div>
+        <ScrollArea className="text-xp-text-muted flex-1 text-sm">
+          <div className="flex min-h-full items-center justify-center">
+            Install the Google Drive extension
+          </div>
+        </ScrollArea>
       );
     }
 

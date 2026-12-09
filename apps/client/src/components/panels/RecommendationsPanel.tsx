@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { confirm } from '@chris/ui';
+import { confirm, ScrollArea } from '@chris/ui';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileEntry, type DuplicateFinderResult } from '@/lib/tauri-api';
 import { getFileIcon, cn, formatFileSize } from '@/lib/utils';
@@ -146,7 +146,7 @@ const SimilarFilesTab = ({
         </p>
       </div>
 
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1">
         {recommendations.map((rec, index) => (
           <div
             key={rec.path}
@@ -177,7 +177,7 @@ const SimilarFilesTab = ({
             </div>
           </div>
         ))}
-      </div>
+      </ScrollArea>
 
       <div className="border-xp-border bg-xp-surface/30 border-t px-4 py-1.5">
         <p className="text-xp-text-muted text-[10px]">
@@ -422,7 +422,7 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
       )}
 
       {/* Results */}
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1">
         {results && results.duplicate_groups.length > 0 && (
           <div>
             {results.duplicate_groups.map((group) => {
@@ -545,7 +545,7 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
             <div className="text-xs">{t('panels.recommendations.setPathHint')}</div>
           </div>
         )}
-      </div>
+      </ScrollArea>
 
       {/* Actions */}
       {results && results.duplicate_groups.length > 0 && selectedFiles.size > 0 && (

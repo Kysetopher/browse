@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
-import { Breadcrumb } from '@chris/ui';
+import { Breadcrumb, ScrollArea } from '@chris/ui';
 import { useTranslation } from 'react-i18next';
 import { type FileEntry } from '@/lib/tauri-api';
 import { gdriveManager } from '@/lib/gdrive-plugin';
@@ -445,7 +445,7 @@ const GDriveFileBrowser = ({
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 overflow-auto" onClick={() => setContextMenu(null)}>
+      <ScrollArea className="flex-1" onClick={() => setContextMenu(null)}>
         {error ? (
           <div className="p-8 text-center">
             <div className="text-xp-red mb-4 text-6xl">
@@ -513,7 +513,7 @@ const GDriveFileBrowser = ({
             ))}
           </div>
         )}
-      </div>
+      </ScrollArea>
 
       {/* Context Menu */}
       {contextMenu && (

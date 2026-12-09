@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { confirm } from '@chris/ui';
+import { confirm, ScrollArea } from '@chris/ui';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type DuplicateFinderResult } from '@/lib/tauri-api';
 import { listenToEvent } from '@/lib/transport';
@@ -413,7 +413,7 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
       )}
 
       {/* Results List */}
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1">
         {results && results.duplicate_groups.length > 0 && (
           <div>
             {results.duplicate_groups.map((group) => {
@@ -577,7 +577,7 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
             <div className="mt-1 text-xs">{t('panels.duplicateFinder.emptyStateHint2')}</div>
           </div>
         )}
-      </div>
+      </ScrollArea>
 
       {/* Actions Bar (bottom) */}
       {results && results.duplicate_groups.length > 0 && (

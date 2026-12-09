@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import DOMPurify from 'dompurify';
 import { PreviewProps } from '@/lib/preview-factory';
 import { TauriAPI } from '@/lib/tauri-api';
+import { ScrollArea } from '@chris/ui';
 
 const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const [content, setContent] = useState<string>('');
@@ -123,44 +124,46 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
-        {loading && (
-          <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
-            <div className="animate-pulse">
-              <div className="bg-xp-bg mb-2 h-48 w-full rounded" />
-              <p className="text-xs">Loading markdown...</p>
+      <ScrollArea className="min-h-0 flex-1">
+        <div className="px-3 pb-3">
+          {loading && (
+            <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
+              <div className="animate-pulse">
+                <div className="bg-xp-bg mb-2 h-48 w-full rounded" />
+                <p className="text-xs">Loading markdown...</p>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {error ? (
-          <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
-            <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                fillRule="evenodd"
-                d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
-                clipRule="evenodd"
-              />
-            </svg>
-            <p className="text-xs">Cannot preview markdown</p>
-            <p className="mt-1 text-xs opacity-70">{error}</p>
-          </div>
-        ) : null}
-        {!error && content && (
-          <div className="bg-xp-surface border-xp-border rounded border p-3">
-            {viewMode === 'rendered' ? (
-              <div
-                className="text-xp-text prose-sm text-xs"
-                dangerouslySetInnerHTML={{ __html: htmlContent }}
-              />
-            ) : (
-              <pre className="text-xp-text font-mono text-xs break-words whitespace-pre-wrap">
-                {content}
-              </pre>
-            )}
-          </div>
-        )}
-      </div>
+          {error ? (
+            <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
+              <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fillRule="evenodd"
+                  d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              <p className="text-xs">Cannot preview markdown</p>
+              <p className="mt-1 text-xs opacity-70">{error}</p>
+            </div>
+          ) : null}
+          {!error && content && (
+            <div className="bg-xp-surface border-xp-border rounded border p-3">
+              {viewMode === 'rendered' ? (
+                <div
+                  className="text-xp-text prose-sm text-xs"
+                  dangerouslySetInnerHTML={{ __html: htmlContent }}
+                />
+              ) : (
+                <pre className="text-xp-text font-mono text-xs break-words whitespace-pre-wrap">
+                  {content}
+                </pre>
+              )}
+            </div>
+          )}
+        </div>
+      </ScrollArea>
     </div>
   );
 };

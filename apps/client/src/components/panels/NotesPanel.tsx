@@ -1,8 +1,8 @@
-import { SearchField } from '@chris/ui';
+import { SearchField, ScrollArea } from '@chris/ui';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileNote, type NoteSearchResult } from '@/lib/tauri-api';
-import { StickyNote, X, RefreshCw, Search, FileText } from 'lucide-react';
+import { StickyNote, X, RefreshCw, FileText } from 'lucide-react';
 
 interface NotesPanelProps {
   onClose?: () => void;
@@ -169,55 +169,57 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
       </div>
 
       {/* Body */}
-      <div className="flex-1 overflow-y-auto p-2">
-        {loading && grouped.length === 0 ? (
-          <div className="text-xp-text-secondary flex items-center justify-center py-8 text-sm">
-            {t('panels.notes.loading')}
-          </div>
-        ) : null}
-        {!(loading && grouped.length === 0) && searchResults !== null ? (
-          <NotesSearchResults
-            searchResults={searchResults}
-            searching={searching}
-            handleNavigate={handleNavigate}
-          />
-        ) : null}
-        {!(loading && grouped.length === 0) && searchResults === null && grouped.length === 0 ? (
-          <div className="text-xp-text-secondary flex flex-col items-center justify-center py-8">
-            <StickyNote className="mb-2 h-8 w-8 opacity-40" />
-            <p className="text-sm">{t('panels.notes.noNotesTitle')}</p>
-            <p className="mt-1 text-xs opacity-60">{t('panels.notes.noNotesHint')}</p>
-          </div>
-        ) : null}
-        {!(loading && grouped.length === 0) && searchResults === null && grouped.length > 0 && (
-          <ul className="space-y-1.5">
-            {grouped.map((group) => (
-              <li
-                key={group.path}
-                className="hover:bg-xp-surface-light cursor-pointer rounded px-2 py-2 transition-colors"
-                onClick={() => handleNavigate(group.path)}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex min-w-0 items-center space-x-2">
-                    <FileText className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
-                    <span className="text-xp-text truncate text-sm font-medium">
-                      {group.fileName}
+      <ScrollArea className="flex-1">
+        <div className="p-2">
+          {loading && grouped.length === 0 ? (
+            <div className="text-xp-text-secondary flex items-center justify-center py-8 text-sm">
+              {t('panels.notes.loading')}
+            </div>
+          ) : null}
+          {!(loading && grouped.length === 0) && searchResults !== null ? (
+            <NotesSearchResults
+              searchResults={searchResults}
+              searching={searching}
+              handleNavigate={handleNavigate}
+            />
+          ) : null}
+          {!(loading && grouped.length === 0) && searchResults === null && grouped.length === 0 ? (
+            <div className="text-xp-text-secondary flex flex-col items-center justify-center py-8">
+              <StickyNote className="mb-2 h-8 w-8 opacity-40" />
+              <p className="text-sm">{t('panels.notes.noNotesTitle')}</p>
+              <p className="mt-1 text-xs opacity-60">{t('panels.notes.noNotesHint')}</p>
+            </div>
+          ) : null}
+          {!(loading && grouped.length === 0) && searchResults === null && grouped.length > 0 && (
+            <ul className="space-y-1.5">
+              {grouped.map((group) => (
+                <li
+                  key={group.path}
+                  className="hover:bg-xp-surface-light cursor-pointer rounded px-2 py-2 transition-colors"
+                  onClick={() => handleNavigate(group.path)}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex min-w-0 items-center space-x-2">
+                      <FileText className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                      <span className="text-xp-text truncate text-sm font-medium">
+                        {group.fileName}
+                      </span>
+                    </div>
+                    <span className="text-xp-text-muted ml-2 flex-shrink-0 text-xs">
+                      {t('panels.notes.noteCount', { count: group.notes.length })}
                     </span>
                   </div>
-                  <span className="text-xp-text-muted ml-2 flex-shrink-0 text-xs">
-                    {t('panels.notes.noteCount', { count: group.notes.length })}
-                  </span>
-                </div>
-                {group.notes.length > 0 && (
-                  <p className="text-xp-text-muted mt-1 truncate pl-5 text-xs">
-                    {group.notes[group.notes.length - 1].title}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+                  {group.notes.length > 0 && (
+                    <p className="text-xp-text-muted mt-1 truncate pl-5 text-xs">
+                      {group.notes[group.notes.length - 1].title}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </ScrollArea>
 
       {/* Footer */}
       {grouped.length > 0 && !searchResults && (

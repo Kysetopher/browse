@@ -16,6 +16,7 @@ import type { ClipboardEntry } from '@/hooks/use-clipboard-history';
 import type { FileChangeSet } from '@/hooks/use-focus-change-tracker';
 import type { BottomPanelTabId } from '@/hooks/use-layout-state';
 import { extensionHost } from '@/lib/extension-host';
+import { ScrollArea } from '@chris/ui';
 
 type BottomPanelTab = BottomPanelTabId;
 
@@ -370,7 +371,7 @@ const ActivityLogContent = ({
       </div>
 
       {/* Sections */}
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1">
         {/* Output section */}
         {(activityLogFilter === 'all' || activityLogFilter === 'output') && (
           <div>
@@ -442,7 +443,7 @@ const ActivityLogContent = ({
             </React.Suspense>
           </div>
         )}
-      </div>
+      </ScrollArea>
     </div>
   );
 };

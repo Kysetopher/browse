@@ -5,6 +5,7 @@ import { defaultPreviewFactory, PreviewProps, PreviewType } from '@/lib/preview-
 import { extensionHost } from '@/lib/extension-host';
 import { PreviewSkeleton } from '@/components/ui/Skeleton';
 import PreviewActionBar from './PreviewActionBar';
+import { ScrollArea } from '@chris/ui';
 
 // Module-level cache for preview components by file type, avoiding redundant dynamic imports
 const previewComponentCache = new Map<PreviewType, React.ComponentType<PreviewProps>>();
@@ -262,7 +263,7 @@ const FolderDetails: React.FC<{
           {calculating && (
             <div className="py-2 text-center">
               <div className="text-xp-text-secondary inline-flex items-center">
-                <svg className="-ml-1 mr-2 h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                <svg className="mr-2 -ml-1 h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
                   <circle
                     className="opacity-25"
                     cx="12"
@@ -411,8 +412,8 @@ const PreviewPanel = ({
       aria-label={`Preview of ${selectedFile.name}`}
     >
       {/* Main Preview Area - Takes most of the space */}
-      <div
-        className="min-h-0 flex-1 overflow-auto"
+      <ScrollArea
+        className="min-h-0 flex-1"
         aria-label={`${selectedFile.is_dir ? 'Folder' : 'File'} preview: ${selectedFile.name}`}
       >
         {(() => {
@@ -442,7 +443,7 @@ const PreviewPanel = ({
           }
           return null;
         })()}
-      </div>
+      </ScrollArea>
 
       {/* Quick Actions Bar */}
       <PreviewActionBar file={selectedFile} />
@@ -531,7 +532,7 @@ const PreviewPanel = ({
                     {copyFeedback ? 'Copied!' : 'Copy'}
                   </button>
                 </div>
-                <div className="bg-xp-bg border-xp-border break-all rounded border p-2 font-mono text-xs">
+                <div className="bg-xp-bg border-xp-border rounded border p-2 font-mono text-xs break-all">
                   {selectedFile.path}
                 </div>
               </div>

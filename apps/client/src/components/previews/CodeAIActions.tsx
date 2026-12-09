@@ -11,6 +11,7 @@
  */
 import React, { useState, useCallback, useRef } from 'react';
 import { TauriAPI } from '@/lib/tauri-api';
+import { ScrollArea } from '@chris/ui';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -332,7 +333,7 @@ const CodeAIActions: React.FC<CodeAIActionsProps> = ({ filePath, language, conte
     <div className="border-xp-border bg-xp-surface border-b">
       {/* Action buttons row */}
       <div className="flex flex-wrap items-center gap-1.5 px-2 py-1.5">
-        <span className="text-xp-text-muted mr-1 text-[10px] font-medium uppercase tracking-wider">
+        <span className="text-xp-text-muted mr-1 text-[10px] font-medium tracking-wider uppercase">
           AI
         </span>
 
@@ -394,7 +395,7 @@ const CodeAIActions: React.FC<CodeAIActionsProps> = ({ filePath, language, conte
               </button>
             </div>
           </div>
-          <div className="max-h-32 overflow-y-auto">
+          <ScrollArea className="max-h-32">
             {references.slice(0, 20).map((ref) => (
               <div
                 key={`${ref.file}-${ref.line}-${ref.text.slice(0, 40)}`}
@@ -406,7 +407,7 @@ const CodeAIActions: React.FC<CodeAIActionsProps> = ({ filePath, language, conte
                 <span className="text-xp-text-muted truncate">{ref.text}</span>
               </div>
             ))}
-          </div>
+          </ScrollArea>
         </div>
       )}
     </div>

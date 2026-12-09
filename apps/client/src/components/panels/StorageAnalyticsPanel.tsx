@@ -3,6 +3,7 @@ import { listenToEvent } from '@/lib/transport';
 import { TauriAPI, StorageAnalytics, StorageAnalysisProgress } from '@/lib/tauri-api';
 import { BarChart3, HardDrive, FileText, FolderClosed } from 'lucide-react';
 import { formatFileSize } from '@/lib/utils';
+import { ScrollArea } from '@chris/ui';
 
 interface StorageAnalyticsPanelProps {
   currentPath: string;
@@ -412,32 +413,34 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
           <h4 className="text-xp-text mb-2 text-xs font-medium">
             Largest Files (Top {largest_files.length})
           </h4>
-          <div className="max-h-64 space-y-1 overflow-y-auto">
-            {largest_files.map((file, i) => (
-              <div
-                key={file.path}
-                className="hover:bg-xp-surface-light group flex cursor-pointer items-center gap-2 rounded-lg p-1.5 transition-colors"
-                onClick={() => handleFileClick(file.path)}
-                title={file.path}
-              >
-                <span className="text-xp-text-muted w-4 shrink-0 text-right text-[10px]">
-                  {i + 1}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xp-text truncate text-[11px]">{file.name}</p>
-                  <p className="text-xp-text-muted truncate text-[10px] opacity-60 group-hover:opacity-100">
-                    {truncatePath(file.path, 45)}
-                  </p>
-                </div>
-                <span
-                  className="shrink-0 font-mono text-[11px]"
-                  style={{ color: 'var(--xp-orange)' }}
+          <ScrollArea className="max-h-64">
+            <div className="space-y-1">
+              {largest_files.map((file, i) => (
+                <div
+                  key={file.path}
+                  className="hover:bg-xp-surface-light group flex cursor-pointer items-center gap-2 rounded-lg p-1.5 transition-colors"
+                  onClick={() => handleFileClick(file.path)}
+                  title={file.path}
                 >
-                  {formatFileSize(file.size)}
-                </span>
-              </div>
-            ))}
-          </div>
+                  <span className="text-xp-text-muted w-4 shrink-0 text-right text-[10px]">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xp-text truncate text-[11px]">{file.name}</p>
+                    <p className="text-xp-text-muted truncate text-[10px] opacity-60 group-hover:opacity-100">
+                      {truncatePath(file.path, 45)}
+                    </p>
+                  </div>
+                  <span
+                    className="shrink-0 font-mono text-[11px]"
+                    style={{ color: 'var(--xp-orange)' }}
+                  >
+                    {formatFileSize(file.size)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </ScrollArea>
         </div>
       )}
     </div>

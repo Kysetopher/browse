@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { FileEntry } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
+import { ScrollArea } from '@chris/ui';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -191,7 +192,7 @@ const BatchConfirmDialog = ({
           <div className="text-xp-text-muted mb-2 text-xs font-medium tracking-wide uppercase">
             {t('dialogs.batchConfirm.affectedItems')}
           </div>
-          <div className="border-xp-border bg-xp-bg max-h-[280px] overflow-y-auto rounded-lg border">
+          <ScrollArea className="border-xp-border bg-xp-bg max-h-[280px] rounded-lg border">
             {files.map((file, index) => (
               <div
                 key={file.path}
@@ -227,7 +228,7 @@ const BatchConfirmDialog = ({
                 </div>
               </div>
             ))}
-          </div>
+          </ScrollArea>
         </div>
 
         {/* Summary line */}

@@ -1,4 +1,4 @@
-import { SearchField } from '@chris/ui';
+import { SearchField, ScrollArea } from '@chris/ui';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { invoke } from '@tauri-apps/api/core';
@@ -12,7 +12,6 @@ import {
   type ExtensionPermissionRequestDetail,
 } from '@/components/dialogs/ExtensionPermissionDialog';
 import {
-  Search,
   ExternalLink,
   RefreshCw,
   Package,
@@ -623,7 +622,7 @@ const MarketplacePanel = () => {
       />
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1">
         {/* TODO: re-enable packs view when extension packs are ready
         {view === 'packs' ? (
           <div className="space-y-3 p-3">
@@ -745,7 +744,7 @@ const MarketplacePanel = () => {
           setSelectedExtension={setSelectedExtension}
           setShowDetail={setShowDetail}
         />
-      </div>
+      </ScrollArea>
 
       {/* Pagination (extensions view only) */}
       {view === 'extensions' && (

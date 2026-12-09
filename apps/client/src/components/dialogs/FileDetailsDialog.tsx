@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ScrollArea } from '@chris/ui';
 import {
   TauriAPI,
   type FileNote,
@@ -273,154 +274,156 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
 
   return (
     <>
-      <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
-        {/* eslint-disable-next-line no-nested-ternary */}
-        {loading ? (
-          <p className="text-xp-text-muted text-sm">Loading...</p>
-        ) : notes.length === 0 && !showAddForm ? (
-          <p className="text-xp-text-muted text-sm italic">No notes yet — add one below.</p>
-        ) : (
-          notes.map((note) => (
-            <div key={note.id} className="border-xp-border overflow-hidden rounded-md border">
-              <button
-                className="hover:bg-xp-surface-light flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
-                onClick={() => setExpandedNoteId(expandedNoteId === note.id ? null : note.id)}
-              >
-                <div className="flex min-w-0 items-center space-x-2">
-                  {expandedNoteId === note.id ? (
-                    <ChevronDown className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
-                  ) : (
-                    <ChevronRight className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
-                  )}
-                  <span className="text-xp-text truncate text-sm font-medium">{note.title}</span>
-                </div>
-                <div className="ml-2 flex flex-shrink-0 items-center space-x-1">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      startEditing(note);
-                    }}
-                    className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-blue rounded p-1 transition-colors"
-                    title="Edit"
-                  >
-                    <Pencil className="h-3 w-3" />
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleDeleteNote(note.id);
-                    }}
-                    className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1 transition-colors"
-                    title="Delete"
-                  >
-                    <Trash2 className="h-3 w-3" />
-                  </button>
-                </div>
-              </button>
+      <ScrollArea className="flex-1">
+        <div className="space-y-3 px-4 py-3">
+          {/* eslint-disable-next-line no-nested-ternary */}
+          {loading ? (
+            <p className="text-xp-text-muted text-sm">Loading...</p>
+          ) : notes.length === 0 && !showAddForm ? (
+            <p className="text-xp-text-muted text-sm italic">No notes yet — add one below.</p>
+          ) : (
+            notes.map((note) => (
+              <div key={note.id} className="border-xp-border overflow-hidden rounded-md border">
+                <button
+                  className="hover:bg-xp-surface-light flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
+                  onClick={() => setExpandedNoteId(expandedNoteId === note.id ? null : note.id)}
+                >
+                  <div className="flex min-w-0 items-center space-x-2">
+                    {expandedNoteId === note.id ? (
+                      <ChevronDown className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                    ) : (
+                      <ChevronRight className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                    )}
+                    <span className="text-xp-text truncate text-sm font-medium">{note.title}</span>
+                  </div>
+                  <div className="ml-2 flex flex-shrink-0 items-center space-x-1">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        startEditing(note);
+                      }}
+                      className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-blue rounded p-1 transition-colors"
+                      title="Edit"
+                    >
+                      <Pencil className="h-3 w-3" />
+                    </button>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeleteNote(note.id);
+                      }}
+                      className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1 transition-colors"
+                      title="Delete"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </button>
+                  </div>
+                </button>
 
-              {expandedNoteId === note.id && (
-                <div className="border-xp-border border-t px-3 pb-3">
-                  {editingNoteId === note.id ? (
-                    <div className="space-y-2 pt-2">
-                      <input
-                        type="text"
-                        value={editTitle}
-                        onChange={(e) => setEditTitle(e.target.value)}
-                        className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
-                        placeholder="Title"
-                      />
-                      <textarea
-                        value={editContent}
-                        onChange={(e) => setEditContent(e.target.value)}
-                        rows={5}
-                        className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
-                        placeholder="Note content (markdown supported)..."
-                      />
-                      <div className="flex items-center justify-end space-x-2">
-                        <button
-                          onClick={() => setEditingNoteId(null)}
-                          className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          onClick={() => handleUpdateNote(note.id)}
-                          disabled={saving || !editTitle.trim()}
-                          className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
-                        >
-                          <Check className="h-3 w-3" />
-                          <span>Save</span>
-                        </button>
+                {expandedNoteId === note.id && (
+                  <div className="border-xp-border border-t px-3 pb-3">
+                    {editingNoteId === note.id ? (
+                      <div className="space-y-2 pt-2">
+                        <input
+                          type="text"
+                          value={editTitle}
+                          onChange={(e) => setEditTitle(e.target.value)}
+                          className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                          placeholder="Title"
+                        />
+                        <textarea
+                          value={editContent}
+                          onChange={(e) => setEditContent(e.target.value)}
+                          rows={5}
+                          className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                          placeholder="Note content (markdown supported)..."
+                        />
+                        <div className="flex items-center justify-end space-x-2">
+                          <button
+                            onClick={() => setEditingNoteId(null)}
+                            className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            onClick={() => handleUpdateNote(note.id)}
+                            disabled={saving || !editTitle.trim()}
+                            className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
+                          >
+                            <Check className="h-3 w-3" />
+                            <span>Save</span>
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ) : (
-                    <div className="pt-2">
-                      <p className="text-xp-text text-sm whitespace-pre-wrap">
-                        {note.content || (
-                          <span className="text-xp-text-muted italic">No content</span>
-                        )}
-                      </p>
-                      <p className="text-xp-text-muted mt-2 text-xs">
-                        Updated {new Date(note.updated_at).toLocaleString()}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          ))
-        )}
-
-        {showAddForm && (
-          <div className="border-xp-blue border-opacity-50 space-y-2 rounded-md border p-3">
-            <input
-              ref={titleInputRef}
-              type="text"
-              value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Escape') setShowAddForm(false);
-              }}
-              className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
-              placeholder="Note title..."
-              maxLength={100}
-            />
-            <textarea
-              value={newContent}
-              onChange={(e) => setNewContent(e.target.value)}
-              rows={4}
-              className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
-              placeholder="Note content (markdown supported)..."
-            />
-            <div className="flex items-center justify-end space-x-2">
-              <button
-                onClick={() => setShowAddForm(false)}
-                className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleAddNote}
-                disabled={saving || !newTitle.trim()}
-                className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
-              >
-                {saving ? (
-                  <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
-                ) : (
-                  <Check className="h-3 w-3" />
+                    ) : (
+                      <div className="pt-2">
+                        <p className="text-xp-text text-sm whitespace-pre-wrap">
+                          {note.content || (
+                            <span className="text-xp-text-muted italic">No content</span>
+                          )}
+                        </p>
+                        <p className="text-xp-text-muted mt-2 text-xs">
+                          Updated {new Date(note.updated_at).toLocaleString()}
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 )}
-                <span>Add Note</span>
-              </button>
-            </div>
-          </div>
-        )}
+              </div>
+            ))
+          )}
 
-        {error && (
-          <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
-            {error}
-          </p>
-        )}
-      </div>
+          {showAddForm && (
+            <div className="border-xp-blue border-opacity-50 space-y-2 rounded-md border p-3">
+              <input
+                ref={titleInputRef}
+                type="text"
+                value={newTitle}
+                onChange={(e) => setNewTitle(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') setShowAddForm(false);
+                }}
+                className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                placeholder="Note title..."
+                maxLength={100}
+              />
+              <textarea
+                value={newContent}
+                onChange={(e) => setNewContent(e.target.value)}
+                rows={4}
+                className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                placeholder="Note content (markdown supported)..."
+              />
+              <div className="flex items-center justify-end space-x-2">
+                <button
+                  onClick={() => setShowAddForm(false)}
+                  className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleAddNote}
+                  disabled={saving || !newTitle.trim()}
+                  className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
+                >
+                  {saving ? (
+                    <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
+                  ) : (
+                    <Check className="h-3 w-3" />
+                  )}
+                  <span>Add Note</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {error && (
+            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
+              {error}
+            </p>
+          )}
+        </div>
+      </ScrollArea>
 
       {/* Footer */}
       <div className="border-xp-border flex flex-shrink-0 items-center justify-between border-t px-4 py-3">
@@ -510,94 +513,96 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
 
   return (
     <>
-      <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
-        {(() => {
-          if (loading) return <p className="text-xp-text-muted text-sm">Loading...</p>;
-          if (annotations.length === 0) {
+      <ScrollArea className="flex-1">
+        <div className="space-y-3 px-4 py-3">
+          {(() => {
+            if (loading) return <p className="text-xp-text-muted text-sm">Loading...</p>;
+            if (annotations.length === 0) {
+              return (
+                <p className="text-xp-text-muted text-sm italic">
+                  No annotations yet — add one below.
+                </p>
+              );
+            }
             return (
-              <p className="text-xp-text-muted text-sm italic">
-                No annotations yet — add one below.
-              </p>
+              <>
+                {activeAnnotations.length > 0 && (
+                  <div className="space-y-1.5">
+                    {activeAnnotations.map((a) => (
+                      <div
+                        key={a.id}
+                        className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 transition-colors"
+                      >
+                        <button
+                          onClick={() => handleToggleResolved(a.id)}
+                          className="text-xp-text-muted hover:text-good mt-0.5 flex-shrink-0 transition-colors"
+                          title="Mark as resolved"
+                        >
+                          <Circle className="h-4 w-4" />
+                        </button>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xp-text text-sm">{a.text}</p>
+                          <p className="text-xp-text-muted mt-0.5 text-xs">
+                            {a.author} &middot; {new Date(a.created_at).toLocaleString()}
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => handleDelete(a.id)}
+                          className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          title="Delete"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resolvedAnnotations.length > 0 && (
+                  <div className="space-y-1">
+                    <p className="text-xp-text-muted pt-1 text-xs font-medium tracking-wide uppercase">
+                      Resolved ({resolvedAnnotations.length})
+                    </p>
+                    {resolvedAnnotations.map((a) => (
+                      <div
+                        key={a.id}
+                        className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 opacity-60 transition-colors"
+                      >
+                        <button
+                          onClick={() => handleToggleResolved(a.id)}
+                          className="hover:text-xp-text-muted text-good mt-0.5 flex-shrink-0 transition-colors"
+                          title="Unresolve"
+                        >
+                          <CheckCircle className="h-4 w-4" />
+                        </button>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xp-text text-sm line-through">{a.text}</p>
+                          <p className="text-xp-text-muted mt-0.5 text-xs">
+                            {a.author} &middot; {new Date(a.created_at).toLocaleString()}
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => handleDelete(a.id)}
+                          className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          title="Delete"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
             );
-          }
-          return (
-            <>
-              {activeAnnotations.length > 0 && (
-                <div className="space-y-1.5">
-                  {activeAnnotations.map((a) => (
-                    <div
-                      key={a.id}
-                      className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 transition-colors"
-                    >
-                      <button
-                        onClick={() => handleToggleResolved(a.id)}
-                        className="text-xp-text-muted hover:text-good mt-0.5 flex-shrink-0 transition-colors"
-                        title="Mark as resolved"
-                      >
-                        <Circle className="h-4 w-4" />
-                      </button>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xp-text text-sm">{a.text}</p>
-                        <p className="text-xp-text-muted mt-0.5 text-xs">
-                          {a.author} &middot; {new Date(a.created_at).toLocaleString()}
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => handleDelete(a.id)}
-                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
-                        title="Delete"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
+          })()}
 
-              {resolvedAnnotations.length > 0 && (
-                <div className="space-y-1">
-                  <p className="text-xp-text-muted pt-1 text-xs font-medium tracking-wide uppercase">
-                    Resolved ({resolvedAnnotations.length})
-                  </p>
-                  {resolvedAnnotations.map((a) => (
-                    <div
-                      key={a.id}
-                      className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 opacity-60 transition-colors"
-                    >
-                      <button
-                        onClick={() => handleToggleResolved(a.id)}
-                        className="hover:text-xp-text-muted text-good mt-0.5 flex-shrink-0 transition-colors"
-                        title="Unresolve"
-                      >
-                        <CheckCircle className="h-4 w-4" />
-                      </button>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xp-text text-sm line-through">{a.text}</p>
-                        <p className="text-xp-text-muted mt-0.5 text-xs">
-                          {a.author} &middot; {new Date(a.created_at).toLocaleString()}
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => handleDelete(a.id)}
-                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
-                        title="Delete"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </>
-          );
-        })()}
-
-        {error && (
-          <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
-            {error}
-          </p>
-        )}
-      </div>
+          {error && (
+            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
+              {error}
+            </p>
+          )}
+        </div>
+      </ScrollArea>
 
       {/* Add annotation form in footer */}
       <div className="border-xp-border flex-shrink-0 border-t px-4 py-3">
@@ -730,148 +735,150 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
 
   return (
     <>
-      <div className="flex-1 space-y-2 overflow-y-auto px-4 py-3">
-        {(() => {
-          if (loading) return <p className="text-xp-text-muted text-sm">Loading...</p>;
-          if (fields.length === 0) {
+      <ScrollArea className="flex-1">
+        <div className="space-y-2 px-4 py-3">
+          {(() => {
+            if (loading) return <p className="text-xp-text-muted text-sm">Loading...</p>;
+            if (fields.length === 0) {
+              return (
+                <p className="text-xp-text-muted text-sm italic">
+                  No metadata fields — click Add Field below.
+                </p>
+              );
+            }
             return (
-              <p className="text-xp-text-muted text-sm italic">
-                No metadata fields — click Add Field below.
-              </p>
-            );
-          }
-          return (
-            <>
-              <div className="grid grid-cols-[1fr_1fr_90px_28px] gap-2 px-1">
-                <span className="text-xp-text-muted text-xs font-medium tracking-wide uppercase">
-                  Key
-                </span>
-                <span className="text-xp-text-muted text-xs font-medium tracking-wide uppercase">
-                  Value
-                </span>
-                <span className="text-xp-text-muted text-xs font-medium tracking-wide uppercase">
-                  Type
-                </span>
-                <span />
-              </div>
+              <>
+                <div className="grid grid-cols-[1fr_1fr_90px_28px] gap-2 px-1">
+                  <span className="text-xp-text-muted text-xs font-medium tracking-wide uppercase">
+                    Key
+                  </span>
+                  <span className="text-xp-text-muted text-xs font-medium tracking-wide uppercase">
+                    Value
+                  </span>
+                  <span className="text-xp-text-muted text-xs font-medium tracking-wide uppercase">
+                    Type
+                  </span>
+                  <span />
+                </div>
 
-              {fields.map((field) => (
-                <div
-                  key={field._localId}
-                  className="grid grid-cols-[1fr_1fr_90px_28px] items-start gap-2"
-                >
-                  <div className="relative">
-                    <input
-                      ref={(el) => {
-                        if (el) keyInputRefs.current.set(field._localId, el);
-                        else keyInputRefs.current.delete(field._localId);
-                      }}
-                      type="text"
-                      value={field.key}
-                      onChange={(e) => handleFieldChange(field._localId, 'key', e.target.value)}
-                      onFocus={() => setShowKeySuggestions(field._localId)}
-                      onBlur={() => setTimeout(() => setShowKeySuggestions(null), 150)}
-                      className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
-                      placeholder="Key"
-                      maxLength={50}
-                    />
-                    {showKeySuggestions === field._localId &&
-                      (() => {
-                        const suggestions = getFilteredSuggestions(field.key);
-                        if (suggestions.length === 0) return null;
-                        return (
-                          <div className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-10 mt-0.5 max-h-32 overflow-y-auto rounded border shadow-xl backdrop-blur-xl">
-                            {suggestions.map((key) => (
-                              <button
-                                key={key}
-                                onMouseDown={(e) => {
-                                  e.preventDefault();
-                                  handleFieldChange(field._localId, 'key', key);
-                                  setShowKeySuggestions(null);
-                                }}
-                                className="text-xp-text hover:bg-xp-surface-light w-full px-2 py-1 text-left text-sm transition-colors"
-                              >
-                                {key}
-                              </button>
-                            ))}
-                          </div>
-                        );
-                      })()}
-                  </div>
+                {fields.map((field) => (
+                  <div
+                    key={field._localId}
+                    className="grid grid-cols-[1fr_1fr_90px_28px] items-start gap-2"
+                  >
+                    <div className="relative">
+                      <input
+                        ref={(el) => {
+                          if (el) keyInputRefs.current.set(field._localId, el);
+                          else keyInputRefs.current.delete(field._localId);
+                        }}
+                        type="text"
+                        value={field.key}
+                        onChange={(e) => handleFieldChange(field._localId, 'key', e.target.value)}
+                        onFocus={() => setShowKeySuggestions(field._localId)}
+                        onBlur={() => setTimeout(() => setShowKeySuggestions(null), 150)}
+                        className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
+                        placeholder="Key"
+                        maxLength={50}
+                      />
+                      {showKeySuggestions === field._localId &&
+                        (() => {
+                          const suggestions = getFilteredSuggestions(field.key);
+                          if (suggestions.length === 0) return null;
+                          return (
+                            <ScrollArea className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-10 mt-0.5 max-h-32 rounded border shadow-xl backdrop-blur-xl">
+                              {suggestions.map((key) => (
+                                <button
+                                  key={key}
+                                  onMouseDown={(e) => {
+                                    e.preventDefault();
+                                    handleFieldChange(field._localId, 'key', key);
+                                    setShowKeySuggestions(null);
+                                  }}
+                                  className="text-xp-text hover:bg-xp-surface-light w-full px-2 py-1 text-left text-sm transition-colors"
+                                >
+                                  {key}
+                                </button>
+                              ))}
+                            </ScrollArea>
+                          );
+                        })()}
+                    </div>
 
-                  {field.field_type === 'boolean' ? (
+                    {field.field_type === 'boolean' ? (
+                      <Select
+                        value={field.value || undefined}
+                        onValueChange={(v) => handleFieldChange(field._localId, 'value', v)}
+                      >
+                        <SelectTrigger className="h-8 w-full">
+                          <SelectValue placeholder="Select..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="true">True</SelectItem>
+                          <SelectItem value="false">False</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    ) : (
+                      <input
+                        type={
+                          // eslint-disable-next-line no-nested-ternary
+                          field.field_type === 'number'
+                            ? 'number'
+                            : field.field_type === 'date'
+                              ? 'date'
+                              : 'text'
+                        }
+                        value={field.value}
+                        onChange={(e) => handleFieldChange(field._localId, 'value', e.target.value)}
+                        className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
+                        placeholder="Value"
+                      />
+                    )}
+
                     <Select
-                      value={field.value || undefined}
-                      onValueChange={(v) => handleFieldChange(field._localId, 'value', v)}
+                      value={field.field_type}
+                      onValueChange={(v) => handleFieldChange(field._localId, 'field_type', v)}
                     >
                       <SelectTrigger className="h-8 w-full">
-                        <SelectValue placeholder="Select..." />
+                        <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="true">True</SelectItem>
-                        <SelectItem value="false">False</SelectItem>
+                        {FIELD_TYPES.map((t) => (
+                          <SelectItem key={t.value} value={t.value}>
+                            {t.label}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
-                  ) : (
-                    <input
-                      type={
-                        // eslint-disable-next-line no-nested-ternary
-                        field.field_type === 'number'
-                          ? 'number'
-                          : field.field_type === 'date'
-                            ? 'date'
-                            : 'text'
-                      }
-                      value={field.value}
-                      onChange={(e) => handleFieldChange(field._localId, 'value', e.target.value)}
-                      className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
-                      placeholder="Value"
-                    />
-                  )}
 
-                  <Select
-                    value={field.field_type}
-                    onValueChange={(v) => handleFieldChange(field._localId, 'field_type', v)}
-                  >
-                    <SelectTrigger className="h-8 w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {FIELD_TYPES.map((t) => (
-                        <SelectItem key={t.value} value={t.value}>
-                          {t.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    <button
+                      onClick={() => handleRemoveField(field._localId)}
+                      className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1.5 transition-colors"
+                      title="Remove field"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </>
+            );
+          })()}
 
-                  <button
-                    onClick={() => handleRemoveField(field._localId)}
-                    className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1.5 transition-colors"
-                    title="Remove field"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              ))}
-            </>
-          );
-        })()}
+          <button
+            onClick={handleAddField}
+            className="text-xp-blue hover:bg-xp-surface-light border-xp-border flex w-full items-center justify-center space-x-1.5 rounded border border-dashed px-2 py-1.5 text-sm transition-colors"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Add Field</span>
+          </button>
 
-        <button
-          onClick={handleAddField}
-          className="text-xp-blue hover:bg-xp-surface-light border-xp-border flex w-full items-center justify-center space-x-1.5 rounded border border-dashed px-2 py-1.5 text-sm transition-colors"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          <span>Add Field</span>
-        </button>
-
-        {error && (
-          <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
-            {error}
-          </p>
-        )}
-      </div>
+          {error && (
+            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
+              {error}
+            </p>
+          )}
+        </div>
+      </ScrollArea>
 
       {/* Footer */}
       <div className="border-xp-border flex flex-shrink-0 items-center justify-end space-x-2 border-t px-4 py-3">

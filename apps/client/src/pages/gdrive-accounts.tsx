@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useLocation } from 'wouter';
+import { ScrollArea } from '@chris/ui';
 
 interface GoogleDriveAccountsPageProps {
   className?: string;
@@ -401,7 +402,7 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1">
         {/* API Credentials Section */}
         <div className="border-xp-border border-b p-6">
           <button
@@ -535,7 +536,7 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
 
         {/* Accounts Section */}
         {accountsSection}
-      </div>
+      </ScrollArea>
     </div>
   );
 };

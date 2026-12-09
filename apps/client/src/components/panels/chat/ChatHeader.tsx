@@ -2,6 +2,7 @@
 import type { ChatState } from '@/hooks/use-chat-state';
 import { AgentService } from '@/lib/agent-service';
 import { FolderOpen, FolderClosed, FileText } from 'lucide-react';
+import { ScrollArea } from '@chris/ui';
 
 interface ChatHeaderProps {
   state: ChatState;
@@ -276,50 +277,52 @@ const ChatHeader = ({
             </button>
           )}
         </div>
-        <div className="max-h-24 space-y-1 overflow-y-auto">
-          {/* Current folder -- always shown, removable */}
-          {state.includeCurrentFolder ? (
-            <div className="bg-xp-blue border-xp-blue border-opacity-20 bg-opacity-10 flex items-center justify-between rounded border p-1.5 text-xs">
-              <span className="flex flex-1 items-center gap-1.5 truncate">
-                <FolderOpen size={14} className="text-xp-blue flex-shrink-0" />
-                <span className="text-xp-text truncate">
-                  {currentPath.split(/[/\\]/).pop() || currentPath}
+        <ScrollArea className="max-h-24">
+          <div className="space-y-1">
+            {/* Current folder -- always shown, removable */}
+            {state.includeCurrentFolder ? (
+              <div className="bg-xp-blue border-xp-blue border-opacity-20 bg-opacity-10 flex items-center justify-between rounded border p-1.5 text-xs">
+                <span className="flex flex-1 items-center gap-1.5 truncate">
+                  <FolderOpen size={14} className="text-xp-blue flex-shrink-0" />
+                  <span className="text-xp-text truncate">
+                    {currentPath.split(/[/\\]/).pop() || currentPath}
+                  </span>
+                  <span className="text-xp-text-muted shrink-0 text-[10px]">current folder</span>
                 </span>
-                <span className="text-xp-text-muted shrink-0 text-[10px]">current folder</span>
-              </span>
+                <button
+                  onClick={() => setIncludeCurrentFolder(false)}
+                  className="text-xp-text-muted hover:text-xp-text ml-1.5 shrink-0 transition-colors"
+                  title="Remove current folder from context"
+                >
+                  {'\u00D7'}
+                </button>
+              </div>
+            ) : (
               <button
-                onClick={() => setIncludeCurrentFolder(false)}
-                className="text-xp-text-muted hover:text-xp-text ml-1.5 shrink-0 transition-colors"
-                title="Remove current folder from context"
+                onClick={() => setIncludeCurrentFolder(true)}
+                className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light flex w-full items-center gap-1.5 rounded p-1.5 text-xs transition-colors"
               >
-                {'\u00D7'}
+                <span>+</span>
+                <span>Re-add current folder</span>
               </button>
-            </div>
-          ) : (
-            <button
-              onClick={() => setIncludeCurrentFolder(true)}
-              className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light flex w-full items-center gap-1.5 rounded p-1.5 text-xs transition-colors"
-            >
-              <span>+</span>
-              <span>Re-add current folder</span>
-            </button>
-          )}
-          {/* Additional context files */}
-          {state.contextFiles.map((file) => (
-            <div
-              key={file.path}
-              className="bg-xp-bg flex items-center justify-between rounded p-1.5 text-xs"
-            >
-              <span className="flex-1 truncate">{file.name}</span>
-              <button
-                onClick={() => removeContextFile(file.path)}
-                className="text-xp-text-muted hover:text-xp-text ml-1.5 transition-colors"
+            )}
+            {/* Additional context files */}
+            {state.contextFiles.map((file) => (
+              <div
+                key={file.path}
+                className="bg-xp-bg flex items-center justify-between rounded p-1.5 text-xs"
               >
-                {'\u00D7'}
-              </button>
-            </div>
-          ))}
-        </div>
+                <span className="flex-1 truncate">{file.name}</span>
+                <button
+                  onClick={() => removeContextFile(file.path)}
+                  className="text-xp-text-muted hover:text-xp-text ml-1.5 transition-colors"
+                >
+                  {'\u00D7'}
+                </button>
+              </div>
+            ))}
+          </div>
+        </ScrollArea>
         {/* Add more context files */}
         <div className="relative mt-1.5">
           <button
@@ -342,7 +345,7 @@ const ChatHeader = ({
                   aria-label="Search context files"
                 />
               </div>
-              <div className="max-h-48 overflow-y-auto">
+              <ScrollArea className="max-h-48">
                 {filteredContextFiles.length > 0 ? (
                   filteredContextFiles.map((file) => (
                     <button
@@ -365,7 +368,7 @@ const ChatHeader = ({
                 ) : (
                   <div className="text-xp-text-muted px-3 py-2 text-xs">No files available</div>
                 )}
-              </div>
+              </ScrollArea>
             </div>
           )}
         </div>

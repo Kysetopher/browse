@@ -1,6 +1,7 @@
 import { useRef, useEffect } from 'react';
 import type { ChatMessage } from '@/lib/ai-service';
 import type { ChatState } from '@/hooks/use-chat-state';
+import { ScrollArea } from '@chris/ui';
 // OperationPlan type removed — not used directly in this file
 import {
   MessageBubble,
@@ -81,15 +82,15 @@ const ChatMessageList = ({
         <div className="flex justify-start">
           <details
             open
-            className="bg-xp-bg border-xp-border min-w-0 max-w-[85%] overflow-hidden rounded-lg border"
+            className="bg-xp-bg border-xp-border max-w-[85%] min-w-0 overflow-hidden rounded-lg border"
           >
-            <summary className="text-xp-text-muted hover:bg-xp-bg-hover flex cursor-pointer select-none items-center gap-1.5 px-3 py-1.5 text-xs">
+            <summary className="text-xp-text-muted hover:bg-xp-bg-hover flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs select-none">
               <div className="bg-xp-cyan h-1.5 w-1.5 animate-pulse rounded-full" />
               <span>Thinking...</span>
             </summary>
-            <div className="text-xp-text-muted border-xp-border max-h-48 overflow-y-auto whitespace-pre-wrap border-t px-3 py-2 text-xs">
-              {state.streamingThinking}
-            </div>
+            <ScrollArea className="text-xp-text-muted border-xp-border max-h-48 border-t text-xs whitespace-pre-wrap">
+              <div className="px-3 py-2">{state.streamingThinking}</div>
+            </ScrollArea>
           </details>
         </div>
       )}

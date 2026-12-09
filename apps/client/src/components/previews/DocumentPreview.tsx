@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import DOMPurify from 'dompurify';
 import { PreviewProps } from '@/lib/preview-factory';
 import { TauriAPI } from '@/lib/tauri-api';
+import { ScrollArea } from '@chris/ui';
 
 type MammothModule = typeof import('mammoth');
 
@@ -84,16 +85,18 @@ const DocumentPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </div>
       ) : null}
       {!error && htmlContent && (
-        <div className="bg-xp-surface border-xp-border max-h-64 overflow-y-auto rounded border p-4">
-          <div
-            className="text-xp-text prose prose-sm max-w-none text-xs"
-            dangerouslySetInnerHTML={{ __html: htmlContent }}
-            style={{
-              fontFamily: 'inherit',
-              color: 'inherit',
-            }}
-          />
-        </div>
+        <ScrollArea className="bg-xp-surface border-xp-border max-h-64 rounded border">
+          <div className="p-4">
+            <div
+              className="text-xp-text prose prose-sm max-w-none text-xs"
+              dangerouslySetInnerHTML={{ __html: htmlContent }}
+              style={{
+                fontFamily: 'inherit',
+                color: 'inherit',
+              }}
+            />
+          </div>
+        </ScrollArea>
       )}
     </div>
   );

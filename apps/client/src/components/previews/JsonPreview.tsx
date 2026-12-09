@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PreviewProps } from '@/lib/preview-factory';
 import { TauriAPI } from '@/lib/tauri-api';
+import { ScrollArea } from '@chris/ui';
 
 const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const [jsonData, setJsonData] = useState<unknown>(null);
@@ -163,15 +164,17 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </div>
       ) : null}
       {!error && jsonData !== null && (
-        <div className="bg-xp-surface border-xp-border max-h-64 overflow-y-auto rounded border p-3">
-          {viewMode === 'formatted' ? (
-            <div className="text-xp-text font-mono text-xs">{renderJsonValue(jsonData)}</div>
-          ) : (
-            <pre className="text-xp-text font-mono text-xs break-words whitespace-pre-wrap">
-              {rawContent}
-            </pre>
-          )}
-        </div>
+        <ScrollArea className="bg-xp-surface border-xp-border max-h-64 rounded border">
+          <div className="p-3">
+            {viewMode === 'formatted' ? (
+              <div className="text-xp-text font-mono text-xs">{renderJsonValue(jsonData)}</div>
+            ) : (
+              <pre className="text-xp-text font-mono text-xs break-words whitespace-pre-wrap">
+                {rawContent}
+              </pre>
+            )}
+          </div>
+        </ScrollArea>
       )}
     </div>
   );

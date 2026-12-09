@@ -3,6 +3,7 @@ import type { ChatMessage as ChatMessageType } from '@/lib/ai-service';
 import type { AgentToolCall, OperationPlan } from '@/lib/agent-service';
 import type { ToolCallDisplay, StreamItem } from '@/hooks/use-chat-state';
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer';
+import { ScrollArea } from '@chris/ui';
 import {
   BookOpenText,
   FolderOpen,
@@ -135,9 +136,9 @@ const ThinkingBlock = ({ content }: { content: string }) => {
         <span>Thinking</span>
         <span className="opacity-50">({Math.ceil(content.length / 4)} tokens)</span>
       </summary>
-      <div className="text-xp-text-muted bg-xp-surface border-xp-border max-h-60 overflow-y-auto border-t px-3 py-2 text-xs whitespace-pre-wrap">
-        {content}
-      </div>
+      <ScrollArea className="text-xp-text-muted bg-xp-surface border-xp-border max-h-60 border-t text-xs whitespace-pre-wrap">
+        <div className="px-3 py-2">{content}</div>
+      </ScrollArea>
     </details>
   );
 };

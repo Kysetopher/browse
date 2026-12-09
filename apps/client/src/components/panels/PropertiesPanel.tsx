@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { TauriAPI } from '@/lib/tauri-api';
 import { getFileIcon, formatFileSize, formatDate } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { ScrollArea } from '@chris/ui';
 
 interface FileProperties {
   path: string;
@@ -184,227 +185,234 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto p-3">
-        {activeTab === 'general' && (
-          <div className="flex gap-6">
-            {/* Left: file identity */}
-            <div className="flex flex-shrink-0 items-start gap-2">
-              <span className="text-2xl leading-none">
-                {getFileIcon({
-                  name: properties.name,
-                  is_dir: properties.is_directory,
-                  path: properties.path,
-                  size: properties.size,
-                  modified: properties.modified,
-                  file_type: properties.file_type,
-                  is_readonly: properties.is_readonly,
-                })}
-              </span>
-              <div className="min-w-0">
-                <div
-                  className="text-xp-text max-w-[200px] truncate text-xs font-medium"
-                  title={properties.name}
-                >
-                  {properties.name}
-                </div>
-                <div className="text-xp-text-muted text-[10px]">{properties.file_type}</div>
-                {/* Attribute badges */}
-                <div className="mt-1 flex flex-wrap gap-1">
-                  {properties.is_hidden && (
-                    <span className="bg-xp-yellow/20 text-xp-yellow rounded px-1 py-0.5 text-[9px]">
-                      {t('panels.properties.hiddenBadge')}
-                    </span>
-                  )}
-                  {properties.is_readonly && (
-                    <span className="bg-xp-red/20 text-xp-red rounded px-1 py-0.5 text-[9px]">
-                      {t('panels.properties.readonlyBadge')}
-                    </span>
-                  )}
-                  {properties.is_directory && (
-                    <span className="bg-xp-blue/20 text-xp-blue rounded px-1 py-0.5 text-[9px]">
-                      {t('panels.properties.directoryBadge')}
-                    </span>
-                  )}
-                  {properties.attributes.symlink_target && (
-                    <span className="bg-xp-purple/20 text-xp-purple rounded px-1 py-0.5 text-[9px]">
-                      {t('panels.properties.symlinkBadge')}
-                    </span>
-                  )}
+      <ScrollArea className="flex-1">
+        <div className="p-3">
+          {activeTab === 'general' && (
+            <div className="flex gap-6">
+              {/* Left: file identity */}
+              <div className="flex flex-shrink-0 items-start gap-2">
+                <span className="text-2xl leading-none">
+                  {getFileIcon({
+                    name: properties.name,
+                    is_dir: properties.is_directory,
+                    path: properties.path,
+                    size: properties.size,
+                    modified: properties.modified,
+                    file_type: properties.file_type,
+                    is_readonly: properties.is_readonly,
+                  })}
+                </span>
+                <div className="min-w-0">
+                  <div
+                    className="text-xp-text max-w-[200px] truncate text-xs font-medium"
+                    title={properties.name}
+                  >
+                    {properties.name}
+                  </div>
+                  <div className="text-xp-text-muted text-[10px]">{properties.file_type}</div>
+                  {/* Attribute badges */}
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    {properties.is_hidden && (
+                      <span className="bg-xp-yellow/20 text-xp-yellow rounded px-1 py-0.5 text-[9px]">
+                        {t('panels.properties.hiddenBadge')}
+                      </span>
+                    )}
+                    {properties.is_readonly && (
+                      <span className="bg-xp-red/20 text-xp-red rounded px-1 py-0.5 text-[9px]">
+                        {t('panels.properties.readonlyBadge')}
+                      </span>
+                    )}
+                    {properties.is_directory && (
+                      <span className="bg-xp-blue/20 text-xp-blue rounded px-1 py-0.5 text-[9px]">
+                        {t('panels.properties.directoryBadge')}
+                      </span>
+                    )}
+                    {properties.attributes.symlink_target && (
+                      <span className="bg-xp-purple/20 text-xp-purple rounded px-1 py-0.5 text-[9px]">
+                        {t('panels.properties.symlinkBadge')}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Right: properties grid */}
-            <div className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-0.5 text-xs">
-              <PropRow label={t('panels.properties.labelLocation')} value={properties.path} />
-              <PropRow label={t('panels.properties.labelSize')} value={properties.size_formatted} />
-              {properties.attributes.item_count != null && (
+              {/* Right: properties grid */}
+              <div className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-0.5 text-xs">
+                <PropRow label={t('panels.properties.labelLocation')} value={properties.path} />
                 <PropRow
-                  label={t('panels.properties.labelContains')}
-                  value={t('panels.properties.containsValue', {
-                    count: properties.attributes.item_count,
+                  label={t('panels.properties.labelSize')}
+                  value={properties.size_formatted}
+                />
+                {properties.attributes.item_count != null && (
+                  <PropRow
+                    label={t('panels.properties.labelContains')}
+                    value={t('panels.properties.containsValue', {
+                      count: properties.attributes.item_count,
+                    })}
+                  />
+                )}
+                {properties.attributes.total_size != null && (
+                  <PropRow
+                    label={t('panels.properties.labelDiskSize')}
+                    value={formatFileSize(properties.attributes.total_size)}
+                  />
+                )}
+                <PropRow
+                  label={t('panels.properties.labelCreated')}
+                  value={formatDate(properties.created)}
+                />
+                <PropRow
+                  label={t('panels.properties.labelModified')}
+                  value={formatDate(properties.modified)}
+                />
+                <PropRow
+                  label={t('panels.properties.labelAccessed')}
+                  value={formatDate(properties.accessed)}
+                />
+                {properties.extension && (
+                  <PropRow
+                    label={t('panels.properties.labelExtension')}
+                    value={properties.extension}
+                  />
+                )}
+                {properties.mime_type && (
+                  <PropRow label={t('panels.properties.labelMime')} value={properties.mime_type} />
+                )}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'permissions' && (
+            <div className="space-y-2 text-xs">
+              <div className="grid grid-cols-3 gap-2">
+                <PermBadge
+                  label={t('panels.properties.labelRead')}
+                  value={properties.permissions.readable}
+                />
+                <PermBadge
+                  label={t('panels.properties.labelWrite')}
+                  value={properties.permissions.writable}
+                />
+                <PermBadge
+                  label={t('panels.properties.labelExecute')}
+                  value={properties.permissions.executable}
+                />
+              </div>
+              <div className="mt-2 flex items-center gap-2">
+                <span className="text-xp-text-muted w-20 text-[10px] font-medium">
+                  {t('panels.properties.labelPermissions')}
+                </span>
+                <input
+                  type="text"
+                  value={
+                    editingPermissions
+                      ? permissionString
+                      : properties.permissions.permissions_string
+                  }
+                  onChange={(e) => setPermissionString(e.target.value)}
+                  disabled={!editingPermissions}
+                  className="border-xp-border bg-xp-bg text-xp-text focus:ring-xp-blue flex-1 rounded border px-2 py-1 text-[11px] focus:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
+                  placeholder={t('panels.properties.permPlaceholder')}
+                />
+                {editingPermissions ? (
+                  <>
+                    <button
+                      onClick={handleSavePermissions}
+                      className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-2 py-1 text-[10px]"
+                    >
+                      {t('common.save')}
+                    </button>
+                    <button
+                      onClick={() => {
+                        setEditingPermissions(false);
+                        setPermissionString(properties.permissions.permissions_string);
+                      }}
+                      className="bg-xp-surface-light text-xp-text hover:bg-xp-border rounded px-2 py-1 text-[10px]"
+                    >
+                      {t('common.cancel')}
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    onClick={() => setEditingPermissions(true)}
+                    className="bg-xp-surface-light text-xp-text hover:bg-xp-border rounded px-2 py-1 text-[10px]"
+                  >
+                    {t('common.edit')}
+                  </button>
+                )}
+              </div>
+              <p className="text-xp-text-muted text-[9px]">{t('panels.properties.permHint')}</p>
+            </div>
+          )}
+
+          {activeTab === 'details' && (
+            <div className="grid grid-cols-2 gap-x-6 gap-y-0.5 text-xs">
+              {properties.attributes.device_id != null && (
+                <PropRow
+                  label={t('panels.properties.labelDeviceId')}
+                  value={String(properties.attributes.device_id)}
+                />
+              )}
+              {properties.attributes.inode != null && (
+                <PropRow
+                  label={t('panels.properties.labelInode')}
+                  value={String(properties.attributes.inode)}
+                />
+              )}
+              {properties.attributes.hard_links != null && (
+                <PropRow
+                  label={t('panels.properties.labelHardLinks')}
+                  value={String(properties.attributes.hard_links)}
+                />
+              )}
+              {properties.attributes.symlink_target && (
+                <PropRow
+                  label={t('panels.properties.labelSymlinkTarget')}
+                  value={properties.attributes.symlink_target}
+                />
+              )}
+              {properties.permissions.mode != null && (
+                <PropRow
+                  label={t('panels.properties.labelMode')}
+                  value={t('panels.properties.modeValue', {
+                    octal: Number(properties.permissions.mode).toString(8),
                   })}
                 />
               )}
+              {properties.permissions.attributes != null && (
+                <PropRow
+                  label={t('panels.properties.labelAttributes')}
+                  value={t('panels.properties.attributesValue', {
+                    hex: `0x${Number(properties.permissions.attributes).toString(16)}`,
+                  })}
+                />
+              )}
+              <PropRow
+                label={t('panels.properties.labelSizeBytes')}
+                value={(properties.size ?? 0).toLocaleString()}
+              />
               {properties.attributes.total_size != null && (
                 <PropRow
-                  label={t('panels.properties.labelDiskSize')}
-                  value={formatFileSize(properties.attributes.total_size)}
+                  label={t('panels.properties.labelTotalBytes')}
+                  value={properties.attributes.total_size.toLocaleString()}
                 />
               )}
               <PropRow
-                label={t('panels.properties.labelCreated')}
-                value={formatDate(properties.created)}
+                label={t('panels.properties.labelCreatedUnix')}
+                value={String(properties.created ?? '')}
               />
               <PropRow
-                label={t('panels.properties.labelModified')}
-                value={formatDate(properties.modified)}
+                label={t('panels.properties.labelModifiedUnix')}
+                value={String(properties.modified ?? '')}
               />
               <PropRow
-                label={t('panels.properties.labelAccessed')}
-                value={formatDate(properties.accessed)}
-              />
-              {properties.extension && (
-                <PropRow
-                  label={t('panels.properties.labelExtension')}
-                  value={properties.extension}
-                />
-              )}
-              {properties.mime_type && (
-                <PropRow label={t('panels.properties.labelMime')} value={properties.mime_type} />
-              )}
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'permissions' && (
-          <div className="space-y-2 text-xs">
-            <div className="grid grid-cols-3 gap-2">
-              <PermBadge
-                label={t('panels.properties.labelRead')}
-                value={properties.permissions.readable}
-              />
-              <PermBadge
-                label={t('panels.properties.labelWrite')}
-                value={properties.permissions.writable}
-              />
-              <PermBadge
-                label={t('panels.properties.labelExecute')}
-                value={properties.permissions.executable}
+                label={t('panels.properties.labelAccessedUnix')}
+                value={String(properties.accessed ?? '')}
               />
             </div>
-            <div className="mt-2 flex items-center gap-2">
-              <span className="text-xp-text-muted w-20 text-[10px] font-medium">
-                {t('panels.properties.labelPermissions')}
-              </span>
-              <input
-                type="text"
-                value={
-                  editingPermissions ? permissionString : properties.permissions.permissions_string
-                }
-                onChange={(e) => setPermissionString(e.target.value)}
-                disabled={!editingPermissions}
-                className="border-xp-border bg-xp-bg text-xp-text focus:ring-xp-blue flex-1 rounded border px-2 py-1 text-[11px] focus:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
-                placeholder={t('panels.properties.permPlaceholder')}
-              />
-              {editingPermissions ? (
-                <>
-                  <button
-                    onClick={handleSavePermissions}
-                    className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-2 py-1 text-[10px]"
-                  >
-                    {t('common.save')}
-                  </button>
-                  <button
-                    onClick={() => {
-                      setEditingPermissions(false);
-                      setPermissionString(properties.permissions.permissions_string);
-                    }}
-                    className="bg-xp-surface-light text-xp-text hover:bg-xp-border rounded px-2 py-1 text-[10px]"
-                  >
-                    {t('common.cancel')}
-                  </button>
-                </>
-              ) : (
-                <button
-                  onClick={() => setEditingPermissions(true)}
-                  className="bg-xp-surface-light text-xp-text hover:bg-xp-border rounded px-2 py-1 text-[10px]"
-                >
-                  {t('common.edit')}
-                </button>
-              )}
-            </div>
-            <p className="text-xp-text-muted text-[9px]">{t('panels.properties.permHint')}</p>
-          </div>
-        )}
-
-        {activeTab === 'details' && (
-          <div className="grid grid-cols-2 gap-x-6 gap-y-0.5 text-xs">
-            {properties.attributes.device_id != null && (
-              <PropRow
-                label={t('panels.properties.labelDeviceId')}
-                value={String(properties.attributes.device_id)}
-              />
-            )}
-            {properties.attributes.inode != null && (
-              <PropRow
-                label={t('panels.properties.labelInode')}
-                value={String(properties.attributes.inode)}
-              />
-            )}
-            {properties.attributes.hard_links != null && (
-              <PropRow
-                label={t('panels.properties.labelHardLinks')}
-                value={String(properties.attributes.hard_links)}
-              />
-            )}
-            {properties.attributes.symlink_target && (
-              <PropRow
-                label={t('panels.properties.labelSymlinkTarget')}
-                value={properties.attributes.symlink_target}
-              />
-            )}
-            {properties.permissions.mode != null && (
-              <PropRow
-                label={t('panels.properties.labelMode')}
-                value={t('panels.properties.modeValue', {
-                  octal: Number(properties.permissions.mode).toString(8),
-                })}
-              />
-            )}
-            {properties.permissions.attributes != null && (
-              <PropRow
-                label={t('panels.properties.labelAttributes')}
-                value={t('panels.properties.attributesValue', {
-                  hex: `0x${Number(properties.permissions.attributes).toString(16)}`,
-                })}
-              />
-            )}
-            <PropRow
-              label={t('panels.properties.labelSizeBytes')}
-              value={(properties.size ?? 0).toLocaleString()}
-            />
-            {properties.attributes.total_size != null && (
-              <PropRow
-                label={t('panels.properties.labelTotalBytes')}
-                value={properties.attributes.total_size.toLocaleString()}
-              />
-            )}
-            <PropRow
-              label={t('panels.properties.labelCreatedUnix')}
-              value={String(properties.created ?? '')}
-            />
-            <PropRow
-              label={t('panels.properties.labelModifiedUnix')}
-              value={String(properties.modified ?? '')}
-            />
-            <PropRow
-              label={t('panels.properties.labelAccessedUnix')}
-              value={String(properties.accessed ?? '')}
-            />
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      </ScrollArea>
     </div>
   );
 };

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { convertAssetUrl } from '@/lib/transport';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button, Badge, Separator } from '@chris/ui';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { Button, Badge, Separator, ScrollArea } from '@chris/ui';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FileIcon, X, Clock, Hash, Scale, AlertTriangle } from 'lucide-react';
 import {
@@ -290,14 +289,16 @@ const FileComparisonDialog = ({
                   </span>
                 </h3>
               </div>
-              <div className="flex flex-1 items-center justify-center overflow-auto bg-[var(--color-primary)] p-4">
-                <img
-                  src={convertAssetUrl(file.path)}
-                  alt={file.name}
-                  className="max-h-full max-w-full rounded object-contain"
-                  draggable={false}
-                />
-              </div>
+              <ScrollArea className="flex-1 bg-[var(--color-primary)]">
+                <div className="flex min-h-full items-center justify-center p-4">
+                  <img
+                    src={convertAssetUrl(file.path)}
+                    alt={file.name}
+                    className="max-h-full max-w-full rounded object-contain"
+                    draggable={false}
+                  />
+                </div>
+              </ScrollArea>
             </div>
           ))}
         </div>
@@ -321,13 +322,15 @@ const FileComparisonDialog = ({
                   </span>
                 </h3>
               </div>
-              <div className="flex flex-1 items-center justify-center overflow-auto bg-[var(--color-primary)] p-4">
-                <video
-                  src={convertAssetUrl(file.path)}
-                  controls
-                  className="max-h-full max-w-full rounded"
-                />
-              </div>
+              <ScrollArea className="flex-1 bg-[var(--color-primary)]">
+                <div className="flex min-h-full items-center justify-center p-4">
+                  <video
+                    src={convertAssetUrl(file.path)}
+                    controls
+                    className="max-h-full max-w-full rounded"
+                  />
+                </div>
+              </ScrollArea>
             </div>
           ))}
         </div>

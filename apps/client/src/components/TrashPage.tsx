@@ -6,6 +6,7 @@ import { useToast } from '@/hooks/use-toast';
 import { getFileIcon, formatFileSize, formatDate } from '@/lib/utils';
 import { Trash2 } from 'lucide-react';
 import { showConfirmationToast } from '@/components/ui/Toast';
+import { ScrollArea } from '@chris/ui';
 
 interface RecycleBinProps {
   onClose?: () => void;
@@ -271,91 +272,93 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-auto p-4">
-        {(() => {
-          if (isLoading) {
-            return (
-              <div className="flex h-full items-center justify-center">
-                <div className="text-xp-text-muted">{t('pages.trash.loading')}</div>
-              </div>
-            );
-          }
-          if (trashItems.length === 0) {
-            return (
-              <div className="flex h-full items-center justify-center">
-                <div className="text-xp-text-muted text-center">
-                  <div className="mb-4 text-4xl">
-                    <Trash2 size="1em" className="text-xp-text-muted inline-block" />
-                  </div>
-                  <div className="text-lg">{t('pages.trash.empty')}</div>
-                  <div className="mt-2 text-sm">{t('pages.trash.emptyHint')}</div>
+      <ScrollArea className="flex-1">
+        <div className="p-4">
+          {(() => {
+            if (isLoading) {
+              return (
+                <div className="flex h-full items-center justify-center">
+                  <div className="text-xp-text-muted">{t('pages.trash.loading')}</div>
                 </div>
-              </div>
-            );
-          }
-          return (
-            <div className="grid grid-cols-1 gap-2">
-              {trashItems.map((item) => (
-                <div
-                  key={item.original_path}
-                  onClick={(e) => handleSelectItem(item.original_path, e)}
-                  className={`hover:bg-xp-surface flex cursor-pointer items-center rounded p-3 ${
-                    selectedItems.has(item.original_path) ? 'bg-xp-accent bg-opacity-20' : ''
-                  }`}
-                >
-                  <div className="flex min-w-0 flex-1 items-center">
-                    <div className="mr-3 text-xl">
-                      {getFileIcon({
-                        name: item.name,
-                        is_dir: item.is_dir,
-                        path: item.original_path,
-                        size: item.size,
-                        modified: item.deletion_date,
-                        file_type: item.name.split('.').pop() || '',
-                        is_readonly: false,
-                      })}
+              );
+            }
+            if (trashItems.length === 0) {
+              return (
+                <div className="flex h-full items-center justify-center">
+                  <div className="text-xp-text-muted text-center">
+                    <div className="mb-4 text-4xl">
+                      <Trash2 size="1em" className="text-xp-text-muted inline-block" />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xp-text truncate font-medium">{item.name}</div>
-                      <div className="text-xp-text-muted truncate text-sm">
-                        {item.original_path}
+                    <div className="text-lg">{t('pages.trash.empty')}</div>
+                    <div className="mt-2 text-sm">{t('pages.trash.emptyHint')}</div>
+                  </div>
+                </div>
+              );
+            }
+            return (
+              <div className="grid grid-cols-1 gap-2">
+                {trashItems.map((item) => (
+                  <div
+                    key={item.original_path}
+                    onClick={(e) => handleSelectItem(item.original_path, e)}
+                    className={`hover:bg-xp-surface flex cursor-pointer items-center rounded p-3 ${
+                      selectedItems.has(item.original_path) ? 'bg-xp-accent bg-opacity-20' : ''
+                    }`}
+                  >
+                    <div className="flex min-w-0 flex-1 items-center">
+                      <div className="mr-3 text-xl">
+                        {getFileIcon({
+                          name: item.name,
+                          is_dir: item.is_dir,
+                          path: item.original_path,
+                          size: item.size,
+                          modified: item.deletion_date,
+                          file_type: item.name.split('.').pop() || '',
+                          is_readonly: false,
+                        })}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xp-text truncate font-medium">{item.name}</div>
+                        <div className="text-xp-text-muted truncate text-sm">
+                          {item.original_path}
+                        </div>
+                      </div>
+                      <div className="text-xp-text-muted ml-4 text-sm">
+                        {!item.is_dir && formatFileSize(item.size)}
+                      </div>
+                      <div className="text-xp-text-muted ml-4 text-sm">
+                        {formatDate(item.deletion_date * 1000)}
+                      </div>
+                      <div className="ml-4 flex space-x-2">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleRestore(item.original_path);
+                          }}
+                          className="bg-xp-blue text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
+                          aria-label={t('pages.trash.ariaRestoreItem', { name: item.name })}
+                        >
+                          {t('pages.trash.restore')}
+                        </button>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handlePermanentDelete(item.original_path);
+                          }}
+                          className="bg-xp-red text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
+                          aria-label={t('pages.trash.ariaDeleteItem', { name: item.name })}
+                        >
+                          {t('common.delete')}
+                        </button>
                       </div>
                     </div>
-                    <div className="text-xp-text-muted ml-4 text-sm">
-                      {!item.is_dir && formatFileSize(item.size)}
-                    </div>
-                    <div className="text-xp-text-muted ml-4 text-sm">
-                      {formatDate(item.deletion_date * 1000)}
-                    </div>
-                    <div className="ml-4 flex space-x-2">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleRestore(item.original_path);
-                        }}
-                        className="bg-xp-blue text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
-                        aria-label={t('pages.trash.ariaRestoreItem', { name: item.name })}
-                      >
-                        {t('pages.trash.restore')}
-                      </button>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handlePermanentDelete(item.original_path);
-                        }}
-                        className="bg-xp-red text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
-                        aria-label={t('pages.trash.ariaDeleteItem', { name: item.name })}
-                      >
-                        {t('common.delete')}
-                      </button>
-                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          );
-        })()}
-      </div>
+                ))}
+              </div>
+            );
+          })()}
+        </div>
+      </ScrollArea>
 
       {/* Footer */}
       <div className="border-xp-border text-xp-text-muted border-t p-4 text-sm">
