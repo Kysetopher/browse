@@ -1,5 +1,5 @@
 import React from 'react';
-import { Markdown } from '@chris/ui';
+import { Markdown } from '@chris/ui/markdown';
 
 interface MarkdownRendererProps {
   content: string;
