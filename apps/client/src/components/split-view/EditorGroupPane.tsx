@@ -5,6 +5,7 @@ import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { sortFiles, groupFilesByDate, type FileGroup, type SortField } from '@/lib/utils';
 import { useFolderSizes } from '@/hooks/use-folder-sizes';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
+import { passesFilter, usePickerFilter } from '@/lib/picker';
 import type { EditorGroup } from '@/types/split-view';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import PaneTabBar from './PaneTabBar';
@@ -213,7 +214,12 @@ const EditorGroupPane = ({
       !currentPath.startsWith('xplorer://settings') &&
       !currentPath.startsWith('comparison://'),
   });
-  const files = queryFilesRaw ?? EMPTY_FILES;
+  // In picker mode only files matching the app's chosen filter are shown (folders always are).
+  const pickFilter = usePickerFilter();
+  const files = useMemo(() => {
+    const all = queryFilesRaw ?? EMPTY_FILES;
+    return pickFilter ? all.filter((f) => passesFilter(f, pickFilter)) : all;
+  }, [queryFilesRaw, EMPTY_FILES, pickFilter]);
 
   // Push files + refetch up to parent when this pane is active.
   // Guard: only push when the files array reference actually changes to avoid

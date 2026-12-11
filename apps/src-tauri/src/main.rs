@@ -10,6 +10,7 @@ use xplorer::git;
 use xplorer::mcp_host;
 use xplorer::mcp_server;
 use xplorer::operations;
+use xplorer::picker;
 use xplorer::shortcuts;
 use xplorer::storage;
 use xplorer::user_info;
@@ -38,6 +39,20 @@ fn main() {
         return;
     }
 
+    // ── File-chooser portal (Linux) ──────────────────────────────────
+    // `--portal`: serve org.freedesktop.impl.portal.FileChooser; each dialog runs browse in picker mode.
+    #[cfg(target_os = "linux")]
+    if std::env::args().any(|a| a == "--portal") {
+        xplorer::portal::run_portal();
+        return;
+    }
+
+    // Picker mode: its own window class (Wayland app_id), so the compositor can float it like a dialog
+    #[cfg(target_os = "linux")]
+    if picker::request().is_some() {
+        glib::set_prgname(Some("browse-picker"));
+    }
+
     tauri::Builder::default()
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
@@ -62,6 +77,14 @@ fn main() {
             let shortcuts_dir = app_data_dir.join("shortcuts");
             std::fs::create_dir_all(&shortcuts_dir).unwrap_or_default();
             shortcuts::init_shortcuts_manager(shortcuts_dir.to_str().unwrap_or("shortcuts"));
+
+            // Picker mode: the window is a dialog for another app (titled by it, dialog-sized).
+            if let Some(req) = picker::request() {
+                if let Some(window) = app.get_webview_window("main") {
+                    let _ = window.set_title(&req.title);
+                    let _ = window.set_size(tauri::LogicalSize::new(960.0, 640.0));
+                }
+            }
 
             // Collect deferred CLI events (folder opens)
             // to emit once the frontend signals readiness via "frontend-ready".
@@ -123,6 +146,8 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            picker::picker_request,
+            picker::picker_finish,
             operations::read_system_theme,
             operations::read_theme_overrides,
             operations::open_new_window,

@@ -71,6 +71,11 @@ tempfile = "3.0"
 name = "xplorer"
 path = "src/main.rs"
 
+# browse's file-chooser portal (portal.rs) talks D-Bus through GLib; same versions Tauri already pulls in
+[target.'cfg(target_os = "linux")'.dependencies]
+gio = "0.18"
+glib = "0.18"
+
 [target.'cfg(windows)'.dependencies]
 winreg = "0.55"
 

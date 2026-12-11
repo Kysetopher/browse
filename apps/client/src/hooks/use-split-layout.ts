@@ -11,6 +11,7 @@ import {
   type TabItem,
 } from '@/types/split-view';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
+import { isPicker } from '@/lib/picker';
 
 // ── Persistence ──────────────────────────────────────────────────────────────
 
@@ -37,6 +38,8 @@ const dropLegacyTabPaths = (tab: TabItem): void => {
 };
 
 const loadLayout = (): SplitLayoutState => {
+  // A picker (another app's file dialog) starts with one fresh tab and leaves browse's own layout alone.
+  if (isPicker()) return createDefaultLayout();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -80,6 +83,7 @@ const loadLayout = (): SplitLayoutState => {
 };
 
 const saveLayout = (state: SplitLayoutState) => {
+  if (isPicker()) return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {

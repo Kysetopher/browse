@@ -1366,5 +1366,15 @@
     "aiNoProvider": "AI tidak tersedia, menggunakan pencarian teks",
     "aiSearchTerms": "Kata kunci pencarian",
     "aiMatchedItems": "Cocok dari folder"
+  },
+  "picker": {
+    "fileName": "Nama file",
+    "filter": "Jenis file",
+    "saveHere": "Simpan di sini",
+    "selectFolder": "Pilih folder",
+    "nFiles": "{{count}} file",
+    "replaceTitle": "Ganti “{{name}}”?",
+    "replaceBody": "File dengan nama ini sudah ada di sini. Menyimpan akan menggantinya.",
+    "replace": "Ganti"
   }
 }

@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { formatError } from '@/lib/file-operation-helpers';
+import { isPicker, PICK_FILE_EVENT } from '@/lib/picker';
 import { showConfirmationToast } from '@/components/ui/Toast';
 import type { TabItem, EditorGroup } from '@/types/split-view';
 import type { SplitLayoutHook } from '@/hooks/use-split-layout';
@@ -117,6 +118,11 @@ export const useFileActions = (deps: FileActionsDeps) => {
       );
       if (file.is_dir) {
         navigateWithHistory(file.path);
+        return;
+      }
+      // Picker mode: a file is chosen, not opened (PickerBar decides what that means for this dialog)
+      if (isPicker()) {
+        window.dispatchEvent(new CustomEvent<string>(PICK_FILE_EVENT, { detail: file.path }));
         return;
       }
 

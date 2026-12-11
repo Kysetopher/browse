@@ -1366,5 +1366,15 @@
     "aiNoProvider": "AI 利用不可、テキスト検索を使用",
     "aiSearchTerms": "検索キーワード",
     "aiMatchedItems": "フォルダ一致"
+  },
+  "picker": {
+    "fileName": "ファイル名",
+    "filter": "ファイルの種類",
+    "saveHere": "ここに保存",
+    "selectFolder": "フォルダーを選択",
+    "nFiles": "{{count}} 個のファイル",
+    "replaceTitle": "「{{name}}」を置き換えますか？",
+    "replaceBody": "同じ名前のファイルがすでにあります。保存すると置き換えられます。",
+    "replace": "置き換え"
   }
 }

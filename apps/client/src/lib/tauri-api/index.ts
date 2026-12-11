@@ -9,6 +9,7 @@ import * as search from './search';
 import * as git from './git';
 import * as storage from './storage';
 import * as system from './system';
+import * as picker from './picker';
 
 // Re-export all types so `import { FileEntry } from '@/lib/tauri-api'` keeps working
 export * from '../tauri-api-types';
@@ -19,6 +20,7 @@ export * from './search';
 export * from './git';
 export * from './storage';
 export * from './system';
+export * from './picker';
 
 // ---------------------------------------------------------------------------
 // Backward-compatible static class
@@ -127,6 +129,8 @@ export class TauriAPI {
   static openInTerminal = system.openInTerminal;
   static listenToEvent = system.listenToEvent;
   static readSystemTheme = system.readSystemTheme;
+  static pickerRequest = picker.pickerRequest;
+  static pickerFinish = picker.pickerFinish;
   static readThemeOverrides = system.readThemeOverrides;
   static openNewWindow = system.openNewWindow;
   static getSystemInfo = system.getSystemInfo;

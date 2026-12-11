@@ -8,6 +8,9 @@ pub mod git;
 pub mod mcp_host;
 pub mod mcp_server;
 pub mod operations;
+pub mod picker;
+#[cfg(target_os = "linux")]
+pub mod portal;
 pub mod search;
 pub mod secure_credentials;
 pub mod shortcuts;

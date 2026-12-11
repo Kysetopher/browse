@@ -1366,5 +1366,15 @@
     "aiNoProvider": "No AI available, using text search",
     "aiSearchTerms": "Search terms",
     "aiMatchedItems": "Matched from folder"
+  },
+  "picker": {
+    "fileName": "File name",
+    "filter": "File type",
+    "saveHere": "Save here",
+    "selectFolder": "Select folder",
+    "nFiles": "{{count}} files",
+    "replaceTitle": "Replace “{{name}}”?",
+    "replaceBody": "A file with this name already exists here. Saving replaces it.",
+    "replace": "Replace"
   }
 }

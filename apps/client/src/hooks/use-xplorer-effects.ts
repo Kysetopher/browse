@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useWindowEvent } from '@/hooks/use-window-event';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
+import { getPicker, isPicker } from '@/lib/picker';
 import { PATH_SEPARATOR } from '@/lib/constants';
 import { showInputToast } from '@/components/ui/Toast';
 import { formatError } from '@/lib/file-operation-helpers';
@@ -603,9 +604,24 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     };
   }, [navigateWithHistory]);
 
+  // ── Picker: start in the folder the app asked for, else home ──────────────
+  useEffect(() => {
+    const req = getPicker();
+    if (!req) return;
+    const start = req.current_folder
+      ? Promise.resolve(req.current_folder)
+      : import('@tauri-apps/api/path').then(({ homeDir }) => homeDir());
+    start
+      .then((path) => navigateWithHistory(path))
+      .catch((err: unknown) => console.warn('[picker] no start folder:', err));
+    // once, at startup
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // ── Persist UI state to localStorage (debounced) ──────────────────────────
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
+    if (isPicker()) return;
     if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
     saveTimeoutRef.current = setTimeout(() => {
       const patch: Record<string, unknown> = {

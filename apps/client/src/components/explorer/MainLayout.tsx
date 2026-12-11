@@ -26,6 +26,8 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import ContextMenu, { type ContextMenuItem } from '@/components/ui/ContextMenu';
 import DialogsOverlay from '@/components/explorer/DialogsOverlay';
 import StatusBar from '@/components/StatusBar';
+import PickerBar from './PickerBar';
+import { isPicker } from '@/lib/picker';
 import SplitContainer from '@/components/split-view/SplitContainer';
 import { DragDropProvider } from '@/contexts/DragDropContext';
 import { CrossTabSelectionProvider } from '@/contexts/CrossTabSelectionContext';
@@ -432,14 +434,23 @@ const MainLayout = (props: MainLayoutProps) => {
             {/* browse: no right sidebar (preview / chat / agents / extensions panels removed) */}
           </div>
 
-          {/* Global Status Bar */}
-          <StatusBar
-            files={files}
-            selectedFiles={selectedFiles}
-            currentPath={currentPath}
-            activeTab={activeTabObj}
-            vimState={vimState}
-          />
+          {/* Global Status Bar (as another app's file dialog: the pick bar) */}
+          {isPicker() ? (
+            <PickerBar
+              currentPath={currentPath}
+              files={files}
+              selectedFiles={selectedFiles}
+              navigateTo={navigateWithHistory}
+            />
+          ) : (
+            <StatusBar
+              files={files}
+              selectedFiles={selectedFiles}
+              currentPath={currentPath}
+              activeTab={activeTabObj}
+              vimState={vimState}
+            />
+          )}
 
           {/* Context Menu */}
           {ctxMenu.contextMenuVisible && ctxMenu.contextMenuPosition && (

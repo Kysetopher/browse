@@ -1366,5 +1366,15 @@
     "aiNoProvider": "AI 不可用，使用文本搜索",
     "aiSearchTerms": "搜索词",
     "aiMatchedItems": "文件夹匹配"
+  },
+  "picker": {
+    "fileName": "文件名",
+    "filter": "文件类型",
+    "saveHere": "保存到此处",
+    "selectFolder": "选择文件夹",
+    "nFiles": "{{count}} 个文件",
+    "replaceTitle": "替换“{{name}}”？",
+    "replaceBody": "此处已存在同名文件。保存将替换它。",
+    "replace": "替换"
   }
 }
