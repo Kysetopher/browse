@@ -9,8 +9,9 @@ import {
   SelectItem,
 } from '@/components/ui/select';
 import { TauriAPI } from '@/lib/tauri-api';
+import { Switch } from '@chris/ui';
 
-/** A toggle switch matching the original settings.tsx Toggle. */
+/** A toggle switch: the shared @chris/ui Switch. */
 export const Toggle = ({
   checked,
   onChange,
@@ -21,25 +22,7 @@ export const Toggle = ({
   onChange: (v: boolean) => void;
   id: string;
   label?: string;
-}) => (
-  <button
-    id={id}
-    type="button"
-    role="switch"
-    aria-checked={checked}
-    aria-label={label}
-    className={`focus-visible:ring-foreground focus-visible:ring-offset-surface relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
-      checked ? 'bg-foreground' : 'bg-border'
-    }`}
-    onClick={() => onChange(!checked)}
-  >
-    <span
-      className={`bg-foreground pointer-events-none inline-block h-4 w-4 rounded-full shadow-sm ring-0 transition-transform ${
-        checked ? 'translate-x-5' : 'translate-x-0.5'
-      }`}
-    />
-  </button>
-);
+}) => <Switch id={id} checked={checked} onChange={onChange} label={label ?? id} />;
 
 /** A select dropdown field. */
 export const SelectField = ({
