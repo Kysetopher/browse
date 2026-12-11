@@ -4,7 +4,6 @@ pub mod utils;
 pub mod audit_log;
 pub mod document_extractor;
 pub mod duplicate_finder;
-pub mod extensions;
 pub mod file_lib;
 pub mod file_organizer;
 pub mod file_versions;

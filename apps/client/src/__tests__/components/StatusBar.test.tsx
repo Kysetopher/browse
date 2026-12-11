@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import StatusBar from '@/components/StatusBar';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
@@ -20,14 +20,6 @@ vi.mock('@/lib/tauri-api', () => ({
     readBinaryFile: vi.fn(() => Promise.resolve(new Uint8Array([0x48, 0x65, 0x6c, 0x6c, 0x6f]))),
   },
   FileEntry: {},
-}));
-
-// Mock extension host
-const mockIsExtensionActive = vi.fn(() => false);
-vi.mock('@/lib/extension-host', () => ({
-  extensionHost: {
-    isExtensionActive: (...args: unknown[]) => mockIsExtensionActive(...args),
-  },
 }));
 
 // Mock toast
@@ -56,7 +48,6 @@ describe('StatusBar', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    mockIsExtensionActive.mockReturnValue(false);
   });
 
   describe('Item Count', () => {
@@ -185,7 +176,7 @@ describe('StatusBar', () => {
   });
 
   describe('Git Branch', () => {
-    it('shows git branch as a clickable button when path is in a git repository', async () => {
+    it('shows the git branch when path is in a git repository', async () => {
       vi.mocked(TauriAPI.findGitRepository).mockResolvedValueOnce('C:\\Users\\Test');
       vi.mocked(TauriAPI.getRepositoryInfo).mockResolvedValueOnce({
         current_branch: 'feature/test-branch',
@@ -197,66 +188,8 @@ describe('StatusBar', () => {
       render(<StatusBar {...defaultProps} currentPath="C:\\Users\\Test" />);
 
       await waitFor(() => {
-        // The branch name is rendered as text inside a button; aria-label uses the i18n mock
         expect(screen.getByText('feature/test-branch')).toBeInTheDocument();
-        const branchButton = screen.getByText('feature/test-branch').closest('button');
-        expect(branchButton).toBeInTheDocument();
       });
-    });
-
-    it('dispatches event to open git panel when extension is active', async () => {
-      vi.mocked(TauriAPI.findGitRepository).mockResolvedValueOnce('C:\\Users\\Test');
-      vi.mocked(TauriAPI.getRepositoryInfo).mockResolvedValueOnce({
-        current_branch: 'main',
-        modified_files: [],
-        staged_files: [],
-        untracked_files: [],
-      } as Record<string, unknown>);
-      mockIsExtensionActive.mockReturnValue(true);
-
-      const dispatchSpy = vi.spyOn(window, 'dispatchEvent');
-
-      render(<StatusBar {...defaultProps} currentPath="C:\\Users\\Test" />);
-
-      await waitFor(() => {
-        expect(screen.getByText('main')).toBeInTheDocument();
-      });
-
-      fireEvent.click(screen.getByText('main').closest('button')!);
-
-      expect(dispatchSpy).toHaveBeenCalledWith(
-        expect.objectContaining({
-          type: 'xplorer-set-bottom-tab',
-          detail: { tab: 'git' },
-        }),
-      );
-
-      dispatchSpy.mockRestore();
-    });
-
-    it('shows toast when git extension is not installed', async () => {
-      vi.mocked(TauriAPI.findGitRepository).mockResolvedValueOnce('C:\\Users\\Test');
-      vi.mocked(TauriAPI.getRepositoryInfo).mockResolvedValueOnce({
-        current_branch: 'main',
-        modified_files: [],
-        staged_files: [],
-        untracked_files: [],
-      } as Record<string, unknown>);
-      mockIsExtensionActive.mockReturnValue(false);
-
-      render(<StatusBar {...defaultProps} currentPath="C:\\Users\\Test" />);
-
-      await waitFor(() => {
-        expect(screen.getByText('main')).toBeInTheDocument();
-      });
-
-      fireEvent.click(screen.getByText('main').closest('button')!);
-
-      expect(mockToast).toHaveBeenCalledWith(
-        expect.objectContaining({
-          title: 'gitNotInstalled',
-        }),
-      );
     });
 
     it('does not show git branch for non-git directories', async () => {

@@ -314,15 +314,6 @@ html.font-xl {
   border-bottom: 2px solid var(--xp-blue);
 }
 
-.extension-card {
-  transition: all 0.2s ease;
-}
-
-.extension-card:hover {
-  border-color: var(--xp-blue);
-  box-shadow: var(--glow-blue);
-}
-
 .chat-message {
   animation: slideIn 0.3s ease-out;
 }

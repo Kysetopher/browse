@@ -19,7 +19,6 @@ export * as AI from './services/ai';
 export * as Compression from './services/compression';
 export * as System from './services/system';
 export * as Git from './services/git';
-export * as Extensions from './services/extensions';
 export * as Shortcuts from './services/shortcuts';
 export * as Duplicates from './services/duplicates';
 export * as Comparison from './services/comparison';

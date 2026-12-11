@@ -6,14 +6,12 @@
 //   - tags:               File tags & hierarchical tag categories
 //   - notes:              File notes & file annotations
 //   - metadata:           Custom metadata fields
-//   - extensions_storage: Extension-scoped key-value storage
 //   - chat:               Chat history sessions
 //   - chat_files:         Chat-as-files (filesystem-backed)
 
 mod bookmarks;
 mod chat;
 pub mod chat_files;
-mod extensions_storage;
 mod metadata;
 mod notes;
 mod recent;
@@ -22,7 +20,6 @@ mod tags;
 // Re-export everything so downstream code using `crate::storage::*` keeps working.
 pub use bookmarks::*;
 pub use chat::*;
-pub use extensions_storage::*;
 pub use metadata::*;
 pub use notes::*;
 pub use recent::*;

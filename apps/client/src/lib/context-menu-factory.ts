@@ -4,7 +4,7 @@ import { FileEntry, TauriAPI } from '@/lib/tauri-api';
 import { ContextMenuItem } from '@/components/ui/ContextMenu';
 import { PATH_SEPARATOR } from '@/lib/constants';
 import { isEditableFile } from '@/lib/editable-files';
-import { extensionHost } from '@/lib/extension-host';
+import { toast } from '@/hooks/use-toast';
 import { getRecentEntries, type ClipboardEntry } from '@/hooks/use-clipboard-history';
 import type { SortField } from '@/lib/utils';
 import { shouldShowMenuItem } from '@/lib/context-menu-rules';
@@ -706,14 +706,10 @@ export class ContextMenuFactory {
                 const words = content.trim() === '' ? 0 : content.trim().split(/\s+/).length;
                 const lines = content.split('\n').length;
                 const chars = content.length;
-                window.dispatchEvent(
-                  new CustomEvent('xplorer:extension-toast', {
-                    detail: {
-                      title: file.name,
-                      description: `${words.toLocaleString()} words · ${lines.toLocaleString()} lines · ${chars.toLocaleString()} chars`,
-                    },
-                  }),
-                );
+                toast({
+                  title: file.name,
+                  description: `${words.toLocaleString()} words · ${lines.toLocaleString()} lines · ${chars.toLocaleString()} chars`,
+                });
               } catch (err) {
                 console.error('Word count failed:', err);
               }
@@ -734,14 +730,10 @@ export class ContextMenuFactory {
                 .map((b) => b.toString(16).padStart(2, '0'))
                 .join('');
               await navigator.clipboard.writeText(sha256);
-              window.dispatchEvent(
-                new CustomEvent('xplorer:extension-toast', {
-                  detail: {
-                    title: 'File Hash',
-                    description: `SHA-256: ${sha256} — copied to clipboard`,
-                  },
-                }),
-              );
+              toast({
+                title: 'File Hash',
+                description: `SHA-256: ${sha256} — copied to clipboard`,
+              });
             } catch (err) {
               console.error('Hash failed:', err);
             }
@@ -867,24 +859,7 @@ export class ContextMenuFactory {
       });
     }
 
-    // Add actions from extension host
-    const extensionItems = extensionHost.getContextMenuItems({
-      file,
-      selectedFiles: selectedFiles || [],
-    });
-    if (extensionItems.length > 0) {
-      items.push({ id: 'sep-extensions', label: '', separator: true });
-      for (const extItem of extensionItems) {
-        items.push({
-          id: extItem.id,
-          label: extItem.label,
-          icon: extItem.icon,
-          action: () => extItem.action(file, selectedFiles),
-        });
-      }
-    }
-
-    // Add custom actions from extensions
+    // Add custom actions (contextMenuRegistry, e.g. advanced selection)
     if (this.config.customActions && this.config.customActions.length > 0) {
       items.push({ id: 'sep-custom', label: '', separator: true });
       items.push(...this.config.customActions);
@@ -1113,7 +1088,7 @@ export class ContextMenuFactory {
       action: () => this.actions.openRecycleBin(),
     });
 
-    // Add custom actions from extensions
+    // Add custom actions (contextMenuRegistry, e.g. advanced selection)
     if (this.config.customActions && this.config.customActions.length > 0) {
       items.push({ id: 'sep-custom', label: '', separator: true });
       items.push(...this.config.customActions);
@@ -1171,7 +1146,7 @@ const filterItemsByRules = (items: ContextMenuItem[], file: FileEntry): ContextM
   return cleaned;
 };
 
-// Extension interface for plugins to add custom context menu items
+// Interface for built-in modules (e.g. advanced selection) to add context menu items
 export interface ContextMenuExtension {
   id: string;
   name: string;
@@ -1179,7 +1154,7 @@ export interface ContextMenuExtension {
   getEmptySpaceActions?: (currentPath: string) => ContextMenuItem[];
 }
 
-// Registry for context menu extensions
+// Registry for those context menu providers
 export class ContextMenuExtensionRegistry {
   private extensions: Map<string, ContextMenuExtension> = new Map();
 

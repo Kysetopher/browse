@@ -97,14 +97,6 @@ vi.mock('@/extensions/advanced-selection/selection-utils', () => ({
   ),
 }));
 
-vi.mock('@/lib/extension-host', () => ({
-  extensionHost: {
-    getContextMenuItems: vi.fn(() => []),
-    isExtensionScheme: vi.fn(() => false),
-    getTabRenderer: vi.fn(() => null),
-  },
-}));
-
 import { useFileOperations } from '@/hooks/use-file-operations';
 
 const createTestFiles = (): FileEntry[] => {

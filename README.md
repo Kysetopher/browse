@@ -6,12 +6,12 @@
 
 **A modern, AI-powered file manager built with Rust and React.**
 
-Cross-platform. AI-integrated. Extensible. One app for all your files.
+Cross-platform. AI-integrated. One app for all your files.
 
 [![LICENSE](https://img.shields.io/github/license/kimlimjustin/xplorer.svg?style=flat-square)](https://github.com/kimlimjustin/xplorer/blob/next/LICENSE) [![Downloads](https://img.shields.io/github/downloads/kimlimjustin/xplorer/total.svg?style=flat-square)](https://github.com/kimlimjustin/xplorer/releases) [![Stars](https://img.shields.io/github/stars/kimlimjustin/xplorer.svg?style=flat-square)](https://github.com/kimlimjustin/xplorer/stargazers)
 [![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/kimlimjustin/xplorer/releases)[![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/kimlimjustin/xplorer/releases)[![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)](https://github.com/kimlimjustin/xplorer/releases)
 
-[Website](https://xplorer.space) | [Documentation](https://xplorer.space/docs) | [Discussions](https://github.com/kimlimjustin/xplorer/discussions)
+[Discussions](https://github.com/kimlimjustin/xplorer/discussions)
 
 </div>
 
@@ -23,9 +23,9 @@ Cross-platform. AI-integrated. Extensible. One app for all your files.
 
 ## Why Xplorer?
 
-Most file managers haven't changed in decades. Xplorer is a ground-up rethink: a Tauri 2 desktop app with a Rust backend for speed and a React frontend for flexibility. It ships with AI chat, Git integration, an extension marketplace, and themeable UI out of the box.
+Most file managers haven't changed in decades. Xplorer is a ground-up rethink: a Tauri 2 desktop app with a Rust backend for speed and a React frontend for flexibility. It ships with AI chat, Git integration, and themeable UI out of the box.
 
-> **Note:** This is the `next` branch -- a full rewrite using Tauri 2, React 18, and a new extension system. Not yet production-ready, but actively developed. Feedback welcome!
+> **Note:** This is the `next` branch -- a full rewrite using Tauri 2 and React 18. Not yet production-ready, but actively developed. Feedback welcome!
 
 ## Features
 
@@ -59,15 +59,6 @@ Most file managers haven't changed in decades. Xplorer is a ground-up rethink: a
 - Integrated terminal with SSH remote browsing
 - Rich file preview: code (syntax highlighted), Markdown, PDF, Word, spreadsheets, audio, video
 - Command palette and configurable keyboard shortcuts
-
-</td>
-<td width="50%">
-
-**Extensibility**
-- Extension marketplace at [xplorer.space](https://xplorer.space)
-- Git UI, SSH manager, Docker, Google Drive, code editor, image editor, file hasher, and more
-- Themes: Tokyo Night, Dracula, Nord, Cyberpunk, Ocean Deep
-- Sandboxed runtime with public SDK — build and publish your own
 
 </td>
 </tr>
@@ -134,8 +125,6 @@ pnpm dev:app
 
 This starts the React frontend and Tauri backend. The app window will open automatically.
 
-> To run the full stack including the [marketplace web server](https://xplorer.space), use `pnpm dev` (requires local PostgreSQL via `pnpm run marketplace:db`).
-
 ### Build and Test
 
 ```bash
@@ -150,16 +139,10 @@ pnpm run test:tauri      # Rust backend tests
 xplorer/
 ├── apps/
 │   ├── client/           # React 18 + TypeScript + Vite frontend
-│   ├── src-tauri/        # Rust backend (Tauri 2, Tokio, Rayon)
-│   └── web/              # Next.js marketplace (Prisma, Stripe)
+│   └── src-tauri/        # Rust backend (Tauri 2, Tokio, Rayon)
 ├── packages/
-│   ├── sdk/              # @xplorer/sdk — internal service layer
-│   ├── extension-sdk/    # @xplorer/extension-sdk — public extension API
-│   ├── create-extension/ # CLI scaffolder for new extensions
-│   └── extensions/       # Built-in extension packages
-├── e2e/                  # Playwright end-to-end tests
-├── infra/                # Docker Compose (PostgreSQL)
-└── scripts/              # Extension signing utilities
+│   └── sdk/              # @xplorer/sdk — internal service layer
+└── e2e/                  # Playwright end-to-end tests
 ```
 
 | Layer | Technology |

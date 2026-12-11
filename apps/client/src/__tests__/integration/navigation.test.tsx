@@ -76,17 +76,6 @@ vi.mock('@/lib/tauri-api', () => ({
   FileEntry: {},
 }));
 
-vi.mock('@/lib/extension-host', () => ({
-  extensionHost: {
-    isExtensionScheme: vi.fn(() => false),
-    getTabRenderer: vi.fn(() => null),
-    getNavigationEntries: vi.fn(() => []),
-    onChange: vi.fn(() => () => {}),
-    getSidebarTabs: vi.fn(() => []),
-    getSidebarTabRenderer: vi.fn(() => null),
-  },
-}));
-
 vi.mock('@/lib/collections', () => ({
   getCollections: vi.fn(() => []),
   getAllCollections: vi.fn(() => []),

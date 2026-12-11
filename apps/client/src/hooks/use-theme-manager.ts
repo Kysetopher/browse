@@ -1,10 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { applyTheme } from '@/lib/utils';
-import { useAllThemes, installThemeEventBridge } from '@/lib/theme-registry';
+import { useAllThemes } from '@/lib/theme-registry';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
-
-// Install the event bridge once (listens for extension theme register/unregister)
-installThemeEventBridge();
 
 // ── Types ────────────────────────────────────────────────────────────────────
 

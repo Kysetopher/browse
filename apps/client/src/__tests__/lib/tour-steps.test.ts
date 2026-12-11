@@ -74,11 +74,6 @@ describe('tour-steps', () => {
       expect(topBarStep).toBeDefined();
     });
 
-    it('includes a step targeting extensions bar', () => {
-      const extStep = getTourSteps().find((s) => s.target === 'extensions-bar');
-      expect(extStep).toBeDefined();
-    });
-
     it('includes a step targeting bottom panel', () => {
       const bottomStep = getTourSteps().find((s) => s.target === 'bottom-panel-toggle');
       expect(bottomStep).toBeDefined();

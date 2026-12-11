@@ -7,10 +7,8 @@ import {
   PanelLeft,
   FolderOpen,
   Search,
-  Puzzle,
   Terminal,
   Keyboard,
-  Package,
   CheckCircle,
   ChevronLeft,
   ChevronRight,
@@ -23,10 +21,8 @@ const ICON_MAP: Record<string, React.ElementType> = {
   PanelLeft,
   FolderOpen,
   Search,
-  Puzzle,
   Terminal,
   Keyboard,
-  Package,
   CheckCircle,
 };
 

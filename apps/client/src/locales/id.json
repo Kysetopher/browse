@@ -116,9 +116,6 @@
     "freeSpace": "Ruang disk kosong",
     "freeSpaceLabel": "{{size}} ruang disk kosong",
     "freeSpaceShort": "{{size}} kosong",
-    "gitNotInstalled": "Ekstensi Git tidak terpasang",
-    "gitNotInstalledDesc": "Pasang ekstensi Integrasi Git dari marketplace untuk mengelola cabang dan commit.",
-    "openGitPanel": "Buka panel Git",
     "branch": "Cabang: {{name}}",
     "modified": "{{count}} diubah",
     "staged": "{{count}} disiapkan",
@@ -226,8 +223,6 @@
       "indexingDesc": "Pencarian file & tokenizer",
       "shortcuts": "Pintasan",
       "shortcutsDesc": "Pengikatan tombol & profil",
-      "marketplace": "Marketplace",
-      "marketplaceDesc": "URL marketplace ekstensi",
       "accessibility": "Aksesibilitas",
       "accessibilityDesc": "Gerakan & fokus",
       "backup": "Cadangan & Pemulihan",
@@ -468,14 +463,6 @@
       "vimClearExit": "Bersihkan / keluar",
       "keyBindings": "Pengikatan Tombol"
     },
-    "marketplace": {
-      "connection": "Koneksi",
-      "connectionDesc": "Konfigurasi endpoint server marketplace",
-      "apiUrl": "URL API Marketplace",
-      "apiUrlDesc": "URL dasar untuk server marketplace ekstensi",
-      "default": "Default: {{url}}",
-      "updatesSection": "Updates"
-    },
     "tokenizer": {
       "title": "File Tokenizer",
       "subtitle": "Index file contents for lightning-fast search and AI integration",
@@ -668,10 +655,6 @@
       "title": "Tab, Breadcrumb & Pencarian",
       "description": "Buka banyak folder di tab, navigasi dengan breadcrumb, dan cari file menggunakan bilah pencarian cerdas (Ctrl+F)."
     },
-    "extensions": {
-      "title": "Ekstensi & Panel",
-      "description": "Akses panel pratinjau file, asisten chat AI, marketplace ekstensi, dan lainnya dari sidebar ini."
-    },
     "terminal": {
       "title": "Terminal & Output",
       "description": "Buka terminal terintegrasi, lihat log output, dan kelola operasi Git langsung di dalam Xplorer. Klik tombol ini atau tekan Ctrl+`."
@@ -683,10 +666,6 @@
     "commandPalette": {
       "title": "Palet Perintah",
       "description": "Tekan Ctrl+Shift+P untuk membuka Palet Perintah — akses instan ke setiap tindakan, perintah ekstensi, dan file. Ketik > untuk perintah atau mulai mengetik untuk mencari file."
-    },
-    "extensionPacks": {
-      "title": "Paket Ekstensi",
-      "description": "Tingkatkan Xplorer dengan paket ekstensi! Buka Marketplace untuk menjelajahi koleksi kurasi seperti Alat Pengembang, Produktivitas, dan Media. Pasang seluruh paket dengan satu klik."
     },
     "allSet": {
       "title": "Anda Siap!",
@@ -945,7 +924,6 @@
     "movePreview": "Pratinjau Pindah",
     "openWith": "Buka Dengan",
     "betaWarning": "Peringatan Beta",
-    "extensionInstall": "Pasang Ekstensi",
     "advancedSelection": "Pilihan Lanjutan",
     "fileOp": {
       "fileOperation": "File Operation",
@@ -955,41 +933,6 @@
       "statusCancelled": "Cancelled",
       "statusFailed": "Failed",
       "files": "files"
-    },
-    "permissions": {
-      "reviewBeforeActivating": "Review before activating",
-      "dangerWarningPrefix": "Requests",
-      "sensitivePermCount": "{{count}} sensitive permission(s)",
-      "dangerWarningTrustSuffix": ". Only allow if you trust this extension.",
-      "permissionsCount": "Permissions ({{count}})",
-      "unknownPermission": "Unknown permission",
-      "allow": "Allow",
-      "permDesc": {
-        "file_read": "Read files on your computer",
-        "file_write": "Create and modify files",
-        "file_delete": "Delete files and folders",
-        "file_execute": "Run executable files and scripts",
-        "system_exec": "Run system commands",
-        "system_commands": "Execute shell commands on your system",
-        "system_network": "Access network resources",
-        "fetch": "Make network requests",
-        "network": "Access network resources",
-        "native_invoke": "Run native code with full system access",
-        "clipboard": "Access clipboard",
-        "ui_clipboard": "Access clipboard",
-        "storage": "Store persistent data",
-        "ui_notification": "Show notifications",
-        "ui_notifications": "Show notifications",
-        "ui_panels": "Add custom panels to the interface",
-        "ui_modify": "Change the appearance and layout of the app",
-        "directory_list": "View files inside folders",
-        "directory_create": "Create new folders",
-        "directory_delete": "Delete folders and their contents",
-        "xplorer_settings": "Read and modify Xplorer settings",
-        "xplorer_extensions": "Install, disable, or remove other extensions",
-        "xplorer_themes": "Add custom color themes",
-        "xplorer_history": "Read browsing and navigation history"
-      }
     },
     "notes": {
       "title": "Notes",
@@ -1411,19 +1354,6 @@
     "suggestionLargeFiles": "File besar apa yang saya miliki?"
   },
   "toast": {
-    "invalidExtension": "Ekstensi Tidak Valid",
-    "extensionInstalled": "Ekstensi Terpasang",
-    "extensionInstalledDesc": "{{name}} v{{version}} berhasil dipasang",
-    "installFailed": "Pemasangan Gagal",
-    "installed": "Terpasang",
-    "uninstalled": "Dicopot",
-    "extensionUninstalledDesc": "{{name}} berhasil dihapus",
-    "uninstallFailed": "Pencopotan Gagal",
-    "packInstalled": "{{name}} terpasang",
-    "packInstalledDesc": "{{count}} ekstensi terpasang{{failed}}",
-    "couldNotInstall": "Tidak dapat memasang: {{names}}",
-    "packUninstalled": "{{name}} dicopot",
-    "packUninstalledDesc": "{{count}} ekstensi dihapus{{failed}}",
     "couldNotRemove": "Tidak dapat menghapus: {{names}}",
     "renamed": "Nama Diubah",
     "renamedDesc": "Diubah namanya menjadi {{name}}",
@@ -1476,23 +1406,6 @@
     "tokenizerIndexingErrorDesc": "Failed to start indexing",
     "tokenizerReset": "Reset",
     "tokenizerResetDesc": "Settings restored to defaults. Click Save to apply."
-  },
-  "extensions": {
-    "devMode": "DEV",
-    "devReloaded": "Ekstensi dimuat ulang",
-    "devWatching": "Memantau perubahan...",
-    "updateAvailable": "Pembaruan tersedia: v{{version}}",
-    "updating": "Memperbarui...",
-    "updated": "Diperbarui ke v{{version}}",
-    "updateAll": "Perbarui Semua",
-    "updateSingle": "Perbarui",
-    "updatesFound": "Pembaruan ekstensi tersedia",
-    "updatesFoundDesc": "{{count}} ekstensi memiliki pembaruan",
-    "updateFailed": "Pembaruan gagal",
-    "updateFailedDesc": "Gagal memperbarui {{name}}: {{error}}",
-    "autoUpdate": "Perbarui ekstensi otomatis",
-    "autoUpdateDescription": "Perbarui ekstensi secara otomatis saat versi baru tersedia",
-    "allUpToDate": "Semua ekstensi sudah terbaru"
   },
   "pages": {
     "trash": {

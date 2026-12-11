@@ -16,13 +16,6 @@ export default defineConfig({
     alias: {
       '@': path.resolve(import.meta.dirname, 'apps', 'client', 'src'),
       '@xplorer/sdk': path.resolve(import.meta.dirname, 'packages', 'sdk', 'src', 'index.ts'),
-      '@xplorer/extension-sdk': path.resolve(
-        import.meta.dirname,
-        'packages',
-        'extension-sdk',
-        'src',
-        'index.ts',
-      ),
     },
   },
   root: path.resolve(import.meta.dirname, 'apps', 'client'),
@@ -44,9 +37,6 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5174,
     strictPort: true,
-    watch: {
-      ignored: ['**/packages/extensions/**'],
-    },
   },
   // Copy PDF worker to public directory
   assetsInclude: ['**/*.wasm'],

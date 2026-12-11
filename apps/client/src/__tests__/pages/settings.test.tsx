@@ -183,7 +183,6 @@ describe('Settings Page', () => {
         expect(navSection.getByText('Context Menu')).toBeInTheDocument();
         expect(navSection.getByText('Indexing')).toBeInTheDocument();
         expect(navSection.getByText('Shortcuts')).toBeInTheDocument();
-        expect(navSection.getByText('Marketplace')).toBeInTheDocument();
         expect(navSection.getByText('Audit Log')).toBeInTheDocument();
         expect(navSection.getByText('Versioning')).toBeInTheDocument();
       });
@@ -256,20 +255,6 @@ describe('Settings Page', () => {
 
       await waitFor(() => {
         expect(screen.getByTestId('tokenizer-settings')).toBeInTheDocument();
-      });
-    });
-
-    it('switches to Marketplace tab when clicked', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Marketplace');
-
-      await waitFor(() => {
-        expect(screen.getByText('Marketplace API URL')).toBeInTheDocument();
       });
     });
 

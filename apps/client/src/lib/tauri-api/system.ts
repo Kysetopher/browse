@@ -1,7 +1,6 @@
 import { transport, listenToEvent as transportListen } from '../transport';
 import type {
   FileEntry,
-  ShortcutKey,
   ShortcutAction,
   ShortcutBinding,
   ShortcutSettings,
@@ -162,28 +161,6 @@ export const executeShortcutAction = async (
   if (!keyCombination) return null;
   return await transport('execute_shortcut_action', { keyCombination, context });
 };
-
-export const registerExtensionShortcut = async (
-  extensionId: string,
-  shortcutId: string,
-  name: string,
-  description: string | null,
-  keyCombination: ShortcutKey,
-  action: string,
-  context: string[],
-): Promise<void> =>
-  await transport('register_extension_shortcut', {
-    extensionId,
-    shortcutId,
-    name,
-    description,
-    keyCombination,
-    action,
-    context,
-  });
-
-export const unregisterExtensionShortcuts = async (extensionId: string): Promise<void> =>
-  await transport('unregister_extension_shortcuts', { extensionId });
 
 export const registerGlobalShortcuts = async (): Promise<void> =>
   await transport('register_global_shortcuts');

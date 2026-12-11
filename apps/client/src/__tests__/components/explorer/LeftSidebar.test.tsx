@@ -33,18 +33,6 @@ vi.mock('@/lib/path-bookmarks', () => ({
   getFolderName: vi.fn((path: string) => path.split(/[\\/]/).pop() || path),
 }));
 
-// Mock extension-host
-vi.mock('@/lib/extension-host', () => ({
-  extensionHost: {
-    isExtensionScheme: vi.fn(() => false),
-    getTabRenderer: vi.fn(() => null),
-    getNavigationEntries: vi.fn(() => []),
-    getSidebarTabs: vi.fn(() => []),
-    getSidebarTabRenderer: vi.fn(() => null),
-    onChange: vi.fn(() => () => {}),
-  },
-}));
-
 // Extend TauriAPI mock for LeftSidebar-specific methods
 vi.mock('@/lib/tauri-api', () => ({
   TauriAPI: {

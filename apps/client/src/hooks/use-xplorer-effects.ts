@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useWindowEvent } from '@/hooks/use-window-event';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
@@ -11,7 +11,6 @@ import {
   setPathBookmark as assignPathBookmark,
   getFolderName,
 } from '@/lib/path-bookmarks';
-import { extensionHost } from '@/lib/extension-host';
 import { startTour, isTourCompleted } from '@/hooks/use-tour';
 import { useShortcuts } from '@/hooks/use-shortcuts';
 import { useVimMode, isVimModeEnabled, type VimModeActions } from '@/hooks/use-vim-mode';
@@ -27,16 +26,6 @@ import type { TopBarHandle } from '@/components/explorer/TopBar';
 import type { LeftSidebarHandle } from '@/components/explorer/LeftSidebar';
 
 // ── Types ────────────────────────────────────────────────────────────────────
-
-interface XplorerWindowState {
-  currentPath: string;
-  selectedFiles: Array<{ name: string; path: string; is_dir: boolean }>;
-  navigateTo: (path: string) => void;
-}
-
-interface WindowWithXplorer {
-  __xplorer_state__?: XplorerWindowState;
-}
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -80,7 +69,6 @@ export interface XplorerEffectsDeps {
   // Split layout
   splitLayoutRef: React.MutableRefObject<SplitLayoutHook>;
   activeGroupRef: React.MutableRefObject<EditorGroup>;
-  navigateToPathRef: React.MutableRefObject<(path: string) => void>;
   splitLayout: SplitLayoutHook;
   activeGroup: EditorGroup;
   activeTabObj: TabItem | undefined;
@@ -106,8 +94,6 @@ export interface XplorerEffectsDeps {
 
   // Dialog state setters
   setCommandPaletteOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  /** Opens a file in the preview sheet. */
-  setQuickLookFile: React.Dispatch<React.SetStateAction<FileEntry | null>>;
   commandPaletteOpen: boolean;
   setWorkspaceLayoutDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -162,7 +148,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     handleFileDoubleClick: _handleFileDoubleClick,
     splitLayoutRef,
     activeGroupRef,
-    navigateToPathRef,
     splitLayout,
     activeGroup,
     activeTabObj,
@@ -184,7 +169,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     sortOrder,
     theme,
     setCommandPaletteOpen,
-    setQuickLookFile,
     commandPaletteOpen,
     setWorkspaceLayoutDialogOpen,
     setPathBookmarksDialogOpen,
@@ -548,36 +532,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     return () => document.removeEventListener('keydown', handleBookmarkKeys, true);
   }, [currentPath, toast, navigateWithHistory, setPathBookmarksDialogOpen]);
 
-  // ── Initialize extension system (deferred — open folder first) ───────────
-  useEffect(() => {
-    // Defer extension loading so the folder renders immediately.
-    // Extensions load after the first paint + a short idle period.
-    const timer = setTimeout(() => extensionHost.loadInstalledExtensions(), 300);
-    (window as unknown as WindowWithXplorer).__xplorer_state__ = {
-      currentPath: '',
-      selectedFiles: [] as Array<{ name: string; path: string; is_dir: boolean }>,
-      navigateTo: (path: string) => navigateToPathRef.current(path),
-    };
-    return () => {
-      clearTimeout(timer);
-      delete (window as unknown as WindowWithXplorer).__xplorer_state__;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // ── Sync currentPath to extension state ───────────────────────────────────
-  useEffect(() => {
-    const state = (window as unknown as WindowWithXplorer).__xplorer_state__;
-    if (state) {
-      state.currentPath = currentPath;
-    }
-    window.dispatchEvent(
-      new CustomEvent('xplorer-state-change', {
-        detail: { type: 'currentPath', value: currentPath },
-      }),
-    );
-  }, [currentPath]);
-
   // Auto-start onboarding tour only on truly first launch (never seen the app before)
   useEffect(() => {
     // If any setting exists in localStorage, user has used the app before — skip tour
@@ -589,24 +543,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
       return () => clearTimeout(timer);
     }
   }, []);
-
-  // ── Sync selectedFiles to extension state ─────────────────────────────────
-  useEffect(() => {
-    const state = (window as unknown as WindowWithXplorer).__xplorer_state__;
-    if (state) {
-      const mapped = Array.from(selectedFiles).map((p) => {
-        const entry = files?.find((f) => f.path === p);
-        const name = p.split(/[/\\]/).pop() || p;
-        return { name: entry?.name || name, path: p, is_dir: entry?.is_dir ?? false };
-      });
-      state.selectedFiles = mapped;
-      window.dispatchEvent(
-        new CustomEvent('xplorer-state-change', {
-          detail: { type: 'selectedFiles', value: mapped },
-        }),
-      );
-    }
-  }, [selectedFiles, files]);
 
   // ── File watcher ──────────────────────────────────────────────────────────
   useEffect(() => {
@@ -754,23 +690,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     currentPath,
   ]);
 
-  // ── Extension: openInEditor event ─────────────────────────────────────────
-  useWindowEvent(
-    'xplorer-open-in-editor',
-    (e: Event) => {
-      const { path } = (e as CustomEvent).detail;
-      if (!path) return;
-      // A folder is navigated to; a file opens in the preview sheet (browse has no editor view).
-      TauriAPI.getFileProperties(path)
-        .then((info) => {
-          if (info.is_dir) window.__xplorer_state__?.navigateTo?.(path);
-          else setQuickLookFile({ ...info, is_readonly: info.readonly });
-        })
-        .catch((err) => console.error('Failed to open file:', err));
-    },
-    [setQuickLookFile],
-  );
-
   // ── AI Chat request bridge ───────────────────────────────────────────────
   // When a component (e.g. code preview AI actions) dispatches
   // xplorer-ai-chat-request, open the chat panel and store the prompt
@@ -804,7 +723,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
   );
 
   // ── Command Palette commands ──────────────────────────────────────────────
-  const builtinCommands = useCommandPaletteCommands({
+  const commandPaletteCommands = useCommandPaletteCommands({
     currentPath,
     pathHistory,
     historyIndex,
@@ -819,19 +738,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     handleCreateFolder: fileOps.handleCreateFolder,
     handleDelete: fileOps.handleDelete,
   });
-
-  // Merge extension commands into the palette
-  const [extCommandVersion, setExtCommandVersion] = useState(0);
-  useEffect(() => {
-    const sub = extensionHost.onCommandsChanged(() => setExtCommandVersion((v) => v + 1));
-    return () => sub.dispose();
-  }, []);
-
-  const commandPaletteCommands = useMemo(() => {
-    void extCommandVersion; // trigger re-compute when extension commands change
-    const extCommands = extensionHost.getCommandPaletteEntries();
-    return extCommands.length > 0 ? [...builtinCommands, ...extCommands] : builtinCommands;
-  }, [builtinCommands, extCommandVersion]);
 
   return {
     vimState,

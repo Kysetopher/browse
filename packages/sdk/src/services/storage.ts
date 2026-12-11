@@ -188,21 +188,3 @@ export const clearRecentFiles = async (): Promise<void> => {
 export const removeRecentFile = async (path: string): Promise<void> => {
   return await transport('remove_recent_file', { path });
 };
-
-// Extension-scoped storage
-
-export const getExtensionStorage = async (extensionId: string, key: string): Promise<unknown> => {
-  return await transport('get_extension_storage', { extensionId, key });
-};
-
-export const setExtensionStorage = async (
-  extensionId: string,
-  key: string,
-  value: unknown,
-): Promise<void> => {
-  return await transport('set_extension_storage', { extensionId, key, value });
-};
-
-export const deleteExtensionStorage = async (extensionId: string, key: string): Promise<void> => {
-  return await transport('delete_extension_storage', { extensionId, key });
-};

@@ -495,69 +495,6 @@ export interface FileComparisonResult {
   };
 }
 
-// ── Extension types ──────────────────────────────────────────────────────────
-
-// Extension types (mirrors Rust structs in extensions/types.rs)
-export interface ExtensionManifestInfo {
-  id: string;
-  name: string;
-  display_name?: string;
-  description?: string;
-  version: string;
-  author: string;
-  category: string;
-  icon?: string;
-  keywords?: string[];
-  homepage?: string;
-  repository?: string;
-  license?: string;
-  permissions?: string[];
-  activation_events?: string[];
-  main?: string;
-  contributes?: {
-    panels?: Array<{
-      id: string;
-      title: string;
-      location: string;
-      icon?: string;
-      when?: string;
-    }>;
-    commands?: Array<{
-      command: string;
-      title: string;
-      category?: string;
-      icon?: string;
-    }>;
-    themes?: string[];
-    file_types?: Array<{
-      id: string;
-      extensions: string[];
-      mime_types?: string[];
-      icon?: string;
-      language_id?: string;
-    }>;
-    context_menus?: Array<{
-      command: string;
-      when?: string;
-      group?: string;
-    }>;
-    keybindings?: Array<{
-      command: string;
-      key: string;
-      when?: string;
-      title?: string;
-    }>;
-  };
-}
-
-export interface ExtensionPackageInfo {
-  manifest: ExtensionManifestInfo;
-  path: string;
-  is_active: boolean;
-  is_installed: boolean;
-  verified?: boolean;
-}
-
 // ── Chat types ───────────────────────────────────────────────────────────────
 
 export interface ChatFileData {

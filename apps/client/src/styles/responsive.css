@@ -487,11 +487,6 @@
   .tab-item:hover {
     background-color: inherit;
   }
-
-  .extension-card:hover {
-    border-color: inherit;
-    box-shadow: none;
-  }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

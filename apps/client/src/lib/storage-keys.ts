@@ -11,11 +11,6 @@ export const STORAGE_KEYS = {
   SMART_VIEW: 'xplorer:folder-views',
   FOLDER_SETTINGS: 'xplorer:folder-settings',
 
-  // Marketplace / extensions
-  MARKETPLACE_URL: 'xplorer:marketplace-url',
-  INSTALLED_EXTENSIONS: 'xplorer-installed-extensions',
-  PERMISSION_VIOLATIONS: 'xplorer-permission-violations',
-
   // Search
   SEARCH_SCOPE: 'xplorer:search-scope',
   SEARCH_HISTORY: 'xplorer-search-history',
@@ -104,9 +99,6 @@ export const STORAGE_KEYS = {
 
   // Agent launcher recent prompts
   AGENT_LAUNCHER_RECENT: 'xplorer:agent-launcher-recent',
-
-  // Extension auto-update
-  AUTO_UPDATE_EXTENSIONS: 'xplorer:auto-update-extensions',
 
   // Agent cost tracking (daily token/cost history)
   AGENT_COST_HISTORY: 'xplorer:agent-cost-history',

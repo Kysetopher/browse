@@ -7,7 +7,6 @@ import { useFolderSizes } from '@/hooks/use-folder-sizes';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
 import { useCollectionFiles } from '@/hooks/use-collection-files';
 import type { EditorGroup } from '@/types/split-view';
-import { extensionHost } from '@/lib/extension-host';
 import { type FileCollection, applyCollectionToFiles } from '@/lib/collections';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import PaneTabBar from './PaneTabBar';
@@ -236,9 +235,6 @@ const EditorGroupPane = ({
           return await TauriAPI.gdriveListFiles(accountId, folderId || 'root');
         }
         return [];
-      }
-      if (currentPath.startsWith('ssh://')) {
-        return await TauriAPI.sshReadDirectory(currentPath);
       }
       return await TauriAPI.readDirectory(currentPath);
     },
@@ -538,7 +534,7 @@ const EditorGroupPane = ({
       return (
         <ScrollArea className="text-xp-text-muted flex-1 text-sm">
           <div className="flex min-h-full items-center justify-center">
-            Install the Google Drive extension
+            Google Drive is not available
           </div>
         </ScrollArea>
       );
@@ -554,17 +550,8 @@ const EditorGroupPane = ({
       );
     }
 
-    // Chat file view
-    // Editor tab (text/code files) — check extension editors first, fallback to built-in
+    // Editor tab (text/code files)
     if (activeTab?.type === 'editor' && activeTab.path) {
-      const extEditor = extensionHost.getEditorForFile(activeTab.path);
-      if (extEditor) {
-        return (
-          <div className="flex flex-1 flex-col overflow-hidden">
-            {extEditor.render({ filePath: activeTab.path })}
-          </div>
-        );
-      }
       return (
         <div className="flex flex-1 flex-col overflow-hidden">
           <React.Suspense

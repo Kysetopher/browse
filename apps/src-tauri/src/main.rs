@@ -6,7 +6,6 @@ use tauri::{Emitter, Listener, Manager, WindowEvent};
 // All modules are declared in lib.rs (the `xplorer` library crate).
 // Import them here so the binary can register Tauri commands.
 use xplorer::duplicate_finder;
-use xplorer::extensions;
 use xplorer::file_organizer;
 use xplorer::file_watcher;
 use xplorer::git;
@@ -58,7 +57,7 @@ fn main() {
                 operations::ProgressManager::new().with_app_handle(app.handle().clone());
             app.manage(std::sync::Arc::new(progress_manager));
 
-            // Initialize extension manager using app data directory
+            // App data directory
             let app_data_dir = app
                 .path()
                 .app_data_dir()
@@ -69,77 +68,12 @@ fn main() {
             let shortcuts_dir = app_data_dir.join("shortcuts");
             std::fs::create_dir_all(&shortcuts_dir).unwrap_or_default();
             shortcuts::init_shortcuts_manager(shortcuts_dir.to_str().unwrap_or("shortcuts"));
-            let extensions_dir = app_data_dir.join("extensions");
-            std::fs::create_dir_all(&extensions_dir).unwrap_or_default();
 
-            // Migration: rename old-style seeded directories whose directory name
-            // differs from their manifest.id (e.g. "code-editor-extension" → "code-editor").
-            // If a correctly-named copy already exists, remove the old-named duplicate.
-            // Skip if the migration has already been completed (flag file present).
-            let migration_flag = extensions_dir.join(".migration-v2-done");
-            if !migration_flag.exists() {
-                if let Ok(entries) = std::fs::read_dir(&extensions_dir) {
-                    let mut actions: Vec<(std::path::PathBuf, String)> = Vec::new(); // (old_path, manifest_id)
-                    for entry in entries.flatten() {
-                        let path = entry.path();
-                        if !path.is_dir() {
-                            continue;
-                        }
-                        let dir_name = entry.file_name().to_string_lossy().to_string();
-                        let pkg_path = path.join("package.json");
-                        if let Ok(raw) = std::fs::read_to_string(&pkg_path) {
-                            if let Ok(pkg) = serde_json::from_str::<serde_json::Value>(&raw) {
-                                if let Some(id) = pkg
-                                    .get("xplorer")
-                                    .and_then(|x| x.get("id"))
-                                    .and_then(|v| v.as_str())
-                                {
-                                    if dir_name != id {
-                                        actions.push((path.clone(), id.to_string()));
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    for (old_path, manifest_id) in actions {
-                        let correct_path = extensions_dir.join(&manifest_id);
-                        if correct_path.exists() {
-                            // Correctly-named copy already exists — remove the misnamed duplicate
-                            let _ = std::fs::remove_dir_all(&old_path);
-                        } else {
-                            // Rename the misnamed directory to use manifest.id
-                            let _ = std::fs::rename(&old_path, &correct_path);
-                        }
-                    }
-                }
-                // Write flag file so this migration is not re-run on subsequent launches
-                let _ = std::fs::write(&migration_flag, "v2");
-            }
-
-            extensions::init_extension_manager(app_data_dir.to_str().unwrap_or("./data"));
-
-            // Start extension dev mode watcher
-            {
-                let dev_extensions_dir = extensions_dir.clone();
-                let dev_handle = app.handle().clone();
-                std::thread::spawn(move || {
-                    extensions::dev_watcher::start_dev_watcher(dev_handle, dev_extensions_dir);
-                });
-            }
-
-            // Collect deferred CLI events (xtension file opens, folder opens)
+            // Collect deferred CLI events (folder opens)
             // to emit once the frontend signals readiness via "frontend-ready".
             let handle = app.handle().clone();
             let args: Vec<String> = std::env::args().collect();
             let mut deferred_events: Vec<(&str, String)> = Vec::new();
-
-            // Check CLI args for .xtension file association opens
-            for arg in &args[1..] {
-                if arg.ends_with(".xtension") && std::path::Path::new(arg).exists() {
-                    deferred_events.push(("xtension-file-opened", arg.to_string()));
-                    break; // Only handle the first .xtension file
-                }
-            }
 
             // Check CLI args for folder path (opened via "Open with Xplorer" or set-as-default)
             for arg in &args[1..] {
@@ -192,51 +126,6 @@ fn main() {
                     }
                 }
             }
-            // Auto-install CLI on first launch (macOS only; on Linux the package provides it)
-            #[cfg(target_os = "macos")]
-            {
-                let cli_target = std::path::Path::new("/usr/local/bin/xplorer");
-                if !cli_target.exists() {
-                    if let Ok(exe) = std::env::current_exe() {
-                        let cli_src = exe.parent().map(|p| {
-                            // In .app bundle: Contents/MacOS/xplorer → Contents/Resources/xplorer.mjs
-                            let resources = p
-                                .parent()
-                                .unwrap_or(p)
-                                .join("Resources")
-                                .join("xplorer.mjs");
-                            if resources.exists() {
-                                resources
-                            } else {
-                                p.join("xplorer.mjs")
-                            }
-                        });
-                        if let Some(src) = cli_src {
-                            if src.exists() {
-                                let src_str = src.to_string_lossy().to_string();
-                                let script =
-                                    format!("#!/bin/bash\nexec node '{}' \"$@\"\n", src_str);
-                                let tmp = std::env::temp_dir().join("xplorer-cli-auto.sh");
-                                if std::fs::write(&tmp, &script).is_ok() {
-                                    let _ = std::process::Command::new("sh")
-                                        .args([
-                                            "-c",
-                                            &format!(
-                                                "cp '{}' '{}' && chmod +x '{}' 2>/dev/null",
-                                                tmp.display(),
-                                                cli_target.display(),
-                                                cli_target.display()
-                                            ),
-                                        ])
-                                        .status();
-                                    let _ = std::fs::remove_file(&tmp);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -292,7 +181,6 @@ fn main() {
             operations::search_in_files,
             operations::grep_search,
             operations::get_app_version,
-            operations::install_cli,
             operations::show_in_folder,
             operations::list_drives,
             operations::drive_health,
@@ -321,8 +209,6 @@ fn main() {
             operations::file_ops::get_directory_sizes,
             // Symlink creation
             operations::file_ops::create_symlink,
-            // Native plugin invoke (for extensions with native code)
-            extensions::native_plugin_invoke,
             // Search engine v2 (replaces old tokenizer commands)
             xplorer::search::compat_commands::set_tokenizer_settings,
             xplorer::search::compat_commands::get_tokenizer_settings,
@@ -359,8 +245,6 @@ fn main() {
             shortcuts::get_shortcut_settings,
             shortcuts::update_shortcut_settings,
             shortcuts::execute_shortcut_action,
-            shortcuts::register_extension_shortcut,
-            shortcuts::unregister_extension_shortcuts,
             shortcuts::register_global_shortcuts,
             shortcuts::unregister_global_shortcuts,
             shortcuts::toggle_global_shortcuts,
@@ -371,26 +255,6 @@ fn main() {
             duplicate_finder::cancel_duplicate_scan,
             duplicate_finder::delete_duplicate_files,
             duplicate_finder::move_duplicate_files_to_trash,
-            // Extension operations (from extensions module)
-            extensions::get_installed_extensions,
-            extensions::install_extension_from_path,
-            extensions::uninstall_extension_by_id,
-            extensions::activate_extension,
-            extensions::deactivate_extension,
-            extensions::get_extension_permissions,
-            extensions::get_active_extension_ids,
-            extensions::validate_extension_path,
-            extensions::download_and_install_extension,
-            extensions::check_for_extension_updates,
-            extensions::download_extension,
-            extensions::check_extension_updates,
-            extensions::pack_extension,
-            extensions::marketplace_proxy,
-            extensions::install_xtension_file,
-            extensions::inspect_xtension_file,
-            // WASM backend operations
-            extensions::extension_backend_call,
-            extensions::extension_backend_status,
             // Git history operations
             git::status::find_git_repository,
             git::status::get_repository_info,
@@ -489,10 +353,6 @@ fn main() {
             storage::save_chat_session,
             storage::delete_chat_session,
             storage::clear_chat_history,
-            // Extension-scoped storage operations
-            storage::get_extension_storage,
-            storage::set_extension_storage,
-            storage::delete_extension_storage,
             // Chat-as-Files operations
             storage::chat_files::get_chats_directory,
             storage::chat_files::create_chat_file,
@@ -598,7 +458,6 @@ fn main() {
                 duplicate_finder::cancel_current_scan();
                 file_watcher::stop_primary_watcher();
                 file_watcher::stop_all_watchers();
-                extensions::dev_watcher::stop_all_dev_watchers();
                 sync::stop_auto_sync_blocking();
             }
         })

@@ -1,5 +1,4 @@
 use crate::shortcuts::types::*;
-use std::collections::HashMap;
 use std::fs;
 use std::path::PathBuf;
 use std::sync::{LazyLock, Mutex};
@@ -13,15 +12,6 @@ pub struct ShortcutsManager {
     pub settings: ShortcutSettings,
     pub current_profile_id: String,
     data_dir: PathBuf,
-}
-
-#[derive(Debug, Clone, serde::Deserialize)]
-pub struct ShortcutKeyInput {
-    pub key: String,
-    pub ctrl: bool,
-    pub alt: bool,
-    pub shift: bool,
-    pub meta: bool,
 }
 
 /// Helper to build a ShortcutBinding concisely.
@@ -443,73 +433,6 @@ impl ShortcutsManager {
     }
 }
 
-fn parse_action(action: &str, extension_id: Option<String>) -> ShortcutAction {
-    match action {
-        "Copy" => ShortcutAction::Copy,
-        "Cut" => ShortcutAction::Cut,
-        "Paste" => ShortcutAction::Paste,
-        "Delete" => ShortcutAction::Delete,
-        "Rename" => ShortcutAction::Rename,
-        "NewFile" => ShortcutAction::NewFile,
-        "NewFolder" => ShortcutAction::NewFolder,
-        "Duplicate" => ShortcutAction::Duplicate,
-        "NavigateUp" | "GoUp" => ShortcutAction::NavigateUp,
-        "NavigateBack" | "GoBack" => ShortcutAction::NavigateBack,
-        "NavigateForward" | "GoForward" => ShortcutAction::NavigateForward,
-        "GoHome" => ShortcutAction::GoHome,
-        "GoToPath" => ShortcutAction::GoToPath,
-        "Refresh" => ShortcutAction::Refresh,
-        "ToggleHiddenFiles" | "ToggleHidden" => ShortcutAction::ToggleHiddenFiles,
-        "TogglePreview" => ShortcutAction::TogglePreview,
-        "ToggleLeftSidebar" | "ToggleSidebar" | "ToggleDetails" => {
-            ShortcutAction::ToggleLeftSidebar
-        }
-        "ToggleRightSidebar" | "ToggleGrid" => ShortcutAction::ToggleRightSidebar,
-        "ToggleBottomPanel" => ShortcutAction::ToggleBottomPanel,
-        "SwitchViewMode" => ShortcutAction::SwitchViewMode,
-        "ZoomIn" => ShortcutAction::ZoomIn,
-        "ZoomOut" => ShortcutAction::ZoomOut,
-        "Search" => ShortcutAction::Search,
-        "QuickSearch" => ShortcutAction::QuickSearch,
-        "NaturalLanguageSearch" => ShortcutAction::NaturalLanguageSearch,
-        "FilterFiles" | "Filter" => ShortcutAction::FilterFiles,
-        "ClearFilter" => ShortcutAction::ClearFilter,
-        "SelectAll" => ShortcutAction::SelectAll,
-        "ClearSelection" | "SelectNone" => ShortcutAction::ClearSelection,
-        "InvertSelection" => ShortcutAction::InvertSelection,
-        "OpenSettings" => ShortcutAction::OpenSettings,
-        "ToggleFullscreen" | "Fullscreen" => ShortcutAction::ToggleFullscreen,
-        "Quit" => ShortcutAction::Quit,
-        "NewWindow" => ShortcutAction::NewWindow,
-        "CloseTab" => ShortcutAction::CloseTab,
-        "NextTab" => ShortcutAction::NextTab,
-        "PreviousTab" => ShortcutAction::PreviousTab,
-        "OpenTerminal" | "FocusTerminal" => ShortcutAction::OpenTerminal,
-        "OpenAIAssistant" => ShortcutAction::OpenAIAssistant,
-        "OpenExtensions" => ShortcutAction::OpenExtensions,
-        _ => ShortcutAction::ExtensionAction {
-            extension_id: extension_id.unwrap_or_else(|| "unknown".to_string()),
-            action_id: action.to_string(),
-            params: Some(HashMap::new()),
-        },
-    }
-}
-
-fn format_key_combination(key: &ShortcutKeyInput) -> String {
-    let mut parts = Vec::new();
-    if key.ctrl || key.meta {
-        parts.push("ctrl".to_string());
-    }
-    if key.alt {
-        parts.push("alt".to_string());
-    }
-    if key.shift {
-        parts.push("shift".to_string());
-    }
-    parts.push(key.key.to_lowercase());
-    parts.join("+")
-}
-
 // ─── Tauri Commands ─────────────────────────────────────────────────────────
 
 #[command]
@@ -687,64 +610,6 @@ pub fn execute_shortcut_action(
 }
 
 #[command]
-pub fn register_extension_shortcut(
-    extension_id: String,
-    shortcut_id: String,
-    name: String,
-    description: Option<String>,
-    key_combination: ShortcutKeyInput,
-    action: String,
-    context: Vec<String>,
-) -> Result<(), String> {
-    let mut manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_mut() {
-        let current_profile = manager.current_profile_id.clone();
-        let Some(profile) = manager
-            .settings
-            .profiles
-            .iter_mut()
-            .find(|p| p.id == current_profile)
-        else {
-            return Err("Current profile not found".to_string());
-        };
-
-        let key_string = format_key_combination(&key_combination);
-        let keys: Vec<String> = key_string.split('+').map(|v| v.to_string()).collect();
-
-        profile.shortcuts.push(ShortcutBinding {
-            id: format!("{}.{}", extension_id, shortcut_id),
-            keys,
-            action: parse_action(&action, Some(extension_id)),
-            context: context.first().cloned(),
-            enabled: true,
-            profile: profile.id.clone(),
-            description: description.or(Some(name)),
-            global: false,
-            key_combination: key_string,
-        });
-
-        manager.save_settings()?;
-        return Ok(());
-    }
-    Err("Shortcuts manager not initialized".to_string())
-}
-
-#[command]
-pub fn unregister_extension_shortcuts(extension_id: String) -> Result<(), String> {
-    let mut manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_mut() {
-        for profile in &mut manager.settings.profiles {
-            profile
-                .shortcuts
-                .retain(|s| !s.id.starts_with(&format!("{}.", extension_id)));
-        }
-        manager.save_settings()?;
-        return Ok(());
-    }
-    Err("Shortcuts manager not initialized".to_string())
-}
-
-#[command]
 pub fn reset_shortcuts(profile_id: Option<String>) -> Result<(), String> {
     let mut manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(manager) = manager_guard.as_mut() {
@@ -756,15 +621,7 @@ pub fn reset_shortcuts(profile_id: Option<String>) -> Result<(), String> {
             .iter_mut()
             .find(|p| p.id == target_id)
         {
-            // Keep extension shortcuts (ids contain a dot), reset only built-in ones
-            let extension_shortcuts: Vec<ShortcutBinding> = profile
-                .shortcuts
-                .iter()
-                .filter(|s| s.id.contains('.'))
-                .cloned()
-                .collect();
             profile.shortcuts = default_profile_shortcuts(&defaults);
-            profile.shortcuts.extend(extension_shortcuts);
         }
         manager.save_settings()?;
         Ok(())

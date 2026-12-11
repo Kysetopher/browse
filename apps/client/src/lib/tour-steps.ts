@@ -49,13 +49,6 @@ export const getTourSteps = (): TourStep[] => {
       icon: 'Search',
     },
     {
-      target: 'extensions-bar',
-      title: i18n.t('tour.extensions.title'),
-      description: i18n.t('tour.extensions.description'),
-      placement: 'left',
-      icon: 'Puzzle',
-    },
-    {
       target: 'bottom-panel-toggle',
       title: i18n.t('tour.terminal.title'),
       description: i18n.t('tour.terminal.description'),
@@ -75,13 +68,6 @@ export const getTourSteps = (): TourStep[] => {
       description: i18n.t('tour.commandPalette.description'),
       placement: 'center',
       icon: 'Command',
-    },
-    {
-      target: 'extensions-bar',
-      title: i18n.t('tour.extensionPacks.title'),
-      description: i18n.t('tour.extensionPacks.description'),
-      placement: 'left',
-      icon: 'Package',
     },
     {
       target: null,

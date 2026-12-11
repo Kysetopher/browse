@@ -12,11 +12,8 @@
     "frontend:build": "vite build",
     "frontend:preview": "vite preview",
     "docs": "pnpm --filter docs run start",
-    "dev": "concurrently \"pnpm run frontend:dev\" \"pnpm run tauri:dev\" \"pnpm run marketplace:dev\"",
+    "dev": "concurrently \"pnpm run frontend:dev\" \"pnpm run tauri:dev\"",
     "dev:app": "concurrently \"pnpm run frontend:dev\" \"pnpm run tauri:dev\"",
-    "extensions:build": "node scripts/build-extensions.mjs",
-    "extensions:sign": "node scripts/sign-all-extensions.mjs",
-    "extensions:dev": "node scripts/build-extensions.mjs --watch",
     "build": "pnpm frontend:build && pnpm tauri:build",
     "tauri": "tauri",
     "tauri:dev": "cd apps && tauri dev",
@@ -79,9 +76,6 @@
       "prettier --write"
     ],
     "packages/sdk/src/**/*.ts": [
-      "prettier --write"
-    ],
-    "packages/extension-sdk/src/**/*.ts": [
       "prettier --write"
     ],
     "e2e/**/*.ts": [

@@ -7,7 +7,6 @@
 import * as fileSystem from './file-system';
 import * as search from './search';
 import * as git from './git';
-import * as extensions from './extensions';
 import * as ai from './ai';
 import * as storage from './storage';
 import * as system from './system';
@@ -19,7 +18,6 @@ export * from '../tauri-api-types';
 export * from './file-system';
 export * from './search';
 export * from './git';
-export * from './extensions';
 export * from './ai';
 export * from './storage';
 export * from './system';
@@ -172,29 +170,6 @@ export class TauriAPI {
   static getGitStatus = git.getGitStatus;
   static getGitRepoInfo = git.getGitRepoInfo;
 
-  // ── Extensions ──────────────────────────────────────────────────────────
-  static getExtensionStorage = extensions.getExtensionStorage;
-  static setExtensionStorage = extensions.setExtensionStorage;
-  static deleteExtensionStorage = extensions.deleteExtensionStorage;
-  static getInstalledExtensions = extensions.getInstalledExtensions;
-  static installExtensionFromPath = extensions.installExtensionFromPath;
-  static uninstallExtensionById = extensions.uninstallExtensionById;
-  static activateExtension = extensions.activateExtension;
-  static deactivateExtension = extensions.deactivateExtension;
-  static getActiveExtensionIds = extensions.getActiveExtensionIds;
-  static getExtensionPermissions = extensions.getExtensionPermissions;
-  static validateExtensionPath = extensions.validateExtensionPath;
-  static downloadAndInstallExtension = extensions.downloadAndInstallExtension;
-  static packExtension = extensions.packExtension;
-  static installXtensionFile = extensions.installXtensionFile;
-  static inspectXtensionFile = extensions.inspectXtensionFile;
-  static nativePluginInvoke = extensions.nativePluginInvoke;
-  static extensionBackendCall = extensions.extensionBackendCall;
-  static extensionBackendStatus = extensions.extensionBackendStatus;
-  static checkForExtensionUpdates = extensions.checkForExtensionUpdates;
-  static downloadExtensionUpdate = extensions.downloadExtensionUpdate;
-  static sshReadDirectory = extensions.sshReadDirectory;
-
   static agentWriteFileWithPermission = ai.agentWriteFileWithPermission;
 
   // ── Storage ─────────────────────────────────────────────────────────────
@@ -276,8 +251,6 @@ export class TauriAPI {
   static getShortcutSettings = system.getShortcutSettings;
   static updateShortcutSettings = system.updateShortcutSettings;
   static executeShortcutAction = system.executeShortcutAction;
-  static registerExtensionShortcut = system.registerExtensionShortcut;
-  static unregisterExtensionShortcuts = system.unregisterExtensionShortcuts;
   static registerGlobalShortcuts = system.registerGlobalShortcuts;
   static unregisterGlobalShortcuts = system.unregisterGlobalShortcuts;
   static toggleGlobalShortcuts = system.toggleGlobalShortcuts;

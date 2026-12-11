@@ -24,9 +24,6 @@ const PathBookmarksDialog = React.lazy(() => import('@/components/dialogs/PathBo
 const CrossTabOperationsDialog = React.lazy(
   () => import('@/components/dialogs/CrossTabOperationsDialog'),
 );
-const ExtensionPermissionDialog = React.lazy(
-  () => import('@/components/dialogs/ExtensionPermissionDialog'),
-);
 const WorkspaceLayoutDialog = React.lazy(
   () => import('@/components/dialogs/WorkspaceLayoutDialog'),
 );
@@ -363,9 +360,6 @@ const DialogsOverlay = ({
 
         {/* Quick Look Overlay (pulls in react-syntax-highlighter) */}
         {quickLookFile && <QuickLookOverlay file={quickLookFile} onClose={onCloseQuickLook} />}
-
-        {/* Extension Permission Consent Dialog */}
-        <ExtensionPermissionDialog />
 
         {/* Onboarding Tour */}
         <TourOverlay />

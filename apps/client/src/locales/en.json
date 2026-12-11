@@ -116,9 +116,6 @@
     "freeSpace": "Free disk space",
     "freeSpaceLabel": "{{size}} free disk space",
     "freeSpaceShort": "{{size}} free",
-    "gitNotInstalled": "Git extension not installed",
-    "gitNotInstalledDesc": "Install the Git Integration extension from the marketplace to manage branches and commits.",
-    "openGitPanel": "Open Git panel",
     "branch": "Branch: {{name}}",
     "modified": "{{count}} modified",
     "staged": "{{count}} staged",
@@ -226,8 +223,6 @@
       "indexingDesc": "File search & tokenizer",
       "shortcuts": "Shortcuts",
       "shortcutsDesc": "Key bindings & profiles",
-      "marketplace": "Marketplace",
-      "marketplaceDesc": "Extension marketplace URL",
       "accessibility": "Accessibility",
       "accessibilityDesc": "Motion & focus",
       "backup": "Backup & Restore",
@@ -514,14 +509,6 @@
       "indexing": "Indexing...",
       "resetToDefaults": "Reset to Defaults"
     },
-    "marketplace": {
-      "connection": "Connection",
-      "connectionDesc": "Configure the marketplace server endpoint",
-      "apiUrl": "Marketplace API URL",
-      "apiUrlDesc": "Base URL for the extension marketplace server",
-      "default": "Default: {{url}}",
-      "updatesSection": "Updates"
-    },
     "backup": {
       "categoryAppSettings": "App Settings",
       "categoryAppearance": "Appearance & Theme",
@@ -668,10 +655,6 @@
       "title": "Tabs, Breadcrumbs & Search",
       "description": "Open multiple folders in tabs, navigate with breadcrumbs, and search across files using the smart search bar (Ctrl+F)."
     },
-    "extensions": {
-      "title": "Extensions & Panels",
-      "description": "Access the file preview panel, AI chat assistant, extensions marketplace, and more from this side bar."
-    },
     "terminal": {
       "title": "Terminal & Output",
       "description": "Open the integrated terminal, view output logs, and manage Git operations right inside Xplorer. Click this button or press Ctrl+`."
@@ -683,10 +666,6 @@
     "commandPalette": {
       "title": "Command Palette",
       "description": "Press Ctrl+Shift+P to open the Command Palette — instant access to every action, extension command, and file. Type > for commands or just start typing to search files."
-    },
-    "extensionPacks": {
-      "title": "Extension Packs",
-      "description": "Supercharge Xplorer with extension packs! Open the Marketplace to browse curated collections like Developer Tools, Productivity, and Media. Install a whole pack with one click."
     },
     "allSet": {
       "title": "You're All Set!",
@@ -883,7 +862,6 @@
     "movePreview": "Move Preview",
     "openWith": "Open With",
     "betaWarning": "Beta Warning",
-    "extensionInstall": "Install Extension",
     "advancedSelection": "Advanced Selection",
     "fileOp": {
       "fileOperation": "File Operation",
@@ -893,41 +871,6 @@
       "statusCancelled": "Cancelled",
       "statusFailed": "Failed",
       "files": "files"
-    },
-    "permissions": {
-      "reviewBeforeActivating": "Review before activating",
-      "dangerWarningPrefix": "Requests",
-      "sensitivePermCount": "{{count}} sensitive permission(s)",
-      "dangerWarningTrustSuffix": ". Only allow if you trust this extension.",
-      "permissionsCount": "Permissions ({{count}})",
-      "unknownPermission": "Unknown permission",
-      "allow": "Allow",
-      "permDesc": {
-        "file_read": "Read files on your computer",
-        "file_write": "Create and modify files",
-        "file_delete": "Delete files and folders",
-        "file_execute": "Run executable files and scripts",
-        "system_exec": "Run system commands",
-        "system_commands": "Execute shell commands on your system",
-        "system_network": "Access network resources",
-        "fetch": "Make network requests",
-        "network": "Access network resources",
-        "native_invoke": "Run native code with full system access",
-        "clipboard": "Access clipboard",
-        "ui_clipboard": "Access clipboard",
-        "storage": "Store persistent data",
-        "ui_notification": "Show notifications",
-        "ui_notifications": "Show notifications",
-        "ui_panels": "Add custom panels to the interface",
-        "ui_modify": "Change the appearance and layout of the app",
-        "directory_list": "View files inside folders",
-        "directory_create": "Create new folders",
-        "directory_delete": "Delete folders and their contents",
-        "xplorer_settings": "Read and modify Xplorer settings",
-        "xplorer_extensions": "Install, disable, or remove other extensions",
-        "xplorer_themes": "Add custom color themes",
-        "xplorer_history": "Read browsing and navigation history"
-      }
     },
     "secureDelete": {
       "title": "Secure Delete",
@@ -1411,19 +1354,6 @@
     "suggestionLargeFiles": "What large files do I have?"
   },
   "toast": {
-    "invalidExtension": "Invalid Extension",
-    "extensionInstalled": "Extension Installed",
-    "extensionInstalledDesc": "{{name}} v{{version}} installed successfully",
-    "installFailed": "Install Failed",
-    "installed": "Installed",
-    "uninstalled": "Uninstalled",
-    "extensionUninstalledDesc": "{{name}} removed successfully",
-    "uninstallFailed": "Uninstall Failed",
-    "packInstalled": "{{name}} installed",
-    "packInstalledDesc": "{{count}} extension(s) installed{{failed}}",
-    "couldNotInstall": "Could not install: {{names}}",
-    "packUninstalled": "{{name}} uninstalled",
-    "packUninstalledDesc": "{{count}} extension(s) removed{{failed}}",
     "couldNotRemove": "Could not remove: {{names}}",
     "renamed": "Renamed",
     "renamedDesc": "Renamed to {{name}}",
@@ -1476,23 +1406,6 @@
     "tokenizerIndexingErrorDesc": "Failed to start indexing",
     "tokenizerReset": "Reset",
     "tokenizerResetDesc": "Settings restored to defaults. Click Save to apply."
-  },
-  "extensions": {
-    "devMode": "DEV",
-    "devReloaded": "Extension reloaded",
-    "devWatching": "Watching for changes...",
-    "updateAvailable": "Update available: v{{version}}",
-    "updating": "Updating...",
-    "updated": "Updated to v{{version}}",
-    "updateAll": "Update All",
-    "updateSingle": "Update",
-    "updatesFound": "Extension updates available",
-    "updatesFoundDesc": "{{count}} extension(s) have updates available",
-    "updateFailed": "Update failed",
-    "updateFailedDesc": "Failed to update {{name}}: {{error}}",
-    "autoUpdate": "Auto-update extensions",
-    "autoUpdateDescription": "Automatically update extensions when new versions are available",
-    "allUpToDate": "All extensions are up to date"
   },
   "pages": {
     "trash": {

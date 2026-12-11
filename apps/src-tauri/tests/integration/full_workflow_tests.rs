@@ -1,91 +1,9 @@
 use std::fs;
 use tempfile::TempDir;
 use xplorer::duplicate_finder::*;
-use xplorer::extensions::permissions::*;
-use xplorer::extensions::types::*;
 use xplorer::git::*;
 use xplorer::shortcuts::manager::*;
 use xplorer::shortcuts::types::*;
-
-/// Test that extension manifest parsing works with contributes, context menus, etc.
-#[test]
-fn test_complete_extension_manifest_workflow() {
-    let manifest = ExtensionManifest {
-        id: "workflow-test".to_string(),
-        name: "Workflow Test Extension".to_string(),
-        display_name: Some("Workflow Test".to_string()),
-        description: Some("Test extension for workflow".to_string()),
-        version: "1.0.0".to_string(),
-        author: "Test Author".to_string(),
-        category: "tool".to_string(),
-        icon: None,
-        keywords: Some(vec!["test".to_string(), "workflow".to_string()]),
-        homepage: None,
-        repository: None,
-        license: Some("MIT".to_string()),
-        permissions: Some(vec![
-            "file:read".to_string(),
-            "ui:notifications".to_string(),
-        ]),
-        activation_events: Some(vec!["onFileOpen:*.json".to_string()]),
-        main: Some("index.js".to_string()),
-        contributes: Some(ExtensionContributes {
-            panels: Some(vec![PanelContribution {
-                id: "workflow-panel".to_string(),
-                title: "Workflow Panel".to_string(),
-                location: "sidebar".to_string(),
-                icon: Some("workflow.svg".to_string()),
-                when: Some("explorerResourceIsFile".to_string()),
-            }]),
-            commands: Some(vec![CommandContribution {
-                command: "workflow.analyze".to_string(),
-                title: Some("Analyze Workflow".to_string()),
-                category: Some("Workflow".to_string()),
-                icon: Some("analyze.svg".to_string()),
-                shortcut: None,
-            }]),
-            themes: None,
-            file_types: None,
-            context_menus: Some(vec![ContextMenuContribution {
-                command: "workflow.analyze".to_string(),
-                when: Some("resourceExtname == .json".to_string()),
-                group: Some("workflow".to_string()),
-            }]),
-            keybindings: None,
-            editors: None,
-            tabs: None,
-            extra: None,
-        }),
-    };
-
-    // Verify serialization roundtrip
-    let json = serde_json::to_string_pretty(&manifest).unwrap();
-    let deserialized: ExtensionManifest = serde_json::from_str(&json).unwrap();
-
-    assert_eq!(deserialized.id, "workflow-test");
-    assert_eq!(deserialized.version, "1.0.0");
-    assert!(deserialized.contributes.is_some());
-
-    let contributes = deserialized.contributes.unwrap();
-    assert!(contributes.panels.is_some());
-    assert!(contributes.commands.is_some());
-    assert!(contributes.context_menus.is_some());
-    assert_eq!(
-        contributes.context_menus.unwrap()[0].command,
-        "workflow.analyze"
-    );
-
-    // Verify permissions parse correctly
-    let parsed_perms: Vec<ExtensionPermission> = deserialized
-        .permissions
-        .unwrap()
-        .iter()
-        .filter_map(|p| ExtensionPermission::from_string(p))
-        .collect();
-    assert_eq!(parsed_perms.len(), 2);
-    assert!(parsed_perms.contains(&ExtensionPermission::FileRead));
-    assert!(parsed_perms.contains(&ExtensionPermission::ShowNotifications));
-}
 
 /// Test shortcuts manager with shortcut bindings and extension action creation
 #[test]

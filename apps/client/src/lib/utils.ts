@@ -64,7 +64,7 @@ import {
   CalendarDays,
   Tags,
   ClipboardCopy,
-  // Additional icons for extension marketplace
+  // Additional icons
   AlertTriangle,
   Archive,
   Box,

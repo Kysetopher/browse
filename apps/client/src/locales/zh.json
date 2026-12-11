@@ -116,9 +116,6 @@
     "freeSpace": "可用磁盘空间",
     "freeSpaceLabel": "{{size}} 可用磁盘空间",
     "freeSpaceShort": "{{size}} 可用",
-    "gitNotInstalled": "未安装 Git 扩展",
-    "gitNotInstalledDesc": "从扩展市场安装 Git 集成扩展以管理分支和提交。",
-    "openGitPanel": "打开 Git 面板",
     "branch": "分支: {{name}}",
     "modified": "{{count}} 已修改",
     "staged": "{{count}} 已暂存",
@@ -226,8 +223,6 @@
       "indexingDesc": "文件搜索与分词器",
       "shortcuts": "快捷键",
       "shortcutsDesc": "键位绑定与配置",
-      "marketplace": "扩展市场",
-      "marketplaceDesc": "扩展市场地址",
       "accessibility": "无障碍",
       "accessibilityDesc": "动画与焦点",
       "backup": "备份与恢复",
@@ -468,14 +463,6 @@
       "vimClearExit": "清除/退出",
       "keyBindings": "键位绑定"
     },
-    "marketplace": {
-      "connection": "连接",
-      "connectionDesc": "配置扩展市场服务器端点",
-      "apiUrl": "市场 API 地址",
-      "apiUrlDesc": "扩展市场服务器的基础 URL",
-      "default": "默认: {{url}}",
-      "updatesSection": "Updates"
-    },
     "tokenizer": {
       "title": "File Tokenizer",
       "subtitle": "Index file contents for lightning-fast search and AI integration",
@@ -668,10 +655,6 @@
       "title": "标签页、面包屑和搜索",
       "description": "在标签页中打开多个文件夹，使用面包屑导航，通过智能搜索栏搜索文件（Ctrl+F）。"
     },
-    "extensions": {
-      "title": "扩展和面板",
-      "description": "从侧边栏访问文件预览面板、AI 聊天助手、扩展市场等。"
-    },
     "terminal": {
       "title": "终端和输出",
       "description": "在 Xplorer 内打开集成终端、查看输出日志和管理 Git 操作。点击此按钮或按 Ctrl+`。"
@@ -683,10 +666,6 @@
     "commandPalette": {
       "title": "命令面板",
       "description": "按 Ctrl+Shift+P 打开命令面板——即时访问所有操作、扩展命令和文件。输入 > 搜索命令，或直接输入搜索文件。"
-    },
-    "extensionPacks": {
-      "title": "扩展包",
-      "description": "使用扩展包增强 Xplorer！打开扩展市场浏览开发工具、生产力、媒体等精选集合。一键安装整个扩展包。"
     },
     "allSet": {
       "title": "一切就绪！",
@@ -945,7 +924,6 @@
     "movePreview": "移动预览",
     "openWith": "打开方式",
     "betaWarning": "Beta 警告",
-    "extensionInstall": "安装扩展",
     "advancedSelection": "高级选择",
     "fileOp": {
       "fileOperation": "File Operation",
@@ -955,41 +933,6 @@
       "statusCancelled": "Cancelled",
       "statusFailed": "Failed",
       "files": "files"
-    },
-    "permissions": {
-      "reviewBeforeActivating": "Review before activating",
-      "dangerWarningPrefix": "Requests",
-      "sensitivePermCount": "{{count}} sensitive permission(s)",
-      "dangerWarningTrustSuffix": ". Only allow if you trust this extension.",
-      "permissionsCount": "Permissions ({{count}})",
-      "unknownPermission": "Unknown permission",
-      "allow": "Allow",
-      "permDesc": {
-        "file_read": "Read files on your computer",
-        "file_write": "Create and modify files",
-        "file_delete": "Delete files and folders",
-        "file_execute": "Run executable files and scripts",
-        "system_exec": "Run system commands",
-        "system_commands": "Execute shell commands on your system",
-        "system_network": "Access network resources",
-        "fetch": "Make network requests",
-        "network": "Access network resources",
-        "native_invoke": "Run native code with full system access",
-        "clipboard": "Access clipboard",
-        "ui_clipboard": "Access clipboard",
-        "storage": "Store persistent data",
-        "ui_notification": "Show notifications",
-        "ui_notifications": "Show notifications",
-        "ui_panels": "Add custom panels to the interface",
-        "ui_modify": "Change the appearance and layout of the app",
-        "directory_list": "View files inside folders",
-        "directory_create": "Create new folders",
-        "directory_delete": "Delete folders and their contents",
-        "xplorer_settings": "Read and modify Xplorer settings",
-        "xplorer_extensions": "Install, disable, or remove other extensions",
-        "xplorer_themes": "Add custom color themes",
-        "xplorer_history": "Read browsing and navigation history"
-      }
     },
     "notes": {
       "title": "Notes",
@@ -1411,19 +1354,6 @@
     "suggestionLargeFiles": "我有哪些大文件？"
   },
   "toast": {
-    "invalidExtension": "无效的扩展",
-    "extensionInstalled": "扩展已安装",
-    "extensionInstalledDesc": "{{name}} v{{version}} 安装成功",
-    "installFailed": "安装失败",
-    "installed": "已安装",
-    "uninstalled": "已卸载",
-    "extensionUninstalledDesc": "{{name}} 已成功移除",
-    "uninstallFailed": "卸载失败",
-    "packInstalled": "{{name}} 已安装",
-    "packInstalledDesc": "{{count}} 个扩展已安装{{failed}}",
-    "couldNotInstall": "无法安装：{{names}}",
-    "packUninstalled": "{{name}} 已卸载",
-    "packUninstalledDesc": "{{count}} 个扩展已移除{{failed}}",
     "couldNotRemove": "无法移除：{{names}}",
     "renamed": "已重命名",
     "renamedDesc": "已重命名为 {{name}}",
@@ -1476,23 +1406,6 @@
     "tokenizerIndexingErrorDesc": "Failed to start indexing",
     "tokenizerReset": "Reset",
     "tokenizerResetDesc": "Settings restored to defaults. Click Save to apply."
-  },
-  "extensions": {
-    "devMode": "开发",
-    "devReloaded": "扩展已重新加载",
-    "devWatching": "正在监听更改...",
-    "updateAvailable": "有可用更新：v{{version}}",
-    "updating": "更新中...",
-    "updated": "已更新至 v{{version}}",
-    "updateAll": "全部更新",
-    "updateSingle": "更新",
-    "updatesFound": "扩展有可用更新",
-    "updatesFoundDesc": "{{count}} 个扩展有可用更新",
-    "updateFailed": "更新失败",
-    "updateFailedDesc": "更新 {{name}} 失败：{{error}}",
-    "autoUpdate": "自动更新扩展",
-    "autoUpdateDescription": "当有新版本可用时自动更新扩展",
-    "allUpToDate": "所有扩展已是最新版本"
   },
   "pages": {
     "trash": {

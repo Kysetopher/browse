@@ -116,9 +116,6 @@
     "freeSpace": "空きディスク容量",
     "freeSpaceLabel": "{{size}} の空きディスク容量",
     "freeSpaceShort": "{{size}} 空き",
-    "gitNotInstalled": "Git 拡張機能がインストールされていません",
-    "gitNotInstalledDesc": "マーケットプレイスから Git 統合拡張機能をインストールして、ブランチとコミットを管理しましょう。",
-    "openGitPanel": "Git パネルを開く",
     "branch": "ブランチ: {{name}}",
     "modified": "{{count}} 変更",
     "staged": "{{count}} ステージ",
@@ -226,8 +223,6 @@
       "indexingDesc": "ファイル検索とトークナイザー",
       "shortcuts": "ショートカット",
       "shortcutsDesc": "キーバインドとプロファイル",
-      "marketplace": "マーケットプレイス",
-      "marketplaceDesc": "拡張機能マーケットプレイスURL",
       "accessibility": "アクセシビリティ",
       "accessibilityDesc": "モーションとフォーカス",
       "backup": "バックアップと復元",
@@ -468,14 +463,6 @@
       "vimClearExit": "クリア/終了",
       "keyBindings": "キーバインド"
     },
-    "marketplace": {
-      "connection": "接続",
-      "connectionDesc": "マーケットプレイスサーバーエンドポイントを構成",
-      "apiUrl": "マーケットプレイス API URL",
-      "apiUrlDesc": "拡張機能マーケットプレイスサーバーのベース URL",
-      "default": "デフォルト: {{url}}",
-      "updatesSection": "Updates"
-    },
     "tokenizer": {
       "title": "File Tokenizer",
       "subtitle": "Index file contents for lightning-fast search and AI integration",
@@ -668,10 +655,6 @@
       "title": "タブ、パンくず、検索",
       "description": "タブで複数のフォルダを開き、パンくずでナビゲートし、スマート検索バーでファイルを検索（Ctrl+F）。"
     },
-    "extensions": {
-      "title": "拡張機能とパネル",
-      "description": "サイドバーからファイルプレビューパネル、AI チャットアシスタント、拡張機能マーケットプレイスなどにアクセスできます。"
-    },
     "terminal": {
       "title": "ターミナルと出力",
       "description": "Xplorer 内で統合ターミナルを開き、出力ログを確認し、Git 操作を管理できます。このボタンをクリックするか Ctrl+` を押してください。"
@@ -683,10 +666,6 @@
     "commandPalette": {
       "title": "コマンドパレット",
       "description": "Ctrl+Shift+P でコマンドパレットを開きます。すべてのアクション、拡張機能コマンド、ファイルに即座にアクセス。> でコマンド検索、または入力してファイルを検索。"
-    },
-    "extensionPacks": {
-      "title": "拡張機能パック",
-      "description": "拡張機能パックで Xplorer をパワーアップ！マーケットプレイスで開発ツール、生産性、メディアなどのキュレーションコレクションを閲覧。ワンクリックでパック全体をインストール。"
     },
     "allSet": {
       "title": "準備完了！",
@@ -945,7 +924,6 @@
     "movePreview": "移動プレビュー",
     "openWith": "プログラムから開く",
     "betaWarning": "ベータ警告",
-    "extensionInstall": "拡張機能をインストール",
     "advancedSelection": "高度な選択",
     "fileOp": {
       "fileOperation": "File Operation",
@@ -955,41 +933,6 @@
       "statusCancelled": "Cancelled",
       "statusFailed": "Failed",
       "files": "files"
-    },
-    "permissions": {
-      "reviewBeforeActivating": "Review before activating",
-      "dangerWarningPrefix": "Requests",
-      "sensitivePermCount": "{{count}} sensitive permission(s)",
-      "dangerWarningTrustSuffix": ". Only allow if you trust this extension.",
-      "permissionsCount": "Permissions ({{count}})",
-      "unknownPermission": "Unknown permission",
-      "allow": "Allow",
-      "permDesc": {
-        "file_read": "Read files on your computer",
-        "file_write": "Create and modify files",
-        "file_delete": "Delete files and folders",
-        "file_execute": "Run executable files and scripts",
-        "system_exec": "Run system commands",
-        "system_commands": "Execute shell commands on your system",
-        "system_network": "Access network resources",
-        "fetch": "Make network requests",
-        "network": "Access network resources",
-        "native_invoke": "Run native code with full system access",
-        "clipboard": "Access clipboard",
-        "ui_clipboard": "Access clipboard",
-        "storage": "Store persistent data",
-        "ui_notification": "Show notifications",
-        "ui_notifications": "Show notifications",
-        "ui_panels": "Add custom panels to the interface",
-        "ui_modify": "Change the appearance and layout of the app",
-        "directory_list": "View files inside folders",
-        "directory_create": "Create new folders",
-        "directory_delete": "Delete folders and their contents",
-        "xplorer_settings": "Read and modify Xplorer settings",
-        "xplorer_extensions": "Install, disable, or remove other extensions",
-        "xplorer_themes": "Add custom color themes",
-        "xplorer_history": "Read browsing and navigation history"
-      }
     },
     "notes": {
       "title": "Notes",
@@ -1411,19 +1354,6 @@
     "suggestionLargeFiles": "大きなファイルはどれですか？"
   },
   "toast": {
-    "invalidExtension": "無効な拡張機能",
-    "extensionInstalled": "拡張機能がインストールされました",
-    "extensionInstalledDesc": "{{name}} v{{version}} のインストールに成功しました",
-    "installFailed": "インストール失敗",
-    "installed": "インストール済み",
-    "uninstalled": "アンインストール済み",
-    "extensionUninstalledDesc": "{{name}} を正常に削除しました",
-    "uninstallFailed": "アンインストール失敗",
-    "packInstalled": "{{name}} をインストールしました",
-    "packInstalledDesc": "{{count}} 個の拡張機能をインストールしました{{failed}}",
-    "couldNotInstall": "インストールできませんでした：{{names}}",
-    "packUninstalled": "{{name}} をアンインストールしました",
-    "packUninstalledDesc": "{{count}} 個の拡張機能を削除しました{{failed}}",
     "couldNotRemove": "削除できませんでした：{{names}}",
     "renamed": "名前を変更しました",
     "renamedDesc": "{{name}} に名前を変更しました",
@@ -1476,23 +1406,6 @@
     "tokenizerIndexingErrorDesc": "Failed to start indexing",
     "tokenizerReset": "Reset",
     "tokenizerResetDesc": "Settings restored to defaults. Click Save to apply."
-  },
-  "extensions": {
-    "devMode": "開発",
-    "devReloaded": "拡張機能が再読み込みされました",
-    "devWatching": "変更を監視中...",
-    "updateAvailable": "アップデート利用可能：v{{version}}",
-    "updating": "更新中...",
-    "updated": "v{{version}} に更新しました",
-    "updateAll": "すべて更新",
-    "updateSingle": "更新",
-    "updatesFound": "拡張機能のアップデートがあります",
-    "updatesFoundDesc": "{{count}} 件の拡張機能にアップデートがあります",
-    "updateFailed": "更新に失敗しました",
-    "updateFailedDesc": "{{name}} の更新に失敗しました：{{error}}",
-    "autoUpdate": "拡張機能の自動更新",
-    "autoUpdateDescription": "新しいバージョンが利用可能な場合、拡張機能を自動的に更新します",
-    "allUpToDate": "すべての拡張機能は最新です"
   },
   "pages": {
     "trash": {

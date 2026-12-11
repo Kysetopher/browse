@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 import { TauriAPI } from '@/lib/tauri-api';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
-import { extensionHost } from '@/lib/extension-host';
 import { PATH_SEPARATOR } from '@/lib/constants';
 import type { TabItem } from '@/types/split-view';
 
@@ -28,44 +27,9 @@ export const useNavigation = ({ currentPath, splitLayout, activeGroup }: UseNavi
     (newPath: string, _addToHistory: boolean = true) => {
       if (newPath === currentPath) return;
 
-      const activeTabObj = activeGroup.tabs.find((t) => t.id === activeGroup.activeTabId);
-      const isExtensionTab = activeTabObj?.type
-        ? extensionHost.getTabRenderer(activeTabObj.type) !== null
-        : false;
-      const isLocalPath =
-        !extensionHost.isExtensionScheme(newPath) && !newPath.startsWith('xplorer://');
+      splitLayout.navigate(activeGroup.id, newPath, newPath.split(/[/\\]/).pop() || newPath);
 
-      if (isExtensionTab && isLocalPath) {
-        const folderTab = activeGroup.tabs.find((t) => t.type === 'folder' || t.type === undefined);
-        if (folderTab) {
-          splitLayout.switchTab(activeGroup.id, folderTab.id);
-          setTimeout(
-            () =>
-              splitLayout.navigate(
-                activeGroup.id,
-                newPath,
-                newPath.split(/[/\\]/).pop() || newPath,
-              ),
-            0,
-          );
-        } else {
-          const newTab: TabItem = {
-            id: `tab-folder-${Date.now()}`,
-            name: newPath.split(/[/\\]/).pop() || newPath,
-            path: newPath,
-            type: 'folder',
-          };
-          splitLayout.addTab(activeGroup.id, newTab, true);
-        }
-      } else {
-        splitLayout.navigate(activeGroup.id, newPath, newPath.split(/[/\\]/).pop() || newPath);
-      }
-
-      if (
-        !newPath.startsWith('xplorer://') &&
-        !newPath.startsWith('comparison://') &&
-        !extensionHost.isExtensionScheme(newPath)
-      ) {
+      if (!newPath.startsWith('xplorer://') && !newPath.startsWith('comparison://')) {
         TauriAPI.setSearchContext(newPath).catch((err) =>
           console.error('Failed to set search context:', err),
         );
@@ -91,7 +55,6 @@ export const useNavigation = ({ currentPath, splitLayout, activeGroup }: UseNavi
 
   const navigateUp = useCallback(() => {
     if (currentPath === 'xplorer://home') return;
-    if (extensionHost.isExtensionScheme(currentPath)) return;
     if (currentPath.startsWith('/')) {
       const parts = currentPath.split('/').filter(Boolean);
       if (parts.length <= 1) return;
