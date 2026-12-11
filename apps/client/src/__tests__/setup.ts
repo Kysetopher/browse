@@ -26,8 +26,11 @@ vi.mock('lucide-react', () => {
     return MockIcon;
   };
 
+  // Not a thenable: vitest awaits mock modules, and a `then` export would hang every import.
   return new Proxy({} as Record<string, unknown>, {
+    has: (_target, prop) => prop !== 'then',
     get: (_target, prop: string) => {
+      if (prop === 'then') return undefined;
       if (prop === '__esModule') return true;
       if (prop === 'default') return {};
       if (prop === 'createLucideIcon') {
