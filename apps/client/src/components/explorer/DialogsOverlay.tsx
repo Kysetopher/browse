@@ -1,7 +1,6 @@
 import React from 'react';
 import type { FileEntry, ConflictFileInfo } from '@/lib/tauri-api';
 import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog';
-import type { FileCollection } from '@/lib/collections';
 import type { Toast } from '@/hooks/use-toast';
 import type { FileChangeSet } from '@/hooks/use-focus-change-tracker';
 import type { CrossTabSelection } from '@/hooks/use-cross-tab-selection';
@@ -33,9 +32,6 @@ const FileOperationProgressDialog = React.lazy(
   () => import('@/components/dialogs/FileOperationProgressDialog'),
 );
 const QuickLookOverlay = React.lazy(() => import('@/components/QuickLookOverlay'));
-const CollectionEditorDialog = React.lazy(
-  () => import('@/components/dialogs/CollectionEditorDialog'),
-);
 const KeyboardShortcutsDialog = React.lazy(
   () => import('@/components/dialogs/KeyboardShortcutsDialog'),
 );
@@ -134,8 +130,6 @@ export interface DialogsOverlayProps {
   onCloseFolderCompare: () => void;
   folderComparePaths: { left: string; right: string };
 
-  currentFiles: FileEntry[];
-
   // ── Command Palette ──────────────────────────────────────────────────────
   commandPaletteOpen: boolean;
   onCloseCommandPalette: () => void;
@@ -180,11 +174,6 @@ export interface DialogsOverlayProps {
   shortcutsDialogOpen: boolean;
   onCloseShortcutsDialog: () => void;
   onOpenSettings: () => void;
-
-  // ── Collection Editor ────────────────────────────────────────────────────
-  collectionEditorOpen: boolean;
-  onCloseCollectionEditor: () => void;
-  editingCollection: FileCollection | null;
 }
 
 // ── Component ────────────────────────────────────────────────────────────────
@@ -208,7 +197,6 @@ const DialogsOverlay = ({
   folderCompareOpen,
   onCloseFolderCompare,
   folderComparePaths,
-  currentFiles,
   // Command Palette
   commandPaletteOpen,
   onCloseCommandPalette,
@@ -247,10 +235,6 @@ const DialogsOverlay = ({
   shortcutsDialogOpen,
   onCloseShortcutsDialog,
   onOpenSettings,
-  // Collection Editor
-  collectionEditorOpen,
-  onCloseCollectionEditor,
-  editingCollection,
 }: DialogsOverlayProps) => {
   return (
     <>
@@ -289,7 +273,6 @@ const DialogsOverlay = ({
           />
         )}
 
-        {/* Filter Preset Editor */}
         {/* Command Palette */}
         {commandPaletteOpen && (
           <CommandPalette
@@ -344,17 +327,6 @@ const DialogsOverlay = ({
             isOpen={shortcutsDialogOpen}
             onClose={onCloseShortcutsDialog}
             onOpenSettings={onOpenSettings}
-          />
-        )}
-
-        {/* Collection Editor Dialog */}
-        {collectionEditorOpen && (
-          <CollectionEditorDialog
-            isOpen={collectionEditorOpen}
-            onClose={onCloseCollectionEditor}
-            collection={editingCollection}
-            currentFiles={currentFiles}
-            currentPath={currentPath}
           />
         )}
 

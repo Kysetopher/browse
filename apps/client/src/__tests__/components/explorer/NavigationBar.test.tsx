@@ -27,10 +27,6 @@ vi.mock('@/lib/tauri-api', () => ({
   },
 }));
 
-vi.mock('@/lib/collections', () => ({
-  getCollection: vi.fn(() => null),
-}));
-
 describe('NavigationBar', () => {
   const mockNavigateToPath = vi.fn();
   const mockRefetch = vi.fn();

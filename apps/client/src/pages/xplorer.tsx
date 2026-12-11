@@ -24,7 +24,6 @@ import type { LeftSidebarHandle } from '@/components/explorer/LeftSidebar';
 import MainLayout from '@/components/explorer/MainLayout';
 import { useSplitLayout } from '@/hooks/use-split-layout';
 import { useCrossTabSelection } from '@/hooks/use-cross-tab-selection';
-import { applyCollectionToFiles } from '@/lib/collections';
 import { usePaneSync } from '@/hooks/use-pane-sync';
 
 // ── Component ────────────────────────────────────────────────────────────────
@@ -98,15 +97,11 @@ const ExplorerUnified = () => {
     refetch: () => refetch(),
   });
 
-  // Sorted + filtered files
+  // Sorted files
   const sortedFiles = useMemo(
     () => sortFiles(files, layout.sortBy, layout.sortOrder),
     [files, layout.sortBy, layout.sortOrder],
   );
-  const filteredFiles = useMemo(() => {
-    if (!dialogManager.activeCollectionFilter) return sortedFiles;
-    return applyCollectionToFiles(sortedFiles, dialogManager.activeCollectionFilter);
-  }, [sortedFiles, dialogManager.activeCollectionFilter]);
 
   const handleGDriveFileSelect = useCallback((file: FileEntry) => {
     setSelectedFiles(new Set([file.path]));
@@ -224,8 +219,6 @@ const ExplorerUnified = () => {
     setWorkspaceLayoutDialogOpen: dialogManager.setWorkspaceLayoutDialogOpen,
     setCrossTabDialogOpen: dialogManager.setCrossTabDialogOpen,
     setShortcutsDialogOpen: dialogManager.setShortcutsDialogOpen,
-    setCollectionEditorOpen: dialogManager.setCollectionEditorOpen,
-    setEditingCollection: dialogManager.setEditingCollection,
   });
 
   // ── Effects ───────────────────────────────────────────────────────────────
@@ -236,7 +229,7 @@ const ExplorerUnified = () => {
     setSelectedFiles,
     selectedFile,
     setSelectedFile,
-    filteredFiles,
+    filteredFiles: sortedFiles,
     refetch,
     toast,
     pendingSelectRef,
@@ -307,7 +300,7 @@ const ExplorerUnified = () => {
       pendingSelectRef={pendingSelectRef}
       currentPath={currentPath}
       files={files}
-      filteredFiles={filteredFiles}
+      filteredFiles={sortedFiles}
       selectedFiles={selectedFiles}
       setSelectedFiles={setSelectedFiles}
       selectedFile={selectedFile}
@@ -340,10 +333,6 @@ const ExplorerUnified = () => {
       vimState={effects.vimState}
       crossTabSelection={crossTabSelection}
       setCrossTabDialogOpen={dialogManager.setCrossTabDialogOpen}
-      activeCollectionFilter={dialogManager.activeCollectionFilter}
-      setActiveCollectionFilter={dialogManager.setActiveCollectionFilter}
-      setCollectionEditorOpen={dialogManager.setCollectionEditorOpen}
-      setEditingCollection={dialogManager.setEditingCollection}
       paneSync={paneSync}
       fileOps={fileOps}
       templatePickerOpen={dialogManager.templatePickerOpen}
@@ -377,9 +366,6 @@ const ExplorerUnified = () => {
       shortcutsDialogOpen={dialogManager.shortcutsDialogOpen}
       handleCloseShortcutsDialog={actions.handleCloseShortcutsDialog}
       handleOpenSettings={actions.handleOpenSettings}
-      collectionEditorOpen={dialogManager.collectionEditorOpen}
-      handleCloseCollectionEditor={actions.handleCloseCollectionEditor}
-      editingCollection={dialogManager.editingCollection}
       handleDismissAllChanges={actions.handleDismissAllChanges}
     />
   );

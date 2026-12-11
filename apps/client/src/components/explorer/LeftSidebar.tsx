@@ -4,7 +4,6 @@ import { FileEntry } from '@/lib/tauri-api';
 import SearchResultsPanel, {
   type SearchResultsPanelHandle,
 } from '@/components/explorer/SearchResultsPanel';
-import { type FileCollection } from '@/lib/collections';
 import { useSidebarResize } from '@/hooks/use-sidebar-resize';
 import SidebarQuickAccess from '@/components/explorer/sidebar/SidebarQuickAccess';
 import SidebarRecent from '@/components/explorer/sidebar/SidebarRecent';
@@ -26,11 +25,6 @@ interface LeftSidebarProps {
   onWidthChange: (width: number) => void;
   collapsed: boolean;
   onCollapsedChange: (collapsed: boolean) => void;
-  onCreateCollection?: () => void;
-  onEditCollection?: (collection: FileCollection) => void;
-  // Active collection filter (collection applied as filter on current directory)
-  activeCollectionFilter?: FileCollection | null;
-  onToggleCollectionFilter?: (collection: FileCollection) => void;
   'data-tour'?: string;
 }
 

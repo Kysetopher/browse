@@ -6,7 +6,6 @@ import type { EncryptionMode } from '@/components/dialogs/EncryptionDialog';
 import type { BatchOperationType } from '@/components/dialogs/BatchConfirmDialog';
 import type { MoveTreePreviewData } from '@/components/dialogs/MoveTreePreviewDialog';
 import type { ConflictResolutionType } from '@/lib/move-tree-preview';
-import type { FileCollection } from '@/lib/collections';
 
 export interface DialogState {
   // Properties
@@ -158,16 +157,6 @@ export interface DialogState {
   quickLookFile: FileEntry | null;
   setQuickLookFile: React.Dispatch<React.SetStateAction<FileEntry | null>>;
   handleQuickLook: (file: FileEntry) => void;
-
-  // Collection editor dialog
-  collectionEditorOpen: boolean;
-  setCollectionEditorOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  editingCollection: FileCollection | null;
-  setEditingCollection: React.Dispatch<React.SetStateAction<FileCollection | null>>;
-
-  // Active collection filter (a collection applied as a filter on the current directory)
-  activeCollectionFilter: FileCollection | null;
-  setActiveCollectionFilter: React.Dispatch<React.SetStateAction<FileCollection | null>>;
 
   // Change summary toast
   showChangeSummaryToast: boolean;
@@ -407,13 +396,6 @@ export const useDialogs = (): DialogState => {
     setQuickLookFile((prev) => (prev && prev.path === file.path ? null : file));
   }, []);
 
-  // Collection editor dialog
-  const [collectionEditorOpen, setCollectionEditorOpen] = useState(false);
-  const [editingCollection, setEditingCollection] = useState<FileCollection | null>(null);
-
-  // Active collection filter
-  const [activeCollectionFilter, setActiveCollectionFilter] = useState<FileCollection | null>(null);
-
   // Change summary toast
   const [showChangeSummaryToast, setShowChangeSummaryToast] = useState(false);
 
@@ -432,7 +414,6 @@ export const useDialogs = (): DialogState => {
       setFolderComparePaths,
       setShortcutsDialogOpen,
       setCrossTabDialogOpen,
-      setCollectionEditorOpen,
     };
   }
 
@@ -529,12 +510,6 @@ export const useDialogs = (): DialogState => {
     quickLookFile,
     setQuickLookFile,
     handleQuickLook,
-    collectionEditorOpen,
-    setCollectionEditorOpen,
-    editingCollection,
-    setEditingCollection,
-    activeCollectionFilter,
-    setActiveCollectionFilter,
     showChangeSummaryToast,
     setShowChangeSummaryToast,
   };

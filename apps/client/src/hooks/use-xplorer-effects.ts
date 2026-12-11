@@ -217,11 +217,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
         }
       },
       onNewFolder: async () => {
-        if (
-          !currentPath ||
-          currentPath.startsWith('xplorer://') ||
-          currentPath.startsWith('collection://')
-        ) {
+        if (!currentPath || currentPath.startsWith('xplorer://')) {
           return;
         }
         const folderName = await showInputToast({
@@ -259,12 +255,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
         }
       },
       onDuplicate: async () => {
-        if (
-          selectedFiles.size === 0 ||
-          !currentPath ||
-          currentPath.startsWith('xplorer://') ||
-          currentPath.startsWith('collection://')
-        ) {
+        if (selectedFiles.size === 0 || !currentPath || currentPath.startsWith('xplorer://')) {
           return;
         }
         const filesToDuplicate = Array.from(selectedFiles);
@@ -551,8 +542,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
       activeTabObj?.type !== 'editor' &&
       !currentPath.startsWith('xplorer://') &&
       !currentPath.startsWith('gdrive://') &&
-      !currentPath.startsWith('comparison://') &&
-      !currentPath.startsWith('collection://');
+      !currentPath.startsWith('comparison://');
     if (!isRealPath) return;
     let watcherId: string | null = null;
     let debounceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -666,7 +656,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
       if (
         currentPath &&
         !currentPath.startsWith('xplorer://') &&
-        !currentPath.startsWith('collection://') &&
         !currentPath.startsWith('gdrive://') &&
         !currentPath.startsWith('comparison://')
       ) {

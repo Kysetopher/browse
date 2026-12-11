@@ -16,7 +16,6 @@ import type { DialogManagerResult } from '@/hooks/use-dialog-manager';
 import type { CrossTabSelectionState } from '@/hooks/use-cross-tab-selection';
 import type { TopBarHandle } from '@/components/explorer/TopBar';
 import type { LeftSidebarHandle } from '@/components/explorer/LeftSidebar';
-import type { FileCollection } from '@/lib/collections';
 import { useNavigationActions } from './use-navigation-actions';
 import { useFileActions } from './use-file-actions';
 
@@ -86,8 +85,6 @@ export interface XplorerActionsDeps {
   setWorkspaceLayoutDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setCrossTabDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setCollectionEditorOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setEditingCollection: React.Dispatch<React.SetStateAction<FileCollection | null>>;
 }
 
 export const useXplorerActions = (deps: XplorerActionsDeps) => {
@@ -132,8 +129,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     setWorkspaceLayoutDialogOpen,
     setCrossTabDialogOpen,
     setShortcutsDialogOpen,
-    setCollectionEditorOpen,
-    setEditingCollection,
   } = deps;
 
   // Refs for splitLayout and activeGroup so callbacks stay stable
@@ -267,10 +262,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     () => navigation.navigateWithHistory('xplorer://settings'),
     [navigation],
   );
-  const handleCloseCollectionEditor = useCallback(() => {
-    setCollectionEditorOpen(false);
-    setEditingCollection(null);
-  }, [setCollectionEditorOpen, setEditingCollection]);
 
   // ── Shared actions bag for split panes ─────────────────────────────────────
 
@@ -537,7 +528,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     handleCloseCrossTabDialog,
     handleCloseShortcutsDialog,
     handleOpenSettings,
-    handleCloseCollectionEditor,
 
     // Shared actions for panes
     sharedActions,

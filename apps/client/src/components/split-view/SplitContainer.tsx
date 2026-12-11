@@ -25,15 +25,7 @@ const nodeContainsGroup = (node: SplitNode, groupId: string): boolean => {
 };
 
 const SplitContainer = ({ node, groups, activeGroupId, path }: SplitContainerProps) => {
-  const {
-    selection,
-    viewSort,
-    splitActions,
-    paneSync,
-    activeCollectionFilter,
-    setActiveCollectionFilter,
-    navigation,
-  } = useExplorerContext();
+  const { selection, viewSort, splitActions, paneSync, navigation } = useExplorerContext();
 
   const totalGroups = Object.keys(groups).length;
 
@@ -75,11 +67,6 @@ const SplitContainer = ({ node, groups, activeGroupId, path }: SplitContainerPro
         onCloseTabsToRight={splitActions.onCloseTabsToRight}
         onCloseAllTabs={splitActions.onCloseAllTabs}
         onReorderTab={splitActions.onReorderTab}
-        activeCollectionFilter={activeCollectionFilter}
-        onToggleCollectionFilter={(col) =>
-          setActiveCollectionFilter((prev) => (prev?.id === col.id ? null : col))
-        }
-        onClearCollectionFilter={() => setActiveCollectionFilter(null)}
         navigateBackInHistory={navigation.back}
         navigateForwardInHistory={navigation.forward}
         canNavigateBackInHistory={navigation.canBack}

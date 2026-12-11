@@ -5,9 +5,7 @@ import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { sortFiles, groupFilesByDate, type FileGroup, type SortField } from '@/lib/utils';
 import { useFolderSizes } from '@/hooks/use-folder-sizes';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
-import { useCollectionFiles } from '@/hooks/use-collection-files';
 import type { EditorGroup } from '@/types/split-view';
-import { type FileCollection, applyCollectionToFiles } from '@/lib/collections';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import PaneTabBar from './PaneTabBar';
 import NavigationBar from '@/components/explorer/NavigationBar';
@@ -120,10 +118,6 @@ interface EditorGroupPaneProps {
   isMaximized?: boolean;
   onMaximizePane?: (groupId: string) => void;
   onRestorePane?: () => void;
-  // Filter presets
-  activeCollectionFilter?: FileCollection | null;
-  onToggleCollectionFilter?: (collection: FileCollection) => void;
-  onClearCollectionFilter?: () => void;
   navigateBackInHistory?: () => void;
   navigateForwardInHistory?: () => void;
   canNavigateBackInHistory?: () => boolean;
@@ -169,9 +163,6 @@ const EditorGroupPane = ({
   isMaximized,
   onMaximizePane,
   onRestorePane,
-  activeCollectionFilter,
-  onToggleCollectionFilter,
-  onClearCollectionFilter,
   navigateBackInHistory,
   navigateForwardInHistory,
   canNavigateBackInHistory,
@@ -212,10 +203,6 @@ const EditorGroupPane = ({
   const _localSetSortOrder = folderSettings.setSortOrder;
   const { groupByDate, setGroupByDate, toggleSortOrder } = folderSettings;
 
-  // Detect collection paths
-  const isCollectionPath = currentPath.startsWith('collection://');
-  const collectionId = isCollectionPath ? currentPath.replace('collection://', '') : null;
-
   // Stable empty array to avoid creating a new [] reference on every render
   // when useQuery returns undefined (query disabled or data not yet loaded).
   const EMPTY_FILES = useRef<FileEntry[]>([]).current;
@@ -223,8 +210,8 @@ const EditorGroupPane = ({
   // Per-pane file query (authoritative source of files for this pane)
   const {
     data: queryFilesRaw,
-    isLoading: queryLoading,
-    refetch: queryRefetch,
+    isLoading,
+    refetch,
   } = useQuery<FileEntry[]>({
     queryKey: ['files', group.id, currentPath],
     queryFn: async () => {
@@ -246,34 +233,9 @@ const EditorGroupPane = ({
       !currentPath.startsWith('xplorer://drive/') &&
       !currentPath.startsWith('xplorer://settings') &&
       currentPath !== 'xplorer://gdrive-manager' &&
-      !currentPath.startsWith('comparison://') &&
-      !isCollectionPath,
+      !currentPath.startsWith('comparison://'),
   });
-  const queryFiles = queryFilesRaw ?? EMPTY_FILES;
-
-  // Fallback base path for collection scanning (memoized to avoid re-renders)
-  const collectionFallbackPath = useMemo(() => {
-    // collectionId triggers re-read of localStorage when collection changes
-    void collectionId;
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.UI_STATE);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed.lastRealPath) return parsed.lastRealPath as string;
-      }
-    } catch {
-      /* ignore localStorage/parse errors */
-    }
-    return '';
-  }, [collectionId]);
-
-  // Collection files hook (only active when on a collection:// path)
-  const collectionResult = useCollectionFiles(collectionId, collectionFallbackPath);
-
-  // Merge: pick the right file source based on the current path
-  const files = isCollectionPath ? collectionResult.files : queryFiles;
-  const isLoading = isCollectionPath ? collectionResult.isLoading : queryLoading;
-  const refetch = isCollectionPath ? collectionResult.refetch : queryRefetch;
+  const files = queryFilesRaw ?? EMPTY_FILES;
 
   // Push files + refetch up to parent when this pane is active.
   // Guard: only push when the files array reference actually changes to avoid
@@ -319,18 +281,9 @@ const EditorGroupPane = ({
   }, [queryClient]);
 
   // Sort files using per-folder settings
-  const sortedFilesRaw = useMemo(
+  const sortedFiles = useMemo(
     () => sortFiles(files, localSortBy, localSortOrder),
     [files, localSortBy, localSortOrder],
-  );
-
-  // Apply filter preset if one is active
-  const sortedFiles = useMemo(
-    () =>
-      activeCollectionFilter
-        ? applyCollectionToFiles(sortedFilesRaw, activeCollectionFilter)
-        : sortedFilesRaw,
-    [sortedFilesRaw, activeCollectionFilter],
   );
 
   // Grouped files (only computed when grouping is active)
@@ -586,9 +539,6 @@ const EditorGroupPane = ({
         currentPath={currentPath}
         groupId={group.id}
         refetch={refetch}
-        activeCollectionFilter={activeCollectionFilter}
-        onToggleCollectionFilter={onToggleCollectionFilter}
-        onClearCollectionFilter={onClearCollectionFilter}
         handleCreateFolder={() => handleCreateFolder(currentPath, refetch)}
         handleDelete={() => handleDelete(selectedFiles, refetch)}
         handleFileClick={handleFileClick}
@@ -610,10 +560,7 @@ const EditorGroupPane = ({
   // attributes inside FileGrid take priority via closest().
   const isEditorTab = activeTab?.type === 'editor';
   const isDroppablePath =
-    !isEditorTab &&
-    !currentPath.startsWith('xplorer://') &&
-    !currentPath.startsWith('gdrive://') &&
-    !currentPath.startsWith('collection://');
+    !isEditorTab && !currentPath.startsWith('xplorer://') && !currentPath.startsWith('gdrive://');
 
   // browse has no tabs; the bar only appears to hold the pane controls when the window is split
   const showTabBar = totalGroups > 1;

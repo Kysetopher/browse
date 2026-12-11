@@ -17,6 +17,23 @@ import { STORAGE_KEYS } from '@/lib/storage-keys';
 const STORAGE_KEY = STORAGE_KEYS.SPLIT_LAYOUT;
 const MAX_PATH_HISTORY = 200;
 
+// Paths of the removed Collections feature (`collection://<id>`) may still be in a saved
+// layout: show Home in their place.
+const LEGACY_COLLECTION_PREFIX = 'collection://';
+const HOME_PATH = 'xplorer://home';
+const isLegacyPath = (path: unknown): boolean =>
+  typeof path === 'string' && path.startsWith(LEGACY_COLLECTION_PREFIX);
+const dropLegacyPath = (path: string): string => (isLegacyPath(path) ? HOME_PATH : path);
+const dropLegacyTabPaths = (tab: TabItem): void => {
+  if (isLegacyPath(tab.path)) {
+    tab.path = HOME_PATH;
+    tab.name = 'Home';
+    tab.type = 'folder';
+  }
+  if (Array.isArray(tab.pathHistory)) tab.pathHistory = tab.pathHistory.map(dropLegacyPath);
+  if (tab.previousTab) dropLegacyTabPaths(tab.previousTab);
+};
+
 const loadLayout = (): SplitLayoutState => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -34,7 +51,12 @@ const loadLayout = (): SplitLayoutState => {
         if (allValid) {
           // Migrate: backfill per-tab history for tabs that lack it
           for (const group of Object.values(typedParsed.groups)) {
+            group.currentPath = dropLegacyPath(group.currentPath);
+            if (Array.isArray(group.pathHistory)) {
+              group.pathHistory = group.pathHistory.map(dropLegacyPath);
+            }
             for (const tab of group.tabs) {
+              dropLegacyTabPaths(tab);
               if (!tab.pathHistory) {
                 tab.pathHistory = [tab.path];
                 tab.historyIndex = 0;

@@ -76,15 +76,6 @@ vi.mock('@/lib/tauri-api', () => ({
   FileEntry: {},
 }));
 
-vi.mock('@/lib/collections', () => ({
-  getCollections: vi.fn(() => []),
-  getAllCollections: vi.fn(() => []),
-  deleteCollection: vi.fn(),
-  getCollection: vi.fn(() => null),
-  isQuickFilter: vi.fn(() => false),
-  isSmartFolder: vi.fn(() => false),
-}));
-
 vi.mock('@/lib/folder-colors', () => ({
   getFolderColorHex: vi.fn(() => null),
   getAllFolderColors: vi.fn(() => ({})),

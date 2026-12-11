@@ -1,4 +1,3 @@
-import type { FileCollection } from '@/lib/collections';
 import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import type { FileEntry } from '@/lib/tauri-api';
 import {
@@ -54,9 +53,6 @@ interface PaneFileExplorerProps {
   /** Optional: compress selected files */
   onCompress?: () => void;
   refetch?: () => void;
-  activeCollectionFilter?: FileCollection | null;
-  onToggleCollectionFilter?: (collection: FileCollection) => void;
-  onClearCollectionFilter?: () => void;
   /** Optional: extract selected archive */
   onExtract?: () => void;
   /** Optional: show properties for selected files */
@@ -95,9 +91,6 @@ const PaneFileExplorer = React.memo(
     onCreateFile,
     onCompress,
     refetch: onRefresh,
-    activeCollectionFilter,
-    onToggleCollectionFilter,
-    onClearCollectionFilter,
     onExtract,
     onProperties,
   }: PaneFileExplorerProps) => {
@@ -227,9 +220,6 @@ const PaneFileExplorer = React.memo(
           onCreateFile={onCreateFile}
           onCompress={onCompress}
           onRefresh={onRefresh}
-          activeCollectionFilter={activeCollectionFilter}
-          onToggleCollectionFilter={onToggleCollectionFilter}
-          onClearCollectionFilter={onClearCollectionFilter}
           onExtract={onExtract}
           onProperties={onProperties}
           onCopyPath={

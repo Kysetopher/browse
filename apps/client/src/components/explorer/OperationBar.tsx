@@ -12,8 +12,6 @@ import {
   Trash2,
   RefreshCw,
 } from 'lucide-react';
-import type { FileCollection } from '@/lib/collections';
-import QuickFilter from './QuickFilter';
 import { useTranslation } from 'react-i18next';
 import type { SortField } from '@/lib/utils';
 
@@ -59,9 +57,6 @@ interface OperationBarProps {
   onCreateFile?: () => void;
   onCompress?: () => void;
   onRefresh?: () => void;
-  activeCollectionFilter?: FileCollection | null;
-  onToggleCollectionFilter?: (collection: FileCollection) => void;
-  onClearCollectionFilter?: () => void;
   onExtract?: () => void;
   onProperties?: () => void;
   onCopyPath?: () => void;
@@ -102,9 +97,6 @@ const OperationBar = ({
   onPaste,
   hasClipboard,
   onRefresh,
-  activeCollectionFilter,
-  onToggleCollectionFilter,
-  onClearCollectionFilter,
 }: OperationBarProps) => {
   const { t } = useTranslation();
   const [isViewDropdownOpen, setIsViewDropdownOpen] = useState(false);
@@ -138,11 +130,6 @@ const OperationBar = ({
               <RefreshCw size={14} />
             </button>
           )}
-          <QuickFilter
-            activeCollectionFilter={activeCollectionFilter}
-            onToggleCollectionFilter={onToggleCollectionFilter}
-            onClearCollectionFilter={onClearCollectionFilter}
-          />
           {/* Sort Dropdown */}
           <div className="relative">
             <button

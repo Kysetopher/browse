@@ -10,7 +10,6 @@ import { useEffect, useRef } from 'react';
  *
  * Usage — custom event:
  *   useWindowEvent('bookmarks-changed', () => { ... });
- *   useWindowEvent('collections-changed', () => { ... });
  */
 const useWindowEvent = <K extends string>(
   event: K,

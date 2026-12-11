@@ -7,7 +7,6 @@ import {
 } from '@/lib/tauri-api';
 import { getFileIcon, type ThemeDef, type SortField } from '@/lib/utils';
 import type { TabItem, SplitLayoutState } from '@/types/split-view';
-import type { FileCollection } from '@/lib/collections';
 import type { SharedPaneActions } from '@/components/split-view/EditorGroupPane';
 import type { SplitLayoutHook } from '@/hooks/use-split-layout';
 import type { DialogManagerResult } from '@/hooks/use-dialog-manager';
@@ -128,14 +127,6 @@ export interface MainLayoutProps {
   crossTabSelection: CrossTabSelectionState;
   setCrossTabDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
-  // Active collection filter (collection applied as filter on current directory)
-  activeCollectionFilter: FileCollection | null;
-  setActiveCollectionFilter: React.Dispatch<React.SetStateAction<FileCollection | null>>;
-
-  // Collections
-  setCollectionEditorOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setEditingCollection: React.Dispatch<React.SetStateAction<FileCollection | null>>;
-
   // Pane sync
   paneSync: PaneSyncState;
 
@@ -174,9 +165,6 @@ export interface MainLayoutProps {
   shortcutsDialogOpen: boolean;
   handleCloseShortcutsDialog: () => void;
   handleOpenSettings: () => void;
-  collectionEditorOpen: boolean;
-  handleCloseCollectionEditor: () => void;
-  editingCollection: FileCollection | null;
   handleDismissAllChanges: () => void;
 }
 
@@ -226,10 +214,6 @@ const MainLayout = (props: MainLayoutProps) => {
     vimState,
     crossTabSelection,
     setCrossTabDialogOpen,
-    activeCollectionFilter,
-    setActiveCollectionFilter,
-    setCollectionEditorOpen,
-    setEditingCollection,
     paneSync,
     fileOps,
     // Dialogs overlay
@@ -264,9 +248,6 @@ const MainLayout = (props: MainLayoutProps) => {
     shortcutsDialogOpen,
     handleCloseShortcutsDialog,
     handleOpenSettings,
-    collectionEditorOpen,
-    handleCloseCollectionEditor,
-    editingCollection,
   } = props;
 
   const activeTabObj = activeGroup.tabs.find((t: TabItem) => t.id === activeGroup.activeTabId);
@@ -324,8 +305,6 @@ const MainLayout = (props: MainLayoutProps) => {
         pasteFiles: fileOps.pasteFiles,
         hasClipboard: fileOps.clipboard !== null,
       },
-      activeCollectionFilter,
-      setActiveCollectionFilter,
       navigation: {
         back: navigateBackInHistory,
         forward: navigateForwardInHistory,
@@ -356,8 +335,6 @@ const MainLayout = (props: MainLayoutProps) => {
       fileOps.cutSelectedFiles,
       fileOps.pasteFiles,
       fileOps.clipboard,
-      activeCollectionFilter,
-      setActiveCollectionFilter,
       navigateBackInHistory,
       navigateForwardInHistory,
       navigateUp,
@@ -398,18 +375,6 @@ const MainLayout = (props: MainLayoutProps) => {
               handleFileRightClick={ctxMenu.handleFileRightClick}
               handleFileOpen={handleFileDoubleClick}
               getFileIcon={getFileIcon}
-              onCreateCollection={() => {
-                setEditingCollection(null);
-                setCollectionEditorOpen(true);
-              }}
-              onEditCollection={(col) => {
-                setEditingCollection(col);
-                setCollectionEditorOpen(true);
-              }}
-              activeCollectionFilter={activeCollectionFilter}
-              onToggleCollectionFilter={(col) => {
-                setActiveCollectionFilter((prev) => (prev?.id === col.id ? null : col));
-              }}
             />
 
             <div className="flex min-w-0 flex-1 flex-col" style={{ minHeight: 0 }}>
@@ -509,7 +474,6 @@ const MainLayout = (props: MainLayoutProps) => {
             folderCompareOpen={folderCompareOpen}
             onCloseFolderCompare={handleCloseFolderCompare}
             folderComparePaths={folderComparePaths}
-            currentFiles={files}
             commandPaletteOpen={commandPaletteOpen}
             onCloseCommandPalette={handleCloseCommandPalette}
             commandPaletteCommands={commandPaletteCommands}
@@ -541,9 +505,6 @@ const MainLayout = (props: MainLayoutProps) => {
             shortcutsDialogOpen={shortcutsDialogOpen}
             onCloseShortcutsDialog={handleCloseShortcutsDialog}
             onOpenSettings={handleOpenSettings}
-            collectionEditorOpen={collectionEditorOpen}
-            onCloseCollectionEditor={handleCloseCollectionEditor}
-            editingCollection={editingCollection}
           />
         </div>
       </CrossTabSelectionProvider>

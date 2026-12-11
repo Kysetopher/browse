@@ -1,10 +1,8 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { PathBar, type PathBarStatus, type PathSuggestion } from '@chris/ui';
 import { ArrowLeft, ArrowRight, ArrowUp, Home, Trash2, Cloud, HardDrive } from 'lucide-react';
 import { PATH_SEPARATOR, isWindows } from '@/lib/constants';
 import { TauriAPI } from '@/lib/tauri-api';
-import { getCollection } from '@/lib/collections';
-import { renderIcon } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 
 interface NavigationBarProps {
@@ -85,8 +83,7 @@ const parseBreadcrumbSegments = (path: string): PathSegment[] => {
   if (
     path.startsWith('xplorer://') ||
     path.startsWith('gdrive://') ||
-    path.startsWith('comparison://') ||
-    path.startsWith('collection://')
+    path.startsWith('comparison://')
   ) {
     return [];
   }
@@ -216,19 +213,6 @@ const NavigationBar = ({
         }
       : undefined);
 
-  // collection:// paths show the collection's name
-  const collectionLabel = useMemo((): React.ReactNode | null => {
-    if (!currentPath.startsWith('collection://')) return null;
-    const col = getCollection(currentPath.replace('collection://', ''));
-    if (!col) return t('navigation.collection');
-    return (
-      <>
-        <span className="inline-flex items-center">{renderIcon(col.icon, 14)}</span>
-        {col.name}
-      </>
-    );
-  }, [currentPath, t]);
-
   let display: React.ReactNode;
   if (specialConfig) {
     display = (
@@ -237,8 +221,6 @@ const NavigationBar = ({
         {specialConfig.label ?? t(specialConfig.labelKey)}
       </>
     );
-  } else if (collectionLabel) {
-    display = collectionLabel;
   }
 
   const items = parseBreadcrumbSegments(currentPath).map((seg, i) => ({

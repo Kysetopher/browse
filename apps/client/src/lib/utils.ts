@@ -187,8 +187,8 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
 };
 
 // ── Icon Name Registry ────────────────────────────────────────────────────────
-// Maps string icon names to lucide-react components. Used by collections,
-// filter presets, tool call icons, and anywhere an icon is stored as a string.
+// Maps string icon names to lucide-react components. Used by filter presets,
+// tool call icons, and anywhere an icon is stored as a string.
 
 const ICON_REGISTRY: Record<string, LucideIcon> = {
   // File types

@@ -21,8 +21,7 @@ export const STORAGE_KEYS = {
   SIDEBAR_SECTIONS: 'xplorer-sidebar-sections',
   SIDEBAR_HEIGHTS: 'xplorer-sidebar-heights',
 
-  // Collections, bookmarks, colors
-  COLLECTIONS: 'xplorer:collections',
+  // Bookmarks, colors
   PATH_BOOKMARKS: 'xplorer:path-bookmarks',
   FOLDER_COLORS: 'xplorer:folder-colors',
 

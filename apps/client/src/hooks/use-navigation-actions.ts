@@ -60,8 +60,7 @@ export const useNavigationActions = (deps: NavigationActionsDeps) => {
       if (
         !newPath.startsWith('xplorer://') &&
         !newPath.startsWith('gdrive://') &&
-        !newPath.startsWith('comparison://') &&
-        !newPath.startsWith('collection://')
+        !newPath.startsWith('comparison://')
       ) {
         TauriAPI.setSearchContext(newPath).catch((err) =>
           console.error('Failed to set search context:', err),
@@ -86,7 +85,6 @@ export const useNavigationActions = (deps: NavigationActionsDeps) => {
     if (currentPath === 'xplorer://home') return;
     if (currentPath === 'xplorer://gdrive-manager') return;
     if (currentPath.startsWith('gdrive://')) return;
-    if (currentPath.startsWith('collection://')) return;
     if (currentPath.startsWith('/')) {
       const parts = currentPath.split('/').filter(Boolean);
       if (parts.length <= 1) return;
