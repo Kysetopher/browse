@@ -206,7 +206,9 @@ fn on_call(method: &str, params: Variant, invocation: gio::DBusMethodInvocation)
 
     glib::MainContext::default().spawn_local(async move {
         let (response, results) = run_picker(req, req_path).await;
-        invocation.return_value(Some(&(response, results).to_variant()));
+        // (u, a{sv}): build the tuple from parts; a Variant inside a Rust tuple would be boxed as `v`
+        let reply = Variant::tuple_from_iter([response.to_variant(), results]);
+        invocation.return_value(Some(&reply));
     });
 }
 
