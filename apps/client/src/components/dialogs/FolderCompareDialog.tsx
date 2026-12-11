@@ -4,7 +4,24 @@ import { useToast } from '@/hooks/use-toast';
 import { TauriAPI } from '@/lib/tauri-api';
 import { formatFileSize, formatDate } from '@/lib/utils';
 import { compareFolders, type FolderCompareResult } from '@/lib/folder-compare';
-import { FolderOpen, ArrowRight, ArrowLeft, Search, X } from 'lucide-react';
+import { FolderOpen } from 'lucide-react';
+import {
+  Badge,
+  Button,
+  Checkbox,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Input,
+  Label,
+  Spinner,
+  type BadgeTone,
+} from '@chris/ui';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -60,184 +77,18 @@ type ResultRow =
       rightModified: null;
     };
 
-// ── Styles (CSS variable-driven) ─────────────────────────────────────────────
-
-const overlayStyle: React.CSSProperties = {
-  position: 'fixed',
-  inset: 0,
-  backgroundColor: 'rgba(0,0,0,0.5)',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  zIndex: 50,
-};
-
-const dialogStyle: React.CSSProperties = {
-  backgroundColor: 'var(--color-surface-dim)',
-  borderRadius: 8,
-  boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)',
-  width: 900,
-  maxWidth: '95vw',
-  maxHeight: '90vh',
-  display: 'flex',
-  flexDirection: 'column',
-  overflow: 'hidden',
-};
-
-const headerStyle: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  padding: '16px 24px',
-  borderBottom: '1px solid var(--color-border)',
-};
-
-const contentStyle: React.CSSProperties = {
-  padding: '16px 24px',
-  flex: 1,
-  overflowY: 'auto',
-};
-
-const footerStyle: React.CSSProperties = {
-  display: 'flex',
-  justifyContent: 'flex-end',
-  gap: 8,
-  padding: '12px 24px',
-  borderTop: '1px solid var(--color-border)',
-  backgroundColor: 'var(--color-surface)',
-};
-
-const inputStyle: React.CSSProperties = {
-  flex: 1,
-  padding: '6px 10px',
-  border: '1px solid var(--color-border)',
-  borderRadius: 6,
-  backgroundColor: 'var(--color-surface)',
-  color: 'var(--color-foreground)',
-  fontSize: 13,
-  outline: 'none',
-};
-
-const btnSecondary: React.CSSProperties = {
-  padding: '6px 12px',
-  border: '1px solid var(--color-border)',
-  borderRadius: 6,
-  backgroundColor: 'transparent',
-  color: 'var(--color-foreground)',
-  cursor: 'pointer',
-  fontSize: 13,
-  transition: 'background-color 0.15s',
-};
-
-const btnPrimary: React.CSSProperties = {
-  padding: '6px 16px',
-  border: 'none',
-  borderRadius: 6,
-  backgroundColor: 'var(--color-foreground)',
-  color: 'var(--color-primary-foreground)',
-  cursor: 'pointer',
-  fontSize: 13,
-  fontWeight: 500,
-  transition: 'opacity 0.15s',
-};
-
-const summaryBarStyle: React.CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 16,
-  padding: '10px 14px',
-  borderRadius: 6,
-  backgroundColor: 'var(--color-surface)',
-  fontSize: 12,
-  color: 'var(--color-text-dim)',
-  marginBottom: 12,
-};
-
-const filterBarStyle: React.CSSProperties = {
-  display: 'flex',
-  gap: 6,
-  marginBottom: 12,
-};
-
-const tableStyle: React.CSSProperties = {
-  width: '100%',
-  borderCollapse: 'collapse',
-  fontSize: 12,
-};
-
-const thStyle: React.CSSProperties = {
-  textAlign: 'left',
-  padding: '8px 10px',
-  borderBottom: '1px solid var(--color-border)',
-  color: 'var(--color-text-dim)',
-  fontWeight: 600,
-  position: 'sticky',
-  top: 0,
-  backgroundColor: 'var(--color-surface-dim)',
-  zIndex: 1,
-};
-
-const tdStyle: React.CSSProperties = {
-  padding: '6px 10px',
-  borderBottom: '1px solid var(--color-border)',
-  color: 'var(--color-foreground)',
-  verticalAlign: 'middle',
-};
-
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
-const statusBadge = (status: ResultRow['status'], t: (key: string) => string): React.ReactNode => {
-  const map: Record<string, { label: string; bg: string; fg: string }> = {
-    'only-left': {
-      label: t('dialogs.folderCompare.statusLeftOnly'),
-      bg: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
-      fg: 'var(--color-bad)',
-    },
-    'only-right': {
-      label: t('dialogs.folderCompare.statusRightOnly'),
-      bg: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
-      fg: 'var(--color-bad)',
-    },
-    different: {
-      label: t('dialogs.folderCompare.statusDifferent'),
-      bg: 'color-mix(in srgb, var(--color-warn) 15%, transparent)',
-      fg: 'var(--color-warn)',
-    },
-    identical: {
-      label: t('dialogs.folderCompare.statusIdentical'),
-      bg: 'color-mix(in srgb, var(--color-good) 15%, transparent)',
-      fg: 'var(--color-good)',
-    },
-  };
-  const s = map[status];
-  return (
-    <span
-      style={{
-        display: 'inline-block',
-        padding: '2px 8px',
-        borderRadius: 4,
-        fontSize: 11,
-        fontWeight: 500,
-        backgroundColor: s.bg,
-        color: s.fg,
-      }}
-    >
-      {s.label}
-    </span>
-  );
+const STATUS: Record<ResultRow['status'], { key: string; tone: BadgeTone; row: string }> = {
+  'only-left': { key: 'dialogs.folderCompare.statusLeftOnly', tone: 'bad', row: 'bg-bad/5' },
+  'only-right': { key: 'dialogs.folderCompare.statusRightOnly', tone: 'bad', row: 'bg-bad/5' },
+  different: { key: 'dialogs.folderCompare.statusDifferent', tone: 'warn', row: 'bg-warn/5' },
+  identical: { key: 'dialogs.folderCompare.statusIdentical', tone: 'good', row: 'bg-good/5' },
 };
 
-const rowBg = (status: ResultRow['status']): string => {
-  switch (status) {
-    case 'only-left':
-    case 'only-right':
-      return 'color-mix(in srgb, var(--color-bad) 4%, transparent)';
-    case 'different':
-      return 'color-mix(in srgb, var(--color-warn) 4%, transparent)';
-    case 'identical':
-      return 'color-mix(in srgb, var(--color-good) 4%, transparent)';
-  }
-};
+const TH =
+  'bg-card border-border text-text-dim sticky top-0 z-[1] border-b px-2.5 py-2 text-left font-semibold';
+const TD = 'border-border text-foreground border-b px-2.5 py-1.5 align-middle';
 
 // ── Component ────────────────────────────────────────────────────────────────
 
@@ -487,436 +338,277 @@ const FolderCompareDialog = ({
 
   // ── Render ───────────────────────────────────────────────────────────────
 
-  if (!isOpen) return null;
+  const compareDisabled = comparing || !leftPath.trim() || !rightPath.trim();
 
-  const filterBtnStyle = (mode: FilterMode): React.CSSProperties => ({
-    ...btnSecondary,
-    backgroundColor: filter === mode ? 'var(--color-foreground)' : 'transparent',
-    color: filter === mode ? 'var(--color-primary-foreground)' : 'var(--color-text-dim)',
-    borderColor: filter === mode ? 'var(--color-foreground)' : 'var(--color-border)',
-    fontSize: 12,
-    padding: '4px 12px',
-  });
-
-  return (
-    <div
-      style={overlayStyle}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+  const filterButton = (mode: FilterMode, label: string) => (
+    <Button
+      variant={filter === mode ? 'primary' : 'ghost'}
+      className="text-xs"
+      onClick={() => setFilter(mode)}
+      aria-pressed={filter === mode}
     >
-      <div style={dialogStyle} onClick={(e) => e.stopPropagation()}>
-        {/* Header */}
-        <div style={headerStyle}>
-          <h2
-            style={{ fontSize: 18, fontWeight: 600, color: 'var(--color-foreground)', margin: 0 }}
+      {label}
+    </Button>
+  );
+
+  const pathField = (side: 'left' | 'right') => {
+    const value = side === 'left' ? leftPath : rightPath;
+    const setValue = side === 'left' ? setLeftPath : setRightPath;
+    return (
+      <div className="flex flex-1 flex-col gap-1">
+        <Label htmlFor={`folder-compare-${side}`} className="text-text-dim text-xs">
+          {t(
+            side === 'left'
+              ? 'dialogs.folderCompare.leftFolder'
+              : 'dialogs.folderCompare.rightFolder',
+          )}
+        </Label>
+        <div className="flex gap-1">
+          <Input
+            id={`folder-compare-${side}`}
+            type="text"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            placeholder={t(
+              side === 'left'
+                ? 'dialogs.folderCompare.leftFolderPlaceholder'
+                : 'dialogs.folderCompare.rightFolderPlaceholder',
+            )}
+            className="flex-1"
+          />
+          <Button
+            size="icon"
+            onClick={() => handleBrowse(side)}
+            aria-label={t(
+              side === 'left'
+                ? 'dialogs.folderCompare.ariaBrowseLeft'
+                : 'dialogs.folderCompare.ariaBrowseRight',
+            )}
           >
-            {t('dialogs.folderCompare.title')}
-          </h2>
-          <button
-            onClick={onClose}
-            style={{
-              ...btnSecondary,
-              padding: 6,
-              border: 'none',
-              display: 'flex',
-              alignItems: 'center',
-            }}
-            aria-label={t('dialogs.folderCompare.ariaClose')}
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* Content */}
-        <div style={contentStyle}>
-          {/* Path inputs */}
-          <div style={{ display: 'flex', gap: 12, marginBottom: 16, alignItems: 'flex-end' }}>
-            {/* Left folder */}
-            <div style={{ flex: 1 }}>
-              <label
-                style={{
-                  display: 'block',
-                  fontSize: 12,
-                  fontWeight: 500,
-                  color: 'var(--color-text-dim)',
-                  marginBottom: 4,
-                }}
-              >
-                {t('dialogs.folderCompare.leftFolder')}
-              </label>
-              <div style={{ display: 'flex', gap: 4 }}>
-                <input
-                  type="text"
-                  value={leftPath}
-                  onChange={(e) => setLeftPath(e.target.value)}
-                  placeholder={t('dialogs.folderCompare.leftFolderPlaceholder')}
-                  style={inputStyle}
-                />
-                <button
-                  onClick={() => handleBrowse('left')}
-                  style={{
-                    ...btnSecondary,
-                    display: 'flex',
-                    alignItems: 'center',
-                    padding: '6px 8px',
-                  }}
-                  aria-label={t('dialogs.folderCompare.ariaBrowseLeft')}
-                >
-                  <FolderOpen size={14} />
-                </button>
-              </div>
-            </div>
-
-            {/* Right folder */}
-            <div style={{ flex: 1 }}>
-              <label
-                style={{
-                  display: 'block',
-                  fontSize: 12,
-                  fontWeight: 500,
-                  color: 'var(--color-text-dim)',
-                  marginBottom: 4,
-                }}
-              >
-                {t('dialogs.folderCompare.rightFolder')}
-              </label>
-              <div style={{ display: 'flex', gap: 4 }}>
-                <input
-                  type="text"
-                  value={rightPath}
-                  onChange={(e) => setRightPath(e.target.value)}
-                  placeholder={t('dialogs.folderCompare.rightFolderPlaceholder')}
-                  style={inputStyle}
-                />
-                <button
-                  onClick={() => handleBrowse('right')}
-                  style={{
-                    ...btnSecondary,
-                    display: 'flex',
-                    alignItems: 'center',
-                    padding: '6px 8px',
-                  }}
-                  aria-label={t('dialogs.folderCompare.ariaBrowseRight')}
-                >
-                  <FolderOpen size={14} />
-                </button>
-              </div>
-            </div>
-
-            {/* Compare button */}
-            <button
-              onClick={handleCompare}
-              disabled={comparing || !leftPath.trim() || !rightPath.trim()}
-              style={{
-                ...btnPrimary,
-                opacity: comparing || !leftPath.trim() || !rightPath.trim() ? 0.5 : 1,
-                cursor:
-                  comparing || !leftPath.trim() || !rightPath.trim() ? 'not-allowed' : 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-                whiteSpace: 'nowrap',
-              }}
-              aria-label={
-                comparing
-                  ? t('dialogs.folderCompare.ariaComparing')
-                  : t('dialogs.folderCompare.ariaCompare')
-              }
-            >
-              {comparing ? (
-                <span
-                  style={{
-                    display: 'inline-block',
-                    width: 14,
-                    height: 14,
-                    border:
-                      '2px solid color-mix(in srgb, var(--color-primary-foreground) 30%, transparent)',
-                    borderTopColor: 'var(--color-primary-foreground)',
-                    borderRadius: '50%',
-                    animation: 'spin 0.6s linear infinite',
-                  }}
-                />
-              ) : (
-                <Search size={14} />
-              )}
-              {comparing
-                ? t('dialogs.folderCompare.comparing')
-                : t('dialogs.folderCompare.compare')}
-            </button>
-          </div>
-
-          {/* Error state */}
-          {error && (
-            <div
-              style={{ padding: 16, textAlign: 'center', color: 'var(--color-bad)', fontSize: 13 }}
-            >
-              {error}
-            </div>
-          )}
-
-          {/* Comparing spinner (standalone, before any results) */}
-          {comparing && !result && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: 48,
-              }}
-            >
-              <span
-                style={{
-                  display: 'inline-block',
-                  width: 24,
-                  height: 24,
-                  border: '2px solid var(--color-border)',
-                  borderTopColor: 'var(--color-foreground)',
-                  borderRadius: '50%',
-                  animation: 'spin 0.6s linear infinite',
-                }}
-              />
-              <span style={{ marginLeft: 10, color: 'var(--color-text-dim)', fontSize: 13 }}>
-                {t('dialogs.folderCompare.comparingFolders')}
-              </span>
-            </div>
-          )}
-
-          {/* Results */}
-          {result && !comparing && (
-            <>
-              {/* Summary bar */}
-              <div style={summaryBarStyle}>
-                <span>
-                  {t('dialogs.folderCompare.summaryLeft')}{' '}
-                  <strong style={{ color: 'var(--color-foreground)' }}>
-                    {result.summary.totalLeft}
-                  </strong>{' '}
-                  {t('dialogs.folderCompare.summaryFiles')}
-                </span>
-                <span>
-                  {t('dialogs.folderCompare.summaryRight')}{' '}
-                  <strong style={{ color: 'var(--color-foreground)' }}>
-                    {result.summary.totalRight}
-                  </strong>{' '}
-                  {t('dialogs.folderCompare.summaryFiles')}
-                </span>
-                <span style={{ color: 'var(--color-warn)' }}>
-                  {t('dialogs.folderCompare.summaryDifferent')}{' '}
-                  <strong>{result.summary.different}</strong>
-                </span>
-                <span style={{ color: 'var(--color-bad)' }}>
-                  {t('dialogs.folderCompare.summaryOnlyLeft')}{' '}
-                  <strong>{result.summary.onlyLeft}</strong>
-                </span>
-                <span style={{ color: 'var(--color-bad)' }}>
-                  {t('dialogs.folderCompare.summaryOnlyRight')}{' '}
-                  <strong>{result.summary.onlyRight}</strong>
-                </span>
-                <span style={{ color: 'var(--color-good)' }}>
-                  {t('dialogs.folderCompare.summaryIdentical')}{' '}
-                  <strong>{result.summary.identical}</strong>
-                </span>
-              </div>
-
-              {/* Filter buttons */}
-              <div style={filterBarStyle}>
-                <button onClick={() => setFilter('all')} style={filterBtnStyle('all')}>
-                  {t('dialogs.folderCompare.filterAll', { count: allRows.length })}
-                </button>
-                <button onClick={() => setFilter('different')} style={filterBtnStyle('different')}>
-                  {t('dialogs.folderCompare.filterDifferent', { count: result.summary.different })}
-                </button>
-                <button onClick={() => setFilter('missing')} style={filterBtnStyle('missing')}>
-                  {t('dialogs.folderCompare.filterMissing', {
-                    count: result.summary.onlyLeft + result.summary.onlyRight,
-                  })}
-                </button>
-                <button onClick={() => setFilter('identical')} style={filterBtnStyle('identical')}>
-                  {t('dialogs.folderCompare.filterIdentical', { count: result.summary.identical })}
-                </button>
-              </div>
-
-              {/* Results table */}
-              <div
-                style={{
-                  maxHeight: 380,
-                  overflowY: 'auto',
-                  borderRadius: 6,
-                  border: '1px solid var(--color-border)',
-                }}
-              >
-                <table style={tableStyle}>
-                  <thead>
-                    <tr>
-                      <th style={{ ...thStyle, width: 32 }}>
-                        <input
-                          type="checkbox"
-                          checked={
-                            filteredRows.length > 0 && selectedRows.size === filteredRows.length
-                          }
-                          onChange={toggleAll}
-                          style={{ accentColor: 'var(--color-foreground)' }}
-                        />
-                      </th>
-                      <th style={{ ...thStyle, width: 90 }}>
-                        {t('dialogs.folderCompare.colStatus')}
-                      </th>
-                      <th style={thStyle}>{t('dialogs.folderCompare.colFileName')}</th>
-                      <th style={{ ...thStyle, width: 90, textAlign: 'right' }}>
-                        {t('dialogs.folderCompare.colLeftSize')}
-                      </th>
-                      <th style={{ ...thStyle, width: 90, textAlign: 'right' }}>
-                        {t('dialogs.folderCompare.colRightSize')}
-                      </th>
-                      <th style={{ ...thStyle, width: 140 }}>
-                        {t('dialogs.folderCompare.colLeftModified')}
-                      </th>
-                      <th style={{ ...thStyle, width: 140 }}>
-                        {t('dialogs.folderCompare.colRightModified')}
-                      </th>
-                      <th style={{ ...thStyle, width: 60 }}>
-                        {t('dialogs.folderCompare.colActions')}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredRows.length === 0 ? (
-                      <tr>
-                        <td
-                          colSpan={8}
-                          style={{
-                            ...tdStyle,
-                            textAlign: 'center',
-                            padding: 24,
-                            color: 'var(--color-text-dim)',
-                          }}
-                        >
-                          {t('dialogs.folderCompare.noFilesMatchFilter')}
-                        </td>
-                      </tr>
-                    ) : (
-                      filteredRows.map((row) => (
-                        <tr
-                          key={row.name}
-                          style={{
-                            backgroundColor: selectedRows.has(row.name)
-                              ? 'color-mix(in srgb, var(--color-primary) 8%, transparent)'
-                              : rowBg(row.status),
-                            transition: 'background-color 0.1s',
-                          }}
-                        >
-                          <td style={tdStyle}>
-                            <input
-                              type="checkbox"
-                              checked={selectedRows.has(row.name)}
-                              onChange={() => toggleRow(row.name)}
-                              style={{ accentColor: 'var(--color-foreground)' }}
-                            />
-                          </td>
-                          <td style={tdStyle}>{statusBadge(row.status, t)}</td>
-                          <td style={{ ...tdStyle, fontWeight: 500 }}>{row.name}</td>
-                          <td
-                            style={{
-                              ...tdStyle,
-                              textAlign: 'right',
-                              fontFamily: 'monospace',
-                              fontSize: 11,
-                            }}
-                          >
-                            {row.leftSize != null ? formatFileSize(row.leftSize) : '\u2014'}
-                          </td>
-                          <td
-                            style={{
-                              ...tdStyle,
-                              textAlign: 'right',
-                              fontFamily: 'monospace',
-                              fontSize: 11,
-                            }}
-                          >
-                            {row.rightSize != null ? formatFileSize(row.rightSize) : '\u2014'}
-                          </td>
-                          <td style={{ ...tdStyle, fontSize: 11 }}>
-                            {row.leftModified != null ? formatDate(row.leftModified) : '\u2014'}
-                          </td>
-                          <td style={{ ...tdStyle, fontSize: 11 }}>
-                            {row.rightModified != null ? formatDate(row.rightModified) : '\u2014'}
-                          </td>
-                          <td style={tdStyle}>
-                            {row.status === 'different' && onOpenDiff && (
-                              <button
-                                onClick={() => handleOpenDiff(row)}
-                                style={{
-                                  ...btnSecondary,
-                                  padding: '2px 8px',
-                                  fontSize: 11,
-                                  border: '1px solid var(--color-border)',
-                                }}
-                                title={t('dialogs.folderCompare.diffViewerTitle')}
-                              >
-                                {t('dialogs.folderCompare.diffButton')}
-                              </button>
-                            )}
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Footer */}
-        <div style={footerStyle}>
-          {result && selectedRows.size > 0 && (
-            <>
-              <button
-                onClick={() => handleCopy('left-to-right')}
-                disabled={copying}
-                style={{
-                  ...btnSecondary,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 4,
-                  opacity: copying ? 0.5 : 1,
-                }}
-                title={t('dialogs.folderCompare.copyLeftToRightTitle')}
-              >
-                {t('dialogs.folderCompare.copyLeftLabel')} <ArrowRight size={14} />{' '}
-                {t('dialogs.folderCompare.copyRightLabel')}
-              </button>
-              <button
-                onClick={() => handleCopy('right-to-left')}
-                disabled={copying}
-                style={{
-                  ...btnSecondary,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 4,
-                  opacity: copying ? 0.5 : 1,
-                }}
-                title={t('dialogs.folderCompare.copyRightToLeftTitle')}
-              >
-                {t('dialogs.folderCompare.copyRightLabel')} <ArrowLeft size={14} />{' '}
-                {t('dialogs.folderCompare.copyLeftLabel')}
-              </button>
-            </>
-          )}
-          <button
-            onClick={onClose}
-            style={btnSecondary}
-            aria-label={t('dialogs.folderCompare.ariaClose')}
-          >
-            {t('common.close')}
-          </button>
+            {/* "folder-open" is not in @chris/ui's icon set; size-icon keeps it at the token size. */}
+            <FolderOpen className="size-icon" aria-hidden />
+          </Button>
         </div>
       </div>
+    );
+  };
 
-      {/* Spinner keyframe (injected once) */}
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-    </div>
+  return (
+    // Escape / Close close it; an outside click does nothing (it would throw away the typed paths and results).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogContent
+        className="max-h-[90dvh] max-w-5xl overflow-hidden"
+        onInteractOutside={(e) => e.preventDefault()}
+      >
+        {/* Header */}
+        <DialogHeader>
+          <DialogTitle>{t('dialogs.folderCompare.title')}</DialogTitle>
+          <DialogDescription className="sr-only">
+            {t('dialogs.folderCompare.leftFolder')} / {t('dialogs.folderCompare.rightFolder')}
+          </DialogDescription>
+        </DialogHeader>
+
+        {/* Path inputs */}
+        <div className="flex items-end gap-3">
+          {pathField('left')}
+          {pathField('right')}
+
+          {/* Compare button */}
+          <Button
+            variant="primary"
+            icon="search"
+            loading={comparing}
+            onClick={handleCompare}
+            disabled={compareDisabled}
+            aria-label={
+              comparing
+                ? t('dialogs.folderCompare.ariaComparing')
+                : t('dialogs.folderCompare.ariaCompare')
+            }
+          >
+            {comparing ? t('dialogs.folderCompare.comparing') : t('dialogs.folderCompare.compare')}
+          </Button>
+        </div>
+
+        {/* Error state */}
+        {error && <div className="text-bad p-4 text-center text-sm">{error}</div>}
+
+        {/* Comparing spinner (standalone, before any results) */}
+        {comparing && !result && (
+          <div className="text-text-dim flex items-center justify-center gap-2.5 py-12 text-sm">
+            <Spinner />
+            {t('dialogs.folderCompare.comparingFolders')}
+          </div>
+        )}
+
+        {/* Results */}
+        {result && !comparing && (
+          <>
+            {/* Summary bar */}
+            <div className="bg-surface text-text-dim flex flex-wrap gap-4 px-3.5 py-2.5 text-xs">
+              <span>
+                {t('dialogs.folderCompare.summaryLeft')}{' '}
+                <strong className="text-foreground">{result.summary.totalLeft}</strong>{' '}
+                {t('dialogs.folderCompare.summaryFiles')}
+              </span>
+              <span>
+                {t('dialogs.folderCompare.summaryRight')}{' '}
+                <strong className="text-foreground">{result.summary.totalRight}</strong>{' '}
+                {t('dialogs.folderCompare.summaryFiles')}
+              </span>
+              <span className="text-warn">
+                {t('dialogs.folderCompare.summaryDifferent')}{' '}
+                <strong>{result.summary.different}</strong>
+              </span>
+              <span className="text-bad">
+                {t('dialogs.folderCompare.summaryOnlyLeft')}{' '}
+                <strong>{result.summary.onlyLeft}</strong>
+              </span>
+              <span className="text-bad">
+                {t('dialogs.folderCompare.summaryOnlyRight')}{' '}
+                <strong>{result.summary.onlyRight}</strong>
+              </span>
+              <span className="text-good">
+                {t('dialogs.folderCompare.summaryIdentical')}{' '}
+                <strong>{result.summary.identical}</strong>
+              </span>
+            </div>
+
+            {/* Filter buttons */}
+            <div className="flex gap-1.5">
+              {filterButton('all', t('dialogs.folderCompare.filterAll', { count: allRows.length }))}
+              {filterButton(
+                'different',
+                t('dialogs.folderCompare.filterDifferent', { count: result.summary.different }),
+              )}
+              {filterButton(
+                'missing',
+                t('dialogs.folderCompare.filterMissing', {
+                  count: result.summary.onlyLeft + result.summary.onlyRight,
+                }),
+              )}
+              {filterButton(
+                'identical',
+                t('dialogs.folderCompare.filterIdentical', { count: result.summary.identical }),
+              )}
+            </div>
+
+            {/* Results table */}
+            <DialogBody className="border-border border">
+              <table className="w-full border-collapse text-xs">
+                <thead>
+                  <tr>
+                    <th className={`${TH} w-8`}>
+                      <Checkbox
+                        aria-label="Select all"
+                        checked={
+                          filteredRows.length > 0 && selectedRows.size === filteredRows.length
+                        }
+                        onCheckedChange={toggleAll}
+                      />
+                    </th>
+                    <th className={`${TH} w-24`}>{t('dialogs.folderCompare.colStatus')}</th>
+                    <th className={TH}>{t('dialogs.folderCompare.colFileName')}</th>
+                    <th className={`${TH} w-24 text-right`}>
+                      {t('dialogs.folderCompare.colLeftSize')}
+                    </th>
+                    <th className={`${TH} w-24 text-right`}>
+                      {t('dialogs.folderCompare.colRightSize')}
+                    </th>
+                    <th className={`${TH} w-36`}>{t('dialogs.folderCompare.colLeftModified')}</th>
+                    <th className={`${TH} w-36`}>{t('dialogs.folderCompare.colRightModified')}</th>
+                    <th className={`${TH} w-16`}>{t('dialogs.folderCompare.colActions')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredRows.length === 0 ? (
+                    <tr>
+                      <td colSpan={8} className={`${TD} text-text-dim p-6 text-center`}>
+                        {t('dialogs.folderCompare.noFilesMatchFilter')}
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredRows.map((row) => (
+                      <tr
+                        key={row.name}
+                        className={`transition-colors ${selectedRows.has(row.name) ? 'bg-selection' : STATUS[row.status].row}`}
+                      >
+                        <td className={TD}>
+                          <Checkbox
+                            aria-label={row.name}
+                            checked={selectedRows.has(row.name)}
+                            onCheckedChange={() => toggleRow(row.name)}
+                          />
+                        </td>
+                        <td className={TD}>
+                          <Badge tone={STATUS[row.status].tone}>{t(STATUS[row.status].key)}</Badge>
+                        </td>
+                        <td className={`${TD} font-medium`}>{row.name}</td>
+                        <td className={`${TD} text-right font-mono`}>
+                          {row.leftSize != null ? formatFileSize(row.leftSize) : '\u2014'}
+                        </td>
+                        <td className={`${TD} text-right font-mono`}>
+                          {row.rightSize != null ? formatFileSize(row.rightSize) : '\u2014'}
+                        </td>
+                        <td className={TD}>
+                          {row.leftModified != null ? formatDate(row.leftModified) : '\u2014'}
+                        </td>
+                        <td className={TD}>
+                          {row.rightModified != null ? formatDate(row.rightModified) : '\u2014'}
+                        </td>
+                        <td className={TD}>
+                          {row.status === 'different' && onOpenDiff && (
+                            <Button
+                              className="h-5 px-2 text-xs"
+                              onClick={() => handleOpenDiff(row)}
+                              title={t('dialogs.folderCompare.diffViewerTitle')}
+                            >
+                              {t('dialogs.folderCompare.diffButton')}
+                            </Button>
+                          )}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </DialogBody>
+          </>
+        )}
+
+        {/* Footer */}
+        <DialogFooter>
+          {result && selectedRows.size > 0 && (
+            <>
+              <Button
+                onClick={() => handleCopy('left-to-right')}
+                disabled={copying}
+                title={t('dialogs.folderCompare.copyLeftToRightTitle')}
+              >
+                {t('dialogs.folderCompare.copyLeftLabel')} <Icon name="arrow-right" size="sm" />{' '}
+                {t('dialogs.folderCompare.copyRightLabel')}
+              </Button>
+              <Button
+                onClick={() => handleCopy('right-to-left')}
+                disabled={copying}
+                title={t('dialogs.folderCompare.copyRightToLeftTitle')}
+              >
+                {t('dialogs.folderCompare.copyRightLabel')} <Icon name="arrow-left" size="sm" />{' '}
+                {t('dialogs.folderCompare.copyLeftLabel')}
+              </Button>
+            </>
+          )}
+          <Button onClick={onClose} aria-label={t('dialogs.folderCompare.ariaClose')}>
+            {t('common.close')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

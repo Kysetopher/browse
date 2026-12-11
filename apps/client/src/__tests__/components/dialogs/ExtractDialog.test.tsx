@@ -1,7 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import ExtractDialog from '@/components/dialogs/ExtractDialog';
+
+// Real English copy (setup.ts would return bare key segments).
+vi.mock('react-i18next', async () => (await import('./en-i18n')).enI18nMock);
 
 const mockToast = vi.fn();
 
@@ -87,8 +90,9 @@ describe('ExtractDialog', () => {
 
   describe('Rendering', () => {
     it('returns null when not open', () => {
-      const { container } = render(<ExtractDialog {...defaultProps} isOpen={false} />);
-      expect(container.firstChild).toBeNull();
+      render(<ExtractDialog {...defaultProps} isOpen={false} />);
+      // The dialog portals to document.body: assert no dialog anywhere, not an empty container.
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('shows dialog title', async () => {
@@ -230,21 +234,11 @@ describe('ExtractDialog', () => {
         expect(screen.getByText('file1.txt')).toBeInTheDocument();
       });
 
-      // Click the checkbox for the first entry
-      const checkboxes = screen.getAllByRole('checkbox');
-      // Find the file entry checkbox (not the options checkboxes)
-      // The archive content checkboxes appear after the options checkboxes
-      const fileCheckboxes = checkboxes.filter((cb) => {
-        const parent = cb.closest('div[class*="border-b"]');
-        return parent && parent.textContent?.includes('file1.txt');
+      // Each entry's checkbox (a Radix checkbox) is named by its path.
+      await act(async () => {
+        fireEvent.click(screen.getByRole('checkbox', { name: 'file1.txt' }));
       });
-      if (fileCheckboxes.length > 0) {
-        fireEvent.click(fileCheckboxes[0]);
-      } else {
-        // Fallback: click the text span's parent
-        const entry = screen.getByText('file1.txt').closest('div[class*="flex"]');
-        if (entry) fireEvent.click(entry);
-      }
+      expect(screen.getByRole('checkbox', { name: 'file1.txt' })).toBeChecked();
 
       // Should show "1 selected"
       expect(screen.getByText('1 selected')).toBeInTheDocument();
@@ -289,15 +283,9 @@ describe('ExtractDialog', () => {
         expect(screen.getByText('file1.txt')).toBeInTheDocument();
       });
 
-      // Click the checkbox for the first entry
-      const checkboxes = screen.getAllByRole('checkbox');
-      const fileCheckboxes = checkboxes.filter((cb) => {
-        const parent = cb.closest('div[class*="border-b"]');
-        return parent && parent.textContent?.includes('file1.txt');
+      await act(async () => {
+        fireEvent.click(screen.getByRole('checkbox', { name: 'file1.txt' }));
       });
-      if (fileCheckboxes.length > 0) {
-        fireEvent.click(fileCheckboxes[0]);
-      }
 
       expect(screen.getByText(/Extract Selected/)).toBeInTheDocument();
     });
@@ -345,6 +333,23 @@ describe('ExtractDialog', () => {
 
       fireEvent.click(screen.getByText('Cancel'));
       expect(defaultProps.onClose).toHaveBeenCalled();
+    });
+  });
+
+  describe('Dismissal', () => {
+    it('Escape cancels', () => {
+      render(<ExtractDialog {...defaultProps} />);
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+      expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not close on a click outside (the chosen settings would be lost)', async () => {
+      render(<ExtractDialog {...defaultProps} />);
+      // Radix registers its outside-pointerdown listener one tick after opening.
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(defaultProps.onClose).not.toHaveBeenCalled();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
   });
 

@@ -2,7 +2,19 @@ import React, { useState, useMemo } from 'react';
 import { FileEntry } from '@/lib/tauri-api';
 import { SIZE_RANGE_PRESETS } from './types';
 import { getFileSizeStats } from './selection-utils';
-import { ScrollArea } from '@chris/ui';
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  SelectField,
+} from '@chris/ui';
 
 interface SelectBySizeDialogProps {
   isOpen: boolean;
@@ -19,6 +31,8 @@ const UNIT_MULTIPLIERS: Record<SizeUnit, number> = {
   MB: 1024 * 1024,
   GB: 1024 * 1024 * 1024,
 };
+
+const UNIT_OPTIONS = (Object.keys(UNIT_MULTIPLIERS) as SizeUnit[]).map((value) => ({ value }));
 
 const formatSize = (bytes: number): string => {
   if (bytes === 0) return '0 B';
@@ -113,44 +127,41 @@ export const SelectBySizeDialog = ({
 
   const totalFileCount = useMemo(() => files.filter((f) => !f.is_dir).length, [files]);
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-surface-dim border-border flex max-h-[80vh] w-[450px] flex-col rounded-lg border shadow-xl">
+    // Escape / Close / outside click cancel (nothing is lost: it is only a picker).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogContent className="max-h-[80dvh] max-w-md overflow-hidden">
         {/* Header */}
-        <div className="border-border flex items-center justify-between border-b p-4">
-          <h2 className="text-foreground text-lg font-semibold">Select by Size</h2>
-          <button onClick={onClose} className="hover:bg-hover rounded p-1">
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
+        <DialogHeader>
+          <DialogTitle>Select by Size</DialogTitle>
+          <DialogDescription className="sr-only">
+            Select the files within a size range.
+          </DialogDescription>
+        </DialogHeader>
 
         {/* Content */}
-        <ScrollArea className="flex-1">
-          <div className="space-y-4 p-4">
+        <DialogBody>
+          <div className="space-y-4">
             {/* File Size Info */}
-            <div className="bg-surface space-y-1 rounded-md p-3 text-sm">
-              <div className="text-text-dim flex justify-between">
+            <div className="bg-surface text-text-dim space-y-1 p-3 text-sm">
+              <div className="flex justify-between">
                 <span>Total files:</span>
                 <span>{totalFileCount}</span>
               </div>
-              <div className="text-text-dim flex justify-between">
+              <div className="flex justify-between">
                 <span>Smallest:</span>
                 <span>{formatSize(sizeStats.min)}</span>
               </div>
-              <div className="text-text-dim flex justify-between">
+              <div className="flex justify-between">
                 <span>Largest:</span>
                 <span>{formatSize(sizeStats.max)}</span>
               </div>
-              <div className="text-text-dim flex justify-between">
+              <div className="flex justify-between">
                 <span>Average:</span>
                 <span>{formatSize(sizeStats.avg)}</span>
               </div>
@@ -161,17 +172,15 @@ export const SelectBySizeDialog = ({
               <h3 className="text-text-dim mb-2 text-sm font-medium">Quick Select</h3>
               <div className="grid grid-cols-2 gap-2">
                 {SIZE_RANGE_PRESETS.map((preset) => (
-                  <button
+                  <Button
                     key={preset.label}
+                    variant={selectedPreset === preset.label ? 'primary' : 'default'}
+                    aria-pressed={selectedPreset === preset.label}
+                    className="justify-start"
                     onClick={() => applyPreset(preset)}
-                    className={`rounded-md px-3 py-2 text-left text-sm transition-colors ${
-                      selectedPreset === preset.label
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-surface hover:bg-hover border-border border'
-                    }`}
                   >
                     {preset.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -183,7 +192,7 @@ export const SelectBySizeDialog = ({
                 {/* Min Size */}
                 <div className="flex items-center gap-2">
                   <span className="text-text-dim w-12 text-sm">Min:</span>
-                  <input
+                  <Input
                     type="number"
                     value={minValue}
                     onChange={(e) => {
@@ -192,24 +201,22 @@ export const SelectBySizeDialog = ({
                     }}
                     min="0"
                     placeholder="0"
-                    className="bg-surface border-border flex-1 rounded-md border px-3 py-2 text-sm"
+                    aria-label="Minimum size"
+                    className="flex-1"
                   />
-                  <select
+                  <SelectField
+                    className="w-20"
                     value={minUnit}
-                    onChange={(e) => setMinUnit(e.target.value as SizeUnit)}
-                    className="bg-surface border-border rounded-md border px-3 py-2 text-sm"
-                  >
-                    <option value="B">B</option>
-                    <option value="KB">KB</option>
-                    <option value="MB">MB</option>
-                    <option value="GB">GB</option>
-                  </select>
+                    onValueChange={(v) => setMinUnit(v as SizeUnit)}
+                    options={UNIT_OPTIONS}
+                    aria-label="Minimum size unit"
+                  />
                 </div>
 
                 {/* Max Size */}
                 <div className="flex items-center gap-2">
                   <span className="text-text-dim w-12 text-sm">Max:</span>
-                  <input
+                  <Input
                     type="number"
                     value={maxValue}
                     onChange={(e) => {
@@ -220,33 +227,29 @@ export const SelectBySizeDialog = ({
                     min="0"
                     placeholder="No limit"
                     disabled={includeUnlimited}
-                    className="bg-surface border-border flex-1 rounded-md border px-3 py-2 text-sm disabled:opacity-50"
+                    aria-label="Maximum size"
+                    className="flex-1"
                   />
-                  <select
+                  <SelectField
+                    className="w-20"
                     value={maxUnit}
-                    onChange={(e) => setMaxUnit(e.target.value as SizeUnit)}
+                    onValueChange={(v) => setMaxUnit(v as SizeUnit)}
+                    options={UNIT_OPTIONS}
                     disabled={includeUnlimited}
-                    className="bg-surface border-border rounded-md border px-3 py-2 text-sm disabled:opacity-50"
-                  >
-                    <option value="B">B</option>
-                    <option value="KB">KB</option>
-                    <option value="MB">MB</option>
-                    <option value="GB">GB</option>
-                  </select>
+                    aria-label="Maximum size unit"
+                  />
                 </div>
 
                 {/* No Limit Checkbox */}
                 <label className="flex cursor-pointer items-center gap-2">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={includeUnlimited}
-                    onChange={(e) => {
-                      setIncludeUnlimited(e.target.checked);
-                      if (e.target.checked) {
+                    onCheckedChange={(c) => {
+                      setIncludeUnlimited(c === true);
+                      if (c === true) {
                         setMaxValue('');
                       }
                     }}
-                    className="border-border rounded"
                   />
                   <span className="text-text-dim text-sm">No maximum limit</span>
                 </label>
@@ -254,35 +257,26 @@ export const SelectBySizeDialog = ({
             </div>
 
             {/* Preview Count */}
-            <div className="bg-primary/10 border-primary/30 flex items-center justify-between rounded-md border p-3">
+            <div className="bg-hover border-border flex items-center justify-between border p-3">
               <span className="text-foreground text-sm">Files matching:</span>
-              <span className="text-primary text-lg font-semibold">{matchCount}</span>
+              <span className="text-foreground text-lg font-semibold">{matchCount}</span>
             </div>
           </div>
-        </ScrollArea>
+        </DialogBody>
 
         {/* Footer */}
-        <div className="border-border flex items-center justify-between border-t p-4">
-          <button onClick={clearValues} className="text-text-dim hover:text-foreground text-sm">
+        <DialogFooter className="justify-between">
+          <Button variant="ghost" onClick={clearValues}>
             Clear
-          </button>
+          </Button>
           <div className="flex gap-2">
-            <button
-              onClick={onClose}
-              className="text-text-dim hover:text-foreground px-4 py-2 text-sm"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={handleSelect}
-              disabled={matchCount === 0}
-              className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm disabled:opacity-50"
-            >
+            <Button onClick={onClose}>Cancel</Button>
+            <Button variant="primary" onClick={handleSelect} disabled={matchCount === 0}>
               Select {matchCount} Files
-            </button>
+            </Button>
           </div>
-        </div>
-      </div>
-    </div>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };

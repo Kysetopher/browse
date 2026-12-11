@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import PasteRenameDialog from '@/components/dialogs/PasteRenameDialog';
 import type { FileEntry } from '@/lib/tauri-api';
@@ -91,15 +91,16 @@ describe('PasteRenameDialog', () => {
 
     it('defaults to As Selected strategy', () => {
       render(<PasteRenameDialog {...defaultProps} />);
-      const radio = screen.getByDisplayValue('as-selected');
+      const radio = screen.getByRole('radio', { name: 'As Selected' });
       expect(radio).toBeChecked();
     });
 
     it('allows changing sort strategy', () => {
       render(<PasteRenameDialog {...defaultProps} />);
-      const radio = screen.getByDisplayValue('by-name');
+      const radio = screen.getByRole('radio', { name: 'By Name (A-Z)' });
       fireEvent.click(radio);
       expect(radio).toBeChecked();
+      expect(screen.getByRole('radio', { name: 'As Selected' })).not.toBeChecked();
     });
   });
 
@@ -154,7 +155,7 @@ describe('PasteRenameDialog', () => {
     it('Apply button is disabled when no names pasted', () => {
       render(<PasteRenameDialog {...defaultProps} />);
       const applyBtn = screen.getByText('Apply');
-      expect(applyBtn.closest('button')).toHaveStyle({ cursor: 'not-allowed' });
+      expect(applyBtn.closest('button')).toBeDisabled();
     });
 
     it('Apply button is enabled when valid names pasted', () => {
@@ -165,9 +166,7 @@ describe('PasteRenameDialog', () => {
       });
 
       const applyBtn = screen.getByText('Apply');
-      expect(applyBtn.closest('button')).not.toHaveStyle({
-        cursor: 'not-allowed',
-      });
+      expect(applyBtn.closest('button')).not.toBeDisabled();
     });
 
     it('calls rename for each file when Apply is clicked', async () => {
@@ -221,6 +220,27 @@ describe('PasteRenameDialog', () => {
       render(<PasteRenameDialog {...defaultProps} />);
       fireEvent.click(screen.getByText('Cancel'));
       expect(defaultProps.onClose).toHaveBeenCalled();
+    });
+  });
+
+  describe('Closing', () => {
+    it('calls onClose on Escape', () => {
+      render(<PasteRenameDialog {...defaultProps} />);
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+      expect(defaultProps.onClose).toHaveBeenCalled();
+    });
+
+    it('calls onClose from the built-in close button', () => {
+      render(<PasteRenameDialog {...defaultProps} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+      expect(defaultProps.onClose).toHaveBeenCalled();
+    });
+
+    it('does not close on an outside click (it would lose the pasted names)', async () => {
+      render(<PasteRenameDialog {...defaultProps} />);
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(defaultProps.onClose).not.toHaveBeenCalled();
     });
   });
 });

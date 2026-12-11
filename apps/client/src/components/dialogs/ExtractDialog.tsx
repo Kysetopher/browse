@@ -1,19 +1,26 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/hooks/use-toast';
 import { TauriAPI, type ExtractionOptions, type ArchiveInfo } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
-import { ScrollArea } from '@chris/ui';
+import { FolderOpen } from 'lucide-react';
 import {
-  AlertTriangle,
-  FolderOpen,
-  Archive,
-  FolderClosed,
-  File as FileIcon,
-  Lock,
-  CheckSquare,
-  Square,
-} from 'lucide-react';
+  Button,
+  Checkbox,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Input,
+  Label,
+  PasswordInput,
+  ScrollArea,
+  Spinner,
+} from '@chris/ui';
 
 interface ExtractDialogProps {
   isOpen: boolean;
@@ -251,305 +258,248 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
     return t('dialogs.extract.compressionRatio', { percent: Math.round(ratio) });
   };
 
-  const getArchiveIcon = (): React.ReactNode => {
-    return <Archive size={24} className="text-muted-foreground inline-block" />;
-  };
-
-  if (!isOpen) return null;
+  const extractDisabled =
+    loading || !outputDirectory.trim() || (archiveInfo?.is_encrypted && !password.trim());
 
   return (
-    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
-      <div className="bg-surface-dim max-h-[90vh] w-[600px] max-w-[90vw] overflow-hidden rounded-lg shadow-2xl">
-        {/* Header */}
-        <div className="border-border flex items-center justify-between border-b p-6">
-          <h2 className="text-foreground text-xl font-semibold">{t('dialogs.extract.title')}</h2>
-          <button
-            onClick={handleClose}
-            disabled={extracting}
-            className="hover:bg-hover rounded-md p-2 transition-colors disabled:opacity-50"
-          >
-            <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                fillRule="evenodd"
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
-        </div>
+    // Escape and the close button cancel (not while extracting); an outside click does nothing
+    // (it would throw away the chosen settings and selection).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
+      <DialogContent
+        className="max-h-[85dvh] max-w-xl overflow-hidden"
+        onInteractOutside={(e) => e.preventDefault()}
+      >
+        <DialogHeader>
+          <DialogTitle>{t('dialogs.extract.title')}</DialogTitle>
+          <DialogDescription className="truncate text-xs" title={archivePath}>
+            {archivePath.split(/[/\\]/).pop()}
+          </DialogDescription>
+        </DialogHeader>
 
-        {/* Content */}
-        <ScrollArea className="max-h-[60vh]">
-          <div className="p-6">
-            {/* eslint-disable-next-line no-nested-ternary */}
-            {loading ? (
-              <div className="flex items-center justify-center py-12">
-                <div className="border-foreground h-8 w-8 animate-spin rounded-full border-b-2" />
-                <span className="text-text-dim ml-3">{t('dialogs.extract.analyzing')}</span>
-              </div>
-            ) : error ? (
-              <div className="py-12 text-center">
-                <div className="text-bad mb-4 text-4xl">
-                  <AlertTriangle size="1em" className="inline-block" />
-                </div>
-                <h3 className="text-foreground mb-2 text-lg font-medium">
-                  {t('dialogs.extract.errorAnalyzingTitle')}
-                </h3>
-                <p className="text-text-dim mb-4">{error}</p>
-                <button
-                  onClick={loadArchiveInfo}
-                  className="bg-selection text-foreground hover:bg-pressed rounded px-4 py-2 transition-colors"
-                >
-                  {t('dialogs.extract.tryAgain')}
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-6">
-                {/* Archive Summary */}
-                {archiveInfo && (
-                  <div className="bg-surface rounded-lg p-4">
-                    <div className="mb-3 flex items-center">
-                      <span className="mr-3 text-2xl">{getArchiveIcon()}</span>
-                      <div>
-                        <h3 className="text-md text-foreground font-medium">
-                          {archivePath.split(/[/\\]/).pop()}
-                        </h3>
-                        <p className="text-text-dim text-sm">
-                          {t('dialogs.extract.archiveFormat', { format: archiveInfo.format })}
-                          {archiveInfo.is_encrypted && (
-                            <span className="text-warn ml-2 inline-flex items-center gap-1">
-                              <Lock size={14} /> {t('dialogs.extract.encrypted')}
-                            </span>
-                          )}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4 text-sm">
-                      <div>
-                        <span className="text-text-dim">{t('dialogs.extract.files')}</span>
-                        <span className="text-foreground ml-2">
-                          {archiveInfo.total_files.toLocaleString()}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-text-dim">{t('dialogs.extract.directories')}</span>
-                        <span className="text-foreground ml-2">
-                          {archiveInfo.total_directories.toLocaleString()}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-text-dim">{t('dialogs.extract.compressedSize')}</span>
-                        <span className="text-foreground ml-2">
-                          {formatFileSize(archiveInfo.compressed_size)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-text-dim">
-                          {t('dialogs.extract.uncompressedSize')}
-                        </span>
-                        <span className="text-foreground ml-2">
-                          {formatFileSize(archiveInfo.total_size)}
-                          <span className="text-muted-foreground ml-1 text-xs">
-                            ({getCompressionRatio()})
-                          </span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Output Directory */}
-                <div>
-                  <label className="text-foreground mb-2 block text-sm font-medium">
-                    {t('dialogs.extract.outputDir')}
-                  </label>
-                  <div className="flex space-x-2">
-                    <input
-                      type="text"
-                      value={outputDirectory}
-                      onChange={(e) => setOutputDirectory(e.target.value)}
-                      className="border-border bg-surface text-foreground focus:ring-foreground focus:border-foreground flex-1 rounded-md border px-3 py-2"
-                      placeholder={t('dialogs.extract.outputDirPlaceholder')}
-                    />
-                    <button
-                      onClick={handleBrowseOutputDirectory}
-                      className="border-border hover:bg-hover rounded-md border px-3 py-2 transition-colors"
-                    >
-                      <FolderOpen size={16} />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Password (if encrypted) */}
-                {archiveInfo?.is_encrypted && (
-                  <div>
-                    <label className="text-foreground mb-2 block text-sm font-medium">
-                      {t('dialogs.extract.passwordLabel')}
-                    </label>
-                    <input
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="border-border bg-surface text-foreground focus:ring-foreground focus:border-foreground w-full rounded-md border px-3 py-2"
-                      placeholder={t('dialogs.extract.passwordPlaceholder')}
-                    />
-                    <p className="text-warn mt-1 text-xs">
-                      <Lock size={12} className="mr-1 inline-block" />
-                      {t('dialogs.extract.encryptedNote')}
-                    </p>
-                  </div>
-                )}
-
-                {/* Options */}
-                <div className="space-y-3">
-                  <h4 className="text-foreground text-sm font-medium">
-                    {t('dialogs.extract.options')}
-                  </h4>
-                  <div className="space-y-2">
-                    <label className="flex cursor-pointer items-center space-x-2">
-                      <input
-                        type="checkbox"
-                        checked={overwriteExisting}
-                        onChange={(e) => setOverwriteExisting(e.target.checked)}
-                        className="text-foreground bg-surface border-border focus:ring-foreground h-4 w-4 rounded"
-                      />
-                      <span className="text-foreground text-sm">
-                        {t('dialogs.extract.overwriteExisting')}
-                      </span>
-                    </label>
-                    <label className="flex cursor-pointer items-center space-x-2">
-                      <input
-                        type="checkbox"
-                        checked={preservePermissions}
-                        onChange={(e) => setPreservePermissions(e.target.checked)}
-                        className="text-foreground bg-surface border-border focus:ring-foreground h-4 w-4 rounded"
-                      />
-                      <span className="text-foreground text-sm">
-                        {t('dialogs.extract.preservePermissions')}
-                      </span>
-                    </label>
-                    <label className="flex cursor-pointer items-center space-x-2">
-                      <input
-                        type="checkbox"
-                        checked={includeHidden}
-                        onChange={(e) => setIncludeHidden(e.target.checked)}
-                        className="text-foreground bg-surface border-border focus:ring-foreground h-4 w-4 rounded"
-                      />
-                      <span className="text-foreground text-sm">
-                        {t('dialogs.extract.includeHidden')}
-                      </span>
-                    </label>
-                  </div>
-                </div>
-
-                {/* Archive Contents with Selection */}
-                {archiveInfo && archiveInfo.files.length > 0 && (
-                  <div>
-                    <div className="mb-2 flex items-center justify-between">
-                      <h4 className="text-foreground text-sm font-medium">
-                        {t('dialogs.extract.archiveContents', {
-                          count: archiveInfo.files.length,
-                        })}
-                        {selectionCount > 0 && (
-                          <span className="bg-selection text-foreground ml-2 rounded-full px-2 py-0.5 text-xs">
-                            {t('dialogs.extract.selectionCount', { count: selectionCount })}
+        <DialogBody>
+          {/* eslint-disable-next-line no-nested-ternary */}
+          {loading ? (
+            <div className="flex items-center justify-center gap-3 py-12">
+              <Spinner />
+              <span className="text-text-dim">{t('dialogs.extract.analyzing')}</span>
+            </div>
+          ) : error ? (
+            <div className="flex flex-col items-center gap-2 py-12 text-center">
+              <Icon name="triangle-alert" className="text-bad size-8" />
+              <h3 className="text-foreground text-lg font-medium">
+                {t('dialogs.extract.errorAnalyzingTitle')}
+              </h3>
+              <p className="text-text-dim mb-2">{error}</p>
+              <Button onClick={loadArchiveInfo}>{t('dialogs.extract.tryAgain')}</Button>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              {/* Archive Summary */}
+              {archiveInfo && (
+                <div className="bg-surface p-4">
+                  <div className="mb-3 flex items-center gap-3">
+                    <Icon name="archive" className="text-muted-foreground size-6" />
+                    <div>
+                      <h3 className="text-foreground text-sm font-medium">
+                        {archivePath.split(/[/\\]/).pop()}
+                      </h3>
+                      <p className="text-text-dim text-sm">
+                        {t('dialogs.extract.archiveFormat', { format: archiveInfo.format })}
+                        {archiveInfo.is_encrypted && (
+                          <span className="text-warn ml-2 inline-flex items-center gap-1">
+                            <Icon name="lock" size="sm" /> {t('dialogs.extract.encrypted')}
                           </span>
                         )}
-                      </h4>
-                      <button
-                        onClick={allSelected ? deselectAll : selectAll}
-                        className="text-foreground hover:text-muted-foreground flex items-center gap-1 px-2 py-1 text-xs transition-colors"
-                      >
-                        {allSelected ? <CheckSquare size={14} /> : <Square size={14} />}
-                        {allSelected ? t('dialogs.extract.deselectAll') : t('common.selectAll')}
-                      </button>
+                      </p>
                     </div>
-                    <ScrollArea className="bg-surface border-border max-h-48 rounded border">
-                      {archiveInfo.files.map((file, _index) => (
-                        <div
-                          key={file.path}
-                          className={`border-border hover:bg-hover flex cursor-pointer items-center space-x-2 border-b px-3 py-1 text-xs transition-colors last:border-b-0 ${selectedEntries.has(file.path) ? 'bg-selection/10' : ''}`}
-                          onClick={() => toggleEntry(file.path)}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={selectedEntries.has(file.path)}
-                            onChange={() => toggleEntry(file.path)}
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-foreground bg-surface border-border focus:ring-foreground h-3.5 w-3.5 flex-shrink-0 rounded"
-                          />
-                          <span className="text-text-dim flex-shrink-0">
-                            {file.is_directory ? (
-                              <FolderClosed size={12} className="inline-block" />
-                            ) : (
-                              <FileIcon size={12} className="inline-block" />
-                            )}
-                          </span>
-                          <span className="text-foreground flex-1 truncate">{file.path}</span>
-                          <span className="text-text-dim flex-shrink-0">
-                            {file.is_directory ? '' : formatFileSize(file.size)}
-                          </span>
-                        </div>
-                      ))}
-                    </ScrollArea>
                   </div>
-                )}
-              </div>
-            )}
-          </div>
-        </ScrollArea>
 
-        {/* Footer */}
-        <div className="border-border bg-surface flex justify-end space-x-3 border-t p-6">
-          <button
-            onClick={handleClose}
-            disabled={extracting}
-            className="text-foreground hover:bg-hover rounded px-4 py-2 transition-colors disabled:opacity-50"
-          >
-            {t('common.cancel')}
-          </button>
-          {selectionCount > 0 && (
-            <button
-              onClick={handleExtractSelected}
-              disabled={
-                extracting ||
-                loading ||
-                !outputDirectory.trim() ||
-                (archiveInfo?.is_encrypted && !password.trim())
-              }
-              className="bg-muted-foreground text-primary-foreground flex items-center space-x-2 rounded px-4 py-2 transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {extracting && (
-                <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span className="text-text-dim">{t('dialogs.extract.files')}</span>
+                      <span className="text-foreground ml-2">
+                        {archiveInfo.total_files.toLocaleString()}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-text-dim">{t('dialogs.extract.directories')}</span>
+                      <span className="text-foreground ml-2">
+                        {archiveInfo.total_directories.toLocaleString()}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-text-dim">{t('dialogs.extract.compressedSize')}</span>
+                      <span className="text-foreground ml-2">
+                        {formatFileSize(archiveInfo.compressed_size)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-text-dim">{t('dialogs.extract.uncompressedSize')}</span>
+                      <span className="text-foreground ml-2">
+                        {formatFileSize(archiveInfo.total_size)}
+                        <span className="text-muted-foreground ml-1 text-xs">
+                          ({getCompressionRatio()})
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
               )}
-              <span>
-                {extracting
-                  ? t('dialogs.extract.extracting')
-                  : t('dialogs.extract.extractSelected', { count: selectionCount })}
-              </span>
-            </button>
+
+              {/* Output Directory */}
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="extract-output-dir">{t('dialogs.extract.outputDir')}</Label>
+                <div className="flex gap-2">
+                  <Input
+                    id="extract-output-dir"
+                    type="text"
+                    value={outputDirectory}
+                    onChange={(e) => setOutputDirectory(e.target.value)}
+                    className="flex-1"
+                    placeholder={t('dialogs.extract.outputDirPlaceholder')}
+                  />
+                  <Button
+                    size="icon"
+                    onClick={handleBrowseOutputDirectory}
+                    aria-label={t('dialogs.extract.outputDir')}
+                  >
+                    {/* "folder-open" is not in @chris/ui's icon set. */}
+                    <FolderOpen className="size-icon" />
+                  </Button>
+                </div>
+              </div>
+
+              {/* Password (if encrypted) */}
+              {archiveInfo?.is_encrypted && (
+                <div className="flex flex-col gap-1">
+                  <Label htmlFor="extract-password">{t('dialogs.extract.passwordLabel')}</Label>
+                  <PasswordInput
+                    id="extract-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={t('dialogs.extract.passwordPlaceholder')}
+                  />
+                  <p className="text-warn flex items-center gap-1 text-xs">
+                    <Icon name="lock" size="sm" />
+                    {t('dialogs.extract.encryptedNote')}
+                  </p>
+                </div>
+              )}
+
+              {/* Options */}
+              <div className="space-y-3">
+                <h4 className="text-foreground text-sm font-medium">
+                  {t('dialogs.extract.options')}
+                </h4>
+                <div className="space-y-2">
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <Checkbox
+                      checked={overwriteExisting}
+                      onCheckedChange={(c) => setOverwriteExisting(c === true)}
+                    />
+                    <span className="text-foreground text-sm">
+                      {t('dialogs.extract.overwriteExisting')}
+                    </span>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <Checkbox
+                      checked={preservePermissions}
+                      onCheckedChange={(c) => setPreservePermissions(c === true)}
+                    />
+                    <span className="text-foreground text-sm">
+                      {t('dialogs.extract.preservePermissions')}
+                    </span>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <Checkbox
+                      checked={includeHidden}
+                      onCheckedChange={(c) => setIncludeHidden(c === true)}
+                    />
+                    <span className="text-foreground text-sm">
+                      {t('dialogs.extract.includeHidden')}
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              {/* Archive Contents with Selection */}
+              {archiveInfo && archiveInfo.files.length > 0 && (
+                <div>
+                  <div className="mb-2 flex items-center justify-between">
+                    <h4 className="text-foreground text-sm font-medium">
+                      {t('dialogs.extract.archiveContents', {
+                        count: archiveInfo.files.length,
+                      })}
+                      {selectionCount > 0 && (
+                        <span className="bg-secondary text-foreground ml-2 px-2 py-0.5 text-xs">
+                          {t('dialogs.extract.selectionCount', { count: selectionCount })}
+                        </span>
+                      )}
+                    </h4>
+                    <label className="text-foreground flex cursor-pointer items-center gap-2 text-xs">
+                      <Checkbox
+                        checked={allSelected}
+                        onCheckedChange={() => (allSelected ? deselectAll() : selectAll())}
+                      />
+                      {allSelected ? t('dialogs.extract.deselectAll') : t('common.selectAll')}
+                    </label>
+                  </div>
+                  <ScrollArea className="bg-surface border-border max-h-48 border">
+                    {archiveInfo.files.map((file) => (
+                      <div
+                        key={file.path}
+                        className={`border-border hover:bg-hover flex cursor-pointer items-center gap-2 border-b px-3 py-1 text-xs transition-colors last:border-b-0 ${selectedEntries.has(file.path) ? 'bg-selection' : ''}`}
+                        onClick={() => toggleEntry(file.path)}
+                      >
+                        <Checkbox
+                          checked={selectedEntries.has(file.path)}
+                          onCheckedChange={() => toggleEntry(file.path)}
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={file.path}
+                        />
+                        <span className="text-text-dim flex shrink-0">
+                          <Icon name={file.is_directory ? 'folder' : 'file'} size="sm" />
+                        </span>
+                        <span className="text-foreground flex-1 truncate">{file.path}</span>
+                        <span className="text-text-dim shrink-0">
+                          {file.is_directory ? '' : formatFileSize(file.size)}
+                        </span>
+                      </div>
+                    ))}
+                  </ScrollArea>
+                </div>
+              )}
+            </div>
           )}
-          <button
+        </DialogBody>
+
+        <DialogFooter>
+          <Button onClick={handleClose} disabled={extracting}>
+            {t('common.cancel')}
+          </Button>
+          {selectionCount > 0 && (
+            <Button onClick={handleExtractSelected} loading={extracting} disabled={extractDisabled}>
+              {extracting
+                ? t('dialogs.extract.extracting')
+                : t('dialogs.extract.extractSelected', { count: selectionCount })}
+            </Button>
+          )}
+          <Button
+            variant="primary"
             onClick={handleExtract}
-            disabled={
-              extracting ||
-              loading ||
-              !outputDirectory.trim() ||
-              (archiveInfo?.is_encrypted && !password.trim())
-            }
-            className="bg-selection text-foreground hover:bg-pressed flex items-center space-x-2 rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            loading={extracting}
+            disabled={extractDisabled}
           >
-            {extracting && (
-              <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
-            )}
-            <span>
-              {extracting ? t('dialogs.extract.extracting') : t('dialogs.extract.extractAll')}
-            </span>
-          </button>
-        </div>
-      </div>
-    </div>
+            {extracting ? t('dialogs.extract.extracting') : t('dialogs.extract.extractAll')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

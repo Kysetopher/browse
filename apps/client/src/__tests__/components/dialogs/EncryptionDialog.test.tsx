@@ -1,7 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import EncryptionDialog from '@/components/dialogs/EncryptionDialog';
+
+// Real English copy (setup.ts would return bare key segments).
+vi.mock('react-i18next', async () => (await import('./en-i18n')).enI18nMock);
 
 const mockToast = vi.fn();
 
@@ -36,8 +39,8 @@ describe('EncryptionDialog', () => {
 
   describe('Visibility', () => {
     it('returns null when not open', () => {
-      const { container } = render(<EncryptionDialog {...defaultProps} isOpen={false} />);
-      expect(container.firstChild).toBeNull();
+      render(<EncryptionDialog {...defaultProps} isOpen={false} />);
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('renders when open', () => {
@@ -140,7 +143,8 @@ describe('EncryptionDialog', () => {
       const passwordInput = screen.getByPlaceholderText('Enter password...');
       expect(passwordInput).toHaveAttribute('type', 'password');
 
-      const toggleBtn = screen.getByLabelText('Show password');
+      // PasswordInput's own toggle; the first one belongs to the password field.
+      const toggleBtn = screen.getAllByRole('button', { name: 'Show password' })[0];
       fireEvent.click(toggleBtn);
 
       expect(passwordInput).toHaveAttribute('type', 'text');
@@ -152,8 +156,10 @@ describe('EncryptionDialog', () => {
       const confirmInput = screen.getByPlaceholderText('Confirm password...');
       expect(confirmInput).toHaveAttribute('type', 'password');
 
-      const toggleBtn = screen.getByLabelText('Show confirm password');
+      // PasswordInput labels its toggle "Show password"; the second one is the confirm field's.
+      const toggleBtn = screen.getAllByRole('button', { name: 'Show password' })[1];
       fireEvent.click(toggleBtn);
+      expect(screen.getByPlaceholderText('Enter password...')).toHaveAttribute('type', 'password');
 
       expect(confirmInput).toHaveAttribute('type', 'text');
     });
@@ -271,14 +277,35 @@ describe('EncryptionDialog', () => {
 
     it('calls onClose when close button is clicked', () => {
       render(<EncryptionDialog {...defaultProps} />);
-      fireEvent.click(screen.getByLabelText('Close encryption dialog'));
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
       expect(defaultProps.onClose).toHaveBeenCalled();
+    });
+
+    it('does not close on a click outside (the typed password would be lost)', async () => {
+      render(<EncryptionDialog {...defaultProps} />);
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(defaultProps.onClose).not.toHaveBeenCalled();
+    });
+
+    it('cannot be closed with Escape while processing', async () => {
+      mockEncryptFile.mockReturnValue(new Promise(() => {}));
+      render(<EncryptionDialog {...defaultProps} />);
+      fireEvent.change(screen.getByPlaceholderText('Enter password...'), {
+        target: { value: 'password123' },
+      });
+      fireEvent.change(screen.getByPlaceholderText('Confirm password...'), {
+        target: { value: 'password123' },
+      });
+      fireEvent.click(screen.getByLabelText('Encrypt file'));
+      await waitFor(() => expect(screen.getByLabelText('Cancel')).toBeDisabled());
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+      expect(defaultProps.onClose).not.toHaveBeenCalled();
     });
 
     it('calls onClose on Escape key', () => {
       render(<EncryptionDialog {...defaultProps} />);
-      const dialog = screen.getByText('Encrypt File').closest('div[class*="bg-surface-dim"]')!;
-      fireEvent.keyDown(dialog, { key: 'Escape' });
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
       expect(defaultProps.onClose).toHaveBeenCalled();
     });
   });
@@ -294,8 +321,8 @@ describe('EncryptionDialog', () => {
         target: { value: 'password123' },
       });
 
-      const dialog = screen.getByText('Encrypt File').closest('div[class*="bg-surface-dim"]')!;
-      fireEvent.keyDown(dialog, { key: 'Enter' });
+      // Enter in a field submits the form.
+      fireEvent.submit(screen.getByPlaceholderText('Confirm password...').closest('form')!);
 
       await waitFor(() => {
         expect(mockEncryptFile).toHaveBeenCalled();

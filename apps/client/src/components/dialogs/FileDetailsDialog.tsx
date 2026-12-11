@@ -1,33 +1,31 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ScrollArea } from '@chris/ui';
+import { MessageSquare, StickyNote } from 'lucide-react';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Input,
+  ScrollArea,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+} from '@chris/ui';
 import {
   TauriAPI,
   type FileNote,
   type FileAnnotation,
   type CustomMetadataField,
 } from '@/lib/tauri-api';
-import {
-  FileText,
-  X,
-  Plus,
-  Check,
-  Pencil,
-  Trash2,
-  ChevronDown,
-  ChevronRight,
-  StickyNote,
-  MessageSquare,
-  Database,
-  Circle,
-  CheckCircle,
-} from 'lucide-react';
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from '@/components/ui/select';
 
 export type FileDetailsTab = 'notes' | 'annotations' | 'metadata';
 
@@ -51,38 +49,36 @@ const FileDetailsDialog = ({
     if (isOpen) setActiveTab(initialTab);
   }, [isOpen, initialTab]);
 
-  if (!isOpen) return null;
-
   const fileName = filePath.split(/[\\/]/).pop() ?? filePath;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+    // Escape / Close close it; an outside click does nothing (it would throw away a typed note or
+    // unsaved metadata). Escape inside an inline editor marked data-local-escape only closes that editor.
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
       }}
     >
-      <div className="bg-surface-dim/95 border-border/60 shadow-background/30 animate-in fade-in zoom-in-95 mx-4 flex max-h-[80vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border shadow-2xl backdrop-blur-xl duration-150">
+      <DialogContent
+        className="max-h-[80dvh] max-w-lg gap-0 overflow-hidden p-0 sm:p-0"
+        onInteractOutside={(e) => e.preventDefault()}
+        onEscapeKeyDown={(e) => {
+          if ((e.target as HTMLElement | null)?.closest?.('[data-local-escape]')) {
+            e.preventDefault();
+          }
+        }}
+      >
         {/* Header */}
-        <div className="border-border/40 flex flex-shrink-0 items-center justify-between border-b px-5 py-3.5">
-          <div className="flex min-w-0 items-center space-x-2.5">
-            <div className="bg-selection/10 rounded-md p-1.5">
-              <FileText className="text-foreground h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-foreground text-sm font-semibold">File Details</h2>
-              <p className="text-text-dim max-w-[280px] truncate text-xs" title={filePath}>
-                {fileName}
-              </p>
-            </div>
+        <DialogHeader className="flex-row items-center gap-2.5 py-3.5 pr-12 pl-5">
+          <Icon name="file-text" className="text-foreground" />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <DialogTitle className="text-sm">File Details</DialogTitle>
+            <DialogDescription className="text-text-dim max-w-72 truncate text-xs" title={filePath}>
+              {fileName}
+            </DialogDescription>
           </div>
-          <button
-            onClick={onClose}
-            className="text-text-dim hover:text-foreground hover:bg-foreground/5 rounded-md p-1.5 transition-colors"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+        </DialogHeader>
 
         {/* Tab bar */}
         <TabBar activeTab={activeTab} setActiveTab={setActiveTab} filePath={filePath} />
@@ -91,8 +87,8 @@ const FileDetailsDialog = ({
         {activeTab === 'notes' && <NotesTab filePath={filePath} />}
         {activeTab === 'annotations' && <AnnotationsTab filePath={filePath} />}
         {activeTab === 'metadata' && <MetadataTab filePath={filePath} onClose={onClose} />}
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
@@ -128,54 +124,45 @@ const TabBar = ({
     {
       id: 'notes',
       label: 'Notes',
-      icon: <StickyNote className="h-3.5 w-3.5" />,
+      // "sticky-note" is not in @chris/ui's icon set.
+      icon: <StickyNote className="size-icon-sm" aria-hidden />,
       count: counts.notes,
     },
     {
       id: 'annotations',
       label: 'Annotations',
-      icon: <MessageSquare className="h-3.5 w-3.5" />,
+      // "message-square" is not in @chris/ui's icon set.
+      icon: <MessageSquare className="size-icon-sm" aria-hidden />,
       count: counts.annotations,
     },
     {
       id: 'metadata',
       label: 'Metadata',
-      icon: <Database className="h-3.5 w-3.5" />,
+      icon: <Icon name="database" size="sm" />,
       count: counts.metadata,
     },
   ];
 
   return (
-    <div className="border-border/40 bg-foreground/[0.02] flex flex-shrink-0 border-b px-2 pt-1">
-      {tabs.map((tab) => (
-        <button
-          key={tab.id}
-          onClick={() => setActiveTab(tab.id)}
-          className={`relative flex items-center gap-1.5 rounded-t-md px-3 py-2 text-xs font-medium transition-all ${
-            activeTab === tab.id
-              ? 'text-foreground bg-selection text-foreground/[0.08]'
-              : 'text-text-dim hover:text-foreground hover:bg-foreground/[0.03]'
-          }`}
-        >
-          {tab.icon}
-          <span>{tab.label}</span>
-          {tab.count > 0 && (
-            <span
-              className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold ${
-                activeTab === tab.id
-                  ? 'bg-selection/20 text-foreground'
-                  : 'text-text-dim bg-foreground/5'
-              }`}
-            >
-              {tab.count}
-            </span>
-          )}
-          {activeTab === tab.id && (
-            <div className="bg-selection text-foreground absolute right-2 bottom-0 left-2 h-[2px] rounded-full" />
-          )}
-        </button>
-      ))}
-    </div>
+    <Tabs
+      value={activeTab}
+      onValueChange={(v) => setActiveTab(v as FileDetailsTab)}
+      className="border-border shrink-0 border-b px-4 py-2"
+    >
+      <TabsList>
+        {tabs.map((tab) => (
+          <TabsTrigger key={tab.id} value={tab.id} className="text-xs font-medium">
+            {tab.icon}
+            <span>{tab.label}</span>
+            {tab.count > 0 && (
+              <span className="bg-hover text-foreground px-1.5 py-0.5 text-xs leading-none font-semibold">
+                {tab.count}
+              </span>
+            )}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 };
 
@@ -274,7 +261,7 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
 
   return (
     <>
-      <ScrollArea className="flex-1">
+      <ScrollArea className="min-h-0 flex-1">
         <div className="space-y-3 px-4 py-3">
           {/* eslint-disable-next-line no-nested-ternary */}
           {loading ? (
@@ -283,78 +270,75 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
             <p className="text-text-dim text-sm italic">No notes yet — add one below.</p>
           ) : (
             notes.map((note) => (
-              <div key={note.id} className="border-border overflow-hidden rounded-md border">
-                <button
-                  className="hover:bg-hover flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
-                  onClick={() => setExpandedNoteId(expandedNoteId === note.id ? null : note.id)}
-                >
-                  <div className="flex min-w-0 items-center space-x-2">
-                    {expandedNoteId === note.id ? (
-                      <ChevronDown className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
-                    ) : (
-                      <ChevronRight className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
-                    )}
+              <div key={note.id} className="border-border border">
+                <div className="hover:bg-hover flex w-full items-center justify-between px-3 py-1 transition-colors">
+                  <button
+                    type="button"
+                    className="flex min-w-0 flex-1 items-center gap-2 py-1 text-left"
+                    onClick={() => setExpandedNoteId(expandedNoteId === note.id ? null : note.id)}
+                  >
+                    <Icon
+                      name={expandedNoteId === note.id ? 'chevron-down' : 'chevron-right'}
+                      size="sm"
+                      className="text-text-dim"
+                    />
                     <span className="text-foreground truncate text-sm font-medium">
                       {note.title}
                     </span>
-                  </div>
-                  <div className="ml-2 flex flex-shrink-0 items-center space-x-1">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        startEditing(note);
-                      }}
-                      className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1 transition-colors"
+                  </button>
+                  <div className="ml-2 flex shrink-0 items-center gap-1">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => startEditing(note)}
                       title="Edit"
+                      aria-label="Edit"
                     >
-                      <Pencil className="h-3 w-3" />
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleDeleteNote(note.id);
-                      }}
-                      className="hover:bg-hover text-text-dim hover:text-bad rounded p-1 transition-colors"
+                      <Icon name="pencil" size="sm" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="hover:text-bad"
+                      onClick={() => handleDeleteNote(note.id)}
                       title="Delete"
+                      aria-label="Delete"
                     >
-                      <Trash2 className="h-3 w-3" />
-                    </button>
+                      <Icon name="trash-2" size="sm" />
+                    </Button>
                   </div>
-                </button>
+                </div>
 
                 {expandedNoteId === note.id && (
                   <div className="border-border border-t px-3 pb-3">
                     {editingNoteId === note.id ? (
                       <div className="space-y-2 pt-2">
-                        <input
+                        <Input
                           type="text"
                           value={editTitle}
                           onChange={(e) => setEditTitle(e.target.value)}
-                          className="bg-surface border-border text-foreground focus:border-foreground w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                           placeholder="Title"
+                          aria-label="Title"
                         />
-                        <textarea
+                        <Textarea
                           value={editContent}
                           onChange={(e) => setEditContent(e.target.value)}
                           rows={5}
-                          className="bg-surface border-border text-foreground focus:border-foreground w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                           placeholder="Note content (markdown supported)..."
+                          aria-label="Note content"
                         />
-                        <div className="flex items-center justify-end space-x-2">
-                          <button
-                            onClick={() => setEditingNoteId(null)}
-                            className="text-text-dim hover:text-foreground rounded px-2.5 py-1 text-xs transition-colors"
-                          >
+                        <div className="flex items-center justify-end gap-2">
+                          <Button variant="ghost" onClick={() => setEditingNoteId(null)}>
                             Cancel
-                          </button>
-                          <button
+                          </Button>
+                          <Button
+                            variant="primary"
+                            icon="check"
                             onClick={() => handleUpdateNote(note.id)}
                             disabled={saving || !editTitle.trim()}
-                            className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
                           >
-                            <Check className="h-3 w-3" />
-                            <span>Save</span>
-                          </button>
+                            Save
+                          </Button>
                         </div>
                       </div>
                     ) : (
@@ -374,8 +358,8 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
           )}
 
           {showAddForm && (
-            <div className="border-foreground border-opacity-50 space-y-2 rounded-md border p-3">
-              <input
+            <div className="border-border space-y-2 border p-3">
+              <Input
                 ref={titleInputRef}
                 type="text"
                 value={newTitle}
@@ -383,61 +367,50 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                 onKeyDown={(e) => {
                   if (e.key === 'Escape') setShowAddForm(false);
                 }}
-                className="bg-surface border-border text-foreground placeholder-text-dim focus:border-foreground w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                data-local-escape
                 placeholder="Note title..."
+                aria-label="Note title"
                 maxLength={100}
               />
-              <textarea
+              <Textarea
                 value={newContent}
                 onChange={(e) => setNewContent(e.target.value)}
                 rows={4}
-                className="bg-surface border-border text-foreground placeholder-text-dim focus:border-foreground w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                 placeholder="Note content (markdown supported)..."
+                aria-label="Note content"
               />
-              <div className="flex items-center justify-end space-x-2">
-                <button
-                  onClick={() => setShowAddForm(false)}
-                  className="text-text-dim hover:text-foreground rounded px-2.5 py-1 text-xs transition-colors"
-                >
+              <div className="flex items-center justify-end gap-2">
+                <Button variant="ghost" onClick={() => setShowAddForm(false)}>
                   Cancel
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="primary"
+                  icon="check"
                   onClick={handleAddNote}
-                  disabled={saving || !newTitle.trim()}
-                  className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
+                  loading={saving}
+                  disabled={!newTitle.trim()}
                 >
-                  {saving ? (
-                    <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
-                  ) : (
-                    <Check className="h-3 w-3" />
-                  )}
-                  <span>Add Note</span>
-                </button>
+                  Add Note
+                </Button>
               </div>
             </div>
           )}
 
           {error && (
-            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
-              {error}
-            </p>
+            <p className="border-bad/30 bg-bad/10 text-bad border px-2 py-1 text-xs">{error}</p>
           )}
         </div>
       </ScrollArea>
 
       {/* Footer */}
-      <div className="border-border flex flex-shrink-0 items-center justify-between border-t px-4 py-3">
+      <div className="border-border flex shrink-0 items-center justify-between border-t px-4 py-3">
         <span className="text-text-dim text-xs">
           {notes.length} note{notes.length !== 1 ? 's' : ''}
         </span>
         {!showAddForm && (
-          <button
-            onClick={() => setShowAddForm(true)}
-            className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>Add Note</span>
-          </button>
+          <Button variant="primary" icon="plus" onClick={() => setShowAddForm(true)}>
+            Add Note
+          </Button>
         )}
       </div>
     </>
@@ -513,7 +486,7 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
 
   return (
     <>
-      <ScrollArea className="flex-1">
+      <ScrollArea className="min-h-0 flex-1">
         <div className="space-y-3 px-4 py-3">
           {(() => {
             if (loading) return <p className="text-text-dim text-sm">Loading...</p>;
@@ -529,14 +502,16 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                     {activeAnnotations.map((a) => (
                       <div
                         key={a.id}
-                        className="hover:bg-hover group flex items-start space-x-2 rounded px-2 py-2 transition-colors"
+                        className="hover:bg-hover group flex items-start gap-2 px-2 py-2 transition-colors"
                       >
                         <button
+                          type="button"
                           onClick={() => handleToggleResolved(a.id)}
-                          className="text-text-dim hover:text-good mt-0.5 flex-shrink-0 transition-colors"
+                          className="text-text-dim hover:text-good mt-0.5 shrink-0 transition-colors"
                           title="Mark as resolved"
+                          aria-label="Mark as resolved"
                         >
-                          <Circle className="h-4 w-4" />
+                          <Icon name="circle" />
                         </button>
                         <div className="min-w-0 flex-1">
                           <p className="text-foreground text-sm">{a.text}</p>
@@ -544,13 +519,16 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                             {a.author} &middot; {new Date(a.created_at).toLocaleString()}
                           </p>
                         </div>
-                        <button
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           onClick={() => handleDelete(a.id)}
-                          className="hover:bg-hover text-text-dim hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          className="hover:text-bad opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
                           title="Delete"
+                          aria-label="Delete"
                         >
-                          <Trash2 className="h-3 w-3" />
-                        </button>
+                          <Icon name="trash-2" size="sm" />
+                        </Button>
                       </div>
                     ))}
                   </div>
@@ -564,14 +542,16 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                     {resolvedAnnotations.map((a) => (
                       <div
                         key={a.id}
-                        className="hover:bg-hover group flex items-start space-x-2 rounded px-2 py-2 opacity-60 transition-colors"
+                        className="hover:bg-hover group flex items-start gap-2 px-2 py-2 opacity-60 transition-colors"
                       >
                         <button
+                          type="button"
                           onClick={() => handleToggleResolved(a.id)}
-                          className="hover:text-text-dim text-good mt-0.5 flex-shrink-0 transition-colors"
+                          className="hover:text-text-dim text-good mt-0.5 shrink-0 transition-colors"
                           title="Unresolve"
+                          aria-label="Unresolve"
                         >
-                          <CheckCircle className="h-4 w-4" />
+                          <Icon name="circle-check" />
                         </button>
                         <div className="min-w-0 flex-1">
                           <p className="text-foreground text-sm line-through">{a.text}</p>
@@ -579,13 +559,16 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                             {a.author} &middot; {new Date(a.created_at).toLocaleString()}
                           </p>
                         </div>
-                        <button
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           onClick={() => handleDelete(a.id)}
-                          className="hover:bg-hover text-text-dim hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          className="hover:text-bad opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
                           title="Delete"
+                          aria-label="Delete"
                         >
-                          <Trash2 className="h-3 w-3" />
-                        </button>
+                          <Icon name="trash-2" size="sm" />
+                        </Button>
                       </div>
                     ))}
                   </div>
@@ -595,17 +578,15 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
           })()}
 
           {error && (
-            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
-              {error}
-            </p>
+            <p className="border-bad/30 bg-bad/10 text-bad border px-2 py-1 text-xs">{error}</p>
           )}
         </div>
       </ScrollArea>
 
       {/* Add annotation form in footer */}
-      <div className="border-border flex-shrink-0 border-t px-4 py-3">
-        <div className="flex items-center space-x-2">
-          <input
+      <div className="border-border shrink-0 border-t px-4 py-3">
+        <div className="flex items-center gap-2">
+          <Input
             ref={inputRef}
             type="text"
             value={newText}
@@ -620,21 +601,19 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
               }
             }}
             placeholder="Add an annotation..."
+            aria-label="Add an annotation"
             maxLength={500}
-            className="bg-surface border-border text-foreground placeholder-text-dim focus:border-foreground flex-1 rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+            className="flex-1"
           />
-          <button
+          <Button
+            variant="primary"
+            icon="plus"
             onClick={handleAdd}
-            disabled={saving || !newText.trim()}
-            className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+            loading={saving}
+            disabled={!newText.trim()}
           >
-            {saving ? (
-              <span className="border-border h-3.5 w-3.5 animate-spin rounded-full border-2 border-t-transparent" />
-            ) : (
-              <Plus className="h-3.5 w-3.5" />
-            )}
-            <span>Add</span>
-          </button>
+            Add
+          </Button>
         </div>
       </div>
     </>
@@ -765,7 +744,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                     className="grid grid-cols-[1fr_1fr_90px_28px] items-start gap-2"
                   >
                     <div className="relative">
-                      <input
+                      <Input
                         ref={(el) => {
                           if (el) keyInputRefs.current.set(field._localId, el);
                           else keyInputRefs.current.delete(field._localId);
@@ -775,8 +754,8 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                         onChange={(e) => handleFieldChange(field._localId, 'key', e.target.value)}
                         onFocus={() => setShowKeySuggestions(field._localId)}
                         onBlur={() => setTimeout(() => setShowKeySuggestions(null), 150)}
-                        className="bg-surface border-border text-foreground focus:border-foreground w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
                         placeholder="Key"
+                        aria-label="Key"
                         maxLength={50}
                       />
                       {showKeySuggestions === field._localId &&
@@ -784,9 +763,10 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                           const suggestions = getFilteredSuggestions(field.key);
                           if (suggestions.length === 0) return null;
                           return (
-                            <ScrollArea className="bg-popover border-border absolute top-full right-0 left-0 z-10 mt-0.5 max-h-32 rounded border shadow-xl backdrop-blur-xl">
+                            <ScrollArea className="bg-popover border-border absolute top-full right-0 left-0 z-10 mt-0.5 max-h-32 border">
                               {suggestions.map((key) => (
                                 <button
+                                  type="button"
                                   key={key}
                                   onMouseDown={(e) => {
                                     e.preventDefault();
@@ -808,7 +788,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                         value={field.value || undefined}
                         onValueChange={(v) => handleFieldChange(field._localId, 'value', v)}
                       >
-                        <SelectTrigger className="h-8 w-full">
+                        <SelectTrigger aria-label="Value">
                           <SelectValue placeholder="Select..." />
                         </SelectTrigger>
                         <SelectContent>
@@ -817,7 +797,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                         </SelectContent>
                       </Select>
                     ) : (
-                      <input
+                      <Input
                         type={
                           // eslint-disable-next-line no-nested-ternary
                           field.field_type === 'number'
@@ -828,8 +808,8 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                         }
                         value={field.value}
                         onChange={(e) => handleFieldChange(field._localId, 'value', e.target.value)}
-                        className="bg-surface border-border text-foreground focus:border-foreground w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
                         placeholder="Value"
+                        aria-label="Value"
                       />
                     )}
 
@@ -837,7 +817,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                       value={field.field_type}
                       onValueChange={(v) => handleFieldChange(field._localId, 'field_type', v)}
                     >
-                      <SelectTrigger className="h-8 w-full">
+                      <SelectTrigger aria-label="Type">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -849,60 +829,44 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                       </SelectContent>
                     </Select>
 
-                    <button
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="hover:text-bad"
                       onClick={() => handleRemoveField(field._localId)}
-                      className="hover:bg-hover text-text-dim hover:text-bad rounded p-1.5 transition-colors"
                       title="Remove field"
+                      aria-label="Remove field"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                      <Icon name="trash-2" size="sm" />
+                    </Button>
                   </div>
                 ))}
               </>
             );
           })()}
 
-          <button
-            onClick={handleAddField}
-            className="text-foreground hover:bg-hover border-border flex w-full items-center justify-center space-x-1.5 rounded border border-dashed px-2 py-1.5 text-sm transition-colors"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>Add Field</span>
-          </button>
+          <Button icon="plus" className="w-full" onClick={handleAddField}>
+            Add Field
+          </Button>
 
           {error && (
-            <p className="border-bad border-opacity-30 bg-bad bg-opacity-10 text-bad rounded border px-2 py-1 text-xs">
-              {error}
-            </p>
+            <p className="border-bad/30 bg-bad/10 text-bad border px-2 py-1 text-xs">{error}</p>
           )}
         </div>
       </ScrollArea>
 
       {/* Footer */}
-      <div className="border-border flex flex-shrink-0 items-center justify-end space-x-2 border-t px-4 py-3">
-        <button
-          onClick={onClose}
-          className="text-text-dim hover:text-foreground hover:bg-hover rounded px-3 py-1.5 text-sm transition-colors"
-        >
-          Cancel
-        </button>
-        <button
+      <div className="border-border flex shrink-0 items-center justify-end gap-2 border-t px-4 py-3">
+        <Button onClick={onClose}>Cancel</Button>
+        <Button
+          variant="primary"
+          icon="check"
           onClick={handleSave}
-          disabled={saving || loading || !dirty}
-          className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          loading={saving}
+          disabled={loading || !dirty}
         >
-          {saving ? (
-            <>
-              <span className="border-border h-3.5 w-3.5 animate-spin rounded-full border-2 border-t-transparent" />
-              <span>Saving...</span>
-            </>
-          ) : (
-            <>
-              <Check className="h-3.5 w-3.5" />
-              <span>Save</span>
-            </>
-          )}
-        </button>
+          {saving ? 'Saving...' : 'Save'}
+        </Button>
       </div>
     </>
   );

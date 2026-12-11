@@ -6,18 +6,22 @@
  * Right panel: destination tree (result after merge, with conflict markers)
  */
 
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { FolderInput, FolderOpen } from 'lucide-react';
 import {
-  FolderInput,
-  Copy,
-  AlertTriangle,
-  FolderClosed,
-  FolderOpen,
-  FileIcon,
-  ChevronRight,
-  ChevronDown,
-  X,
-} from 'lucide-react';
+  Badge,
+  Button,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  SelectField,
+  Spinner,
+} from '@chris/ui';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
 import { detectSep } from '@/lib/constants';
@@ -44,261 +48,28 @@ export interface MoveTreePreviewDialogProps {
   onCancel: () => void;
 }
 
-// ── Inline styles ────────────────────────────────────────────────────────────
+// ── Status classes ───────────────────────────────────────────────────────────
 
-const S = {
-  overlay: {
-    position: 'fixed' as const,
-    inset: 0,
-    backgroundColor: 'rgba(0,0,0,0.55)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 50,
-  },
-  dialog: {
-    backgroundColor: 'var(--color-surface-dim)',
-    border: '1px solid var(--color-border)',
-    borderRadius: '10px',
-    width: '820px',
-    maxWidth: '92vw',
-    maxHeight: '85vh',
-    display: 'flex',
-    flexDirection: 'column' as const,
-    outline: 'none',
-    boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
-  },
-  header: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: '16px 20px',
-    borderBottom: '1px solid var(--color-border)',
-    flexShrink: 0,
-  },
-  headerLeft: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-  },
-  title: {
-    fontSize: '16px',
-    fontWeight: 600,
-    color: 'var(--color-foreground)',
-    margin: 0,
-  },
-  subtitle: {
-    fontSize: '12px',
-    color: 'var(--color-muted-foreground)',
-    marginTop: '2px',
-  },
-  closeBtn: {
-    padding: '6px',
-    background: 'none',
-    border: 'none',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    color: 'var(--color-muted-foreground)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transition: 'background-color 0.15s',
-  },
-  body: {
-    display: 'flex',
-    flex: 1,
-    minHeight: 0,
-    overflow: 'hidden',
-  },
-  panel: {
-    flex: 1,
-    display: 'flex',
-    flexDirection: 'column' as const,
-    minWidth: 0,
-    overflow: 'hidden',
-  },
-  panelHeader: {
-    padding: '8px 16px',
-    fontSize: '11px',
-    fontWeight: 600,
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.05em',
-    color: 'var(--color-muted-foreground)',
-    borderBottom: '1px solid var(--color-border)',
-    flexShrink: 0,
-  },
-  panelContent: {
-    flex: 1,
-    overflowY: 'auto' as const,
-    padding: '8px 4px',
-  },
-  divider: {
-    width: '1px',
-    backgroundColor: 'var(--color-border)',
-    flexShrink: 0,
-  },
-  footer: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: '12px 20px',
-    borderTop: '1px solid var(--color-border)',
-    flexShrink: 0,
-  },
-  footerInfo: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '16px',
-    fontSize: '12px',
-    color: 'var(--color-muted-foreground)',
-  },
-  footerActions: {
-    display: 'flex',
-    gap: '10px',
-    alignItems: 'center',
-  },
-  cancelBtn: {
-    padding: '7px 16px',
-    fontSize: '13px',
-    background: 'none',
-    border: '1px solid var(--color-border)',
-    borderRadius: '6px',
-    color: 'var(--color-foreground)',
-    cursor: 'pointer',
-    transition: 'background-color 0.15s',
-  },
-  confirmBtn: {
-    padding: '7px 20px',
-    fontSize: '13px',
-    fontWeight: 600,
-    border: 'none',
-    borderRadius: '6px',
-    color: 'var(--color-primary-foreground)',
-    cursor: 'pointer',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
-    transition: 'opacity 0.15s',
-  },
-  confirmBtnDisabled: {
-    opacity: 0.45,
-    cursor: 'not-allowed',
-  },
-  loading: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '48px 0',
-    color: 'var(--color-muted-foreground)',
-    fontSize: '13px',
-    gap: '8px',
-  },
-  conflictBadge: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '4px',
-    padding: '1px 6px',
-    borderRadius: '4px',
-    fontSize: '11px',
-    fontWeight: 500,
-  },
-  // Tree row styles
-  treeRow: {
-    display: 'flex',
-    alignItems: 'center',
-    padding: '3px 8px',
-    borderRadius: '4px',
-    gap: '4px',
-    minHeight: '28px',
-    cursor: 'default',
-    fontSize: '13px',
-  },
-  indentGuide: {
-    display: 'inline-block',
-    width: '1px',
-    height: '28px',
-    backgroundColor: 'var(--color-border)',
-    marginLeft: '9px',
-    marginRight: '9px',
-    flexShrink: 0,
-  },
-  chevron: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '16px',
-    height: '16px',
-    flexShrink: 0,
-    color: 'var(--color-muted-foreground)',
-    cursor: 'pointer',
-  },
-  chevronPlaceholder: {
-    width: '16px',
-    height: '16px',
-    flexShrink: 0,
-  },
-  iconWrap: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '16px',
-    height: '16px',
-    flexShrink: 0,
-  },
-  nodeName: {
-    flex: 1,
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap' as const,
-  },
-  rightSlot: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
-    flexShrink: 0,
-    marginLeft: 'auto',
-  },
-  sizeLabel: {
-    fontSize: '11px',
-    color: 'var(--color-muted-foreground)',
-    whiteSpace: 'nowrap' as const,
-  },
-  resolutionSelect: {
-    fontSize: '11px',
-    padding: '2px 6px',
-    borderRadius: '4px',
-    border: '1px solid var(--color-border)',
-    backgroundColor: 'var(--color-surface)',
-    color: 'var(--color-foreground)',
-    cursor: 'pointer',
-    outline: 'none',
-  },
+const STATUS_TEXT: Record<TreeNode['status'], string> = {
+  incoming: 'text-muted-foreground',
+  conflict: 'text-bad',
+  existing: 'text-foreground',
 };
 
-// ── Status colors ────────────────────────────────────────────────────────────
-
-const getStatusColor = (status: TreeNode['status']): string => {
-  switch (status) {
-    case 'incoming':
-      return 'var(--color-muted-foreground)';
-    case 'conflict':
-      return 'var(--color-bad)';
-    case 'existing':
-    default:
-      return 'var(--color-foreground)';
-  }
+const STATUS_BG: Record<TreeNode['status'], string> = {
+  incoming: 'bg-good/10',
+  conflict: 'bg-bad/10',
+  existing: '',
 };
 
-const getStatusBg = (status: TreeNode['status']): string => {
-  switch (status) {
-    case 'incoming':
-      return 'color-mix(in srgb, var(--color-good) 8%, transparent)';
-    case 'conflict':
-      return 'color-mix(in srgb, var(--color-bad) 8%, transparent)';
-    default:
-      return 'transparent';
-  }
-};
+const RESOLUTION_OPTIONS = [
+  { value: '', label: 'Resolve...' },
+  { value: 'skip', label: 'Skip' },
+  { value: 'overwrite', label: 'Overwrite' },
+  { value: 'rename', label: 'Rename' },
+];
+
+const ROW = 'flex min-h-7 items-center gap-1 px-2 py-0.5 text-sm';
 
 // ── SourceTreeNode (memoized) ────────────────────────────────────────────────
 
@@ -315,32 +86,19 @@ const SourceTreeNode = React.memo(({ file }: SourceNodeProps) => {
   }, [file.path]);
 
   return (
-    <div style={{ ...S.treeRow }}>
-      <div style={S.iconWrap}>
-        {file.is_dir ? (
-          <FolderClosed size={15} style={{ color: 'var(--color-foreground)' }} />
-        ) : (
-          <FileIcon size={15} style={{ color: 'var(--color-muted-foreground)' }} />
-        )}
-      </div>
-      <div style={{ ...S.nodeName, color: 'var(--color-foreground)' }} title={file.name}>
+    <div className={ROW}>
+      {file.is_dir ? (
+        <Icon name="folder" className="text-foreground" />
+      ) : (
+        <Icon name="file" className="text-muted-foreground" />
+      )}
+      <div className="text-foreground min-w-0 flex-1 truncate" title={file.name}>
         {file.name}
       </div>
-      <div style={S.rightSlot}>
-        <span style={S.sizeLabel}>{file.is_dir ? '--' : formatFileSize(file.size)}</span>
-      </div>
-      <div
-        style={{
-          fontSize: '10px',
-          color: 'var(--color-muted-foreground)',
-          marginLeft: '4px',
-          maxWidth: '140px',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap' as const,
-        }}
-        title={parentPath}
-      >
+      <span className="text-muted-foreground ml-auto shrink-0 text-xs whitespace-nowrap">
+        {file.is_dir ? '--' : formatFileSize(file.size)}
+      </span>
+      <div className="text-muted-foreground ml-1 max-w-36 truncate text-xs" title={parentPath}>
         {parentPath}
       </div>
     </div>
@@ -360,102 +118,71 @@ interface DestNodeProps {
 
 const DestTreeNode = React.memo(
   ({ node, depth, expanded, onToggle, onResolutionChange }: DestNodeProps) => {
-    const [hovered, setHovered] = useState(false);
     const isExpanded = expanded.has(node.path);
-    const statusColor = getStatusColor(node.status);
-    const statusBg = getStatusBg(node.status);
-
-    const rowStyle: React.CSSProperties = {
-      ...S.treeRow,
-      backgroundColor: hovered ? 'var(--color-hover)' : statusBg,
-    };
+    const statusText = STATUS_TEXT[node.status] ?? STATUS_TEXT.existing;
 
     return (
       <>
-        <div
-          style={rowStyle}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-        >
+        <div className={`${ROW} hover:bg-hover ${STATUS_BG[node.status] ?? ''}`}>
           {/* Indent guides */}
           {Array.from({ length: depth }, (_, i) => (
-            <div key={i} style={S.indentGuide} />
+            <div key={i} className="bg-border mx-2 h-7 w-px shrink-0" />
           ))}
 
           {/* Chevron */}
           {node.isDir && node.children.length > 0 ? (
-            <div style={S.chevron} onClick={() => onToggle(node.path)}>
-              {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-            </div>
+            <button
+              type="button"
+              className="text-muted-foreground flex shrink-0 items-center justify-center"
+              onClick={() => onToggle(node.path)}
+              aria-label={isExpanded ? 'Collapse' : 'Expand'}
+            >
+              <Icon name={isExpanded ? 'chevron-down' : 'chevron-right'} size="sm" />
+            </button>
           ) : (
-            <div style={S.chevronPlaceholder} />
+            <div className="size-icon-sm shrink-0" />
           )}
 
           {/* Icon */}
-          <div style={S.iconWrap}>
-            {/* eslint-disable-next-line no-nested-ternary */}
-            {node.isDir ? (
-              isExpanded ? (
-                <FolderOpen size={15} style={{ color: 'var(--color-foreground)' }} />
-              ) : (
-                <FolderClosed size={15} style={{ color: 'var(--color-foreground)' }} />
-              )
+          {/* eslint-disable-next-line no-nested-ternary */}
+          {node.isDir ? (
+            isExpanded ? (
+              // "folder-open" is not in @chris/ui's icon set; size-icon keeps it at the token size.
+              <FolderOpen className="text-foreground size-icon shrink-0" aria-hidden />
             ) : (
-              <FileIcon size={15} style={{ color: statusColor }} />
-            )}
-          </div>
+              <Icon name="folder" className="text-foreground" />
+            )
+          ) : (
+            <Icon name="file" className={statusText} />
+          )}
 
           {/* Name */}
-          <div style={{ ...S.nodeName, color: statusColor }} title={node.name}>
+          <div className={`min-w-0 flex-1 truncate ${statusText}`} title={node.name}>
             {node.name}
           </div>
 
           {/* Right slot */}
-          <div style={S.rightSlot}>
-            {/* Status badge */}
-            {node.status === 'incoming' && (
-              <span
-                style={{
-                  ...S.conflictBadge,
-                  color: 'var(--color-muted-foreground)',
-                  backgroundColor: 'color-mix(in srgb, var(--color-good) 12%, transparent)',
-                }}
-              >
-                NEW
-              </span>
-            )}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+            {node.status === 'incoming' && <Badge tone="good">NEW</Badge>}
             {node.status === 'conflict' && (
               <>
-                <span
-                  style={{
-                    ...S.conflictBadge,
-                    color: 'var(--color-bad)',
-                    backgroundColor: 'color-mix(in srgb, var(--color-bad) 12%, transparent)',
-                  }}
-                >
-                  <AlertTriangle size={10} />
+                <Badge tone="bad" icon="triangle-alert">
                   CONFLICT
-                </span>
-                {/* Resolution dropdown */}
-                <select
-                  style={S.resolutionSelect}
+                </Badge>
+                <SelectField
+                  className="h-5 w-28 text-xs"
+                  aria-label={`Resolve conflict for ${node.name}`}
                   value={node.conflictResolution ?? ''}
-                  onChange={(e) => {
-                    e.stopPropagation();
-                    onResolutionChange(node.path, e.target.value as ConflictResolutionType);
-                  }}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <option value="">Resolve...</option>
-                  <option value="skip">Skip</option>
-                  <option value="overwrite">Overwrite</option>
-                  <option value="rename">Rename</option>
-                </select>
+                  onValueChange={(v) => onResolutionChange(node.path, v as ConflictResolutionType)}
+                  options={RESOLUTION_OPTIONS}
+                />
               </>
             )}
 
             {/* Size */}
-            <span style={S.sizeLabel}>{node.isDir ? '' : formatFileSize(node.size)}</span>
+            <span className="text-muted-foreground text-xs whitespace-nowrap">
+              {node.isDir ? '' : formatFileSize(node.size)}
+            </span>
           </div>
         </div>
 
@@ -486,17 +213,9 @@ const MoveTreePreviewDialog = ({
   onConfirm,
   onCancel,
 }: MoveTreePreviewDialogProps) => {
-  const dialogRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(false);
   const [treeResult, setTreeResult] = useState<MoveTreeResult | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
-
-  // Focus dialog when opened
-  useEffect(() => {
-    if (isOpen && dialogRef.current) {
-      dialogRef.current.focus();
-    }
-  }, [isOpen]);
 
   // Compute the tree when data changes
   useEffect(() => {
@@ -578,103 +297,76 @@ const MoveTreePreviewDialog = ({
     onConfirm(resolutions);
   }, [treeResult, onConfirm]);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onCancel();
-      }
-    },
-    [onCancel],
-  );
-
   // Derived values
   const conflictsCount = treeResult ? treeResult.conflicts.length : 0;
   const unresolvedCount = treeResult ? unresolvedConflictCount(treeResult.conflicts) : 0;
   const canConfirm = treeResult && unresolvedCount === 0 && !loading;
 
-  if (!isOpen || !data) return null;
+  if (!data) return null;
 
   const isCopy = data.operation === 'copy';
   const verb = isCopy ? 'Copy' : 'Move';
-  const Icon = isCopy ? Copy : FolderInput;
   const destName = data.destPath.split(/[/\\]/).filter(Boolean).pop() || data.destPath;
+  // "folder-input" is not in @chris/ui's icon set; size-icon keeps it at the token size.
+  const opIcon = isCopy ? (
+    <Icon name="copy" />
+  ) : (
+    <FolderInput className="size-icon shrink-0" aria-hidden />
+  );
 
   return (
-    <div style={S.overlay} role="presentation">
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-labelledby="move-tree-preview-title"
-        aria-modal="true"
-        tabIndex={-1}
-        style={S.dialog}
-        onKeyDown={handleKeyDown}
+    // Escape / Close cancel; an outside click does nothing (it would throw away chosen conflict resolutions).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onCancel();
+      }}
+    >
+      <DialogContent
+        className="max-h-[85dvh] max-w-4xl overflow-hidden"
+        onInteractOutside={(e) => e.preventDefault()}
       >
         {/* ── Header ─────────────────────────────────────────────────────── */}
-        <div style={S.header}>
-          <div style={S.headerLeft}>
-            <Icon
-              size={20}
-              style={{
-                color: isCopy ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
-              }}
-            />
-            <div>
-              <h2 id="move-tree-preview-title" style={S.title}>
-                {verb} {data.sourceFiles.length} file{data.sourceFiles.length > 1 ? 's' : ''} to{' '}
-                {destName}
-              </h2>
-              <div style={S.subtitle}>
-                Preview the resulting directory structure before {verb.toLowerCase()}ing
-              </div>
-            </div>
+        <DialogHeader className="flex-row items-center gap-3">
+          <span className={isCopy ? 'text-foreground' : 'text-muted-foreground'}>{opIcon}</span>
+          <div className="flex flex-col gap-1">
+            <DialogTitle className="text-base">
+              {verb} {data.sourceFiles.length} file{data.sourceFiles.length > 1 ? 's' : ''} to{' '}
+              {destName}
+            </DialogTitle>
+            <DialogDescription className="text-xs">
+              Preview the resulting directory structure before {verb.toLowerCase()}ing
+            </DialogDescription>
           </div>
-          <button
-            style={S.closeBtn}
-            onClick={onCancel}
-            aria-label="Close"
-            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-hover)')}
-            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-          >
-            <X size={18} />
-          </button>
-        </div>
+        </DialogHeader>
 
         {/* ── Body ───────────────────────────────────────────────────────── */}
-        <div style={S.body}>
+        <div className="border-border flex min-h-0 flex-1 border">
           {/* Left panel: Source tree */}
-          <div style={S.panel}>
-            <div style={S.panelHeader}>Source ({data.sourceFiles.length} items)</div>
-            <div style={S.panelContent}>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="border-border text-muted-foreground shrink-0 border-b px-4 py-2 text-xs font-semibold tracking-wide uppercase">
+              Source ({data.sourceFiles.length} items)
+            </div>
+            <DialogBody className="py-2">
               {data.sourceFiles.map((file) => (
                 <SourceTreeNode key={file.path} file={file} />
               ))}
-            </div>
+            </DialogBody>
           </div>
 
           {/* Divider */}
-          <div style={S.divider} />
+          <div className="bg-border w-px shrink-0" />
 
           {/* Right panel: Destination tree */}
-          <div style={S.panel}>
-            <div style={S.panelHeader}>Destination: {destName}</div>
-            <div style={S.panelContent}>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="border-border text-muted-foreground shrink-0 border-b px-4 py-2 text-xs font-semibold tracking-wide uppercase">
+              Destination: {destName}
+            </div>
+            <DialogBody className="py-2">
               {/* eslint-disable-next-line no-nested-ternary */}
               {loading ? (
-                <div style={S.loading}>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    style={{ animation: 'spin 1s linear infinite' }}
-                  >
-                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                  </svg>
+                <div className="text-muted-foreground flex items-center justify-center gap-2 py-12 text-sm">
+                  <Spinner />
                   Loading destination contents...
                 </div>
               ) : treeResult ? (
@@ -689,15 +381,17 @@ const MoveTreePreviewDialog = ({
                   />
                 ))
               ) : (
-                <div style={S.loading}>No data available</div>
+                <div className="text-muted-foreground flex items-center justify-center py-12 text-sm">
+                  No data available
+                </div>
               )}
-            </div>
+            </DialogBody>
           </div>
         </div>
 
         {/* ── Footer ─────────────────────────────────────────────────────── */}
-        <div style={S.footer}>
-          <div style={S.footerInfo}>
+        <DialogFooter className="items-center justify-between">
+          <div className="text-muted-foreground flex items-center gap-4 text-xs">
             {treeResult && (
               <>
                 <span>
@@ -706,15 +400,9 @@ const MoveTreePreviewDialog = ({
                 </span>
                 {conflictsCount > 0 && (
                   <span
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      color:
-                        unresolvedCount > 0 ? 'var(--color-bad)' : 'var(--color-muted-foreground)',
-                    }}
+                    className={`flex items-center gap-1 ${unresolvedCount > 0 ? 'text-bad' : 'text-muted-foreground'}`}
                   >
-                    <AlertTriangle size={12} />
+                    <Icon name="triangle-alert" size="sm" />
                     {unresolvedCount > 0
                       ? `${unresolvedCount} unresolved conflict${unresolvedCount > 1 ? 's' : ''}`
                       : `${conflictsCount} conflict${conflictsCount > 1 ? 's' : ''} resolved`}
@@ -723,47 +411,16 @@ const MoveTreePreviewDialog = ({
               </>
             )}
           </div>
-          <div style={S.footerActions}>
-            <button
-              style={S.cancelBtn}
-              onClick={onCancel}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-hover)')}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-            >
-              Cancel
-            </button>
-            <button
-              style={{
-                ...S.confirmBtn,
-                backgroundColor: isCopy
-                  ? 'var(--color-foreground)'
-                  : 'var(--color-muted-foreground)',
-                ...(canConfirm ? {} : S.confirmBtnDisabled),
-              }}
-              onClick={canConfirm ? handleConfirm : undefined}
-              disabled={!canConfirm}
-              onMouseEnter={(e) => {
-                if (canConfirm) e.currentTarget.style.opacity = '0.85';
-              }}
-              onMouseLeave={(e) => {
-                if (canConfirm) e.currentTarget.style.opacity = '1';
-              }}
-            >
-              <Icon size={14} />
+          <div className="flex items-center gap-2">
+            <Button onClick={onCancel}>Cancel</Button>
+            <Button variant="primary" onClick={handleConfirm} disabled={!canConfirm}>
+              {opIcon}
               {verb}
-            </button>
+            </Button>
           </div>
-        </div>
-      </div>
-
-      {/* Keyframe for spinner */}
-      <style>{`
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
-    </div>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

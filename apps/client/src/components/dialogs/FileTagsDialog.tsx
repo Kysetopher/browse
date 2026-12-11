@@ -1,7 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Tag } from 'lucide-react';
 import { TauriAPI, type FileTag } from '@/lib/tauri-api';
-import { Tag, X, Plus, Check } from 'lucide-react';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Input,
+} from '@chris/ui';
 
 const PRESET_COLORS: { label: string; value: string }[] = [
   { label: 'Blue', value: 'var(--color-primary)' },
@@ -44,13 +55,6 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
       .finally(() => setLoading(false));
   }, [isOpen, filePath]);
 
-  // Focus input on open
-  useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
-  }, [isOpen]);
-
   const handleAddTag = () => {
     const name = newTagName.trim();
     if (!name) return;
@@ -65,15 +69,6 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
     setNewTagName('');
     setError(null);
     inputRef.current?.focus();
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      handleAddTag();
-    } else if (e.key === 'Escape') {
-      onClose();
-    }
   };
 
   const handleRemoveTag = (index: number) => {
@@ -94,182 +89,159 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
     }
   };
 
-  if (!isOpen) return null;
-
   const fileName = filePath.split(/[\\/]/).pop() ?? filePath;
 
   return (
-    /* Backdrop */
-    <div
-      className="bg-opacity-60 fixed inset-0 z-50 flex items-center justify-center bg-black"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+    // Escape and the close button cancel; an outside click does nothing (it would drop unsaved tag edits).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
       }}
     >
-      {/* Dialog */}
-      <div className="bg-surface-dim border-border mx-4 flex w-full max-w-md flex-col overflow-hidden rounded-lg border shadow-2xl">
-        {/* Header */}
-        <div className="border-border flex items-center justify-between border-b px-4 py-3">
-          <div className="flex items-center space-x-2">
-            <Tag className="text-text-dim h-4 w-4" />
-            <div>
-              <h2 className="text-foreground text-sm font-semibold">{t('dialogs.tags.title')}</h2>
-              <p className="text-text-dim max-w-xs truncate text-xs" title={filePath}>
-                {fileName}
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1 transition-colors"
-            aria-label={t('dialogs.tags.closeAria')}
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+      <DialogContent className="max-w-md" onInteractOutside={(e) => e.preventDefault()}>
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2 text-base">
+            {/* "tag" is not in @chris/ui's icon set. */}
+            <Tag className="size-icon text-text-dim" />
+            {t('dialogs.tags.title')}
+          </DialogTitle>
+          <DialogDescription className="truncate text-xs" title={filePath}>
+            {fileName}
+          </DialogDescription>
+        </DialogHeader>
 
-        {/* Body */}
-        <div className="space-y-4 px-4 py-3">
-          {/* Current tags */}
-          <div>
-            <p className="text-text-dim mb-2 text-xs font-medium tracking-wide uppercase">
-              {t('dialogs.tags.currentTags')}
-            </p>
-            {(() => {
-              if (loading) {
-                return <p className="text-text-dim text-sm">{t('common.loading')}</p>;
-              }
-              if (tags.length === 0) {
-                return <p className="text-text-dim text-sm italic">{t('dialogs.tags.empty')}</p>;
-              }
-              return (
-                <div className="flex flex-wrap gap-1.5">
-                  {tags.map((tag, idx) => (
-                    <span
-                      // eslint-disable-next-line react/no-array-index-key
-                      key={idx}
-                      className="text-primary-foreground inline-flex items-center space-x-1 rounded-full py-0.5 pr-1 pl-2 text-xs font-medium"
-                      style={{ backgroundColor: tag.color }}
+        {/* Current tags */}
+        <div>
+          <p className="text-text-dim mb-2 text-xs font-medium tracking-wide uppercase">
+            {t('dialogs.tags.currentTags')}
+          </p>
+          {(() => {
+            if (loading) {
+              return <p className="text-text-dim text-sm">{t('common.loading')}</p>;
+            }
+            if (tags.length === 0) {
+              return <p className="text-text-dim text-sm italic">{t('dialogs.tags.empty')}</p>;
+            }
+            return (
+              <div className="flex flex-wrap gap-1.5">
+                {tags.map((tag, idx) => (
+                  <span
+                    // eslint-disable-next-line react/no-array-index-key
+                    key={idx}
+                    className="bg-secondary text-foreground inline-flex items-center gap-1.5 py-0.5 pr-0.5 pl-2 text-xs font-medium"
+                  >
+                    {/* The tag's own colour (user data) shows as a swatch. */}
+                    <span className="size-2 shrink-0" style={{ backgroundColor: tag.color }} />
+                    <span>{tag.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveTag(idx)}
+                      className="hover:bg-hover text-text-dim hover:text-foreground flex items-center p-0.5 transition-colors"
+                      title={t('dialogs.tags.removeTag', { name: tag.name })}
+                      aria-label={t('dialogs.tags.removeTagAria', { name: tag.name })}
                     >
-                      <span>{tag.name}</span>
-                      <button
-                        onClick={() => handleRemoveTag(idx)}
-                        className="hover:bg-opacity-20 ml-0.5 rounded-full p-0.5 transition-colors hover:bg-black"
-                        title={t('dialogs.tags.removeTag', { name: tag.name })}
-                        aria-label={t('dialogs.tags.removeTagAria', { name: tag.name })}
-                      >
-                        <X className="h-2.5 w-2.5" />
-                      </button>
-                    </span>
-                  ))}
-                </div>
-              );
-            })()}
-          </div>
-
-          {/* Divider */}
-          <div className="border-border border-t" />
-
-          {/* Add new tag */}
-          <div>
-            <p className="text-text-dim mb-2 text-xs font-medium tracking-wide uppercase">
-              {t('dialogs.tags.addTag')}
-            </p>
-
-            {/* Color picker */}
-            <div className="mb-2 flex items-center space-x-1.5">
-              {PRESET_COLORS.map((c) => (
-                <button
-                  key={c.value}
-                  onClick={() => setSelectedColor(c.value)}
-                  className="flex h-5 w-5 items-center justify-center rounded-full border-2 transition-all"
-                  style={{
-                    backgroundColor: c.value,
-                    borderColor: selectedColor === c.value ? 'white' : 'transparent',
-                    boxShadow: selectedColor === c.value ? `0 0 0 1px ${c.value}` : 'none',
-                  }}
-                  title={c.label}
-                  aria-label={t('dialogs.tags.selectColor', { color: c.label })}
-                >
-                  {selectedColor === c.value && (
-                    <Check className="text-primary-foreground h-2.5 w-2.5 drop-shadow" />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            {/* Tag name input */}
-            <div className="flex items-center space-x-2">
-              <div className="relative flex-1">
-                <span
-                  className="absolute top-1/2 left-2 h-2.5 w-2.5 -translate-y-1/2 rounded-full"
-                  style={{ backgroundColor: selectedColor }}
-                />
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={newTagName}
-                  onChange={(e) => {
-                    setNewTagName(e.target.value);
-                    setError(null);
-                  }}
-                  onKeyDown={handleKeyDown}
-                  placeholder={t('dialogs.tags.tagNamePlaceholder')}
-                  maxLength={32}
-                  className="bg-surface border-border text-foreground placeholder-text-dim focus:ring-foreground focus:border-foreground w-full rounded border py-1.5 pr-3 pl-7 text-sm transition-colors focus:ring-2 focus:outline-none"
-                />
+                      <Icon name="x" size="sm" />
+                    </button>
+                  </span>
+                ))}
               </div>
-              <button
-                onClick={handleAddTag}
-                disabled={!newTagName.trim()}
-                className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-                aria-label={t('dialogs.tags.addTagAria')}
-              >
-                <Plus className="h-3.5 w-3.5" />
-                {/* add tag button */}
-                <span>{t('common.add')}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Error */}
-          {error && (
-            <p className="border-opacity-30 bg-opacity-10 border-bad bg-bad text-bad rounded border px-2 py-1 text-xs">
-              {error}
-            </p>
-          )}
+            );
+          })()}
         </div>
 
-        {/* Footer */}
-        <div className="border-border flex items-center justify-end space-x-2 border-t px-4 py-3">
-          <button
-            onClick={onClose}
-            className="text-text-dim hover:text-foreground hover:bg-hover rounded px-3 py-1.5 text-sm transition-colors"
-            aria-label={t('dialogs.tags.cancelAria')}
-          >
+        {/* Add new tag */}
+        <div className="border-border border-t pt-4">
+          <p className="text-text-dim mb-2 text-xs font-medium tracking-wide uppercase">
+            {t('dialogs.tags.addTag')}
+          </p>
+
+          {/* Color picker */}
+          <div className="mb-2 flex items-center gap-1.5">
+            {PRESET_COLORS.map((c) => (
+              <button
+                key={c.label}
+                type="button"
+                onClick={() => setSelectedColor(c.value)}
+                className={`flex size-5 items-center justify-center transition-colors ${
+                  selectedColor === c.value
+                    ? 'ring-foreground ring-offset-card ring-1 ring-offset-1'
+                    : ''
+                }`}
+                style={{ backgroundColor: c.value }}
+                title={c.label}
+                aria-label={t('dialogs.tags.selectColor', { color: c.label })}
+                aria-pressed={selectedColor === c.value}
+              >
+                {selectedColor === c.value && (
+                  <Icon name="check" size="sm" className="text-primary-foreground" />
+                )}
+              </button>
+            ))}
+          </div>
+
+          {/* Tag name input (Enter adds the tag) */}
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <span
+                className="pointer-events-none absolute top-1/2 left-2 z-10 size-2 -translate-y-1/2"
+                style={{ backgroundColor: selectedColor }}
+              />
+              <Input
+                ref={inputRef}
+                type="text"
+                value={newTagName}
+                onChange={(e) => {
+                  setNewTagName(e.target.value);
+                  setError(null);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddTag();
+                  }
+                }}
+                placeholder={t('dialogs.tags.tagNamePlaceholder')}
+                maxLength={32}
+                autoFocus
+                className="[&_input]:pl-6"
+              />
+            </div>
+            <Button
+              icon="plus"
+              onClick={handleAddTag}
+              disabled={!newTagName.trim()}
+              aria-label={t('dialogs.tags.addTagAria')}
+            >
+              {t('common.add')}
+            </Button>
+          </div>
+        </div>
+
+        {/* Error */}
+        {error && (
+          <p className="border-bad/30 bg-bad/10 text-bad border px-2 py-1 text-xs" role="alert">
+            {error}
+          </p>
+        )}
+
+        <DialogFooter>
+          <Button variant="ghost" onClick={onClose} aria-label={t('dialogs.tags.cancelAria')}>
             {t('common.cancel')}
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="primary"
+            icon="check"
             onClick={handleSave}
-            disabled={saving || loading}
-            className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            loading={saving}
+            disabled={loading}
             aria-label={t('dialogs.tags.saveAria')}
           >
-            {saving ? (
-              <>
-                <span className="border-border h-3.5 w-3.5 animate-spin rounded-full border-2 border-t-transparent" />
-                <span>{t('dialogs.tags.saving')}</span>
-              </>
-            ) : (
-              <>
-                <Check className="h-3.5 w-3.5" />
-                <span>{t('dialogs.tags.saveTags')}</span>
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-    </div>
+            {saving ? t('dialogs.tags.saving') : t('dialogs.tags.saveTags')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

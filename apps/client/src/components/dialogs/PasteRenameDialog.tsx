@@ -1,4 +1,20 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { ClipboardList, GripVertical } from 'lucide-react';
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Label,
+  RadioGroup,
+  RadioGroupItem,
+  Textarea,
+} from '@chris/ui';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { detectSep } from '@/lib/constants';
 
@@ -88,7 +104,6 @@ const PasteRenameDialog = React.memo(
     const [isApplying, setIsApplying] = useState(false);
     const [errors, setErrors] = useState<string[]>([]);
     const [existingNames, setExistingNames] = useState<Set<string>>(new Set());
-    const textareaRef = useRef<HTMLTextAreaElement>(null);
 
     const drag = useDragReorder(orderedFiles, setOrderedFiles);
 
@@ -259,600 +274,246 @@ const PasteRenameDialog = React.memo(
       }
     }, [canApply, parsedNames, orderedFiles, onComplete, onClose]);
 
-    // Keyboard handler
-    useEffect(() => {
-      if (!isOpen) return;
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          onClose();
-        }
-      };
-      window.addEventListener('keydown', handleKeyDown);
-      return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isOpen, onClose]);
-
-    if (!isOpen) return null;
-
     const effectiveCount = Math.min(parsedNames.length, orderedFiles.length);
+    const errorCount = validationErrors.filter((e) => e.type !== 'extension-change').length;
+    const warningCount = validationErrors.filter((e) => e.type === 'extension-change').length;
+
+    const rowBg = (hasError: boolean, hasWarning: boolean, isDragOver: boolean): string => {
+      if (hasError) return 'bg-bad/10';
+      if (hasWarning) return 'bg-warn/10';
+      if (isDragOver) return 'bg-selection';
+      return '';
+    };
+
+    const arrowColor = (newName: string | null, isUnchanged: boolean, hasError: boolean) => {
+      if (!newName || isUnchanged) return 'text-text-dim';
+      if (hasError) return 'text-bad';
+      return 'text-foreground';
+    };
 
     return (
-      <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          zIndex: 9999,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: 'rgba(0,0,0,0.6)',
-          backdropFilter: 'blur(4px)',
-        }}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) onClose();
+      // Escape / Close cancel; an outside click does nothing (it would throw away the pasted names).
+      <Dialog
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) onClose();
         }}
       >
-        <div
-          style={{
-            width: '780px',
-            maxHeight: '85vh',
-            display: 'flex',
-            flexDirection: 'column',
-            backgroundColor: 'var(--color-surface-dim)',
-            border: '1px solid var(--color-border)',
-            borderRadius: '12px',
-            boxShadow: '0 24px 48px rgba(0,0,0,0.4)',
-            overflow: 'hidden',
-          }}
+        <DialogContent
+          className="max-h-[85dvh] max-w-3xl overflow-hidden"
+          onInteractOutside={(e) => e.preventDefault()}
         >
           {/* Header */}
-          <div
-            style={{
-              padding: '16px 20px',
-              borderBottom: '1px solid var(--color-border)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--color-foreground)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
-                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-                <path d="M9 14h6" />
-                <path d="M9 18h6" />
-                <path d="M12 10v8" />
-              </svg>
-              <span style={{ color: 'var(--color-foreground)', fontSize: '14px', fontWeight: 600 }}>
+          <DialogHeader className="flex-row items-center gap-2.5">
+            {/* "clipboard-list" is not in @chris/ui's icon set; size-icon keeps it at the token size. */}
+            <ClipboardList className="text-foreground size-icon shrink-0" aria-hidden />
+            <div className="flex flex-col gap-1">
+              <DialogTitle className="text-base">
                 Paste &amp; Rename — {orderedFiles.length} files
-              </span>
+              </DialogTitle>
+              <DialogDescription className="text-xs">
+                Paste one new name per line; they are applied in the order below.
+              </DialogDescription>
             </div>
-            <button
-              onClick={onClose}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--color-text-dim)',
-                cursor: 'pointer',
-                padding: '4px',
-                borderRadius: '4px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-foreground)')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-text-dim)')}
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-          </div>
+          </DialogHeader>
 
           {/* Sort Strategy */}
-          <div
-            style={{
-              padding: '12px 20px',
-              borderBottom: '1px solid var(--color-border)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '16px',
-              flexWrap: 'wrap',
-            }}
-          >
-            <span
-              style={{ color: 'var(--color-muted-foreground)', fontSize: '12px', fontWeight: 500 }}
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="text-muted-foreground text-xs font-medium">Order:</span>
+            <RadioGroup
+              value={sortStrategy}
+              onValueChange={(v) => setSortStrategy(v as SortStrategy)}
+              orientation="horizontal"
+              aria-label="Order"
+              className="flex flex-wrap items-center gap-4"
             >
-              Order:
-            </span>
-            {(
-              [
-                ['as-selected', 'As Selected'],
-                ['by-name', 'By Name (A-Z)'],
-                ['by-date', 'By Date (Oldest First)'],
-                ['by-size', 'By Size (Smallest First)'],
-              ] as [SortStrategy, string][]
-            ).map(([value, label]) => (
-              <label
-                key={value}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  cursor: 'pointer',
-                  fontSize: '12px',
-                  color:
-                    sortStrategy === value
-                      ? 'var(--color-foreground)'
-                      : 'var(--color-muted-foreground)',
-                }}
-              >
-                <input
-                  type="radio"
-                  name="sort-strategy"
-                  value={value}
-                  checked={sortStrategy === value}
-                  onChange={() => setSortStrategy(value)}
-                  style={{ accentColor: 'var(--color-foreground)' }}
-                />
-                {label}
-              </label>
-            ))}
+              {(
+                [
+                  ['as-selected', 'As Selected'],
+                  ['by-name', 'By Name (A-Z)'],
+                  ['by-date', 'By Date (Oldest First)'],
+                  ['by-size', 'By Size (Smallest First)'],
+                ] as [SortStrategy, string][]
+              ).map(([value, label]) => (
+                <div key={value} className="flex items-center gap-1.5">
+                  <RadioGroupItem value={value} id={`paste-rename-sort-${value}`} />
+                  <label
+                    htmlFor={`paste-rename-sort-${value}`}
+                    className={`cursor-pointer text-xs ${sortStrategy === value ? 'text-foreground' : 'text-muted-foreground'}`}
+                  >
+                    {label}
+                  </label>
+                </div>
+              ))}
+            </RadioGroup>
           </div>
 
           {/* Main Content */}
-          <div
-            style={{
-              flex: 1,
-              overflow: 'auto',
-              padding: '16px 20px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-            }}
-          >
-            {/* Paste Area */}
-            <div>
-              <label
-                style={{
-                  display: 'block',
-                  fontSize: '12px',
-                  fontWeight: 500,
-                  color: 'var(--color-muted-foreground)',
-                  marginBottom: '6px',
-                }}
-              >
-                Paste new names (one per line):
-              </label>
-              <textarea
-                ref={textareaRef}
-                value={rawText}
-                onChange={(e) => setRawText(e.target.value)}
-                placeholder={`Enter ${orderedFiles.length} names, one per line...\n\ne.g.\nphoto-001.jpg\nphoto-002.jpg\nphoto-003.jpg`}
-                spellCheck={false}
-                style={{
-                  width: '100%',
-                  minHeight: '100px',
-                  maxHeight: '160px',
-                  resize: 'vertical',
-                  backgroundColor: 'var(--color-hover)',
-                  color: 'var(--color-foreground)',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: '8px',
-                  padding: '10px 12px',
-                  fontSize: '13px',
-                  fontFamily: 'monospace',
-                  lineHeight: '1.5',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                }}
-                onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--color-foreground)')}
-                onBlur={(e) => (e.currentTarget.style.borderColor = 'var(--color-border)')}
-              />
-            </div>
-
-            {/* Count Mismatch Warning */}
-            {countMismatch && (
-              <div
-                style={{
-                  padding: '8px 12px',
-                  borderRadius: '6px',
-                  backgroundColor: 'color-mix(in srgb, var(--color-warn) 10%, transparent)',
-                  border: '1px solid color-mix(in srgb, var(--color-warn) 30%, transparent)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  fontSize: '12px',
-                  color: 'var(--color-muted-foreground)',
-                }}
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                  <line x1="12" y1="9" x2="12" y2="13" />
-                  <line x1="12" y1="17" x2="12.01" y2="17" />
-                </svg>
-                <span>
-                  Count mismatch: {parsedNames.length} name{parsedNames.length !== 1 ? 's' : ''}{' '}
-                  pasted for {orderedFiles.length} file{orderedFiles.length !== 1 ? 's' : ''}.
-                  {parsedNames.length > orderedFiles.length
-                    ? ` Extra ${parsedNames.length - orderedFiles.length} name(s) will be ignored.`
-                    : ` Last ${orderedFiles.length - parsedNames.length} file(s) will keep their current names.`}
-                </span>
+          <DialogBody>
+            <div className="flex flex-col gap-3">
+              {/* Paste Area */}
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="paste-rename-names" className="text-muted-foreground text-xs">
+                  Paste new names (one per line):
+                </Label>
+                <Textarea
+                  id="paste-rename-names"
+                  value={rawText}
+                  onChange={(e) => setRawText(e.target.value)}
+                  placeholder={`Enter ${orderedFiles.length} names, one per line...\n\ne.g.\nphoto-001.jpg\nphoto-002.jpg\nphoto-003.jpg`}
+                  spellCheck={false}
+                  className="max-h-40 min-h-24 font-mono"
+                />
               </div>
-            )}
 
-            {/* Errors from apply */}
-            {errors.length > 0 && (
-              <div
-                style={{
-                  padding: '8px 12px',
-                  borderRadius: '6px',
-                  backgroundColor: 'color-mix(in srgb, var(--color-bad) 10%, transparent)',
-                  border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
-                  fontSize: '12px',
-                  color: 'var(--color-bad)',
-                }}
-              >
-                <div style={{ fontWeight: 600, marginBottom: '4px' }}>Rename errors:</div>
-                {errors.map((err, i) => (
-                  // eslint-disable-next-line react/no-array-index-key
-                  <div key={i}>{err}</div>
-                ))}
-              </div>
-            )}
-
-            {/* Preview Table */}
-            {parsedNames.length > 0 && (
-              <div>
-                <div
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 500,
-                    color: 'var(--color-muted-foreground)',
-                    marginBottom: '8px',
-                  }}
-                >
-                  Preview ({effectiveCount} rename{effectiveCount !== 1 ? 's' : ''}):
+              {/* Count Mismatch Warning */}
+              {countMismatch && (
+                <div className="bg-warn/10 border-warn/30 text-muted-foreground flex items-center gap-2 border px-3 py-2 text-xs">
+                  <Icon name="triangle-alert" size="sm" />
+                  <span>
+                    Count mismatch: {parsedNames.length} name{parsedNames.length !== 1 ? 's' : ''}{' '}
+                    pasted for {orderedFiles.length} file{orderedFiles.length !== 1 ? 's' : ''}.
+                    {parsedNames.length > orderedFiles.length
+                      ? ` Extra ${parsedNames.length - orderedFiles.length} name(s) will be ignored.`
+                      : ` Last ${orderedFiles.length - parsedNames.length} file(s) will keep their current names.`}
+                  </span>
                 </div>
-                <div
-                  style={{
-                    border: '1px solid var(--color-border)',
-                    borderRadius: '8px',
-                    overflow: 'hidden',
-                  }}
-                >
-                  {/* Table Header */}
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: '32px 1fr 28px 1fr',
-                      padding: '8px 12px',
-                      backgroundColor: 'var(--color-hover)',
-                      borderBottom: '1px solid var(--color-border)',
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      color: 'var(--color-muted-foreground)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.5px',
-                    }}
-                  >
-                    <span>#</span>
-                    <span>Current Name</span>
-                    <span />
-                    <span>New Name</span>
+              )}
+
+              {/* Errors from apply */}
+              {errors.length > 0 && (
+                <div className="bg-bad/10 border-bad/30 text-bad border px-3 py-2 text-xs">
+                  <div className="mb-1 font-semibold">Rename errors:</div>
+                  {errors.map((err, i) => (
+                    // eslint-disable-next-line react/no-array-index-key
+                    <div key={i}>{err}</div>
+                  ))}
+                </div>
+              )}
+
+              {/* Preview Table */}
+              {parsedNames.length > 0 && (
+                <div>
+                  <div className="text-muted-foreground mb-2 text-xs font-medium">
+                    Preview ({effectiveCount} rename{effectiveCount !== 1 ? 's' : ''}):
                   </div>
+                  <div className="border-border border">
+                    {/* Table Header */}
+                    <div className="bg-hover border-border text-muted-foreground grid grid-cols-[32px_1fr_28px_1fr] border-b px-3 py-2 text-xs font-semibold tracking-wide uppercase">
+                      <span>#</span>
+                      <span>Current Name</span>
+                      <span />
+                      <span>New Name</span>
+                    </div>
 
-                  {/* Table Body */}
-                  <div style={{ maxHeight: '280px', overflow: 'auto' }}>
-                    {orderedFiles.map((file, index) => {
-                      const newName = index < parsedNames.length ? parsedNames[index] : null;
-                      const lineErrors = errorsByIndex.get(index) || [];
-                      const hasError = lineErrors.some((e) => e.type !== 'extension-change');
-                      const hasWarning = lineErrors.some((e) => e.type === 'extension-change');
-                      const isUnchanged = newName === file.name;
-                      const isDragOver =
-                        drag.overIndex === index &&
-                        drag.dragIndex !== null &&
-                        drag.dragIndex !== index;
+                    {/* Table Body */}
+                    <div>
+                      {orderedFiles.map((file, index) => {
+                        const newName = index < parsedNames.length ? parsedNames[index] : null;
+                        const lineErrors = errorsByIndex.get(index) || [];
+                        const hasError = lineErrors.some((e) => e.type !== 'extension-change');
+                        const hasWarning = lineErrors.some((e) => e.type === 'extension-change');
+                        const isUnchanged = newName === file.name;
+                        const isDragOver =
+                          drag.overIndex === index &&
+                          drag.dragIndex !== null &&
+                          drag.dragIndex !== index;
 
-                      return (
-                        <div
-                          key={file.path}
-                          draggable
-                          onDragStart={() => drag.handleDragStart(index)}
-                          onDragOver={(e) => {
-                            e.preventDefault();
-                            drag.handleDragOver(index);
-                          }}
-                          onDragEnd={drag.handleDragEnd}
-                          style={{
-                            display: 'grid',
-                            gridTemplateColumns: '32px 1fr 28px 1fr',
-                            padding: '6px 12px',
-                            alignItems: 'center',
-                            fontSize: '12px',
-                            borderBottom: '1px solid var(--color-border)',
-                            backgroundColor: (() => {
-                              if (hasError) {
-                                return 'color-mix(in srgb, var(--color-bad) 8%, transparent)';
-                              }
-                              if (hasWarning) {
-                                return 'color-mix(in srgb, var(--color-warn) 6%, transparent)';
-                              }
-                              if (isDragOver) {
-                                return 'color-mix(in srgb, var(--color-primary) 10%, transparent)';
-                              }
-                              return 'transparent';
-                            })(),
-                            transition: 'background-color 0.15s',
-                            cursor: 'grab',
-                            opacity: drag.dragIndex === index ? 0.5 : 1,
-                          }}
-                        >
-                          {/* Row number / drag handle */}
-                          <span
-                            style={{
-                              color: 'var(--color-text-dim)',
-                              fontSize: '11px',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '2px',
+                        return (
+                          <div
+                            key={file.path}
+                            draggable
+                            onDragStart={() => drag.handleDragStart(index)}
+                            onDragOver={(e) => {
+                              e.preventDefault();
+                              drag.handleDragOver(index);
                             }}
+                            onDragEnd={drag.handleDragEnd}
+                            className={`border-border grid cursor-grab grid-cols-[32px_1fr_28px_1fr] items-center border-b px-3 py-1.5 text-xs transition-colors ${rowBg(hasError, hasWarning, isDragOver)} ${drag.dragIndex === index ? 'opacity-50' : ''}`}
                           >
-                            <svg
-                              width="10"
-                              height="10"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              opacity={0.4}
+                            {/* Row number / drag handle */}
+                            <span className="text-text-dim flex items-center gap-0.5 text-xs">
+                              {/* "grip-vertical" is not in @chris/ui's icon set. */}
+                              <GripVertical className="size-icon-sm opacity-40" aria-hidden />
+                              {index + 1}
+                            </span>
+
+                            {/* Old name */}
+                            <span className="text-foreground truncate font-mono" title={file.name}>
+                              {file.name}
+                            </span>
+
+                            {/* Arrow */}
+                            <span
+                              className={`flex justify-center ${arrowColor(newName, isUnchanged, hasError)}`}
                             >
-                              <circle cx="9" cy="5" r="1" />
-                              <circle cx="9" cy="12" r="1" />
-                              <circle cx="9" cy="19" r="1" />
-                              <circle cx="15" cy="5" r="1" />
-                              <circle cx="15" cy="12" r="1" />
-                              <circle cx="15" cy="19" r="1" />
-                            </svg>
-                            {index + 1}
-                          </span>
+                              <Icon name="arrow-right" size="sm" />
+                            </span>
 
-                          {/* Old name */}
-                          <span
-                            style={{
-                              color: 'var(--color-foreground)',
-                              fontFamily: 'monospace',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                            }}
-                            title={file.name}
-                          >
-                            {file.name}
-                          </span>
-
-                          {/* Arrow */}
-                          <span
-                            style={{
-                              display: 'flex',
-                              justifyContent: 'center',
-                              color: (() => {
-                                if (!newName) return 'var(--color-text-dim)';
-                                if (isUnchanged) return 'var(--color-text-dim)';
-                                if (hasError) return 'var(--color-bad)';
-                                return 'var(--color-foreground)';
-                              })(),
-                            }}
-                          >
-                            <svg
-                              width="14"
-                              height="14"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="M5 12h14" />
-                              <path d="m12 5 7 7-7 7" />
-                            </svg>
-                          </span>
-
-                          {/* New name */}
-                          <div style={{ minWidth: 0 }}>
-                            {newName ? (
-                              <div>
-                                <span
-                                  style={{
-                                    fontFamily: 'monospace',
-                                    whiteSpace: 'nowrap',
-                                    overflow: 'hidden',
-                                    textOverflow: 'ellipsis',
-                                    display: 'block',
+                            {/* New name */}
+                            <div className="min-w-0">
+                              {newName ? (
+                                <div>
+                                  <span
                                     // eslint-disable-next-line no-nested-ternary
-                                    color: hasError
-                                      ? 'var(--color-bad)'
-                                      : isUnchanged
-                                        ? 'var(--color-text-dim)'
-                                        : 'var(--color-muted-foreground)',
-                                    fontStyle: isUnchanged ? 'italic' : 'normal',
-                                  }}
-                                  title={newName}
-                                >
-                                  {isUnchanged ? '(unchanged)' : newName}
+                                    className={`block truncate font-mono ${hasError ? 'text-bad' : isUnchanged ? 'text-text-dim italic' : 'text-muted-foreground'}`}
+                                    title={newName}
+                                  >
+                                    {isUnchanged ? '(unchanged)' : newName}
+                                  </span>
+                                  {lineErrors.length > 0 && (
+                                    <div className="mt-0.5">
+                                      {lineErrors.map((err, ei) => (
+                                        <div
+                                          // eslint-disable-next-line react/no-array-index-key
+                                          key={ei}
+                                          className={`text-xs leading-snug ${err.type === 'extension-change' ? 'text-muted-foreground' : 'text-bad'}`}
+                                        >
+                                          {err.type === 'extension-change' ? '\u26A0' : '\u2716'}{' '}
+                                          {err.message}
+                                        </div>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
+                              ) : (
+                                <span className="text-text-dim text-xs italic">
+                                  (no name provided)
                                 </span>
-                                {lineErrors.length > 0 && (
-                                  <div style={{ marginTop: '2px' }}>
-                                    {lineErrors.map((err, ei) => (
-                                      <div
-                                        // eslint-disable-next-line react/no-array-index-key
-                                        key={ei}
-                                        style={{
-                                          fontSize: '10px',
-                                          color:
-                                            err.type === 'extension-change'
-                                              ? 'var(--color-muted-foreground)'
-                                              : 'var(--color-bad)',
-                                          lineHeight: '1.3',
-                                        }}
-                                      >
-                                        {err.type === 'extension-change' ? '\u26A0' : '\u2716'}{' '}
-                                        {err.message}
-                                      </div>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            ) : (
-                              <span
-                                style={{
-                                  color: 'var(--color-text-dim)',
-                                  fontStyle: 'italic',
-                                  fontSize: '11px',
-                                }}
-                              >
-                                (no name provided)
-                              </span>
-                            )}
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          </DialogBody>
 
           {/* Footer */}
-          <div
-            style={{
-              padding: '12px 20px',
-              borderTop: '1px solid var(--color-border)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div style={{ fontSize: '11px', color: 'var(--color-text-dim)' }}>
-              {validationErrors.filter((e) => e.type !== 'extension-change').length > 0 && (
-                <span style={{ color: 'var(--color-bad)' }}>
-                  {validationErrors.filter((e) => e.type !== 'extension-change').length} error(s)
-                </span>
-              )}
-              {validationErrors.filter((e) => e.type === 'extension-change').length > 0 && (
-                <span
-                  style={{
-                    color: 'var(--color-muted-foreground)',
-                    marginLeft:
-                      validationErrors.filter((e) => e.type !== 'extension-change').length > 0
-                        ? '8px'
-                        : undefined,
-                  }}
-                >
-                  {validationErrors.filter((e) => e.type === 'extension-change').length} warning(s)
-                </span>
+          <DialogFooter className="items-center justify-between">
+            <div className="text-text-dim flex gap-2 text-xs">
+              {errorCount > 0 && <span className="text-bad">{errorCount} error(s)</span>}
+              {warningCount > 0 && (
+                <span className="text-muted-foreground">{warningCount} warning(s)</span>
               )}
             </div>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button
-                onClick={onClose}
-                style={{
-                  padding: '7px 16px',
-                  borderRadius: '6px',
-                  border: '1px solid var(--color-border)',
-                  backgroundColor: 'transparent',
-                  color: 'var(--color-muted-foreground)',
-                  fontSize: '12px',
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-hover)';
-                  e.currentTarget.style.color = 'var(--color-foreground)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'transparent';
-                  e.currentTarget.style.color = 'var(--color-muted-foreground)';
-                }}
-              >
-                Cancel
-              </button>
-              <button
+            <div className="flex gap-2">
+              <Button onClick={onClose}>Cancel</Button>
+              <Button
+                variant="primary"
                 onClick={handleApply}
                 disabled={!canApply}
-                style={{
-                  padding: '7px 20px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  backgroundColor: canApply ? 'var(--color-foreground)' : 'var(--color-hover)',
-                  color: canApply ? 'var(--color-primary-foreground)' : 'var(--color-text-dim)',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                  cursor: canApply ? 'pointer' : 'not-allowed',
-                  opacity: isApplying ? 0.7 : 1,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
-                onMouseEnter={(e) => {
-                  if (canApply)
-                    {e.currentTarget.style.backgroundColor = 'var(--color-muted-foreground)';}
-                }}
-                onMouseLeave={(e) => {
-                  if (canApply) e.currentTarget.style.backgroundColor = 'var(--color-foreground)';
-                }}
+                loading={isApplying}
               >
-                {isApplying && (
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    style={{ animation: 'spin 1s linear infinite' }}
-                  >
-                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                  </svg>
-                )}
                 {isApplying ? 'Applying...' : 'Apply'}
-              </button>
+              </Button>
             </div>
-          </div>
-        </div>
-      </div>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     );
   },
 );

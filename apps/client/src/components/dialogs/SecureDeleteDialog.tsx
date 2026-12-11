@@ -1,8 +1,23 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/hooks/use-toast';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
-import { ShieldAlert, AlertTriangle, Trash2 } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Label,
+  ProgressBar,
+  SelectField,
+  Spinner,
+} from '@chris/ui';
 
 interface SecureDeleteProgress {
   file: string;
@@ -123,204 +138,164 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
     onClose();
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !processing && confirmed) {
-      handleSubmit();
-    }
-    if (e.key === 'Escape') {
-      handleClose();
-    }
-  };
-
-  if (!isOpen || files.length === 0) return null;
-
   const progressPercentage = progress
     ? Math.round((progress.pass / progress.total_passes) * 100)
     : 0;
 
   return (
-    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
-      <div
-        className="bg-surface-dim w-[520px] max-w-[90vw] overflow-hidden rounded-lg shadow-2xl"
-        onKeyDown={handleKeyDown}
-      >
-        {/* Header */}
-        <div className="border-border flex items-center justify-between border-b p-6">
-          <div className="flex items-center space-x-3">
-            <ShieldAlert size={20} className="text-bad" />
-            <h2 className="text-foreground text-xl font-semibold">
-              {t('dialogs.secureDelete.title')}
-            </h2>
+    // Escape, the close button and an outside click cancel (refused while wiping).
+    <Dialog
+      open={isOpen && files.length > 0}
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
+      <DialogContent className="max-w-lg">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            {/* "shield-alert" is not in @chris/ui's icon set. */}
+            <ShieldAlert className="size-icon text-bad" />
+            {t('dialogs.secureDelete.title')}
+          </DialogTitle>
+        </DialogHeader>
+
+        {/* Warning banner */}
+        <div className="border-bad/30 bg-bad/10 flex items-start gap-3 border p-3">
+          <Icon name="triangle-alert" className="text-bad mt-0.5" />
+          <div className="text-bad text-sm">
+            <p className="mb-1 font-semibold">{t('dialogs.secureDelete.warningIrreversible')}</p>
+            <DialogDescription className="text-bad">
+              {t('dialogs.secureDelete.warningDescription')}
+            </DialogDescription>
           </div>
-          <button
-            onClick={handleClose}
-            disabled={processing}
-            className="hover:bg-hover rounded-md p-2 transition-colors disabled:opacity-50"
-            aria-label={t('dialogs.secureDelete.closeAriaLabel')}
-          >
-            <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                fillRule="evenodd"
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
         </div>
 
-        {/* Content */}
-        <div className="space-y-5 p-6">
-          {/* Warning banner */}
-          <div className="border-bad border-opacity-30 bg-bad bg-opacity-10 flex items-start space-x-3 rounded-lg border p-4">
-            <AlertTriangle size={20} className="text-bad mt-0.5 shrink-0" />
-            <div className="text-bad text-sm">
-              <p className="mb-1 font-semibold">{t('dialogs.secureDelete.warningIrreversible')}</p>
-              <p>{t('dialogs.secureDelete.warningDescription')}</p>
-            </div>
+        {/* File info */}
+        <div className="bg-surface p-3">
+          <div className="text-text-dim mb-1 text-sm">
+            {fileCount === 1
+              ? t('dialogs.secureDelete.fileLabel')
+              : t('dialogs.secureDelete.filesLabel', { count: fileCount })}
           </div>
-
-          {/* File info */}
-          <div className="bg-surface rounded-lg p-4">
-            <div className="text-text-dim mb-1 text-sm">
-              {fileCount === 1
-                ? t('dialogs.secureDelete.fileLabel')
-                : t('dialogs.secureDelete.filesLabel', { count: fileCount })}
-            </div>
-            <div
-              className="text-foreground truncate text-sm font-medium"
-              title={files.map((f) => f.path).join('\n')}
-            >
-              {displayNames}
-            </div>
+          <div
+            className="text-foreground truncate text-sm font-medium"
+            title={files.map((f) => f.path).join('\n')}
+          >
+            {displayNames}
           </div>
+        </div>
 
-          {/* Passes selector */}
-          <div>
-            <label className="text-foreground mb-2 block text-sm font-medium">
-              {t('dialogs.secureDelete.overwritePasses')}
-            </label>
-            <div className="flex items-center space-x-4">
-              <select
-                value={passes}
-                onChange={(e) => setPasses(Number(e.target.value))}
-                disabled={processing}
-                className="border-border bg-surface text-foreground focus:ring-foreground focus:border-foreground rounded-md border px-3 py-2 focus:ring-2"
-              >
-                <option value={1}>{t('dialogs.secureDelete.passes1')}</option>
-                <option value={3}>{t('dialogs.secureDelete.passes3')}</option>
-                <option value={7}>{t('dialogs.secureDelete.passes7')}</option>
-              </select>
-              <span className="text-text-dim text-xs">
-                {passes === 1 && t('dialogs.secureDelete.passesDesc1')}
-                {passes === 3 && t('dialogs.secureDelete.passesDesc3')}
-                {passes === 7 && t('dialogs.secureDelete.passesDesc7')}
-              </span>
-            </div>
-          </div>
-
-          {/* Overwrite method description */}
-          <div className="text-text-dim bg-surface space-y-1 rounded-lg p-3 text-xs">
-            <div className="text-foreground mb-1 font-medium">
-              {t('dialogs.secureDelete.overwritePatternTitle')}
-            </div>
-            <div>{t('dialogs.secureDelete.pass1Desc')}</div>
-            <div>{t('dialogs.secureDelete.pass2Desc')}</div>
-            <div>{t('dialogs.secureDelete.pass3Desc')}</div>
-            {passes > 3 && <div>{t('dialogs.secureDelete.passesNDesc', { n: passes })}</div>}
-            <div className="mt-1">{t('dialogs.secureDelete.flushDesc')}</div>
-          </div>
-
-          {/* Confirmation checkbox */}
-          <label className="flex cursor-pointer items-start space-x-3 select-none">
-            <input
-              type="checkbox"
-              checked={confirmed}
-              onChange={(e) => setConfirmed(e.target.checked)}
+        {/* Passes selector */}
+        <div className="flex flex-col gap-1">
+          <Label>{t('dialogs.secureDelete.overwritePasses')}</Label>
+          <div className="flex items-center gap-4">
+            <SelectField
+              value={String(passes)}
+              onValueChange={(v) => setPasses(Number(v))}
               disabled={processing}
-              className="border-border text-bad focus:ring-bad mt-1 rounded"
+              aria-label={t('dialogs.secureDelete.overwritePasses')}
+              className="w-56"
+              options={[
+                { value: '1', label: t('dialogs.secureDelete.passes1') },
+                { value: '3', label: t('dialogs.secureDelete.passes3') },
+                { value: '7', label: t('dialogs.secureDelete.passes7') },
+              ]}
             />
-            <span className="text-foreground text-sm">
-              {t('dialogs.secureDelete.confirmText', {
-                fileRef:
-                  fileCount === 1
-                    ? t('dialogs.secureDelete.confirmFile')
-                    : t('dialogs.secureDelete.confirmFiles', { count: fileCount }),
-              })}
+            <span className="text-text-dim text-xs">
+              {passes === 1 && t('dialogs.secureDelete.passesDesc1')}
+              {passes === 3 && t('dialogs.secureDelete.passesDesc3')}
+              {passes === 7 && t('dialogs.secureDelete.passesDesc7')}
             </span>
-          </label>
-
-          {/* Error message */}
-          {error && (
-            <div className="border-bad border-opacity-30 bg-bad bg-opacity-10 flex items-start space-x-2 rounded-md border p-3">
-              <AlertTriangle size={16} className="text-bad mt-0.5 shrink-0" />
-              <span className="text-bad text-sm whitespace-pre-wrap">{error}</span>
-            </div>
-          )}
-
-          {/* Progress indicator */}
-          {processing && progress && (
-            <div className="space-y-2">
-              <div className="text-text-dim flex items-center justify-between text-sm">
-                <span className="max-w-[260px] truncate" title={progress.file}>
-                  {progress.file}
-                </span>
-                <span>
-                  {t('dialogs.secureDelete.progressPass', {
-                    pass: progress.pass,
-                    total: progress.total_passes,
-                    label: progress.pass_label,
-                  })}
-                </span>
-              </div>
-              <div className="bg-surface h-2 w-full overflow-hidden rounded-full">
-                <div
-                  className="bg-bad h-full rounded-full transition-all duration-300"
-                  style={{ width: `${progressPercentage}%` }}
-                />
-              </div>
-            </div>
-          )}
-
-          {processing && !progress && (
-            <div className="flex items-center justify-center py-2">
-              <div className="border-bad h-5 w-5 animate-spin rounded-full border-b-2" />
-              <span className="text-text-dim ml-3 text-sm">
-                {t('dialogs.secureDelete.preparing')}
-              </span>
-            </div>
-          )}
+          </div>
         </div>
 
-        {/* Footer */}
-        <div className="border-border bg-surface flex justify-end space-x-3 border-t p-6">
-          <button
-            onClick={handleClose}
+        {/* Overwrite method description */}
+        <div className="text-text-dim bg-surface space-y-1 p-3 text-xs">
+          <div className="text-foreground mb-1 font-medium">
+            {t('dialogs.secureDelete.overwritePatternTitle')}
+          </div>
+          <div>{t('dialogs.secureDelete.pass1Desc')}</div>
+          <div>{t('dialogs.secureDelete.pass2Desc')}</div>
+          <div>{t('dialogs.secureDelete.pass3Desc')}</div>
+          {passes > 3 && <div>{t('dialogs.secureDelete.passesNDesc', { n: passes })}</div>}
+          <div className="mt-1">{t('dialogs.secureDelete.flushDesc')}</div>
+        </div>
+
+        {/* Confirmation checkbox (Enter on it, once ticked, wipes) */}
+        <label className="flex cursor-pointer items-start gap-3 select-none">
+          <Checkbox
+            checked={confirmed}
+            onCheckedChange={(c) => setConfirmed(c === true)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && confirmed && !processing) {
+                e.preventDefault();
+                void handleSubmit();
+              }
+            }}
             disabled={processing}
-            className="text-foreground hover:bg-hover rounded px-4 py-2 transition-colors disabled:opacity-50"
-          >
+            className="mt-0.5"
+          />
+          <span className="text-foreground text-sm">
+            {t('dialogs.secureDelete.confirmText', {
+              fileRef:
+                fileCount === 1
+                  ? t('dialogs.secureDelete.confirmFile')
+                  : t('dialogs.secureDelete.confirmFiles', { count: fileCount }),
+            })}
+          </span>
+        </label>
+
+        {/* Error message */}
+        {error && (
+          <div className="border-bad/30 bg-bad/10 flex items-start gap-2 border p-3" role="alert">
+            <Icon name="triangle-alert" className="text-bad mt-0.5" />
+            <span className="text-bad text-sm whitespace-pre-wrap">{error}</span>
+          </div>
+        )}
+
+        {/* Progress indicator */}
+        {processing && progress && (
+          <div className="space-y-2">
+            <div className="text-text-dim flex items-center justify-between text-sm">
+              <span className="max-w-[260px] truncate" title={progress.file}>
+                {progress.file}
+              </span>
+              <span>
+                {t('dialogs.secureDelete.progressPass', {
+                  pass: progress.pass,
+                  total: progress.total_passes,
+                  label: progress.pass_label,
+                })}
+              </span>
+            </div>
+            <ProgressBar value={progressPercentage} max={100} thin color="var(--color-bad)" />
+          </div>
+        )}
+
+        {processing && !progress && (
+          <div className="flex items-center justify-center gap-3 py-2">
+            <Spinner />
+            <span className="text-text-dim text-sm">{t('dialogs.secureDelete.preparing')}</span>
+          </div>
+        )}
+
+        <DialogFooter>
+          <Button onClick={handleClose} disabled={processing} aria-label={t('common.cancel')}>
             {t('common.cancel')}
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="danger"
             onClick={handleSubmit}
-            disabled={processing || !confirmed}
-            className="bg-bad text-destructive-foreground hover:bg-bad flex items-center space-x-2 rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            loading={processing}
+            disabled={!confirmed}
             aria-label={t('dialogs.secureDelete.deleteAriaLabel')}
           >
-            {processing ? (
-              <>
-                <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
-                <span>{t('dialogs.secureDelete.wiping')}</span>
-              </>
-            ) : (
-              <>
-                <Trash2 size={14} />
-                <span>{t('dialogs.secureDelete.title')}</span>
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-    </div>
+            {!processing && <Icon name="trash-2" />}
+            {processing ? t('dialogs.secureDelete.wiping') : t('dialogs.secureDelete.title')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

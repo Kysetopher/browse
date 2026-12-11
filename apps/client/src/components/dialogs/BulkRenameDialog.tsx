@@ -1,5 +1,15 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { ListEnd } from 'lucide-react';
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@chris/ui';
 import type { FileEntry } from '@/lib/tauri-api';
 import { useBulkRename } from '@/hooks/use-bulk-rename';
 import RenamePatternForm from './bulk-rename/RenamePatternForm';
@@ -16,114 +26,32 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
   const { t } = useTranslation();
   const { state, actions, derived } = useBulkRename(isOpen, files, onClose, onComplete);
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(0,0,0,0.5)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: 50,
+    // Escape and the close button cancel (not while renaming); an outside click does nothing
+    // (it would throw away the typed pattern).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) actions.handleClose();
       }}
     >
-      <div
-        style={{
-          backgroundColor: 'var(--color-surface-dim)',
-          borderRadius: 12,
-          boxShadow: '0 25px 50px rgba(0,0,0,0.5)',
-          width: 820,
-          maxWidth: '92vw',
-          maxHeight: '92vh',
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
-          border: '1px solid var(--color-border)',
-        }}
+      <DialogContent
+        className="max-h-[85dvh] max-w-4xl overflow-hidden"
+        onInteractOutside={(e) => e.preventDefault()}
       >
-        {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '16px 24px',
-            borderBottom: '1px solid var(--color-border)',
-            flexShrink: 0,
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M3 5h14M3 10h10M3 15h6"
-                stroke="var(--color-foreground)"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M15 13l2 2-2 2"
-                stroke="var(--color-foreground)"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <h2
-              style={{ fontSize: 18, fontWeight: 600, color: 'var(--color-foreground)', margin: 0 }}
-            >
-              {t('dialogs.bulkRename.title')}
-            </h2>
-            <span
-              style={{
-                fontSize: 12,
-                color: 'var(--color-text-dim)',
-                backgroundColor: 'var(--color-surface)',
-                padding: '2px 8px',
-                borderRadius: 10,
-              }}
-            >
-              {t('dialogs.bulkRename.fileCount', { count: files.length })}
-            </span>
-          </div>
-          <button
-            onClick={actions.handleClose}
-            disabled={state.renaming}
-            style={{
-              padding: 6,
-              borderRadius: 6,
-              border: 'none',
-              background: 'transparent',
-              color: 'var(--color-text-dim)',
-              cursor: state.renaming ? 'not-allowed' : 'pointer',
-              opacity: state.renaming ? 0.5 : 1,
-              display: 'flex',
-              alignItems: 'center',
-            }}
-            onMouseEnter={(e) => {
-              if (!state.renaming) {
-                (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
-              }
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
-            }}
-          >
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fillRule="evenodd"
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
-        </div>
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            {/* "list-end" is not in @chris/ui's icon set. */}
+            <ListEnd className="size-icon text-foreground" />
+            {t('dialogs.bulkRename.title')}
+          </DialogTitle>
+          <DialogDescription>
+            {t('dialogs.bulkRename.fileCount', { count: files.length })}
+          </DialogDescription>
+        </DialogHeader>
 
-        {/* Scrollable Content */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <DialogBody>
+          <div className="flex flex-col gap-4">
             <RenamePatternForm
               pattern={state.pattern}
               replacement={state.replacement}
@@ -148,10 +76,9 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
               results={state.results}
             />
           </div>
-        </div>
+        </DialogBody>
 
-        {/* Footer */}
-        <DialogFooter
+        <RenameFooter
           loading={state.loading}
           renaming={state.renaming}
           pattern={state.pattern}
@@ -165,14 +92,14 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
           onPreview={actions.handlePreview}
           onRename={actions.handleRename}
         />
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
 // ── Footer Sub-component ────────────────────────────────────────────────────
 
-interface DialogFooterProps {
+interface RenameFooterProps {
   loading: boolean;
   renaming: boolean;
   pattern: string;
@@ -187,7 +114,7 @@ interface DialogFooterProps {
   onRename: () => void;
 }
 
-const DialogFooter = ({
+const RenameFooter = ({
   loading,
   renaming,
   pattern,
@@ -200,30 +127,20 @@ const DialogFooter = ({
   onClose,
   onPreview,
   onRename,
-}: DialogFooterProps) => {
+}: RenameFooterProps) => {
   const { t } = useTranslation();
   const typedResults = results as { success: boolean }[] | null;
   const renameDisabled =
-    renaming || loading || (!pattern.trim() && !activeTemplateLabel) || !hasChanges || hasConflicts;
+    (!pattern.trim() && !activeTemplateLabel) || !hasChanges || hasConflicts || loading;
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: '14px 24px',
-        borderTop: '1px solid var(--color-border)',
-        backgroundColor: 'var(--color-surface)',
-        flexShrink: 0,
-      }}
-    >
-      <div style={{ fontSize: 12, color: 'var(--color-text-dim)' }}>
+    <DialogFooter className="items-center justify-between">
+      <div className="text-text-dim text-xs">
         {displayDataLength > 0 && !results && hasChanges && (
           <span>
             {t('dialogs.bulkRename.willBeRenamed', { count: changedCount })}
             {hasConflicts && (
-              <span style={{ color: 'var(--color-muted-foreground)', marginLeft: 8 }}>
+              <span className="text-muted-foreground ml-2">
                 {t('dialogs.bulkRename.conflictsDetected')}
               </span>
             )}
@@ -238,111 +155,27 @@ const DialogFooter = ({
           </span>
         )}
       </div>
-      <div style={{ display: 'flex', gap: 10 }}>
-        <button
-          onClick={onClose}
-          disabled={renaming}
-          style={{
-            padding: '7px 16px',
-            borderRadius: 6,
-            border: 'none',
-            backgroundColor: 'transparent',
-            color: 'var(--color-foreground)',
-            cursor: renaming ? 'not-allowed' : 'pointer',
-            opacity: renaming ? 0.5 : 1,
-            fontSize: 13,
-            transition: 'background-color 0.15s',
-          }}
-          onMouseEnter={(e) => {
-            if (!renaming) {
-              (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
-            }
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
-          }}
-        >
+      <div className="flex gap-2">
+        <Button variant="ghost" onClick={onClose} disabled={renaming}>
           {results ? t('common.close') : t('common.cancel')}
-        </button>
+        </Button>
         {!results && (
           <>
-            <button
-              onClick={onPreview}
-              disabled={loading || renaming || !pattern.trim()}
-              style={{
-                padding: '7px 16px',
-                borderRadius: 6,
-                border: '1px solid var(--color-border)',
-                backgroundColor: 'transparent',
-                color: 'var(--color-foreground)',
-                cursor: loading || renaming || !pattern.trim() ? 'not-allowed' : 'pointer',
-                opacity: loading || renaming || !pattern.trim() ? 0.5 : 1,
-                fontSize: 13,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-                transition: 'all 0.15s',
-              }}
-              onMouseEnter={(e) => {
-                if (!(loading || renaming || !pattern.trim())) {
-                  (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
-              }}
-            >
-              {loading && (
-                <div
-                  style={{
-                    width: 14,
-                    height: 14,
-                    border: '2px solid transparent',
-                    borderTopColor: 'var(--color-foreground)',
-                    borderRadius: '50%',
-                    animation: 'spin 0.8s linear infinite',
-                  }}
-                />
-              )}
-              <span>{t('dialogs.bulkRename.preview')}</span>
-            </button>
-            <button
+            <Button onClick={onPreview} loading={loading} disabled={renaming || !pattern.trim()}>
+              {t('dialogs.bulkRename.preview')}
+            </Button>
+            <Button
+              variant="primary"
               onClick={onRename}
+              loading={renaming}
               disabled={renameDisabled}
-              style={{
-                padding: '7px 20px',
-                borderRadius: 6,
-                border: 'none',
-                backgroundColor: 'var(--color-foreground)',
-                color: 'var(--color-primary-foreground)',
-                cursor: renameDisabled ? 'not-allowed' : 'pointer',
-                opacity: renameDisabled ? 0.5 : 1,
-                fontSize: 13,
-                fontWeight: 500,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-                transition: 'all 0.15s',
-              }}
             >
-              {renaming && (
-                <div
-                  style={{
-                    width: 14,
-                    height: 14,
-                    border: '2px solid transparent',
-                    borderTopColor: 'var(--color-primary-foreground)',
-                    borderRadius: '50%',
-                    animation: 'spin 0.8s linear infinite',
-                  }}
-                />
-              )}
-              <span>{renaming ? t('dialogs.bulkRename.renaming') : t('common.rename')}</span>
-            </button>
+              {renaming ? t('dialogs.bulkRename.renaming') : t('common.rename')}
+            </Button>
           </>
         )}
       </div>
-    </div>
+    </DialogFooter>
   );
 };
 

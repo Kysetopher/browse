@@ -1,8 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import SecureDeleteDialog from '@/components/dialogs/SecureDeleteDialog';
 import type { FileEntry } from '@/lib/tauri-api';
+
+// Real English copy (setup.ts would return bare key segments).
+vi.mock('react-i18next', async () => (await import('./en-i18n')).enI18nMock);
 
 const mockToast = vi.fn();
 
@@ -34,6 +37,12 @@ vi.mock('lucide-react', () => ({
     </span>
   ),
   Trash2: ({ size: _size }: { size?: number }) => <span data-testid="trash-icon">Trash</span>,
+}));
+
+// Icons from @chris/ui render as test ids (the trash icon on the delete button).
+vi.mock('@chris/ui', async (orig) => ({
+  ...(await orig<typeof import('@chris/ui')>()),
+  Icon: ({ name }: { name: string }) => <span data-testid={`icon-${name}`} />,
 }));
 
 describe('SecureDeleteDialog', () => {
@@ -74,13 +83,15 @@ describe('SecureDeleteDialog', () => {
 
   describe('Visibility', () => {
     it('returns null when not open', () => {
-      const { container } = render(<SecureDeleteDialog {...defaultProps} isOpen={false} />);
-      expect(container.firstChild).toBeNull();
+      render(<SecureDeleteDialog {...defaultProps} isOpen={false} />);
+      // The dialog portals to document.body: assert no dialog anywhere, not an empty container.
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('returns null when files array is empty', () => {
-      const { container } = render(<SecureDeleteDialog {...defaultProps} files={[]} />);
-      expect(container.firstChild).toBeNull();
+      render(<SecureDeleteDialog {...defaultProps} files={[]} />);
+      // The dialog portals to document.body: assert no dialog anywhere, not an empty container.
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('renders when open with files', () => {
@@ -136,15 +147,16 @@ describe('SecureDeleteDialog', () => {
   describe('Pass count selection', () => {
     it('defaults to 3 passes', () => {
       render(<SecureDeleteDialog {...defaultProps} />);
-      const select = screen.getByRole('combobox');
-      expect(select).toHaveValue('3');
+      // A Radix select: the trigger shows the chosen option.
+      expect(screen.getByRole('combobox')).toHaveTextContent('3 passes (DoD 5220.22-M)');
     });
 
     it('shows pass options', () => {
       render(<SecureDeleteDialog {...defaultProps} />);
-      expect(screen.getByText('1 pass (quick)')).toBeInTheDocument();
-      expect(screen.getByText('3 passes (DoD 5220.22-M)')).toBeInTheDocument();
-      expect(screen.getByText('7 passes (maximum)')).toBeInTheDocument();
+      fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
+      expect(screen.getByRole('option', { name: '1 pass (quick)' })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: '3 passes (DoD 5220.22-M)' })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: '7 passes (maximum)' })).toBeInTheDocument();
     });
 
     it('shows pass description for 3 passes', () => {
@@ -155,8 +167,10 @@ describe('SecureDeleteDialog', () => {
     it('allows changing pass count', () => {
       render(<SecureDeleteDialog {...defaultProps} />);
       const select = screen.getByRole('combobox');
-      fireEvent.change(select, { target: { value: '7' } });
-      expect(select).toHaveValue('7');
+      fireEvent.keyDown(select, { key: 'ArrowDown' });
+      fireEvent.click(screen.getByRole('option', { name: '7 passes (maximum)' }));
+      expect(select).toHaveTextContent('7 passes (maximum)');
+      expect(screen.getByText('Extended multi-pass overwrite')).toBeInTheDocument();
     });
 
     it('shows overwrite pattern description', () => {
@@ -306,12 +320,13 @@ describe('SecureDeleteDialog', () => {
     it('triggers delete on Enter when confirmed', async () => {
       render(<SecureDeleteDialog {...defaultProps} />);
 
-      fireEvent.click(screen.getByRole('checkbox'));
+      const checkbox = screen.getByRole('checkbox');
+      await act(async () => {
+        fireEvent.click(checkbox);
+      });
 
-      // Find the dialog container by the heading
-      const heading = screen.getByRole('heading', { name: 'Secure Delete' });
-      const dialog = heading.closest('div[class*="bg-surface-dim"]')!;
-      fireEvent.keyDown(dialog, { key: 'Enter' });
+      // Enter on the ticked confirmation checkbox wipes.
+      fireEvent.keyDown(checkbox, { key: 'Enter' });
 
       await waitFor(() => {
         expect(mockSecureDelete).toHaveBeenCalled();
@@ -321,11 +336,24 @@ describe('SecureDeleteDialog', () => {
     it('closes on Escape key', () => {
       render(<SecureDeleteDialog {...defaultProps} />);
 
-      const heading = screen.getByRole('heading', { name: 'Secure Delete' });
-      const dialog = heading.closest('div[class*="bg-surface-dim"]')!;
-      fireEvent.keyDown(dialog, { key: 'Escape' });
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
 
       expect(defaultProps.onClose).toHaveBeenCalled();
+    });
+
+    it('does nothing on Enter before the confirmation is ticked', () => {
+      render(<SecureDeleteDialog {...defaultProps} />);
+      fireEvent.keyDown(screen.getByRole('checkbox'), { key: 'Enter' });
+      expect(mockSecureDelete).not.toHaveBeenCalled();
+    });
+
+    it('a click outside cancels', async () => {
+      render(<SecureDeleteDialog {...defaultProps} />);
+      // Radix registers its outside-pointerdown listener one tick after opening.
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
+      expect(mockSecureDelete).not.toHaveBeenCalled();
     });
   });
 
@@ -333,19 +361,19 @@ describe('SecureDeleteDialog', () => {
     it('shows Secure Delete button with trash icon', () => {
       render(<SecureDeleteDialog {...defaultProps} />);
       expect(screen.getByLabelText('Securely delete files')).toBeInTheDocument();
-      expect(screen.getByTestId('trash-icon')).toBeInTheDocument();
+      expect(screen.getByTestId('icon-trash-2')).toBeInTheDocument();
     });
   });
 
   describe('Close button', () => {
     it('renders close button in header', () => {
       render(<SecureDeleteDialog {...defaultProps} />);
-      expect(screen.getByLabelText('Close secure delete dialog')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
     });
 
     it('calls onClose when close button clicked', () => {
       render(<SecureDeleteDialog {...defaultProps} />);
-      fireEvent.click(screen.getByLabelText('Close secure delete dialog'));
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
       expect(defaultProps.onClose).toHaveBeenCalled();
     });
   });

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import WorkspaceLayoutDialog from '@/components/dialogs/WorkspaceLayoutDialog';
 import type { SplitLayoutState } from '@/types/split-view';
@@ -207,6 +207,47 @@ describe('WorkspaceLayoutDialog', () => {
     it('shows toggle shortcut hint', () => {
       render(<WorkspaceLayoutDialog {...defaultProps} />);
       expect(screen.getByText('Ctrl+Shift+L to toggle')).toBeInTheDocument();
+    });
+  });
+
+  describe('Escape and outside click', () => {
+    const tick = () => act(() => new Promise((r) => setTimeout(r, 0)));
+
+    it('closes on Escape', () => {
+      render(<WorkspaceLayoutDialog {...defaultProps} />);
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+      expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('Escape in the save form leaves the form, not the dialog', () => {
+      render(<WorkspaceLayoutDialog {...defaultProps} />);
+      fireEvent.click(screen.getByText('Save Current'));
+      fireEvent.keyDown(screen.getByPlaceholderText('Layout name...'), { key: 'Escape' });
+      expect(defaultProps.onClose).not.toHaveBeenCalled();
+      expect(screen.queryByPlaceholderText('Layout name...')).not.toBeInTheDocument();
+    });
+
+    it('Escape while renaming cancels the rename, not the dialog', () => {
+      render(<WorkspaceLayoutDialog {...defaultProps} />);
+      fireEvent.click(screen.getByLabelText('Rename Work Layout'));
+      fireEvent.keyDown(screen.getByDisplayValue('Work Layout'), { key: 'Escape' });
+      expect(defaultProps.onClose).not.toHaveBeenCalled();
+      expect(screen.queryByDisplayValue('Work Layout')).not.toBeInTheDocument();
+    });
+
+    it('closes on a click outside', async () => {
+      render(<WorkspaceLayoutDialog {...defaultProps} />);
+      await tick();
+      fireEvent.pointerDown(document.body);
+      expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('ignores a click outside while a layout name is being typed', async () => {
+      render(<WorkspaceLayoutDialog {...defaultProps} />);
+      fireEvent.click(screen.getByText('Save Current'));
+      await tick();
+      fireEvent.pointerDown(document.body);
+      expect(defaultProps.onClose).not.toHaveBeenCalled();
     });
   });
 });

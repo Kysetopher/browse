@@ -1,10 +1,25 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileTag, type FileNote } from '@/lib/tauri-api';
-import { Tag, X, Check, StickyNote, Loader2 } from 'lucide-react';
+import { StickyNote, Tag } from 'lucide-react';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  ProgressBar,
+  Spinner,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+} from '@chris/ui';
 import { getFileIcon } from '@/lib/utils';
 import {
   PRESET_COLORS,
+  ErrorNote,
   TagsPanel,
   NotesPanel,
   type BatchMetadataDialogProps,
@@ -180,14 +195,13 @@ const BatchMetadataDialog = React.memo(
 
     const handleTagInputKeyDown = useCallback(
       (e: React.KeyboardEvent<HTMLInputElement>) => {
+        // Escape is handled by the Dialog (it closes it).
         if (e.key === 'Enter') {
           e.preventDefault();
           handleAddNewTag();
-        } else if (e.key === 'Escape') {
-          onClose();
         }
       },
-      [handleAddNewTag, onClose],
+      [handleAddNewTag],
     );
 
     // ── Apply changes ────────────────────────────────────────────────────
@@ -250,9 +264,13 @@ const BatchMetadataDialog = React.memo(
       t,
     ]);
 
-    // ── Render ───────────────────────────────────────────────────────────
+    /** Close unless changes are being written. */
+    const handleClose = useCallback(() => {
+      if (applying) return;
+      onClose();
+    }, [applying, onClose]);
 
-    if (!isOpen) return null;
+    // ── Render ───────────────────────────────────────────────────────────
 
     const tabContent =
       activeTab === 'tags' ? (
@@ -290,103 +308,34 @@ const BatchMetadataDialog = React.memo(
       );
 
     return (
-      <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          zIndex: 50,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: 'rgba(0, 0, 0, 0.6)',
-          backdropFilter: 'blur(4px)',
-        }}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) onClose();
+      <Dialog
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) handleClose();
         }}
       >
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '720px',
-            maxHeight: '85vh',
-            margin: '0 16px',
-            display: 'flex',
-            flexDirection: 'column',
-            overflow: 'hidden',
-            backgroundColor: 'var(--color-surface-dim)',
-            border: '1px solid var(--color-border)',
-            borderRadius: '12px',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-          }}
+        <DialogContent
+          className="max-h-[85dvh] max-w-2xl"
+          // Queued tag changes and a typed note would be lost by a stray click.
+          onInteractOutside={(e) => e.preventDefault()}
         >
-          {/* Header */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '12px 16px',
-              borderBottom: '1px solid var(--color-border)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Tag style={{ width: '16px', height: '16px', color: 'var(--color-text-dim)' }} />
+          <DialogHeader>
+            <div className="flex items-center gap-2">
+              {/* "tag" is not in @chris/ui's icon set. */}
+              <Tag className="size-icon text-text-dim" aria-hidden />
               <div>
-                <h2
-                  style={{
-                    fontSize: '14px',
-                    fontWeight: 600,
-                    color: 'var(--color-foreground)',
-                    margin: 0,
-                  }}
-                >
-                  {t('dialogs.batchMetadata.title')}
-                </h2>
-                <p style={{ fontSize: '11px', color: 'var(--color-text-dim)', margin: 0 }}>
+                <DialogTitle className="text-base">{t('dialogs.batchMetadata.title')}</DialogTitle>
+                <DialogDescription className="text-text-dim text-xs">
                   {t('dialogs.batchMetadata.filesSelected', { count: files.length })}
-                </p>
+                </DialogDescription>
               </div>
             </div>
-            <button
-              onClick={onClose}
-              style={{
-                padding: '4px',
-                borderRadius: '4px',
-                border: 'none',
-                background: 'transparent',
-                color: 'var(--color-text-dim)',
-                cursor: 'pointer',
-              }}
-              aria-label={t('dialogs.batchMetadata.closeDialog')}
-            >
-              <X style={{ width: '16px', height: '16px' }} />
-            </button>
-          </div>
+          </DialogHeader>
 
-          {/* Body */}
-          <div style={{ display: 'flex', flex: 1, overflow: 'hidden', minHeight: 0 }}>
+          <div className="flex min-h-0 flex-1">
             {/* Left: File list */}
-            <div
-              style={{
-                width: '200px',
-                flexShrink: 0,
-                borderRight: '1px solid var(--color-border)',
-                overflowY: 'auto',
-                padding: '8px 0',
-              }}
-            >
-              <p
-                style={{
-                  fontSize: '10px',
-                  fontWeight: 600,
-                  color: 'var(--color-text-dim)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
-                  padding: '0 12px',
-                  margin: '0 0 4px 0',
-                }}
-              >
+            <div className="border-border w-[200px] shrink-0 overflow-y-auto border-r py-2 pr-2">
+              <p className="text-text-dim mb-1 px-1 text-xs font-semibold tracking-wider uppercase">
                 {t('dialogs.batchMetadata.selectedFiles')}
               </p>
               {files.map((file) => {
@@ -394,53 +343,25 @@ const BatchMetadataDialog = React.memo(
                 return (
                   <div
                     key={file.path}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '4px 12px',
-                      fontSize: '12px',
-                      color: 'var(--color-foreground)',
-                    }}
+                    className="text-foreground flex items-center gap-1.5 px-1 py-1 text-xs"
                     title={file.path}
                   >
-                    <span style={{ fontSize: '14px', flexShrink: 0 }}>{getFileIcon(file)}</span>
-                    <div style={{ overflow: 'hidden', flex: 1, minWidth: 0 }}>
-                      <div
-                        style={{
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}
-                      >
-                        {file.name}
-                      </div>
+                    <span className="shrink-0 text-sm">{getFileIcon(file)}</span>
+                    <div className="min-w-0 flex-1 overflow-hidden">
+                      <div className="truncate">{file.name}</div>
                       {currentTags.length > 0 && (
-                        <div
-                          style={{
-                            display: 'flex',
-                            gap: '2px',
-                            flexWrap: 'wrap',
-                            marginTop: '2px',
-                          }}
-                        >
+                        <div className="mt-0.5 flex flex-wrap gap-0.5">
                           {currentTags.slice(0, 3).map((tag) => (
                             <span
                               key={tag.name}
-                              style={{
-                                display: 'inline-block',
-                                width: '6px',
-                                height: '6px',
-                                borderRadius: '50%',
-                                backgroundColor: tag.color,
-                              }}
+                              className="inline-block size-1.5"
+                              // The tag's own colour (data).
+                              style={{ backgroundColor: tag.color }}
                               title={tag.name}
                             />
                           ))}
                           {currentTags.length > 3 && (
-                            <span style={{ fontSize: '9px', color: 'var(--color-text-dim)' }}>
-                              +{currentTags.length - 3}
-                            </span>
+                            <span className="text-text-dim text-xs">+{currentTags.length - 3}</span>
                           )}
                         </div>
                       )}
@@ -451,70 +372,26 @@ const BatchMetadataDialog = React.memo(
             </div>
 
             {/* Right: Editor panels */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-              {/* Tabs */}
-              <div
-                style={{
-                  display: 'flex',
-                  borderBottom: '1px solid var(--color-border)',
-                  padding: '0 12px',
-                }}
-              >
-                {(['tags', 'notes'] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveTab(tab)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      padding: '8px 12px',
-                      fontSize: '12px',
-                      fontWeight: activeTab === tab ? 600 : 400,
-                      color:
-                        activeTab === tab ? 'var(--color-foreground)' : 'var(--color-text-dim)',
-                      background: 'transparent',
-                      border: 'none',
-                      borderBottom:
-                        activeTab === tab
-                          ? '2px solid var(--color-foreground)'
-                          : '2px solid transparent',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {tab === 'tags' ? (
-                      <Tag style={{ width: '12px', height: '12px' }} />
-                    ) : (
-                      <StickyNote style={{ width: '12px', height: '12px' }} />
-                    )}
-                    {tab === 'tags'
-                      ? t('dialogs.batchMetadata.tabTags')
-                      : t('dialogs.batchMetadata.tabNotes')}
-                  </button>
-                ))}
-              </div>
+            <div className="flex flex-1 flex-col overflow-hidden pl-3">
+              <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as ActiveTab)}>
+                <TabsList>
+                  <TabsTrigger value="tags">
+                    <Tag className="size-icon-sm" aria-hidden />
+                    {t('dialogs.batchMetadata.tabTags')}
+                  </TabsTrigger>
+                  <TabsTrigger value="notes">
+                    {/* "sticky-note" is not in @chris/ui's icon set. */}
+                    <StickyNote className="size-icon-sm" aria-hidden />
+                    {t('dialogs.batchMetadata.tabNotes')}
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
 
               {/* Tab content */}
-              <div style={{ flex: 1, overflow: 'auto', padding: '12px' }}>
+              <div className="flex-1 overflow-auto pt-3">
                 {loading ? (
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      height: '100%',
-                      gap: '8px',
-                      color: 'var(--color-text-dim)',
-                      fontSize: '13px',
-                    }}
-                  >
-                    <Loader2
-                      style={{
-                        width: '16px',
-                        height: '16px',
-                        animation: 'spin 1s linear infinite',
-                      }}
-                    />
+                  <div className="text-text-dim flex h-full items-center justify-center gap-2 text-sm">
+                    <Spinner />
                     {t('dialogs.batchMetadata.loadingMetadata')}
                   </div>
                 ) : (
@@ -524,135 +401,33 @@ const BatchMetadataDialog = React.memo(
             </div>
           </div>
 
-          {/* Footer */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '10px 16px',
-              borderTop: '1px solid var(--color-border)',
-              gap: '12px',
-            }}
-          >
+          {/* Global error */}
+          {error && activeTab !== 'tags' && <ErrorNote>{error}</ErrorNote>}
+
+          <DialogFooter className="items-center gap-3">
             {/* Change summary */}
-            <p
-              style={{
-                fontSize: '11px',
-                color: 'var(--color-text-dim)',
-                margin: 0,
-                flex: 1,
-                minWidth: 0,
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {changeSummary}
-            </p>
+            <p className="text-text-dim min-w-0 flex-1 truncate text-xs">{changeSummary}</p>
 
             {/* Progress bar (when applying) */}
-            {applying && (
-              <div
-                style={{
-                  width: '120px',
-                  height: '4px',
-                  backgroundColor: 'var(--color-surface)',
-                  borderRadius: '2px',
-                  overflow: 'hidden',
-                  flexShrink: 0,
-                }}
-              >
-                <div
-                  style={{
-                    width: `${progress}%`,
-                    height: '100%',
-                    backgroundColor: 'var(--color-foreground)',
-                    borderRadius: '2px',
-                    transition: 'width 0.3s ease',
-                  }}
-                />
-              </div>
-            )}
+            {applying && <ProgressBar thin value={progress} max={100} className="w-32 shrink-0" />}
 
-            {/* Buttons */}
-            <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
-              <button
-                onClick={onClose}
-                disabled={applying}
-                style={{
-                  padding: '6px 12px',
-                  fontSize: '12px',
-                  color: 'var(--color-text-dim)',
-                  background: 'transparent',
-                  border: 'none',
-                  borderRadius: '6px',
-                  cursor: applying ? 'not-allowed' : 'pointer',
-                  opacity: applying ? 0.5 : 1,
-                }}
-              >
-                {t('common.cancel')}
-              </button>
-              <button
-                onClick={handleApply}
-                disabled={!hasChanges || applying}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '6px 14px',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                  color: 'var(--color-primary-foreground)',
-                  backgroundColor:
-                    hasChanges && !applying ? 'var(--color-foreground)' : 'var(--color-text-dim)',
-                  border: 'none',
-                  borderRadius: '6px',
-                  cursor: hasChanges && !applying ? 'pointer' : 'not-allowed',
-                  opacity: hasChanges && !applying ? 1 : 0.5,
-                }}
-              >
-                {applying ? (
-                  <>
-                    <Loader2
-                      style={{
-                        width: '12px',
-                        height: '12px',
-                        animation: 'spin 1s linear infinite',
-                      }}
-                    />
-                    {t('dialogs.batchMetadata.applying')}
-                  </>
-                ) : (
-                  <>
-                    <Check style={{ width: '12px', height: '12px' }} />
-                    {t('dialogs.batchMetadata.applyChanges')}
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Global error */}
-          {error && activeTab !== 'tags' && (
-            <div style={{ padding: '0 16px 10px 16px' }}>
-              <p
-                style={{
-                  fontSize: '11px',
-                  color: 'var(--color-bad)',
-                  backgroundColor: 'color-mix(in srgb, var(--color-bad) 10%, transparent)',
-                  border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
-                  borderRadius: '4px',
-                  padding: '4px 8px',
-                  margin: 0,
-                }}
-              >
-                {error}
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
+            <Button variant="ghost" onClick={handleClose} disabled={applying}>
+              {t('common.cancel')}
+            </Button>
+            <Button
+              variant="primary"
+              icon="check"
+              onClick={handleApply}
+              disabled={!hasChanges || applying}
+              loading={applying}
+            >
+              {applying
+                ? t('dialogs.batchMetadata.applying')
+                : t('dialogs.batchMetadata.applyChanges')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     );
   },
 );

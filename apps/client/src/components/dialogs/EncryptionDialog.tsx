@@ -2,7 +2,20 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/hooks/use-toast';
 import { TauriAPI } from '@/lib/tauri-api';
-import { Eye, EyeOff, Lock, Unlock, AlertTriangle } from 'lucide-react';
+import { Unlock } from 'lucide-react';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Label,
+  PasswordInput,
+  Spinner,
+} from '@chris/ui';
 
 export type EncryptionMode = 'encrypt' | 'decrypt';
 
@@ -25,8 +38,6 @@ const EncryptionDialog = ({
   const { toast } = useToast();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,8 +48,6 @@ const EncryptionDialog = ({
     if (isOpen) {
       setPassword('');
       setConfirmPassword('');
-      setShowPassword(false);
-      setShowConfirmPassword(false);
       setError(null);
       setProcessing(false);
     }
@@ -105,16 +114,10 @@ const EncryptionDialog = ({
     onClose();
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !processing) {
-      handleSubmit();
-    }
-    if (e.key === 'Escape') {
-      handleClose();
-    }
+  const onFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!processing) void handleSubmit();
   };
-
-  if (!isOpen) return null;
 
   let buttonLabel: string;
   if (processing) {
@@ -126,174 +129,118 @@ const EncryptionDialog = ({
   }
 
   return (
-    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
-      <div
-        className="bg-surface-dim w-[480px] max-w-[90vw] overflow-hidden rounded-lg shadow-2xl"
-        onKeyDown={handleKeyDown}
-      >
-        {/* Header */}
-        <div className="border-border flex items-center justify-between border-b p-6">
-          <div className="flex items-center space-x-3">
+    // Escape and the close button cancel (not while processing); an outside click does nothing
+    // (it would throw away the typed password).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
+      <DialogContent className="max-w-md" onInteractOutside={(e) => e.preventDefault()}>
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
             {isEncrypt ? (
-              <Lock size={20} className="text-foreground" />
+              <Icon name="lock" className="text-foreground" />
             ) : (
-              <Unlock size={20} className="text-muted-foreground" />
+              // "unlock" is not in @chris/ui's icon set.
+              <Unlock className="size-icon text-muted-foreground" />
             )}
-            <h2 className="text-foreground text-xl font-semibold">
-              {isEncrypt
-                ? t('dialogs.encryption.titleEncrypt')
-                : t('dialogs.encryption.titleDecrypt')}
-            </h2>
-          </div>
-          <button
-            onClick={handleClose}
-            disabled={processing}
-            className="hover:bg-hover rounded-md p-2 transition-colors disabled:opacity-50"
-            aria-label={t('dialogs.encryption.closeAriaLabel')}
-          >
-            <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                fillRule="evenodd"
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
-        </div>
+            {isEncrypt
+              ? t('dialogs.encryption.titleEncrypt')
+              : t('dialogs.encryption.titleDecrypt')}
+          </DialogTitle>
+          <DialogDescription>
+            {isEncrypt ? t('dialogs.encryption.descEncrypt') : t('dialogs.encryption.descDecrypt')}
+          </DialogDescription>
+        </DialogHeader>
 
-        {/* Content */}
-        <div className="space-y-5 p-6">
+        {/* Enter in either field submits */}
+        <form onSubmit={onFormSubmit} className="flex flex-col gap-4">
           {/* File info */}
-          <div className="bg-surface rounded-lg p-4">
+          <div className="bg-surface p-3">
             <div className="text-text-dim mb-1 text-sm">{t('dialogs.encryption.fileLabel')}</div>
             <div className="text-foreground truncate text-sm font-medium" title={filePath}>
               {fileName}
             </div>
           </div>
 
-          {/* Description */}
-          <p className="text-text-dim text-sm">
-            {isEncrypt ? t('dialogs.encryption.descEncrypt') : t('dialogs.encryption.descDecrypt')}
-          </p>
-
           {/* Password field */}
-          <div>
-            <label className="text-foreground mb-2 block text-sm font-medium">
-              {t('dialogs.encryption.passwordLabel')}
-            </label>
-            <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  setError(null);
-                }}
-                className="border-border bg-surface text-foreground focus:ring-foreground focus:border-foreground w-full rounded-md border px-3 py-2 pr-10 focus:ring-2"
-                placeholder={t('dialogs.encryption.passwordPlaceholder')}
-                autoFocus
-                disabled={processing}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="text-text-dim hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2 p-1 transition-colors"
-                aria-label={
-                  showPassword
-                    ? t('dialogs.encryption.hidePassword')
-                    : t('dialogs.encryption.showPassword')
-                }
-                tabIndex={-1}
-              >
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="encryption-password">{t('dialogs.encryption.passwordLabel')}</Label>
+            <PasswordInput
+              id="encryption-password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError(null);
+              }}
+              placeholder={t('dialogs.encryption.passwordPlaceholder')}
+              autoFocus
+              disabled={processing}
+            />
           </div>
 
           {/* Confirm password field (encrypt mode only) */}
           {isEncrypt && (
-            <div>
-              <label className="text-foreground mb-2 block text-sm font-medium">
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="encryption-confirm-password">
                 {t('dialogs.encryption.confirmPasswordLabel')}
-              </label>
-              <div className="relative">
-                <input
-                  type={showConfirmPassword ? 'text' : 'password'}
-                  value={confirmPassword}
-                  onChange={(e) => {
-                    setConfirmPassword(e.target.value);
-                    setError(null);
-                  }}
-                  className="border-border bg-surface text-foreground focus:ring-foreground focus:border-foreground w-full rounded-md border px-3 py-2 pr-10 focus:ring-2"
-                  placeholder={t('dialogs.encryption.confirmPasswordPlaceholder')}
-                  disabled={processing}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="text-text-dim hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2 p-1 transition-colors"
-                  aria-label={
-                    showConfirmPassword
-                      ? t('dialogs.encryption.hideConfirmPassword')
-                      : t('dialogs.encryption.showConfirmPassword')
-                  }
-                  tabIndex={-1}
-                >
-                  {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
+              </Label>
+              <PasswordInput
+                id="encryption-confirm-password"
+                value={confirmPassword}
+                onChange={(e) => {
+                  setConfirmPassword(e.target.value);
+                  setError(null);
+                }}
+                placeholder={t('dialogs.encryption.confirmPasswordPlaceholder')}
+                disabled={processing}
+              />
             </div>
           )}
 
           {/* Error message */}
           {error && (
-            <div className="border-bad border-opacity-30 bg-bad bg-opacity-10 flex items-start space-x-2 rounded-md border p-3">
-              <AlertTriangle size={16} className="text-bad mt-0.5 shrink-0" />
+            <div className="border-bad/30 bg-bad/10 flex items-start gap-2 border p-3" role="alert">
+              <Icon name="triangle-alert" className="text-bad mt-0.5" />
               <span className="text-bad text-sm">{error}</span>
             </div>
           )}
 
           {/* Processing indicator */}
           {processing && (
-            <div className="flex items-center justify-center py-2">
-              <div className="border-foreground h-5 w-5 animate-spin rounded-full border-b-2" />
-              <span className="text-text-dim ml-3 text-sm">
+            <div className="flex items-center justify-center gap-3 py-2">
+              <Spinner />
+              <span className="text-text-dim text-sm">
                 {isEncrypt
                   ? t('dialogs.encryption.encrypting')
                   : t('dialogs.encryption.decrypting')}
               </span>
             </div>
           )}
-        </div>
 
-        {/* Footer */}
-        <div className="border-border bg-surface flex justify-end space-x-3 border-t p-6">
-          <button
-            onClick={handleClose}
-            disabled={processing}
-            className="text-foreground hover:bg-hover rounded px-4 py-2 transition-colors disabled:opacity-50"
-            aria-label={t('common.cancel')}
-          >
-            {t('common.cancel')}
-          </button>
-          <button
-            onClick={handleSubmit}
-            disabled={processing || !password}
-            className="bg-selection text-foreground hover:bg-pressed flex items-center space-x-2 rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
-            aria-label={
-              isEncrypt
-                ? t('dialogs.encryption.encryptFileAriaLabel')
-                : t('dialogs.encryption.decryptFileAriaLabel')
-            }
-          >
-            {processing && (
-              <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
-            )}
-            <span>{buttonLabel}</span>
-          </button>
-        </div>
-      </div>
-    </div>
+          <DialogFooter>
+            <Button onClick={handleClose} disabled={processing} aria-label={t('common.cancel')}>
+              {t('common.cancel')}
+            </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              loading={processing}
+              disabled={!password}
+              aria-label={
+                isEncrypt
+                  ? t('dialogs.encryption.encryptFileAriaLabel')
+                  : t('dialogs.encryption.decryptFileAriaLabel')
+              }
+            >
+              {buttonLabel}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 };
 

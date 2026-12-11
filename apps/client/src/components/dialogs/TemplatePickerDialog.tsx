@@ -1,5 +1,18 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Input,
+  Label,
+  cn,
+} from '@chris/ui';
+import {
   getAllTemplates,
   extractVariables,
   renderTemplate,
@@ -19,294 +32,14 @@ interface TemplatePickerDialogProps {
   currentPath: string;
 }
 
-// ── Styles ──────────────────────────────────────────────────────────────────
+// ── File icon ───────────────────────────────────────────────────────────────
 
-const s = {
-  overlay: {
-    position: 'fixed' as const,
-    inset: 0,
-    zIndex: 9998,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    backdropFilter: 'blur(4px)',
-    animation: 'fadeIn 150ms ease-out',
-  },
-  dialog: {
-    position: 'relative' as const,
-    width: '100%',
-    maxWidth: '780px',
-    maxHeight: '80vh',
-    margin: '0 16px',
-    borderRadius: '12px',
-    backgroundColor: 'var(--color-popover)',
-    border: '1px solid var(--color-border)',
-    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-    display: 'flex',
-    flexDirection: 'column' as const,
-    overflow: 'hidden',
-    animation: 'slideUp 200ms ease-out',
-  },
-  header: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: '16px 20px 12px',
-    borderBottom: '1px solid var(--color-border)',
-    flexShrink: 0,
-  },
-  title: {
-    fontSize: '16px',
-    fontWeight: 600,
-    color: 'var(--color-foreground)',
-    margin: 0,
-  },
-  closeBtn: {
-    background: 'none',
-    border: 'none',
-    color: 'var(--color-muted-foreground)',
-    cursor: 'pointer',
-    padding: '4px',
-    borderRadius: '6px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  body: {
-    display: 'flex',
-    flex: 1,
-    minHeight: 0,
-    overflow: 'hidden',
-  },
-  sidebar: {
-    width: '160px',
-    flexShrink: 0,
-    borderRight: '1px solid var(--color-border)',
-    padding: '12px 8px',
-    display: 'flex',
-    flexDirection: 'column' as const,
-    gap: '2px',
-    overflowY: 'auto' as const,
-  },
-  categoryBtn: (active: boolean) => ({
-    display: 'block',
-    width: '100%',
-    textAlign: 'left' as const,
-    padding: '8px 12px',
-    borderRadius: '6px',
-    border: 'none',
-    cursor: 'pointer',
-    fontSize: '13px',
-    fontWeight: active ? 600 : 400,
-    color: active ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
-    backgroundColor: active ? 'var(--color-hover)' : 'transparent',
-    transition: 'background-color 120ms, color 120ms',
-  }),
-  mainPanel: {
-    flex: 1,
-    display: 'flex',
-    flexDirection: 'column' as const,
-    minWidth: 0,
-    overflow: 'hidden',
-  },
-  templateGrid: {
-    flex: 1,
-    overflowY: 'auto' as const,
-    padding: '12px 16px',
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
-    gap: '10px',
-    alignContent: 'start',
-  },
-  templateCard: (selected: boolean) => ({
-    padding: '12px',
-    borderRadius: '8px',
-    border: `1px solid ${selected ? 'var(--color-foreground)' : 'var(--color-border)'}`,
-    backgroundColor: selected ? 'var(--color-hover)' : 'var(--color-surface-dim)',
-    cursor: 'pointer',
-    transition: 'border-color 120ms, background-color 120ms',
-    display: 'flex',
-    flexDirection: 'column' as const,
-    gap: '6px',
-  }),
-  cardName: {
-    fontSize: '13px',
-    fontWeight: 600,
-    color: 'var(--color-foreground)',
-    overflow: 'hidden' as const,
-    textOverflow: 'ellipsis' as const,
-    whiteSpace: 'nowrap' as const,
-  },
-  cardExt: {
-    fontSize: '11px',
-    color: 'var(--color-muted-foreground)',
-    fontFamily: 'monospace',
-  },
-  cardSnippet: {
-    fontSize: '10px',
-    color: 'var(--color-muted-foreground)',
-    fontFamily: 'monospace',
-    whiteSpace: 'pre' as const,
-    overflow: 'hidden' as const,
-    textOverflow: 'ellipsis' as const,
-    maxHeight: '36px',
-    lineHeight: '12px',
-  },
-  cardCategory: {
-    fontSize: '10px',
-    color: 'var(--color-muted-foreground)',
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.5px',
-  },
-  configPanel: {
-    borderTop: '1px solid var(--color-border)',
-    padding: '16px 20px',
-    flexShrink: 0,
-    display: 'flex',
-    flexDirection: 'column' as const,
-    gap: '12px',
-  },
-  configRow: {
-    display: 'flex',
-    gap: '12px',
-    alignItems: 'flex-start',
-  },
-  fieldGroup: {
-    display: 'flex',
-    flexDirection: 'column' as const,
-    gap: '4px',
-    flex: 1,
-  },
-  label: {
-    fontSize: '12px',
-    fontWeight: 500,
-    color: 'var(--color-muted-foreground)',
-  },
-  input: {
-    width: '100%',
-    padding: '6px 10px',
-    borderRadius: '6px',
-    border: '1px solid var(--color-border)',
-    backgroundColor: 'var(--color-surface-dim)',
-    color: 'var(--color-foreground)',
-    fontSize: '13px',
-    outline: 'none',
-    fontFamily: 'inherit',
-  },
-  preview: {
-    maxHeight: '200px',
-    overflowY: 'auto' as const,
-    padding: '10px 12px',
-    borderRadius: '6px',
-    border: '1px solid var(--color-border)',
-    backgroundColor: 'var(--color-surface)',
-    fontFamily: 'monospace',
-    fontSize: '11px',
-    color: 'var(--color-muted-foreground)',
-    whiteSpace: 'pre-wrap' as const,
-    lineHeight: '1.5',
-    wordBreak: 'break-all' as const,
-  },
-  footer: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: '12px 20px',
-    borderTop: '1px solid var(--color-border)',
-    flexShrink: 0,
-  },
-  footerLink: {
-    fontSize: '12px',
-    color: 'var(--color-foreground)',
-    background: 'none',
-    border: 'none',
-    cursor: 'pointer',
-    padding: 0,
-    textDecoration: 'underline',
-  },
-  footerActions: {
-    display: 'flex',
-    gap: '8px',
-  },
-  btnCancel: {
-    padding: '6px 16px',
-    borderRadius: '6px',
-    border: '1px solid var(--color-border)',
-    backgroundColor: 'transparent',
-    color: 'var(--color-foreground)',
-    cursor: 'pointer',
-    fontSize: '13px',
-    fontWeight: 500,
-  },
-  btnCreate: (disabled: boolean) => ({
-    padding: '6px 16px',
-    borderRadius: '6px',
-    border: 'none',
-    backgroundColor: disabled ? 'var(--color-hover)' : 'var(--color-foreground)',
-    color: disabled ? 'var(--color-muted-foreground)' : 'var(--color-primary-foreground)',
-    cursor: disabled ? 'not-allowed' : 'pointer',
-    fontSize: '13px',
-    fontWeight: 500,
-    opacity: disabled ? 0.5 : 1,
-  }),
-  emptyState: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: '100%',
-    padding: '40px',
-    color: 'var(--color-muted-foreground)',
-    fontSize: '13px',
-    fontStyle: 'italic' as const,
-  },
-  deleteBtn: {
-    background: 'none',
-    border: 'none',
-    cursor: 'pointer',
-    color: 'var(--color-muted-foreground)',
-    padding: '2px',
-    borderRadius: '4px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: 'auto',
-    flexShrink: 0,
-  },
-  cardHeader: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
-  },
-};
-
-// ── File icon SVG ───────────────────────────────────────────────────────────
-
-const FileIcon = ({ extension }: { extension: string }) => {
-  let color = 'var(--color-muted-foreground)';
-  if (['.ts', '.tsx'].includes(extension)) color = 'var(--color-foreground)';
-  else if (['.js', '.jsx'].includes(extension)) color = 'var(--color-muted-foreground)';
-  else if (['.json'].includes(extension)) color = 'var(--color-muted-foreground)';
-  else if (['.md'].includes(extension)) color = 'var(--color-muted-foreground)';
-  else if (['.html'].includes(extension)) color = 'var(--color-muted-foreground)';
-  else if (['.yml', '.yaml'].includes(extension)) color = 'var(--color-muted-foreground)';
-
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke={color}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <polyline points="14 2 14 8 20 8" />
-    </svg>
-  );
-};
+const FileIcon = ({ extension }: { extension: string }) => (
+  <Icon
+    name="file"
+    className={['.ts', '.tsx'].includes(extension) ? 'text-foreground' : 'text-muted-foreground'}
+  />
+);
 
 // ── Component ───────────────────────────────────────────────────────────────
 
@@ -384,67 +117,42 @@ const TemplatePickerDialog = ({
     [selectedTemplate],
   );
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        onClose();
-      }
-    },
-    [onClose],
-  );
-
-  if (!isOpen) return null;
+  const canCreate = !!selectedTemplate && !!filename.trim();
 
   return (
-    <div
-      style={s.overlay}
-      onClick={onClose}
-      onKeyDown={handleKeyDown}
-      role="dialog"
-      aria-modal="true"
-      aria-label="New from Template"
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
     >
-      <div style={s.dialog} onClick={(e) => e.stopPropagation()}>
-        {/* Header */}
-        <div style={s.header}>
-          <h2 style={s.title}>New from Template</h2>
-          <button style={s.closeBtn} onClick={onClose} aria-label="Close">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
+      <DialogContent
+        aria-label="New from Template"
+        className="max-h-[80dvh] max-w-3xl"
+        // A stray click outside shouldn't throw away a chosen template and typed values.
+        onInteractOutside={(e) => e.preventDefault()}
+      >
+        <DialogHeader>
+          <DialogTitle className="text-base">New from Template</DialogTitle>
+          <DialogDescription className="sr-only">
+            Pick a template, name the file and fill in its variables.
+          </DialogDescription>
+        </DialogHeader>
 
-        {/* Body */}
-        <div style={s.body}>
+        <div className="flex min-h-0 flex-1">
           {/* Category sidebar */}
-          <div style={s.sidebar}>
+          <div className="border-border flex w-40 shrink-0 flex-col gap-0.5 overflow-y-auto border-r pr-2">
             {TEMPLATE_CATEGORIES.map((cat) => (
               <button
                 key={cat.value}
-                style={s.categoryBtn(activeCategory === cat.value)}
+                type="button"
+                className={cn(
+                  'hover:bg-hover w-full px-3 py-2 text-left text-sm transition-colors',
+                  activeCategory === cat.value
+                    ? 'bg-hover text-foreground font-semibold'
+                    : 'text-muted-foreground',
+                )}
                 onClick={() => setActiveCategory(cat.value)}
-                onMouseEnter={(e) => {
-                  if (activeCategory !== cat.value) {
-                    (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (activeCategory !== cat.value) {
-                    (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
-                  }
-                }}
               >
                 {cat.label}
               </button>
@@ -452,78 +160,73 @@ const TemplatePickerDialog = ({
           </div>
 
           {/* Template grid */}
-          <div style={s.mainPanel}>
+          <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
             {filteredTemplates.length === 0 ? (
-              <div style={s.emptyState}>No templates in this category.</div>
+              <div className="text-muted-foreground flex h-full items-center justify-center p-10 text-sm italic">
+                No templates in this category.
+              </div>
             ) : (
-              <div style={s.templateGrid}>
-                {filteredTemplates.map((template) => (
-                  <div
-                    key={template.id}
-                    style={s.templateCard(selectedTemplate?.id === template.id)}
-                    onClick={() => setSelectedTemplate(template)}
-                    onMouseEnter={(e) => {
-                      if (selectedTemplate?.id !== template.id) {
-                        (e.currentTarget as HTMLElement).style.borderColor =
-                          'var(--color-foreground)';
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (selectedTemplate?.id !== template.id) {
-                        (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-border)';
-                      }
-                    }}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelectedTemplate(template);
-                      }
-                    }}
-                  >
-                    <div style={s.cardHeader}>
-                      <FileIcon extension={template.extension} />
-                      <span style={s.cardName}>{template.name}</span>
-                      {!template.isBuiltin && (
-                        <button
-                          style={s.deleteBtn}
-                          onClick={(e) => handleDeleteCustom(e, template.id)}
-                          title="Delete custom template"
-                          aria-label={`Delete template ${template.name}`}
-                        >
-                          <svg
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <line x1="18" y1="6" x2="6" y2="18" />
-                            <line x1="6" y1="6" x2="18" y2="18" />
-                          </svg>
-                        </button>
+              <div className="grid flex-1 grid-cols-[repeat(auto-fill,minmax(180px,1fr))] content-start gap-2.5 overflow-y-auto px-4 py-3">
+                {filteredTemplates.map((template) => {
+                  const selected = selectedTemplate?.id === template.id;
+                  return (
+                    // A div, not a <button>: custom templates carry their own delete button.
+                    <div
+                      key={template.id}
+                      className={cn(
+                        'hover:border-foreground focus-visible:ring-ring flex cursor-pointer flex-col gap-1.5 border p-3 transition-colors focus-visible:ring-1 focus-visible:outline-none',
+                        selected ? 'border-foreground bg-hover' : 'border-border bg-surface-dim',
                       )}
+                      onClick={() => setSelectedTemplate(template)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedTemplate(template);
+                        }
+                      }}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <FileIcon extension={template.extension} />
+                        <span className="text-foreground truncate text-sm font-semibold">
+                          {template.name}
+                        </span>
+                        {!template.isBuiltin && (
+                          <button
+                            type="button"
+                            className="text-muted-foreground hover:bg-hover hover:text-foreground ml-auto flex shrink-0 items-center justify-center p-0.5"
+                            onClick={(e) => handleDeleteCustom(e, template.id)}
+                            title="Delete custom template"
+                            aria-label={`Delete template ${template.name}`}
+                          >
+                            <Icon name="x" size="sm" />
+                          </button>
+                        )}
+                      </div>
+                      <span className="text-muted-foreground text-xs tracking-wide uppercase">
+                        {template.category}
+                      </span>
+                      <div className="text-muted-foreground max-h-9 overflow-hidden font-mono text-xs leading-3 text-ellipsis whitespace-pre">
+                        {template.content.slice(0, 80)}
+                      </div>
                     </div>
-                    <span style={s.cardCategory}>{template.category}</span>
-                    <div style={s.cardSnippet}>{template.content.slice(0, 80)}</div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
 
             {/* Configuration panel (shown when a template is selected) */}
             {selectedTemplate && (
-              <div style={s.configPanel}>
-                <div style={s.configRow}>
+              <div className="border-border flex shrink-0 flex-col gap-3 border-t px-4 pt-4">
+                <div className="flex items-start gap-3">
                   {/* Filename input */}
-                  <div style={s.fieldGroup}>
-                    <label style={s.label}>Filename</label>
-                    <input
-                      style={s.input}
+                  <div className="flex flex-1 flex-col gap-1">
+                    <Label htmlFor="template-filename" className="text-muted-foreground text-xs">
+                      Filename
+                    </Label>
+                    <Input
+                      id="template-filename"
                       value={filename}
                       onChange={(e) => setFilename(e.target.value)}
                       placeholder={selectedTemplate.filename}
@@ -532,10 +235,15 @@ const TemplatePickerDialog = ({
                   </div>
                   {/* Variable inputs */}
                   {templateVars.map((varName) => (
-                    <div key={varName} style={s.fieldGroup}>
-                      <label style={s.label}>{varName.replace(/_/g, ' ')}</label>
-                      <input
-                        style={s.input}
+                    <div key={varName} className="flex flex-1 flex-col gap-1">
+                      <Label
+                        htmlFor={`template-var-${varName}`}
+                        className="text-muted-foreground text-xs"
+                      >
+                        {varName.replace(/_/g, ' ')}
+                      </Label>
+                      <Input
+                        id={`template-var-${varName}`}
                         value={variables[varName] || ''}
                         onChange={(e) => handleVariableChange(varName, e.target.value)}
                         placeholder={defaultVars[varName] || varName}
@@ -545,33 +253,25 @@ const TemplatePickerDialog = ({
                 </div>
 
                 {/* Live preview */}
-                <div>
-                  <span style={s.label}>Preview</span>
-                  <div style={s.preview}>{renderedContent}</div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-muted-foreground text-xs font-medium">Preview</span>
+                  <div className="border-border bg-surface text-muted-foreground max-h-[200px] overflow-y-auto border px-3 py-2.5 font-mono text-xs leading-normal break-all whitespace-pre-wrap">
+                    {renderedContent}
+                  </div>
                 </div>
               </div>
             )}
           </div>
         </div>
 
-        {/* Footer */}
-        <div style={s.footer}>
-          <div>{/* Placeholder for future "Manage Custom Templates" link */}</div>
-          <div style={s.footerActions}>
-            <button style={s.btnCancel} onClick={onClose}>
-              Cancel
-            </button>
-            <button
-              style={s.btnCreate(!selectedTemplate || !filename.trim())}
-              onClick={handleCreate}
-              disabled={!selectedTemplate || !filename.trim()}
-            >
-              Create
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+        <DialogFooter>
+          <Button onClick={onClose}>Cancel</Button>
+          <Button variant="primary" onClick={handleCreate} disabled={!canCreate}>
+            Create
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

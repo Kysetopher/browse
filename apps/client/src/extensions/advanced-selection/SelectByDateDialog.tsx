@@ -2,7 +2,18 @@ import React, { useState, useMemo } from 'react';
 import { FileEntry } from '@/lib/tauri-api';
 import { DATE_RANGE_PRESETS } from './types';
 import { getFileDateRange } from './selection-utils';
-import { ScrollArea } from '@chris/ui';
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  Label,
+} from '@chris/ui';
 
 interface SelectByDateDialogProps {
   isOpen: boolean;
@@ -65,36 +76,33 @@ export const SelectByDateDialog = ({
     }).length;
   }, [files, dateFrom, dateTo]);
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-surface-dim border-border flex max-h-[80vh] w-[450px] flex-col rounded-lg border shadow-xl">
+    // Escape / Close / outside click cancel (nothing is lost: it is only a picker).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogContent className="max-h-[80dvh] max-w-md overflow-hidden">
         {/* Header */}
-        <div className="border-border flex items-center justify-between border-b p-4">
-          <h2 className="text-foreground text-lg font-semibold">Select by Date</h2>
-          <button onClick={onClose} className="hover:bg-hover rounded p-1">
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
+        <DialogHeader>
+          <DialogTitle>Select by Date</DialogTitle>
+          <DialogDescription className="sr-only">
+            Select the files modified within a date range.
+          </DialogDescription>
+        </DialogHeader>
 
         {/* Content */}
-        <ScrollArea className="flex-1">
-          <div className="space-y-4 p-4">
+        <DialogBody>
+          <div className="space-y-4">
             {/* File Date Info */}
-            <div className="bg-surface rounded-md p-3 text-sm">
-              <div className="text-text-dim flex justify-between">
+            <div className="bg-surface text-text-dim p-3 text-sm">
+              <div className="flex justify-between">
                 <span>Oldest file:</span>
                 <span>{dateRange.oldest.toLocaleDateString()}</span>
               </div>
-              <div className="text-text-dim flex justify-between">
+              <div className="flex justify-between">
                 <span>Newest file:</span>
                 <span>{dateRange.newest.toLocaleDateString()}</span>
               </div>
@@ -105,17 +113,14 @@ export const SelectByDateDialog = ({
               <h3 className="text-text-dim mb-2 text-sm font-medium">Quick Select</h3>
               <div className="grid grid-cols-2 gap-2">
                 {DATE_RANGE_PRESETS.map((preset) => (
-                  <button
+                  <Button
                     key={preset.label}
+                    variant={selectedPreset === preset.label ? 'primary' : 'default'}
+                    aria-pressed={selectedPreset === preset.label}
                     onClick={() => applyPreset(preset)}
-                    className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                      selectedPreset === preset.label
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-surface hover:bg-hover border-border border'
-                    }`}
                   >
                     {preset.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -124,9 +129,12 @@ export const SelectByDateDialog = ({
             <div>
               <h3 className="text-text-dim mb-2 text-sm font-medium">Custom Range</h3>
               <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="text-text-dim mb-1 block text-xs">From</label>
-                  <input
+                <div className="flex flex-col gap-1">
+                  <Label htmlFor="select-by-date-from" className="text-text-dim text-xs">
+                    From
+                  </Label>
+                  <Input
+                    id="select-by-date-from"
                     type="date"
                     value={dateFrom}
                     onChange={(e) => {
@@ -134,12 +142,14 @@ export const SelectByDateDialog = ({
                       setSelectedPreset(null);
                     }}
                     max={dateTo || undefined}
-                    className="bg-surface border-border w-full rounded-md border px-3 py-2 text-sm"
                   />
                 </div>
-                <div>
-                  <label className="text-text-dim mb-1 block text-xs">To</label>
-                  <input
+                <div className="flex flex-col gap-1">
+                  <Label htmlFor="select-by-date-to" className="text-text-dim text-xs">
+                    To
+                  </Label>
+                  <Input
+                    id="select-by-date-to"
                     type="date"
                     value={dateTo}
                     onChange={(e) => {
@@ -147,7 +157,6 @@ export const SelectByDateDialog = ({
                       setSelectedPreset(null);
                     }}
                     min={dateFrom || undefined}
-                    className="bg-surface border-border w-full rounded-md border px-3 py-2 text-sm"
                   />
                 </div>
               </div>
@@ -155,36 +164,31 @@ export const SelectByDateDialog = ({
 
             {/* Preview Count */}
             {dateFrom && dateTo && (
-              <div className="bg-primary/10 border-primary/30 flex items-center justify-between rounded-md border p-3">
+              <div className="bg-hover border-border flex items-center justify-between border p-3">
                 <span className="text-foreground text-sm">Files matching:</span>
-                <span className="text-primary text-lg font-semibold">{matchCount}</span>
+                <span className="text-foreground text-lg font-semibold">{matchCount}</span>
               </div>
             )}
           </div>
-        </ScrollArea>
+        </DialogBody>
 
         {/* Footer */}
-        <div className="border-border flex items-center justify-between border-t p-4">
-          <button onClick={clearDates} className="text-text-dim hover:text-foreground text-sm">
+        <DialogFooter className="justify-between">
+          <Button variant="ghost" onClick={clearDates}>
             Clear
-          </button>
+          </Button>
           <div className="flex gap-2">
-            <button
-              onClick={onClose}
-              className="text-text-dim hover:text-foreground px-4 py-2 text-sm"
-            >
-              Cancel
-            </button>
-            <button
+            <Button onClick={onClose}>Cancel</Button>
+            <Button
+              variant="primary"
               onClick={handleSelect}
               disabled={!dateFrom || !dateTo || matchCount === 0}
-              className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm disabled:opacity-50"
             >
               Select {matchCount} Files
-            </button>
+            </Button>
           </div>
-        </div>
-      </div>
-    </div>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };

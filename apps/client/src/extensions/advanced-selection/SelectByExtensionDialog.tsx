@@ -2,7 +2,20 @@ import React, { useState, useMemo } from 'react';
 import { FileEntry } from '@/lib/tauri-api';
 import { COMMON_FILE_TYPES } from './types';
 import { getUniqueExtensions, countByExtension } from './selection-utils';
-import { ScrollArea } from '@chris/ui';
+import {
+  Badge,
+  Button,
+  Checkbox,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  ScrollArea,
+} from '@chris/ui';
 
 interface SelectByExtensionDialogProps {
   isOpen: boolean;
@@ -69,42 +82,35 @@ export const SelectByExtensionDialog = ({
     setSelectedExtensions(new Set());
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-surface-dim border-border flex max-h-[80vh] w-[500px] flex-col rounded-lg border shadow-xl">
+    // Escape / Close / outside click cancel (nothing is lost: it is only a picker).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogContent className="max-h-[80dvh] max-w-lg overflow-hidden">
         {/* Header */}
-        <div className="border-border flex items-center justify-between border-b p-4">
-          <h2 className="text-foreground text-lg font-semibold">Select by File Type</h2>
-          <button onClick={onClose} className="hover:bg-hover rounded p-1">
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
+        <DialogHeader>
+          <DialogTitle>Select by File Type</DialogTitle>
+          <DialogDescription className="sr-only">
+            Select the files with the chosen extensions.
+          </DialogDescription>
+        </DialogHeader>
 
         {/* Content */}
-        <ScrollArea className="flex-1">
-          <div className="space-y-4 p-4">
+        <DialogBody>
+          <div className="space-y-4">
             {/* Quick Categories */}
             {relevantFileTypes.length > 0 && (
               <div>
                 <h3 className="text-text-dim mb-2 text-sm font-medium">Quick Select</h3>
                 <div className="flex flex-wrap gap-2">
                   {relevantFileTypes.map((type) => (
-                    <button
-                      key={type.label}
-                      onClick={() => selectCategory(type.extensions)}
-                      className="bg-surface hover:bg-primary/20 border-border rounded-md border px-3 py-1.5 text-sm transition-colors"
-                    >
+                    <Button key={type.label} onClick={() => selectCategory(type.extensions)}>
                       {type.label}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -120,17 +126,15 @@ export const SelectByExtensionDialog = ({
                   {availableExtensions.map((ext) => (
                     <label
                       key={ext}
-                      className={`flex cursor-pointer items-center gap-2 rounded p-2 transition-colors ${
+                      className={`flex cursor-pointer items-center gap-2 border p-2 transition-colors ${
                         selectedExtensions.has(ext)
-                          ? 'bg-primary/20 border-primary border'
-                          : 'bg-surface hover:bg-hover border border-transparent'
+                          ? 'bg-selection border-foreground/40'
+                          : 'bg-surface hover:bg-hover border-transparent'
                       }`}
                     >
-                      <input
-                        type="checkbox"
+                      <Checkbox
                         checked={selectedExtensions.has(ext)}
-                        onChange={() => toggleExtension(ext)}
-                        className="border-border rounded"
+                        onCheckedChange={() => toggleExtension(ext)}
                       />
                       <span className="text-sm">.{ext}</span>
                       <span className="text-text-dim ml-auto text-xs">
@@ -146,21 +150,22 @@ export const SelectByExtensionDialog = ({
             <div>
               <h3 className="text-text-dim mb-2 text-sm font-medium">Custom Extension</h3>
               <div className="flex gap-2">
-                <input
+                <Input
                   type="text"
                   value={customExtension}
                   onChange={(e) => setCustomExtension(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && addCustomExtension()}
                   placeholder="e.g., txt or .md"
-                  className="bg-surface border-border flex-1 rounded-md border px-3 py-2 text-sm"
+                  aria-label="Custom extension"
+                  className="flex-1"
                 />
-                <button
+                <Button
+                  variant="primary"
                   onClick={addCustomExtension}
                   disabled={!customExtension.trim()}
-                  className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm disabled:opacity-50"
                 >
                   Add
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -171,63 +176,34 @@ export const SelectByExtensionDialog = ({
                   <h3 className="text-text-dim text-sm font-medium">
                     Selected ({selectedExtensions.size})
                   </h3>
-                  <button
-                    onClick={clearSelection}
-                    className="text-text-dim hover:text-foreground text-xs"
-                  >
+                  <Button variant="ghost" className="h-6 px-2 text-xs" onClick={clearSelection}>
                     Clear all
-                  </button>
+                  </Button>
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {Array.from(selectedExtensions).map((ext) => (
-                    <span
+                    <Badge
                       key={ext}
-                      className="bg-primary/20 text-primary inline-flex items-center gap-1 rounded px-2 py-1 text-sm"
+                      onRemove={() => toggleExtension(ext)}
+                      removeLabel={`Remove .${ext}`}
                     >
                       .{ext}
-                      <button
-                        onClick={() => toggleExtension(ext)}
-                        className="hover:text-foreground"
-                      >
-                        <svg
-                          className="h-3 w-3"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M6 18L18 6M6 6l12 12"
-                          />
-                        </svg>
-                      </button>
-                    </span>
+                    </Badge>
                   ))}
                 </div>
               </div>
             )}
           </div>
-        </ScrollArea>
+        </DialogBody>
 
         {/* Footer */}
-        <div className="border-border flex items-center justify-end gap-2 border-t p-4">
-          <button
-            onClick={onClose}
-            className="text-text-dim hover:text-foreground px-4 py-2 text-sm"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={handleSelect}
-            disabled={selectedExtensions.size === 0}
-            className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm disabled:opacity-50"
-          >
+        <DialogFooter>
+          <Button onClick={onClose}>Cancel</Button>
+          <Button variant="primary" onClick={handleSelect} disabled={selectedExtensions.size === 0}>
             Select Files
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };

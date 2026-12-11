@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import TemplatePickerDialog from '@/components/dialogs/TemplatePickerDialog';
 import type { FileTemplate } from '@/lib/file-templates';
@@ -389,11 +389,14 @@ describe('TemplatePickerDialog', () => {
       expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
     });
 
-    it('calls onClose when clicking the overlay background', () => {
+    it('ignores a click outside the dialog (keeps the chosen template and typed values)', async () => {
       render(<TemplatePickerDialog {...defaultProps} />);
-      const overlay = screen.getByRole('dialog');
-      fireEvent.click(overlay);
-      expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
+      fireEvent.click(screen.getByText('README.md'));
+      // Radix registers its outside-pointerdown listener one tick after opening.
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(defaultProps.onClose).not.toHaveBeenCalled();
+      expect(screen.getByDisplayValue('README.md')).toBeInTheDocument();
     });
 
     it('calls onClose when Escape key is pressed', () => {

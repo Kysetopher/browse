@@ -1,8 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import CompressDialog from '@/components/dialogs/CompressDialog';
 import { FileEntry, TauriAPI } from '@/lib/tauri-api';
+
+// Real English copy (setup.ts would return bare key segments).
+vi.mock('react-i18next', async () => (await import('./en-i18n')).enI18nMock);
 
 // Mock use-toast
 vi.mock('@/hooks/use-toast', () => ({
@@ -109,7 +112,7 @@ describe('CompressDialog', () => {
     it('displays close button with aria-label', () => {
       render(<CompressDialog {...mockProps} />);
 
-      expect(screen.getByLabelText('Close compress dialog')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
     });
   });
 
@@ -216,8 +219,8 @@ describe('CompressDialog', () => {
       render(<CompressDialog {...mockProps} />);
 
       await waitFor(() => {
-        const zipButton = screen.getByText('Zip').closest('button');
-        expect(zipButton).toHaveClass('border-foreground');
+        // Formats are a radio group; the chosen one is checked.
+        expect(screen.getByRole('radio', { name: /Zip/ })).toBeChecked();
       });
     });
 
@@ -230,8 +233,8 @@ describe('CompressDialog', () => {
 
       fireEvent.click(screen.getByText('TarGz'));
 
-      const tarGzButton = screen.getByText('TarGz').closest('button');
-      expect(tarGzButton).toHaveClass('border-foreground');
+      expect(screen.getByRole('radio', { name: /TarGz/ })).toBeChecked();
+      expect(screen.getByRole('radio', { name: /Zip/ })).not.toBeChecked();
     });
   });
 
@@ -297,13 +300,13 @@ describe('CompressDialog', () => {
     it('toggles include hidden files checkbox', async () => {
       render(<CompressDialog {...mockProps} />);
 
-      await waitFor(() => {
-        const checkbox = screen.getByText('Include hidden files')
-          .previousElementSibling as HTMLInputElement;
-        expect(checkbox.checked).toBe(false);
+      // A Radix checkbox (role="checkbox" + aria-checked), labelled by its row.
+      const checkbox = await screen.findByRole('checkbox', { name: 'Include hidden files' });
+      expect(checkbox).not.toBeChecked();
+      await act(async () => {
         fireEvent.click(checkbox);
-        expect(checkbox.checked).toBe(true);
       });
+      expect(checkbox).toBeChecked();
     });
   });
 
@@ -332,7 +335,7 @@ describe('CompressDialog', () => {
       const outputInput = screen.getByPlaceholderText('Enter output path...');
       fireEvent.change(outputInput, { target: { value: '' } });
 
-      const compressButton = screen.getByLabelText('Compress files');
+      const compressButton = screen.getByRole('button', { name: 'Compress' });
       expect(compressButton).toBeDisabled();
     });
   });
@@ -349,9 +352,24 @@ describe('CompressDialog', () => {
     it('calls onClose when close button is clicked', () => {
       render(<CompressDialog {...mockProps} />);
 
-      fireEvent.click(screen.getByLabelText('Close compress dialog'));
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
 
       expect(mockProps.onClose).toHaveBeenCalled();
+    });
+
+    it('Escape cancels', () => {
+      render(<CompressDialog {...mockProps} />);
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+      expect(mockProps.onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not close on a click outside (the chosen settings would be lost)', async () => {
+      render(<CompressDialog {...mockProps} />);
+      // Radix registers its outside-pointerdown listener one tick after opening.
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(mockProps.onClose).not.toHaveBeenCalled();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
   });
 

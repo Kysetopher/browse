@@ -1,7 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import CreateSymlinkDialog from '@/components/dialogs/CreateSymlinkDialog';
+
+// Real English copy (setup.ts would return bare key segments).
+vi.mock('react-i18next', async () => (await import('./en-i18n')).enI18nMock);
 
 const mockToast = vi.fn();
 
@@ -37,8 +40,9 @@ describe('CreateSymlinkDialog', () => {
 
   describe('Visibility', () => {
     it('returns null when not open', () => {
-      const { container } = render(<CreateSymlinkDialog {...defaultProps} isOpen={false} />);
-      expect(container.firstChild).toBeNull();
+      render(<CreateSymlinkDialog {...defaultProps} isOpen={false} />);
+      // The dialog portals to document.body: assert no dialog anywhere, not an empty container.
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('renders when open', () => {
@@ -176,9 +180,7 @@ describe('CreateSymlinkDialog', () => {
       fireEvent.change(input, { target: { value: '' } });
 
       // The create button should be disabled when path is empty
-      expect(screen.getByLabelText('Create symbolic link')).toHaveStyle({
-        opacity: '0.5',
-      });
+      expect(screen.getByLabelText('Create symbolic link')).toBeDisabled();
     });
   });
 
@@ -191,8 +193,18 @@ describe('CreateSymlinkDialog', () => {
 
     it('calls onClose when close button is clicked', () => {
       render(<CreateSymlinkDialog {...defaultProps} />);
-      fireEvent.click(screen.getByLabelText('Close dialog'));
+      // The built-in close button of the shared Dialog.
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
       expect(defaultProps.onClose).toHaveBeenCalled();
+    });
+
+    it('does not close on a click outside (the edited path would be lost)', async () => {
+      render(<CreateSymlinkDialog {...defaultProps} />);
+      // Radix registers its outside-pointerdown listener one tick after opening.
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(defaultProps.onClose).not.toHaveBeenCalled();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
   });
 
@@ -200,8 +212,8 @@ describe('CreateSymlinkDialog', () => {
     it('submits on Enter key', async () => {
       render(<CreateSymlinkDialog {...defaultProps} />);
 
-      const dialogContent = screen.getByText('Create Symbolic Link').closest('div')!.parentElement!;
-      fireEvent.keyDown(dialogContent, { key: 'Enter' });
+      const input = screen.getByPlaceholderText('Enter the full path for the symbolic link...');
+      fireEvent.keyDown(input, { key: 'Enter' });
 
       await waitFor(() => {
         expect(mockCreateSymlink).toHaveBeenCalled();
@@ -211,8 +223,7 @@ describe('CreateSymlinkDialog', () => {
     it('closes on Escape key', () => {
       render(<CreateSymlinkDialog {...defaultProps} />);
 
-      const dialogContent = screen.getByText('Create Symbolic Link').closest('div')!.parentElement!;
-      fireEvent.keyDown(dialogContent, { key: 'Escape' });
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
 
       expect(defaultProps.onClose).toHaveBeenCalled();
     });

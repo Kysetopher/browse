@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import KeyboardShortcutsDialog from '@/components/dialogs/KeyboardShortcutsDialog';
 import { TauriAPI, ShortcutBinding } from '@/lib/tauri-api';
@@ -279,11 +279,11 @@ describe('KeyboardShortcutsDialog', () => {
       expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
     });
 
-    it('calls onClose when clicking the overlay background', () => {
+    it('calls onClose when clicking outside the dialog', async () => {
       render(<KeyboardShortcutsDialog {...defaultProps} />);
-      const overlay = screen.getByRole('dialog');
-      // Click the overlay element directly (not the inner dialog)
-      fireEvent.click(overlay);
+      // Radix registers its outside-pointerdown listener one tick after opening.
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
       expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
     });
   });

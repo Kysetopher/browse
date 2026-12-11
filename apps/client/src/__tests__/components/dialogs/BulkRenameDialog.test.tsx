@@ -1,8 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import BulkRenameDialog from '@/components/dialogs/BulkRenameDialog';
 import { FileEntry, TauriAPI } from '@/lib/tauri-api';
+
+// Real English copy (setup.ts would return bare key segments).
+vi.mock('react-i18next', async () => (await import('./en-i18n')).enI18nMock);
 
 // Mock use-toast
 vi.mock('@/hooks/use-toast', () => ({
@@ -300,17 +303,24 @@ describe('BulkRenameDialog', () => {
 
     it('calls onClose when close (X) button is clicked', () => {
       render(<BulkRenameDialog {...mockProps} />);
+      // The shared Dialog's built-in close button.
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+      expect(mockProps.onClose).toHaveBeenCalledTimes(1);
+    });
 
-      const closeButtons = document.querySelectorAll('button');
-      // Find the close button (the one in the header with an SVG X icon)
-      const closeButton = Array.from(closeButtons).find(
-        (btn) => btn.querySelector('svg') && btn.closest('.border-b'),
-      );
+    it('Escape cancels', () => {
+      render(<BulkRenameDialog {...mockProps} />);
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+      expect(mockProps.onClose).toHaveBeenCalledTimes(1);
+    });
 
-      if (closeButton) {
-        fireEvent.click(closeButton);
-        expect(mockProps.onClose).toHaveBeenCalled();
-      }
+    it('does not close on a click outside (the typed pattern would be lost)', async () => {
+      render(<BulkRenameDialog {...mockProps} />);
+      // Radix registers its outside-pointerdown listener one tick after opening.
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(mockProps.onClose).not.toHaveBeenCalled();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
     it('resets state when dialog closes and reopens', async () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import MoveTreePreviewDialog, {
   type MoveTreePreviewData,
@@ -173,6 +173,14 @@ describe('MoveTreePreviewDialog', () => {
       const dialog = screen.getByRole('dialog');
       fireEvent.keyDown(dialog, { key: 'Escape' });
       expect(defaultProps.onCancel).toHaveBeenCalled();
+    });
+
+    it('does not cancel on an outside click (it would lose chosen resolutions)', async () => {
+      render(<MoveTreePreviewDialog {...defaultProps} />);
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(defaultProps.onCancel).not.toHaveBeenCalled();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
   });
 

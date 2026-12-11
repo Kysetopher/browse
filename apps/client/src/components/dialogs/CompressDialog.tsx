@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -9,8 +9,26 @@ import {
   type FileEntry,
 } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
-import { AlertTriangle, FolderOpen } from 'lucide-react';
-import { ScrollArea } from '@chris/ui';
+import { FolderOpen } from 'lucide-react';
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Input,
+  Label,
+  PasswordInput,
+  RadioCard,
+  RadioGroup,
+  Slider,
+  Spinner,
+} from '@chris/ui';
 
 interface CompressDialogProps {
   isOpen: boolean;
@@ -189,238 +207,201 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
     return t('dialogs.compress.sizeReduction', { percent: Math.round(reduction) });
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
-      <div className="bg-surface-dim max-h-[90vh] w-[600px] max-w-[90vw] overflow-hidden rounded-lg shadow-2xl">
-        {/* Header */}
-        <div className="border-border flex items-center justify-between border-b p-6">
-          <h2 className="text-foreground text-xl font-semibold">{t('dialogs.compress.title')}</h2>
-          <button
-            onClick={handleClose}
-            disabled={compressing}
-            className="hover:bg-hover rounded-md p-2 transition-colors disabled:opacity-50"
-            aria-label={t('common.close')}
-          >
-            <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                fillRule="evenodd"
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
-        </div>
+    // Escape and the close button cancel (not while compressing); an outside click does nothing
+    // (it would throw away the chosen settings).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
+      <DialogContent
+        className="max-h-[85dvh] max-w-xl overflow-hidden"
+        onInteractOutside={(e) => e.preventDefault()}
+      >
+        <DialogHeader>
+          <DialogTitle>{t('dialogs.compress.title')}</DialogTitle>
+          <DialogDescription className="truncate text-xs">
+            {files.map((f) => f.name).join(', ')}
+          </DialogDescription>
+        </DialogHeader>
 
-        {/* Content */}
-        <ScrollArea className="max-h-[60vh]">
-          <div className="p-6">
-            {/* eslint-disable-next-line no-nested-ternary */}
-            {loading ? (
-              <div className="flex items-center justify-center py-12">
-                <div className="border-foreground h-8 w-8 animate-spin rounded-full border-b-2" />
-                <span className="text-text-dim ml-3">{t('dialogs.compress.analyzing')}</span>
-              </div>
-            ) : error ? (
-              <div className="py-12 text-center">
-                <div className="text-bad mb-4 text-4xl">
-                  <AlertTriangle size="1em" className="inline-block" />
-                </div>
-                <h3 className="text-foreground mb-2 text-lg font-medium">
-                  {t('dialogs.compress.errorAnalyzingTitle')}
-                </h3>
-                <p className="text-text-dim mb-4">{error}</p>
-                <button
-                  onClick={loadCompressionInfo}
-                  className="bg-selection text-foreground hover:bg-pressed rounded px-4 py-2 transition-colors"
-                >
-                  {t('dialogs.compress.tryAgain')}
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-6">
-                {/* Files Summary */}
-                {compressionInfo && (
-                  <div className="bg-surface rounded-lg p-4">
-                    <h3 className="text-md text-foreground mb-3 font-medium">
-                      {t('dialogs.compress.filesToCompress')}
-                    </h3>
-                    <div className="grid grid-cols-2 gap-4 text-sm">
-                      <div>
-                        <span className="text-text-dim">{t('dialogs.compress.files')}</span>
-                        <span className="text-foreground ml-2">
-                          {compressionInfo.total_files.toLocaleString()}
+        <DialogBody>
+          {/* eslint-disable-next-line no-nested-ternary */}
+          {loading ? (
+            <div className="flex items-center justify-center gap-3 py-12">
+              <Spinner />
+              <span className="text-text-dim">{t('dialogs.compress.analyzing')}</span>
+            </div>
+          ) : error ? (
+            <div className="flex flex-col items-center gap-2 py-12 text-center">
+              <Icon name="triangle-alert" className="text-bad size-8" />
+              <h3 className="text-foreground text-lg font-medium">
+                {t('dialogs.compress.errorAnalyzingTitle')}
+              </h3>
+              <p className="text-text-dim mb-2">{error}</p>
+              <Button onClick={loadCompressionInfo}>{t('dialogs.compress.tryAgain')}</Button>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              {/* Files Summary */}
+              {compressionInfo && (
+                <div className="bg-surface p-4">
+                  <h3 className="text-foreground mb-3 text-sm font-medium">
+                    {t('dialogs.compress.filesToCompress')}
+                  </h3>
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span className="text-text-dim">{t('dialogs.compress.files')}</span>
+                      <span className="text-foreground ml-2">
+                        {compressionInfo.total_files.toLocaleString()}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-text-dim">{t('dialogs.compress.directories')}</span>
+                      <span className="text-foreground ml-2">
+                        {compressionInfo.total_directories.toLocaleString()}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-text-dim">{t('dialogs.compress.totalSize')}</span>
+                      <span className="text-foreground ml-2">
+                        {formatFileSize(compressionInfo.total_size)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-text-dim">{t('dialogs.compress.estimatedSize')}</span>
+                      <span className="text-foreground ml-2">
+                        {formatFileSize(compressionInfo.estimated_compressed_size)}
+                        <span className="text-muted-foreground ml-1 text-xs">
+                          ({getSizeReduction()})
                         </span>
-                      </div>
-                      <div>
-                        <span className="text-text-dim">{t('dialogs.compress.directories')}</span>
-                        <span className="text-foreground ml-2">
-                          {compressionInfo.total_directories.toLocaleString()}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-text-dim">{t('dialogs.compress.totalSize')}</span>
-                        <span className="text-foreground ml-2">
-                          {formatFileSize(compressionInfo.total_size)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-text-dim">{t('dialogs.compress.estimatedSize')}</span>
-                        <span className="text-foreground ml-2">
-                          {formatFileSize(compressionInfo.estimated_compressed_size)}
-                          <span className="text-muted-foreground ml-1 text-xs">
-                            ({getSizeReduction()})
-                          </span>
-                        </span>
-                      </div>
+                      </span>
                     </div>
                   </div>
-                )}
-
-                {/* Output Path */}
-                <div>
-                  <label className="text-foreground mb-2 block text-sm font-medium">
-                    {t('dialogs.compress.outputPath')}
-                  </label>
-                  <div className="flex space-x-2">
-                    <input
-                      type="text"
-                      value={outputPath}
-                      onChange={(e) => setOutputPath(e.target.value)}
-                      className="border-border bg-surface text-foreground focus:ring-foreground focus:border-foreground flex-1 rounded-md border px-3 py-2 focus:ring-2"
-                      placeholder={t('dialogs.compress.outputPathPlaceholder')}
-                    />
-                    <button
-                      onClick={handleBrowseOutputPath}
-                      className="border-border hover:bg-hover rounded-md border px-3 py-2 transition-colors"
-                      aria-label={t('dialogs.compress.browseOutputDir')}
-                    >
-                      <FolderOpen size={16} />
-                    </button>
-                  </div>
                 </div>
+              )}
 
-                {/* Format Selection */}
-                <div>
-                  <label className="text-foreground mb-2 block text-sm font-medium">
-                    {t('dialogs.compress.format')}
-                  </label>
-                  <div className="grid grid-cols-4 gap-2">
-                    {(['Zip', 'TarGz', 'TarBz2', 'SevenZ'] as CompressionFormat[]).map((fmt) => (
-                      <button
-                        key={fmt}
-                        onClick={() => handleFormatChange(fmt)}
-                        className={`rounded-md border p-3 transition-colors ${
-                          format === fmt
-                            ? 'border-foreground bg-selection text-foreground text-foreground bg-opacity-20'
-                            : 'border-border hover:bg-hover text-foreground'
-                        }`}
-                      >
-                        <div className="font-medium">{fmt === 'SevenZ' ? '7z' : fmt}</div>
-                        <div className="text-text-dim text-xs">.{getExtensionForFormat(fmt)}</div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Compression Level */}
-                <div>
-                  <label className="text-foreground mb-2 block text-sm font-medium">
-                    {t('dialogs.compress.level', { level: compressionLevel })}
-                  </label>
-                  <input
-                    type="range"
-                    min="1"
-                    max="9"
-                    value={compressionLevel}
-                    onChange={(e) => setCompressionLevel(parseInt(e.target.value))}
-                    className="bg-hover h-2 w-full cursor-pointer appearance-none rounded-lg"
+              {/* Output Path */}
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="compress-output-path">{t('dialogs.compress.outputPath')}</Label>
+                <div className="flex gap-2">
+                  <Input
+                    id="compress-output-path"
+                    type="text"
+                    value={outputPath}
+                    onChange={(e) => setOutputPath(e.target.value)}
+                    className="flex-1"
+                    placeholder={t('dialogs.compress.outputPathPlaceholder')}
                   />
-                  <div className="text-text-dim mt-1 flex justify-between text-xs">
-                    <span>{t('dialogs.compress.levelFastest')}</span>
-                    <span>{t('dialogs.compress.levelBest')}</span>
-                  </div>
-                </div>
-
-                {/* Password Protection */}
-                <div>
-                  <label className="text-foreground mb-2 block text-sm font-medium">
-                    {t('dialogs.compress.passwordLabel')}
-                  </label>
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="border-border bg-surface text-foreground focus:ring-foreground focus:border-foreground w-full rounded-md border px-3 py-2 focus:ring-2"
-                    placeholder={t('dialogs.compress.passwordPlaceholder')}
-                  />
-                  <p className="text-text-dim mt-1 text-xs">{t('dialogs.compress.passwordNote')}</p>
-                </div>
-
-                {/* Options */}
-                <div className="space-y-3">
-                  <h4 className="text-foreground text-sm font-medium">
-                    {t('dialogs.compress.options')}
-                  </h4>
-                  <div className="space-y-2">
-                    <label className="flex cursor-pointer items-center space-x-2">
-                      <input
-                        type="checkbox"
-                        checked={includeHidden}
-                        onChange={(e) => setIncludeHidden(e.target.checked)}
-                        className="text-foreground bg-surface border-border focus:ring-foreground h-4 w-4 rounded"
-                      />
-                      <span className="text-foreground text-sm">
-                        {t('dialogs.compress.includeHidden')}
-                      </span>
-                    </label>
-                    <label className="flex cursor-pointer items-center space-x-2">
-                      <input
-                        type="checkbox"
-                        checked={followSymlinks}
-                        onChange={(e) => setFollowSymlinks(e.target.checked)}
-                        className="text-foreground bg-surface border-border focus:ring-foreground h-4 w-4 rounded"
-                      />
-                      <span className="text-foreground text-sm">
-                        {t('dialogs.compress.followSymlinks')}
-                      </span>
-                    </label>
-                  </div>
+                  <Button
+                    size="icon"
+                    onClick={handleBrowseOutputPath}
+                    aria-label={t('dialogs.compress.browseOutputDir')}
+                  >
+                    {/* "folder-open" is not in @chris/ui's icon set. */}
+                    <FolderOpen className="size-icon" />
+                  </Button>
                 </div>
               </div>
-            )}
-          </div>
-        </ScrollArea>
 
-        {/* Footer */}
-        <div className="border-border bg-surface flex justify-end space-x-3 border-t p-6">
-          <button
-            onClick={handleClose}
-            disabled={compressing}
-            className="text-foreground hover:bg-hover rounded px-4 py-2 transition-colors disabled:opacity-50"
-            aria-label={t('common.cancel')}
-          >
+              {/* Format Selection */}
+              <div className="flex flex-col gap-1">
+                <Label id="compress-format-label">{t('dialogs.compress.format')}</Label>
+                <RadioGroup
+                  value={format}
+                  onValueChange={(v) => handleFormatChange(v as CompressionFormat)}
+                  aria-labelledby="compress-format-label"
+                  className="grid-cols-4"
+                >
+                  {(['Zip', 'TarGz', 'TarBz2', 'SevenZ'] as CompressionFormat[]).map((fmt) => (
+                    <RadioCard
+                      key={fmt}
+                      value={fmt}
+                      label={<span className="font-medium">{fmt === 'SevenZ' ? '7z' : fmt}</span>}
+                      description={`.${getExtensionForFormat(fmt)}`}
+                    />
+                  ))}
+                </RadioGroup>
+              </div>
+
+              {/* Compression Level */}
+              <div className="flex flex-col gap-2">
+                <Label>{t('dialogs.compress.level', { level: compressionLevel })}</Label>
+                <Slider
+                  value={compressionLevel}
+                  onChange={setCompressionLevel}
+                  min={1}
+                  max={9}
+                  label={t('dialogs.compress.level', { level: compressionLevel })}
+                />
+                <div className="text-text-dim flex justify-between text-xs">
+                  <span>{t('dialogs.compress.levelFastest')}</span>
+                  <span>{t('dialogs.compress.levelBest')}</span>
+                </div>
+              </div>
+
+              {/* Password Protection */}
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="compress-password">{t('dialogs.compress.passwordLabel')}</Label>
+                <PasswordInput
+                  id="compress-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={t('dialogs.compress.passwordPlaceholder')}
+                />
+                <p className="text-text-dim text-xs">{t('dialogs.compress.passwordNote')}</p>
+              </div>
+
+              {/* Options */}
+              <div className="space-y-3">
+                <h4 className="text-foreground text-sm font-medium">
+                  {t('dialogs.compress.options')}
+                </h4>
+                <div className="space-y-2">
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <Checkbox
+                      checked={includeHidden}
+                      onCheckedChange={(c) => setIncludeHidden(c === true)}
+                    />
+                    <span className="text-foreground text-sm">
+                      {t('dialogs.compress.includeHidden')}
+                    </span>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <Checkbox
+                      checked={followSymlinks}
+                      onCheckedChange={(c) => setFollowSymlinks(c === true)}
+                    />
+                    <span className="text-foreground text-sm">
+                      {t('dialogs.compress.followSymlinks')}
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogBody>
+
+        <DialogFooter>
+          <Button onClick={handleClose} disabled={compressing} aria-label={t('common.cancel')}>
             {t('common.cancel')}
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="primary"
             onClick={handleCompress}
-            disabled={compressing || loading || !outputPath.trim()}
-            className="bg-selection text-foreground hover:bg-pressed flex items-center space-x-2 rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            loading={compressing}
+            disabled={loading || !outputPath.trim()}
             aria-label={
               compressing ? t('dialogs.compress.compressing') : t('dialogs.compress.compress')
             }
           >
-            {compressing && (
-              <div className="border-border h-4 w-4 animate-spin rounded-full border-b-2" />
-            )}
-            <span>
-              {compressing ? t('dialogs.compress.compressing') : t('dialogs.compress.compress')}
-            </span>
-          </button>
-        </div>
-      </div>
-    </div>
+            {compressing ? t('dialogs.compress.compressing') : t('dialogs.compress.compress')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

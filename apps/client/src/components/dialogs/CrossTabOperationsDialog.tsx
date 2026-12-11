@@ -1,5 +1,20 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Move } from 'lucide-react';
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Input,
+  Label,
+  ProgressBar,
+} from '@chris/ui';
 import type { CrossTabSelection } from '@/hooks/use-cross-tab-selection';
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -16,249 +31,6 @@ interface CrossTabOperationsDialogProps {
   onDeleteAll: () => Promise<void>;
   onPickFolder: () => Promise<string | null>;
 }
-
-// ── Styles ───────────────────────────────────────────────────────────────────
-
-const overlayStyle: React.CSSProperties = {
-  position: 'fixed',
-  inset: 0,
-  zIndex: 9998,
-  background: 'rgba(0, 0, 0, 0.5)',
-  backdropFilter: 'blur(4px)',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
-
-const dialogStyle: React.CSSProperties = {
-  background: 'var(--color-surface-dim)',
-  border: '1px solid var(--color-border)',
-  borderRadius: 12,
-  width: 560,
-  maxHeight: '80vh',
-  display: 'flex',
-  flexDirection: 'column',
-  boxShadow: '0 16px 48px rgba(0, 0, 0, 0.4)',
-  backdropFilter: 'blur(20px)',
-  overflow: 'hidden',
-};
-
-const headerStyle: React.CSSProperties = {
-  padding: '16px 20px',
-  borderBottom: '1px solid var(--color-border)',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-};
-
-const titleStyle: React.CSSProperties = {
-  fontSize: 14,
-  fontWeight: 600,
-  color: 'var(--color-foreground)',
-  margin: 0,
-};
-
-const subtitleStyle: React.CSSProperties = {
-  fontSize: 11,
-  color: 'var(--color-text-dim)',
-  marginTop: 2,
-};
-
-const bodyStyle: React.CSSProperties = {
-  flex: 1,
-  overflowY: 'auto',
-  padding: '12px 20px',
-};
-
-const tabGroupStyle: React.CSSProperties = {
-  marginBottom: 12,
-};
-
-const tabGroupHeaderStyle: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: 6,
-  padding: '6px 0',
-  fontSize: 12,
-  fontWeight: 600,
-  color: 'var(--color-muted-foreground)',
-};
-
-const fileItemStyle: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: 6,
-  padding: '3px 0 3px 20px',
-  fontSize: 12,
-  color: 'var(--color-foreground)',
-};
-
-const destinationSectionStyle: React.CSSProperties = {
-  padding: '12px 20px',
-  borderTop: '1px solid var(--color-border)',
-};
-
-const destinationRowStyle: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: 8,
-};
-
-const destinationInputStyle: React.CSSProperties = {
-  flex: 1,
-  padding: '6px 10px',
-  fontSize: 12,
-  background: 'var(--color-surface)',
-  border: '1px solid var(--color-border)',
-  borderRadius: 6,
-  color: 'var(--color-foreground)',
-  outline: 'none',
-};
-
-const browseButtonStyle: React.CSSProperties = {
-  padding: '6px 12px',
-  fontSize: 12,
-  fontWeight: 500,
-  background: 'var(--color-hover)',
-  border: '1px solid var(--color-border)',
-  borderRadius: 6,
-  color: 'var(--color-foreground)',
-  cursor: 'pointer',
-  whiteSpace: 'nowrap',
-};
-
-const footerStyle: React.CSSProperties = {
-  padding: '12px 20px',
-  borderTop: '1px solid var(--color-border)',
-  display: 'flex',
-  gap: 8,
-  flexWrap: 'wrap',
-};
-
-const actionButtonBase: React.CSSProperties = {
-  padding: '7px 14px',
-  fontSize: 12,
-  fontWeight: 500,
-  borderRadius: 6,
-  border: '1px solid var(--color-border)',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  gap: 6,
-  transition: 'background 0.15s ease, opacity 0.15s ease',
-};
-
-const primaryButtonStyle: React.CSSProperties = {
-  ...actionButtonBase,
-  background: 'var(--color-foreground)',
-  color: 'var(--color-primary-foreground)',
-  border: '1px solid var(--color-foreground)',
-};
-
-const dangerButtonStyle: React.CSSProperties = {
-  ...actionButtonBase,
-  background: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
-  color: 'var(--color-bad)',
-  border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
-};
-
-const defaultButtonStyle: React.CSSProperties = {
-  ...actionButtonBase,
-  background: 'var(--color-hover)',
-  color: 'var(--color-foreground)',
-};
-
-const closeButtonStyle: React.CSSProperties = {
-  background: 'transparent',
-  border: 'none',
-  color: 'var(--color-text-dim)',
-  cursor: 'pointer',
-  padding: 4,
-  borderRadius: 4,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
-
-const progressBarContainerStyle: React.CSSProperties = {
-  width: '100%',
-  height: 4,
-  borderRadius: 2,
-  background: 'var(--color-border)',
-  overflow: 'hidden',
-  marginTop: 8,
-};
-
-const progressBarFillStyle = (pct: number): React.CSSProperties => ({
-  height: '100%',
-  width: `${pct}%`,
-  background: 'var(--color-foreground)',
-  borderRadius: 2,
-  transition: 'width 0.3s ease',
-});
-
-const statusTextStyle: React.CSSProperties = {
-  fontSize: 11,
-  color: 'var(--color-text-dim)',
-  marginTop: 6,
-};
-
-// ── SVG icons (inline) ──────────────────────────────────────────────────────
-
-const FolderIcon = () => {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      style={{ flexShrink: 0, color: 'var(--color-muted-foreground)' }}
-    >
-      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-    </svg>
-  );
-};
-
-const FileIcon = () => {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      style={{ flexShrink: 0, color: 'var(--color-text-dim)' }}
-    >
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <polyline points="14 2 14 8 20 8" />
-    </svg>
-  );
-};
-
-const CloseIcon = () => {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-};
 
 // ── Component ────────────────────────────────────────────────────────────────
 
@@ -360,83 +132,61 @@ const CrossTabOperationsDialog = ({
     }
   }, [onDeleteAll, onClose]);
 
-  if (!isOpen) return null;
+  /** Close unless an operation is running. */
+  const handleClose = useCallback(() => {
+    if (isProcessing) return;
+    onClose();
+  }, [isProcessing, onClose]);
 
   const hasDestination = destination.trim().length > 0;
+  const destDisabled = !hasDestination || isProcessing;
 
   return (
-    <div
-      style={overlayStyle}
-      onClick={(e) => {
-        if (e.target === e.currentTarget && !isProcessing) onClose();
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) handleClose();
       }}
     >
-      <div style={dialogStyle}>
-        {/* Header */}
-        <div style={headerStyle}>
-          <div>
-            <h2 style={titleStyle}>{t('dialogs.crossTab.title')}</h2>
-            <div style={subtitleStyle}>
-              {t('dialogs.crossTab.subtitle', {
-                fileCount: totalSelectedCount,
-                tabCount: selectedTabCount,
-              })}
-            </div>
-          </div>
-          <button
-            style={closeButtonStyle}
-            onClick={onClose}
-            disabled={isProcessing}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'transparent';
-            }}
-            aria-label={t('common.close')}
-          >
-            <CloseIcon />
-          </button>
-        </div>
+      <DialogContent
+        className="max-h-[80dvh] max-w-xl"
+        // A stray click shouldn't drop a typed destination.
+        onInteractOutside={(e) => e.preventDefault()}
+      >
+        <DialogHeader>
+          <DialogTitle className="text-base">{t('dialogs.crossTab.title')}</DialogTitle>
+          <DialogDescription className="text-text-dim text-xs">
+            {t('dialogs.crossTab.subtitle', {
+              fileCount: totalSelectedCount,
+              tabCount: selectedTabCount,
+            })}
+          </DialogDescription>
+        </DialogHeader>
 
         {/* Body: file list grouped by tab */}
-        <div style={bodyStyle}>
+        <DialogBody>
           {selectionEntries.map((sel) => (
-            <div key={sel.tabId} style={tabGroupStyle}>
-              <div style={tabGroupHeaderStyle}>
-                <FolderIcon />
+            <div key={sel.tabId} className="mb-3">
+              <div className="text-muted-foreground flex items-center gap-1.5 py-1.5 text-xs font-semibold">
+                <Icon name="folder" size="sm" />
                 <span>{sel.tabPath}</span>
-                <span
-                  style={{
-                    fontSize: 11,
-                    color: 'var(--color-text-dim)',
-                    fontWeight: 400,
-                  }}
-                >
+                <span className="text-text-dim font-normal">
                   ({t('dialogs.crossTab.fileCount', { count: sel.files.length })})
                 </span>
               </div>
               {sel.files.map((file) => (
-                <div key={file.path} style={fileItemStyle}>
-                  {file.is_dir ? <FolderIcon /> : <FileIcon />}
-                  <span
-                    style={{
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {file.name}
-                  </span>
+                <div
+                  key={file.path}
+                  className="text-foreground flex items-center gap-1.5 py-0.5 pl-5 text-xs"
+                >
+                  <Icon
+                    name={file.is_dir ? 'folder' : 'file'}
+                    size="sm"
+                    className={file.is_dir ? 'text-muted-foreground' : 'text-text-dim'}
+                  />
+                  <span className="truncate">{file.name}</span>
                   {!file.is_dir && file.size > 0 && (
-                    <span
-                      style={{
-                        fontSize: 10,
-                        color: 'var(--color-text-dim)',
-                        marginLeft: 'auto',
-                        flexShrink: 0,
-                      }}
-                    >
+                    <span className="text-text-dim ml-auto shrink-0 text-xs">
                       {formatSize(file.size)}
                     </span>
                   )}
@@ -444,248 +194,68 @@ const CrossTabOperationsDialog = ({
               ))}
             </div>
           ))}
-        </div>
+        </DialogBody>
 
         {/* Destination input */}
-        <div style={destinationSectionStyle}>
-          <div style={{ fontSize: 11, color: 'var(--color-text-dim)', marginBottom: 6 }}>
+        <div className="border-border flex flex-col gap-1.5 border-t pt-3">
+          <Label htmlFor="cross-tab-destination" className="text-text-dim text-xs font-normal">
             {t('dialogs.crossTab.destinationLabel')}
-          </div>
-          <div style={destinationRowStyle}>
-            <input
-              style={destinationInputStyle}
+          </Label>
+          <div className="flex items-center gap-2">
+            <Input
+              id="cross-tab-destination"
+              className="flex-1"
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
               placeholder={t('dialogs.crossTab.destinationPlaceholder')}
               disabled={isProcessing}
-              onFocus={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-foreground)';
-              }}
-              onBlur={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-border)';
-              }}
             />
-            <button
-              style={browseButtonStyle}
-              onClick={handleBrowse}
-              disabled={isProcessing}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.background = 'var(--color-surface-dim)';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-              }}
-            >
+            <Button onClick={handleBrowse} disabled={isProcessing}>
               {t('dialogs.crossTab.browse')}
-            </button>
+            </Button>
           </div>
 
           {/* Progress indicator */}
           {isProcessing && (
             <>
-              <div style={progressBarContainerStyle}>
-                <div style={progressBarFillStyle(progress)} />
-              </div>
-              {statusMessage && <div style={statusTextStyle}>{statusMessage}</div>}
+              <ProgressBar thin value={progress} max={100} className="mt-2" />
+              {statusMessage && <div className="text-text-dim text-xs">{statusMessage}</div>}
             </>
+          )}
+          {/* An error leaves processing off but keeps its message visible. */}
+          {!isProcessing && statusMessage && (
+            <div className="text-bad text-xs">{statusMessage}</div>
           )}
         </div>
 
         {/* Footer with operation buttons */}
-        <div style={footerStyle}>
-          <button
-            style={{
-              ...primaryButtonStyle,
-              opacity: hasDestination && !isProcessing ? 1 : 0.5,
-              cursor: hasDestination && !isProcessing ? 'pointer' : 'not-allowed',
-            }}
-            onClick={handleMoveAll}
-            disabled={!hasDestination || isProcessing}
-            onMouseEnter={(e) => {
-              if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.opacity = '0.85';
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.opacity = '1';
-              }
-            }}
-          >
-            <MoveIcon />
+        <DialogFooter className="flex-wrap justify-start">
+          <Button variant="primary" onClick={handleMoveAll} disabled={destDisabled}>
+            {/* "move" is not in @chris/ui's icon set. */}
+            <Move className="size-icon" aria-hidden />
             {t('dialogs.crossTab.moveAll')}
-          </button>
-          <button
-            style={{
-              ...defaultButtonStyle,
-              opacity: hasDestination && !isProcessing ? 1 : 0.5,
-              cursor: hasDestination && !isProcessing ? 'pointer' : 'not-allowed',
-            }}
-            onClick={handleCopyAll}
-            disabled={!hasDestination || isProcessing}
-            onMouseEnter={(e) => {
-              if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--color-surface-dim)';
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-              }
-            }}
-          >
-            <CopyIcon />
+          </Button>
+          <Button icon="copy" onClick={handleCopyAll} disabled={destDisabled}>
             {t('dialogs.crossTab.copyAll')}
-          </button>
-          <button
-            style={{
-              ...defaultButtonStyle,
-              opacity: hasDestination && !isProcessing ? 1 : 0.5,
-              cursor: hasDestination && !isProcessing ? 'pointer' : 'not-allowed',
-            }}
-            onClick={handleCompressAll}
-            disabled={!hasDestination || isProcessing}
-            onMouseEnter={(e) => {
-              if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--color-surface-dim)';
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-              }
-            }}
-          >
-            <CompressIcon />
+          </Button>
+          <Button icon="archive" onClick={handleCompressAll} disabled={destDisabled}>
             {t('dialogs.crossTab.compressAll')}
-          </button>
-          <button
-            style={{
-              ...dangerButtonStyle,
-              opacity: !isProcessing ? 1 : 0.5,
-              cursor: !isProcessing ? 'pointer' : 'not-allowed',
-            }}
-            onClick={handleDeleteAll}
-            disabled={isProcessing}
-            onMouseEnter={(e) => {
-              if (!isProcessing) {
-                (e.currentTarget as HTMLElement).style.background =
-                  'color-mix(in srgb, var(--color-bad) 25%, transparent)';
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (!isProcessing) {
-                (e.currentTarget as HTMLElement).style.background =
-                  'color-mix(in srgb, var(--color-bad) 15%, transparent)';
-              }
-            }}
-          >
-            <TrashIcon />
+          </Button>
+          <Button variant="danger" icon="trash-2" onClick={handleDeleteAll} disabled={isProcessing}>
             {t('dialogs.crossTab.deleteAll')}
-          </button>
+          </Button>
 
-          {/* Spacer + close */}
-          <div style={{ flex: 1 }} />
-          <button
-            style={{
-              ...actionButtonBase,
-              background: 'transparent',
-              color: 'var(--color-text-dim)',
-              cursor: isProcessing ? 'not-allowed' : 'pointer',
-            }}
-            onClick={onClose}
-            disabled={isProcessing}
-          >
+          <div className="flex-1" />
+          <Button variant="ghost" onClick={handleClose} disabled={isProcessing}>
             {t('common.cancel')}
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 
 export default React.memo(CrossTabOperationsDialog);
-
-// ── Tiny inline icons ────────────────────────────────────────────────────────
-
-const MoveIcon = () => {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="5 9 2 12 5 15" />
-      <polyline points="9 5 12 2 15 5" />
-      <polyline points="15 19 12 22 9 19" />
-      <polyline points="19 9 22 12 19 15" />
-      <line x1="2" y1="12" x2="22" y2="12" />
-      <line x1="12" y1="2" x2="12" y2="22" />
-    </svg>
-  );
-};
-
-const CopyIcon = () => {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-    </svg>
-  );
-};
-
-const CompressIcon = () => {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3" />
-      <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
-      <line x1="4" y1="12" x2="20" y2="12" />
-      <polyline points="8 8 12 4 16 8" />
-      <polyline points="16 16 12 20 8 16" />
-    </svg>
-  );
-};
-
-const TrashIcon = () => {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="3 6 5 6 21 6" />
-      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-    </svg>
-  );
-};
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 

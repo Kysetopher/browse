@@ -1,4 +1,18 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Bookmark, Pin } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  Input,
+  Kbd,
+  PointMenu,
+  cn,
+} from '@chris/ui';
 import {
   getPathBookmarks,
   setPathBookmark,
@@ -6,224 +20,6 @@ import {
   getFolderName,
   type PathBookmark,
 } from '@/lib/path-bookmarks';
-
-// ── Styles (inline, using CSS variables) ──────────────────────────────────────
-
-const styles = {
-  overlay: {
-    position: 'fixed' as const,
-    inset: 0,
-    zIndex: 9998,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    backdropFilter: 'blur(4px)',
-    animation: 'fadeIn 150ms ease-out',
-  },
-  dialog: {
-    position: 'relative' as const,
-    width: '100%',
-    maxWidth: '560px',
-    maxHeight: '80vh',
-    margin: '0 16px',
-    borderRadius: '12px',
-    backgroundColor: 'var(--color-popover)',
-    border: '1px solid var(--color-border)',
-    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-    display: 'flex',
-    flexDirection: 'column' as const,
-    overflow: 'hidden',
-    animation: 'slideUp 200ms ease-out',
-  },
-  header: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: '16px 20px 12px',
-    borderBottom: '1px solid var(--color-border)',
-    flexShrink: 0,
-  },
-  titleRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-  },
-  title: {
-    fontSize: '16px',
-    fontWeight: 600,
-    color: 'var(--color-foreground)',
-    margin: 0,
-  },
-  closeButton: {
-    padding: '4px',
-    borderRadius: '6px',
-    border: 'none',
-    backgroundColor: 'transparent',
-    color: 'var(--color-muted-foreground)',
-    cursor: 'pointer',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transition: 'background-color 150ms, color 150ms',
-  },
-  body: {
-    flex: 1,
-    overflowY: 'auto' as const,
-    padding: '16px 20px 20px',
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(3, 1fr)',
-    gap: '8px',
-  },
-  slot: {
-    position: 'relative' as const,
-    display: 'flex',
-    flexDirection: 'column' as const,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '6px',
-    padding: '14px 10px',
-    borderRadius: '10px',
-    border: '1px solid var(--color-border)',
-    backgroundColor: 'var(--color-surface-dim)',
-    cursor: 'pointer',
-    transition: 'background-color 150ms, border-color 150ms, box-shadow 150ms',
-    minHeight: '90px',
-    textAlign: 'center' as const,
-  },
-  slotHover: {
-    backgroundColor: 'var(--color-hover)',
-    borderColor: 'var(--color-foreground)',
-  },
-  slotActive: {
-    borderColor: 'var(--color-foreground)',
-    boxShadow: '0 0 0 1px var(--color-foreground)',
-  },
-  numberBadge: {
-    position: 'absolute' as const,
-    top: '6px',
-    left: '8px',
-    width: '20px',
-    height: '20px',
-    borderRadius: '5px',
-    backgroundColor: 'var(--color-hover)',
-    border: '1px solid var(--color-border)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '11px',
-    fontWeight: 600,
-    fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-    color: 'var(--color-muted-foreground)',
-  },
-  numberBadgeActive: {
-    backgroundColor: 'var(--color-foreground)',
-    borderColor: 'var(--color-foreground)',
-    color: 'var(--color-primary-foreground)',
-  },
-  slotIcon: {
-    fontSize: '20px',
-    lineHeight: 1,
-  },
-  slotLabel: {
-    fontSize: '12px',
-    fontWeight: 500,
-    color: 'var(--color-foreground)',
-    maxWidth: '100%',
-    overflow: 'hidden' as const,
-    textOverflow: 'ellipsis' as const,
-    whiteSpace: 'nowrap' as const,
-  },
-  slotPath: {
-    fontSize: '10px',
-    color: 'var(--color-muted-foreground)',
-    maxWidth: '100%',
-    overflow: 'hidden' as const,
-    textOverflow: 'ellipsis' as const,
-    whiteSpace: 'nowrap' as const,
-    opacity: 0.7,
-  },
-  slotEmpty: {
-    fontSize: '12px',
-    color: 'var(--color-muted-foreground)',
-    opacity: 0.5,
-  },
-  currentIndicator: {
-    position: 'absolute' as const,
-    top: '6px',
-    right: '8px',
-    width: '6px',
-    height: '6px',
-    borderRadius: '50%',
-    backgroundColor: 'var(--color-muted-foreground)',
-  },
-  contextMenu: {
-    position: 'fixed' as const,
-    zIndex: 9999,
-    minWidth: '160px',
-    borderRadius: '8px',
-    backgroundColor: 'var(--color-surface-dim)',
-    backdropFilter: 'blur(12px)',
-    WebkitBackdropFilter: 'blur(12px)',
-    border: '1px solid var(--color-border)',
-    boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
-    padding: '4px',
-    animation: 'fadeIn 100ms ease-out',
-  },
-  contextMenuItem: {
-    display: 'flex',
-    alignItems: 'center',
-    width: '100%',
-    padding: '6px 12px',
-    fontSize: '12px',
-    border: 'none',
-    backgroundColor: 'transparent',
-    color: 'var(--color-foreground)',
-    cursor: 'pointer',
-    borderRadius: '4px',
-    transition: 'background-color 150ms',
-    textAlign: 'left' as const,
-    gap: '8px',
-  },
-  footer: {
-    padding: '10px 20px',
-    borderTop: '1px solid var(--color-border)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexShrink: 0,
-    fontSize: '11px',
-    color: 'var(--color-muted-foreground)',
-  },
-  kbd: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '2px 6px',
-    fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-    fontSize: '10px',
-    fontWeight: 500,
-    color: 'var(--color-muted-foreground)',
-    backgroundColor: 'var(--color-hover)',
-    border: '1px solid var(--color-border)',
-    borderRadius: '3px',
-    lineHeight: '16px',
-    boxShadow: '0 1px 0 var(--color-border)',
-  },
-  editInput: {
-    width: '100%',
-    padding: '4px 8px',
-    fontSize: '12px',
-    borderRadius: '6px',
-    border: '1px solid var(--color-border)',
-    backgroundColor: 'var(--color-surface-dim)',
-    color: 'var(--color-foreground)',
-    outline: 'none',
-    transition: 'border-color 150ms',
-  },
-} as const;
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -237,13 +33,11 @@ interface PathBookmarksDialogProps {
 const PathBookmarksDialog = React.memo(
   ({ isOpen, onClose, currentPath, onNavigate }: PathBookmarksDialogProps) => {
     const [bookmarks, setBookmarks] = useState<PathBookmark[]>([]);
-    const [hoveredSlot, setHoveredSlot] = useState<number | null>(null);
     const [contextMenu, setContextMenu] = useState<{ x: number; y: number; slot: number } | null>(
       null,
     );
     const [editingSlot, setEditingSlot] = useState<number | null>(null);
     const [editLabel, setEditLabel] = useState('');
-    const overlayRef = useRef<HTMLDivElement>(null);
     const editInputRef = useRef<HTMLInputElement>(null);
 
     // Load bookmarks when dialog opens and listen for changes
@@ -265,41 +59,6 @@ const PathBookmarksDialog = React.memo(
         return () => clearTimeout(timer);
       }
     }, [editingSlot]);
-
-    // Close on Escape
-    useEffect(() => {
-      if (!isOpen) return;
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          e.stopPropagation();
-          if (editingSlot !== null) {
-            setEditingSlot(null);
-          } else if (contextMenu) {
-            setContextMenu(null);
-          } else {
-            onClose();
-          }
-        }
-      };
-      document.addEventListener('keydown', handleKeyDown, true);
-      return () => document.removeEventListener('keydown', handleKeyDown, true);
-    }, [isOpen, onClose, editingSlot, contextMenu]);
-
-    // Close context menu on click elsewhere
-    useEffect(() => {
-      if (!contextMenu) return;
-      const close = () => setContextMenu(null);
-      document.addEventListener('click', close, { once: true });
-      return () => document.removeEventListener('click', close);
-    }, [contextMenu]);
-
-    const handleOverlayClick = useCallback(
-      (e: React.MouseEvent) => {
-        if (e.target === overlayRef.current) onClose();
-      },
-      [onClose],
-    );
 
     const handleSlotClick = useCallback(
       (slot: number) => {
@@ -357,277 +116,160 @@ const PathBookmarksDialog = React.memo(
       setContextMenu(null);
     }, []);
 
-    if (!isOpen) return null;
-
     const bookmarkMap = new Map(bookmarks.map((b) => [b.slot, b]));
 
     return (
-      <div
-        ref={overlayRef}
-        style={styles.overlay}
-        onClick={handleOverlayClick}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Path Bookmarks"
+      <Dialog
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) onClose();
+        }}
       >
-        <div style={styles.dialog}>
-          {/* Header */}
-          <div style={styles.header}>
-            <div style={styles.titleRow}>
-              {/* Bookmark icon */}
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--color-muted-foreground)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-              </svg>
-              <h2 style={styles.title}>Path Bookmarks</h2>
+        <DialogContent
+          aria-label="Path Bookmarks"
+          className="max-h-[80dvh] max-w-xl"
+          onEscapeKeyDown={(e) => {
+            // Escape while renaming a slot cancels the rename, not the dialog.
+            if (editingSlot !== null) {
+              e.preventDefault();
+              setEditingSlot(null);
+            }
+          }}
+        >
+          <DialogHeader>
+            <div className="flex items-center gap-2">
+              {/* "bookmark" is not in @chris/ui's icon set. */}
+              <Bookmark className="size-icon text-muted-foreground" aria-hidden />
+              <DialogTitle className="text-base">Path Bookmarks</DialogTitle>
             </div>
-            <button
-              onClick={onClose}
-              style={styles.closeButton}
-              aria-label="Close"
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--color-hover)';
-                e.currentTarget.style.color = 'var(--color-foreground)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = 'var(--color-muted-foreground)';
-              }}
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-          </div>
+            <DialogDescription className="sr-only">
+              Nine folder slots: click to open, right-click to assign, rename or clear.
+            </DialogDescription>
+          </DialogHeader>
 
-          {/* Body — 3x3 grid of slots */}
-          <div style={styles.body}>
-            <div style={styles.grid}>
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((slot) => {
-                const bm = bookmarkMap.get(slot);
-                const isHovered = hoveredSlot === slot;
-                const isCurrentPath = bm ? bm.path === currentPath : false;
-                const displayLabel = bm?.label || (bm ? getFolderName(bm.path) : null);
+          {/* 3x3 grid of slots */}
+          <div className="grid grid-cols-3 gap-2">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((slot) => {
+              const bm = bookmarkMap.get(slot);
+              const isCurrentPath = bm ? bm.path === currentPath : false;
+              const displayLabel = bm?.label || (bm ? getFolderName(bm.path) : null);
 
-                return (
-                  <div
-                    key={slot}
-                    style={{
-                      ...styles.slot,
-                      ...(isHovered ? styles.slotHover : {}),
-                      ...(isCurrentPath ? styles.slotActive : {}),
-                    }}
-                    onClick={() => handleSlotClick(slot)}
-                    onContextMenu={(e) => handleSlotRightClick(e, slot)}
-                    onMouseEnter={() => setHoveredSlot(slot)}
-                    onMouseLeave={() => setHoveredSlot(null)}
-                    title={
+              return (
+                <div
+                  key={slot}
+                  className={cn(
+                    'bg-surface-dim hover:border-foreground hover:bg-hover relative flex min-h-[90px] cursor-pointer flex-col items-center justify-center gap-1.5 border px-2.5 py-3.5 text-center transition-colors',
+                    isCurrentPath ? 'border-foreground ring-foreground ring-1' : 'border-border',
+                  )}
+                  onClick={() => handleSlotClick(slot)}
+                  onContextMenu={(e) => handleSlotRightClick(e, slot)}
+                  title={
+                    bm ? `Ctrl+${slot}: ${bm.path}` : `Slot ${slot} — click to assign current path`
+                  }
+                >
+                  {/* Number badge */}
+                  <span
+                    className={cn(
+                      'absolute top-1.5 left-2 flex size-5 items-center justify-center border font-mono text-xs font-semibold',
                       bm
-                        ? `Ctrl+${slot}: ${bm.path}`
-                        : `Slot ${slot} — click to assign current path`
-                    }
-                  >
-                    {/* Number badge */}
-                    <span
-                      style={{
-                        ...styles.numberBadge,
-                        ...(bm ? styles.numberBadgeActive : {}),
-                      }}
-                    >
-                      {slot}
-                    </span>
-
-                    {/* Current path indicator */}
-                    {isCurrentPath && <span style={styles.currentIndicator} />}
-
-                    {bm ? (
-                      <>
-                        {/* Icon or folder icon */}
-                        <span style={styles.slotIcon}>
-                          {bm.icon || (
-                            <svg
-                              width="20"
-                              height="20"
-                              viewBox="0 0 24 24"
-                              fill="var(--color-foreground)"
-                              stroke="none"
-                            >
-                              <path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z" />
-                            </svg>
-                          )}
-                        </span>
-
-                        {/* Label / path */}
-                        {editingSlot === slot ? (
-                          <input
-                            ref={editInputRef}
-                            type="text"
-                            value={editLabel}
-                            onChange={(e) => setEditLabel(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') handleSaveLabel();
-                              if (e.key === 'Escape') setEditingSlot(null);
-                              e.stopPropagation();
-                            }}
-                            onBlur={handleSaveLabel}
-                            onClick={(e) => e.stopPropagation()}
-                            style={styles.editInput}
-                            placeholder="Label..."
-                          />
-                        ) : (
-                          <>
-                            <span style={styles.slotLabel}>{displayLabel}</span>
-                            <span style={styles.slotPath}>{bm.path}</span>
-                          </>
-                        )}
-                      </>
-                    ) : (
-                      <span style={styles.slotEmpty}>Empty</span>
+                        ? 'border-foreground bg-foreground text-primary-foreground'
+                        : 'border-border bg-hover text-muted-foreground',
                     )}
-                  </div>
-                );
-              })}
-            </div>
+                  >
+                    {slot}
+                  </span>
+
+                  {/* Current path indicator */}
+                  {isCurrentPath && (
+                    <span className="bg-muted-foreground absolute top-1.5 right-2 size-1.5" />
+                  )}
+
+                  {bm ? (
+                    <>
+                      {/* Icon or folder icon */}
+                      <span className="text-xl leading-none">
+                        {bm.icon || <Icon name="folder" className="text-foreground" />}
+                      </span>
+
+                      {/* Label / path */}
+                      {editingSlot === slot ? (
+                        <Input
+                          ref={editInputRef}
+                          type="text"
+                          value={editLabel}
+                          onChange={(e) => setEditLabel(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') handleSaveLabel();
+                            e.stopPropagation();
+                          }}
+                          onBlur={handleSaveLabel}
+                          onClick={(e) => e.stopPropagation()}
+                          className="w-full"
+                          placeholder="Label..."
+                        />
+                      ) : (
+                        <>
+                          <span className="text-foreground max-w-full truncate text-xs font-medium">
+                            {displayLabel}
+                          </span>
+                          <span className="text-text-dim max-w-full truncate text-xs">
+                            {bm.path}
+                          </span>
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    <span className="text-text-dim text-xs">Empty</span>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
-          {/* Footer */}
-          <div style={styles.footer}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
-              <span style={styles.kbd}>Ctrl</span>
-              <span>+</span>
-              <span style={styles.kbd}>1-9</span>
+          <DialogFooter className="text-muted-foreground items-center justify-between text-xs">
+            <span className="flex flex-wrap items-center gap-1">
+              <Kbd>Ctrl</Kbd>+<Kbd>1-9</Kbd>
               <span>navigate</span>
-              <span style={{ margin: '0 4px', opacity: 0.4 }}>|</span>
-              <span style={styles.kbd}>Ctrl</span>
-              <span>+</span>
-              <span style={styles.kbd}>Shift</span>
-              <span>+</span>
-              <span style={styles.kbd}>1-9</span>
+              <span className="text-text-dim mx-1">|</span>
+              <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>1-9</Kbd>
               <span>assign</span>
             </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              Press <span style={styles.kbd}>Esc</span> to close
+            <span className="flex items-center gap-1">
+              Press <Kbd>Esc</Kbd> to close
             </span>
-          </div>
-        </div>
+          </DialogFooter>
 
-        {/* Context menu */}
-        {contextMenu && (
-          <div
-            style={{
-              ...styles.contextMenu,
-              left: contextMenu.x,
-              top: contextMenu.y,
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              style={styles.contextMenuItem}
-              onClick={() => handleAssignCurrent(contextMenu.slot)}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--color-hover)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
-            >
-              {/* Pin icon */}
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="12" y1="17" x2="12" y2="22" />
-                <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17z" />
-              </svg>
-              Assign Current Path
-            </button>
-            {bookmarkMap.has(contextMenu.slot) && (
-              <>
-                <button
-                  style={styles.contextMenuItem}
-                  onClick={() => handleEditLabel(contextMenu.slot)}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--color-hover)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                  }}
-                >
-                  {/* Pencil icon */}
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                    <path d="m15 5 4 4" />
-                  </svg>
-                  Edit Label
-                </button>
-                <button
-                  style={{
-                    ...styles.contextMenuItem,
-                    color: 'var(--color-bad)',
-                  }}
-                  onClick={() => handleClearSlot(contextMenu.slot)}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--color-hover)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                  }}
-                >
-                  {/* Trash icon */}
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M3 6h18" />
-                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                  </svg>
-                  Clear
-                </button>
-              </>
-            )}
-          </div>
-        )}
-      </div>
+          {contextMenu && (
+            <PointMenu
+              at={{ x: contextMenu.x, y: contextMenu.y }}
+              onClose={() => setContextMenu(null)}
+              items={[
+                {
+                  id: 'assign',
+                  label: 'Assign Current Path',
+                  // "pin" is not in @chris/ui's icon set.
+                  icon: <Pin className="size-icon" aria-hidden />,
+                  onSelect: () => handleAssignCurrent(contextMenu.slot),
+                },
+                {
+                  id: 'edit',
+                  label: 'Edit Label',
+                  icon: 'pencil',
+                  visible: bookmarkMap.has(contextMenu.slot),
+                  onSelect: () => handleEditLabel(contextMenu.slot),
+                },
+                {
+                  id: 'clear',
+                  label: 'Clear',
+                  icon: 'trash-2',
+                  visible: bookmarkMap.has(contextMenu.slot),
+                  onSelect: () => handleClearSlot(contextMenu.slot),
+                },
+              ]}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     );
   },
 );

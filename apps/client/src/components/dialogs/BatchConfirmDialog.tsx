@@ -1,18 +1,19 @@
-import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  AlertTriangle,
-  Trash2,
-  FolderInput,
-  FileEdit,
-  ShieldAlert,
-  FolderClosed,
-  FileIcon,
-  ArrowRight,
-} from 'lucide-react';
+import { FolderInput, ShieldAlert } from 'lucide-react';
 import type { FileEntry } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
-import { ScrollArea } from '@chris/ui';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  ScrollArea,
+  type IconName,
+} from '@chris/ui';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -35,6 +36,16 @@ const getExtension = (name: string): string => {
   return dot > 0 ? name.slice(dot + 1).toUpperCase() : '';
 };
 
+/** An operation's icon: from @chris/ui's set, or (folder-input, shield-alert) a lucide component. */
+type OpIcon = IconName | 'folder-input' | 'shield-alert';
+
+const OpIconView = ({ icon, className }: { icon: OpIcon; className?: string }) => {
+  // "folder-input" and "shield-alert" are not in @chris/ui's icon set.
+  if (icon === 'folder-input') return <FolderInput className={`size-icon ${className ?? ''}`} />;
+  if (icon === 'shield-alert') return <ShieldAlert className={`size-icon ${className ?? ''}`} />;
+  return <Icon name={icon} className={className} />;
+};
+
 // ── Component ────────────────────────────────────────────────────────────────
 
 const BatchConfirmDialog = ({
@@ -46,65 +57,56 @@ const BatchConfirmDialog = ({
   onCancel,
 }: BatchConfirmDialogProps) => {
   const { t } = useTranslation();
-  const dialogRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isOpen && dialogRef.current) {
-      dialogRef.current.focus();
-    }
-  }, [isOpen]);
-
-  if (!isOpen || files.length === 0) return null;
 
   const OPERATION_META: Record<
     string,
     {
       label: string;
-      icon: React.ReactNode;
+      icon: OpIcon;
+      tone: string;
       destructive: boolean;
       warning?: string;
       confirmLabel: string;
-      confirmClass: string;
     }
   > = {
     delete: {
       label: t('dialogs.batchConfirm.operationDelete'),
-      icon: <Trash2 size={20} className="text-bad" />,
+      icon: 'trash-2',
+      tone: 'text-bad',
       destructive: true,
       warning: t('dialogs.batchConfirm.warningDelete'),
       confirmLabel: t('dialogs.batchConfirm.confirmDelete'),
-      confirmClass: 'bg-bad hover:bg-bad text-destructive-foreground',
     },
     move: {
       label: t('dialogs.batchConfirm.operationMove'),
-      icon: <FolderInput size={20} className="text-foreground" />,
+      icon: 'folder-input',
+      tone: 'text-foreground',
       destructive: false,
       confirmLabel: t('dialogs.batchConfirm.confirmMove'),
-      confirmClass: 'bg-selection text-foreground hover:opacity-90',
     },
     rename: {
       label: t('dialogs.batchConfirm.operationRename'),
-      icon: <FileEdit size={20} className="text-muted-foreground" />,
+      icon: 'file-pen',
+      tone: 'text-muted-foreground',
       destructive: false,
       confirmLabel: t('dialogs.batchConfirm.confirmRename'),
-      confirmClass: 'bg-selection text-foreground hover:opacity-90',
     },
     'secure-delete': {
       label: t('dialogs.batchConfirm.operationSecureDelete'),
-      icon: <ShieldAlert size={20} className="text-bad" />,
+      icon: 'shield-alert',
+      tone: 'text-bad',
       destructive: true,
       warning: t('dialogs.batchConfirm.warningSecureDelete'),
       confirmLabel: t('dialogs.batchConfirm.confirmSecureDelete'),
-      confirmClass: 'bg-bad hover:bg-bad text-destructive-foreground',
     },
   };
 
   const meta = OPERATION_META[operation] ?? {
     label: operation.charAt(0).toUpperCase() + operation.slice(1),
-    icon: <AlertTriangle size={20} className="text-muted-foreground" />,
+    icon: 'triangle-alert' as const,
+    tone: 'text-muted-foreground',
     destructive: false,
     confirmLabel: t('dialogs.batchConfirm.confirmGeneric', { operation }),
-    confirmClass: 'bg-selection text-foreground hover:opacity-90',
   };
 
   const totalSize = files.reduce((sum, f) => sum + (f.is_dir ? 0 : f.size), 0);
@@ -118,64 +120,38 @@ const BatchConfirmDialog = ({
   const summaryText = parts.join(', ');
   const sizeText = totalSize > 0 ? formatFileSize(totalSize) : null;
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      onCancel();
-    }
-    if (e.key === 'Enter') {
-      onConfirm();
-    }
-  };
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-      role="presentation"
+    // Escape, the close button and a click outside all cancel (nothing is lost).
+    <Dialog
+      open={isOpen && files.length > 0}
+      onOpenChange={(open) => {
+        if (!open) onCancel();
+      }}
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-labelledby="batch-confirm-title"
-        aria-modal="true"
-        tabIndex={-1}
-        className="bg-surface-dim border-border flex max-h-[80vh] w-[540px] max-w-[90vw] flex-col rounded-lg border shadow-2xl outline-none"
-        onKeyDown={handleKeyDown}
-      >
-        {/* Header */}
-        <div className="border-border flex shrink-0 items-center justify-between border-b p-5">
-          <div className="flex items-center gap-3">
-            {meta.icon}
-            <h2 id="batch-confirm-title" className="text-foreground text-lg font-semibold">
-              {t('dialogs.batchConfirm.title', { label: meta.label, count: files.length })}
-            </h2>
-          </div>
-          <button
-            onClick={onCancel}
-            className="hover:bg-hover rounded-md p-2 transition-colors"
-            aria-label={t('common.close')}
-          >
-            <svg className="text-text-dim h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                fillRule="evenodd"
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
-        </div>
+      <DialogContent className="max-w-xl">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <OpIconView icon={meta.icon} className={meta.tone} />
+            {t('dialogs.batchConfirm.title', { label: meta.label, count: files.length })}
+          </DialogTitle>
+          <DialogDescription>
+            {summaryText}
+            {sizeText ? t('dialogs.batchConfirm.sizeTotal', { size: sizeText }) : ''}
+          </DialogDescription>
+        </DialogHeader>
 
         {/* Warning Banner (destructive ops only) */}
         {meta.destructive && meta.warning && (
-          <div className="border-bad/30 bg-bad/10 mx-5 mt-4 flex shrink-0 items-start gap-3 rounded-lg border p-3">
-            <AlertTriangle size={18} className="text-bad mt-0.5 shrink-0" />
+          <div className="border-bad/30 bg-bad/10 flex shrink-0 items-start gap-3 border p-3">
+            <Icon name="triangle-alert" className="text-bad mt-0.5" />
             <p className="text-bad text-sm">{meta.warning}</p>
           </div>
         )}
 
         {/* Destination (move operations) */}
         {operation === 'move' && destination && (
-          <div className="bg-hover border-border mx-5 mt-4 flex shrink-0 items-center gap-2 rounded-lg border p-3">
-            <ArrowRight size={16} className="text-foreground shrink-0" />
+          <div className="bg-secondary border-border flex shrink-0 items-center gap-2 border p-3">
+            <Icon name="arrow-right" className="text-foreground" />
             <div className="min-w-0">
               <div className="text-text-dim text-xs">{t('dialogs.batchConfirm.destination')}</div>
               <div className="text-foreground truncate text-sm" title={destination}>
@@ -186,11 +162,11 @@ const BatchConfirmDialog = ({
         )}
 
         {/* File list */}
-        <div className="mx-5 mt-4 min-h-0 flex-1 overflow-hidden">
+        <div className="min-h-0">
           <div className="text-text-dim mb-2 text-xs font-medium tracking-wide uppercase">
             {t('dialogs.batchConfirm.affectedItems')}
           </div>
-          <ScrollArea className="border-border bg-surface max-h-[280px] rounded-lg border">
+          <ScrollArea className="border-border bg-surface max-h-[280px] border">
             {files.map((file, index) => (
               <div
                 key={file.path}
@@ -200,9 +176,9 @@ const BatchConfirmDialog = ({
               >
                 {/* Icon */}
                 {file.is_dir ? (
-                  <FolderClosed size={16} className="text-foreground shrink-0" />
+                  <Icon name="folder" className="text-foreground" />
                 ) : (
-                  <FileIcon size={16} className="text-text-dim shrink-0" />
+                  <Icon name="file" className="text-text-dim" />
                 )}
 
                 {/* Name + path */}
@@ -229,32 +205,23 @@ const BatchConfirmDialog = ({
           </ScrollArea>
         </div>
 
-        {/* Summary line */}
-        <div className="text-text-dim mx-5 mt-3 shrink-0 text-xs">
-          {summaryText}
-          {sizeText ? t('dialogs.batchConfirm.sizeTotal', { size: sizeText }) : ''}
-        </div>
-
-        {/* Footer */}
-        <div className="border-border mt-4 flex shrink-0 justify-end gap-3 border-t p-5">
-          <button
-            onClick={onCancel}
-            className="text-foreground hover:bg-hover border-border rounded-md border px-4 py-2 text-sm transition-colors"
-            aria-label={t('common.cancel')}
-          >
+        <DialogFooter>
+          <Button onClick={onCancel} aria-label={t('common.cancel')}>
             {t('common.cancel')}
-          </button>
-          <button
+          </Button>
+          {/* Focused on open, so Enter confirms (as before). */}
+          <Button
+            variant={meta.destructive ? 'danger' : 'primary'}
             onClick={onConfirm}
-            className={`flex items-center gap-2 rounded-md px-4 py-2 text-sm transition-colors ${meta.confirmClass}`}
             aria-label={meta.confirmLabel}
+            autoFocus
           >
-            {meta.icon}
+            <OpIconView icon={meta.icon} />
             <span>{meta.confirmLabel}</span>
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 
