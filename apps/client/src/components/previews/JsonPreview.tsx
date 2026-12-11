@@ -51,20 +51,20 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
 
   const renderJsonValue = (value: unknown, depth = 0): React.ReactNode => {
     if (value === null || value === undefined) {
-      return <span className="text-xp-text-muted">null</span>;
+      return <span className="text-text-dim">null</span>;
     }
 
     if (typeof value === 'string') {
       const displayValue = value.length > 10000 ? `${value.slice(0, 10000)}...[truncated]` : value;
-      return <span className="text-xp-green">"{displayValue}"</span>;
+      return <span className="text-muted-foreground">"{displayValue}"</span>;
     }
 
     if (typeof value === 'number') {
-      return <span className="text-xp-blue">{value}</span>;
+      return <span className="text-foreground">{value}</span>;
     }
 
     if (typeof value === 'boolean') {
-      return <span className="text-xp-purple">{value.toString()}</span>;
+      return <span className="text-muted-foreground">{value.toString()}</span>;
     }
 
     if (Array.isArray(value)) {
@@ -99,7 +99,7 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
           <span>{'{'}</span>
           {keys.map((key, index) => (
             <div key={key} className="ml-4">
-              <span className="text-xp-cyan">"{key}"</span>
+              <span className="text-muted-foreground">"{key}"</span>
               <span>: </span>
               {renderJsonValue(obj[key], depth + 1)}
               {index < keys.length - 1 && <span>,</span>}
@@ -116,14 +116,14 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
   return (
     <div className="mt-4">
       <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-xp-text-muted text-xs font-medium">JSON Preview</h4>
+        <h4 className="text-text-dim text-xs font-medium">JSON Preview</h4>
         <div className="flex space-x-1">
           <button
             onClick={() => setViewMode('formatted')}
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'formatted'
-                ? 'bg-xp-blue text-primary-foreground'
-                : 'bg-xp-bg border-xp-border hover:bg-xp-surface-light border'
+                ? 'bg-selection text-foreground'
+                : 'bg-surface border-border hover:bg-hover border'
             }`}
           >
             Formatted
@@ -132,8 +132,8 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
             onClick={() => setViewMode('raw')}
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'raw'
-                ? 'bg-xp-blue text-primary-foreground'
-                : 'bg-xp-bg border-xp-border hover:bg-xp-surface-light border'
+                ? 'bg-selection text-foreground'
+                : 'bg-surface border-border hover:bg-hover border'
             }`}
           >
             Raw
@@ -142,16 +142,16 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
       </div>
 
       {loading && (
-        <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
           <div className="animate-pulse">
-            <div className="bg-xp-bg mb-2 h-48 w-full rounded" />
+            <div className="bg-surface mb-2 h-48 w-full rounded" />
             <p className="text-xs">Loading JSON...</p>
           </div>
         </div>
       )}
 
       {error ? (
-        <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
           <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -164,12 +164,12 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </div>
       ) : null}
       {!error && jsonData !== null && (
-        <ScrollArea className="bg-xp-surface border-xp-border max-h-64 rounded border">
+        <ScrollArea className="bg-surface-dim border-border max-h-64 rounded border">
           <div className="p-3">
             {viewMode === 'formatted' ? (
-              <div className="text-xp-text font-mono text-xs">{renderJsonValue(jsonData)}</div>
+              <div className="text-foreground font-mono text-xs">{renderJsonValue(jsonData)}</div>
             ) : (
-              <pre className="text-xp-text font-mono text-xs break-words whitespace-pre-wrap">
+              <pre className="text-foreground font-mono text-xs break-words whitespace-pre-wrap">
                 {rawContent}
               </pre>
             )}

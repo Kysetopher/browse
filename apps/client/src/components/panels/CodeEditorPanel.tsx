@@ -132,7 +132,7 @@ const CodeEditorPanel = ({ selectedFile }: CodeEditorPanelProps) => {
   // No file selected
   if (!selectedFile || selectedFile.is_dir) {
     return (
-      <div className="text-xp-text-muted flex h-full items-center justify-center text-sm">
+      <div className="text-text-dim flex h-full items-center justify-center text-sm">
         {t('panels.codeEditor.selectFile')}
       </div>
     );
@@ -141,7 +141,7 @@ const CodeEditorPanel = ({ selectedFile }: CodeEditorPanelProps) => {
   // Error state
   if (error && !content) {
     return (
-      <div className="text-xp-text-muted flex h-full items-center justify-center px-4 text-center text-sm">
+      <div className="text-text-dim flex h-full items-center justify-center px-4 text-center text-sm">
         {error}
       </div>
     );
@@ -150,7 +150,7 @@ const CodeEditorPanel = ({ selectedFile }: CodeEditorPanelProps) => {
   // Loading
   if (loading) {
     return (
-      <div className="text-xp-text-muted flex h-full items-center justify-center text-sm">
+      <div className="text-text-dim flex h-full items-center justify-center text-sm">
         {t('common.loading')}
       </div>
     );
@@ -159,13 +159,13 @@ const CodeEditorPanel = ({ selectedFile }: CodeEditorPanelProps) => {
   return (
     <div className="flex h-full flex-col">
       {/* Toolbar */}
-      <div className="border-xp-border flex flex-shrink-0 items-center justify-between border-b px-3 py-2">
+      <div className="border-border flex flex-shrink-0 items-center justify-between border-b px-3 py-2">
         <div className="flex min-w-0 items-center gap-1">
-          <span className="text-xp-text truncate text-xs" title={currentFilePath || ''}>
+          <span className="text-foreground truncate text-xs" title={currentFilePath || ''}>
             {selectedFile.name}
           </span>
           {isDirty && (
-            <span className="text-xp-orange ml-1 text-xs font-medium">
+            <span className="text-muted-foreground ml-1 text-xs font-medium">
               {t('panels.codeEditor.modified')}
             </span>
           )}
@@ -173,15 +173,15 @@ const CodeEditorPanel = ({ selectedFile }: CodeEditorPanelProps) => {
         <div className="flex items-center gap-1">
           <button
             onClick={handleCopy}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1.5 transition-colors"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1.5 transition-colors"
             title={t('panels.codeEditor.copyContents')}
           >
-            {copied ? <Check size={14} className="text-xp-green" /> : <Copy size={14} />}
+            {copied ? <Check size={14} className="text-muted-foreground" /> : <Copy size={14} />}
           </button>
           <button
             onClick={() => setWordWrap(!wordWrap)}
-            className={`hover:bg-xp-surface-light rounded p-1.5 transition-colors ${
-              wordWrap ? 'text-xp-blue' : 'text-xp-text-muted hover:text-xp-text'
+            className={`hover:bg-hover rounded p-1.5 transition-colors ${
+              wordWrap ? 'text-foreground' : 'text-text-dim hover:text-foreground'
             }`}
             title={t('panels.codeEditor.toggleWordWrap')}
           >
@@ -190,7 +190,7 @@ const CodeEditorPanel = ({ selectedFile }: CodeEditorPanelProps) => {
           <button
             onClick={handleRevert}
             disabled={!isDirty}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1.5 transition-colors disabled:opacity-30"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1.5 transition-colors disabled:opacity-30"
             title={t('panels.codeEditor.revertChanges')}
           >
             <RotateCcw size={14} />
@@ -198,7 +198,7 @@ const CodeEditorPanel = ({ selectedFile }: CodeEditorPanelProps) => {
           <button
             onClick={handleSave}
             disabled={!isDirty || saving}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-blue rounded p-1.5 transition-colors disabled:opacity-30"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1.5 transition-colors disabled:opacity-30"
             title={t('panels.codeEditor.saveCmdS')}
           >
             <Save size={14} />
@@ -206,15 +206,13 @@ const CodeEditorPanel = ({ selectedFile }: CodeEditorPanelProps) => {
         </div>
       </div>
 
-      {error && (
-        <div className="bg-xp-red/10 text-xp-red flex-shrink-0 px-3 py-1.5 text-xs">{error}</div>
-      )}
+      {error && <div className="bg-bad/10 text-bad flex-shrink-0 px-3 py-1.5 text-xs">{error}</div>}
 
       {/* Editor area */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Line numbers */}
-        <div className="bg-xp-surface/50 border-xp-border flex-shrink-0 select-none overflow-hidden border-r px-2 py-3">
-          <div className="text-xp-text-muted text-right font-mono text-xs leading-[1.4rem]">
+        <div className="bg-surface-dim/50 border-border flex-shrink-0 overflow-hidden border-r px-2 py-3 select-none">
+          <div className="text-text-dim text-right font-mono text-xs leading-[1.4rem]">
             {Array.from({ length: lineCount }, (_, i) => (
               <div key={i}>{i + 1}</div>
             ))}
@@ -228,15 +226,15 @@ const CodeEditorPanel = ({ selectedFile }: CodeEditorPanelProps) => {
           onChange={(e) => setContent(e.target.value)}
           onKeyDown={handleKeyDown}
           spellCheck={false}
-          className={`text-xp-text flex-1 resize-none bg-transparent p-3 font-mono text-xs leading-[1.4rem] outline-none ${
-            wordWrap ? 'whitespace-pre-wrap break-words' : 'overflow-x-auto whitespace-pre'
+          className={`text-foreground flex-1 resize-none bg-transparent p-3 font-mono text-xs leading-[1.4rem] outline-none ${
+            wordWrap ? 'break-words whitespace-pre-wrap' : 'overflow-x-auto whitespace-pre'
           }`}
           style={{ tabSize: 2 }}
         />
       </div>
 
       {/* Status bar */}
-      <div className="border-xp-border text-xp-text-muted flex flex-shrink-0 items-center justify-between border-t px-3 py-1 text-[10px]">
+      <div className="border-border text-text-dim flex flex-shrink-0 items-center justify-between border-t px-3 py-1 text-[10px]">
         <span>{t('panels.codeEditor.lineCount', { count: lineCount })}</span>
         <span>{getFileExtension(selectedFile.name).toUpperCase() || 'TEXT'}</span>
       </div>

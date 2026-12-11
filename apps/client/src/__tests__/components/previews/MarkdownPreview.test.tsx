@@ -109,7 +109,7 @@ describe('MarkdownPreview', () => {
 
       await waitFor(() => {
         const renderedButton = screen.getByText('Rendered');
-        expect(renderedButton).toHaveClass('bg-xp-blue', 'text-white');
+        expect(renderedButton).toHaveClass('bg-selection', 'text-foreground');
       });
     });
 
@@ -147,7 +147,7 @@ describe('MarkdownPreview', () => {
       fireEvent.click(screen.getByText('Rendered'));
 
       const renderedButton = screen.getByText('Rendered');
-      expect(renderedButton).toHaveClass('bg-xp-blue', 'text-white');
+      expect(renderedButton).toHaveClass('bg-selection', 'text-foreground');
     });
   });
 
@@ -161,7 +161,7 @@ describe('MarkdownPreview', () => {
         // In rendered mode, HTML should contain h1 tag content
         const container =
           document.querySelector('[dangerouslySetInnerHTML]') ||
-          document.querySelector('.text-xs.text-xp-text');
+          document.querySelector('.prose-sm.text-xs');
         expect(container).toBeInTheDocument();
       });
     });
@@ -172,7 +172,7 @@ describe('MarkdownPreview', () => {
       render(<MarkdownPreview {...mockProps} />);
 
       await waitFor(() => {
-        const rendered = document.querySelector('.text-xs.text-xp-text');
+        const rendered = document.querySelector('.prose-sm.text-xs');
         if (rendered) {
           expect(rendered.innerHTML).toContain('<strong');
         }
@@ -185,7 +185,7 @@ describe('MarkdownPreview', () => {
       render(<MarkdownPreview {...mockProps} />);
 
       await waitFor(() => {
-        const rendered = document.querySelector('.text-xs.text-xp-text');
+        const rendered = document.querySelector('.prose-sm.text-xs');
         if (rendered) {
           expect(rendered.innerHTML).toContain('<em');
         }
@@ -198,7 +198,7 @@ describe('MarkdownPreview', () => {
       render(<MarkdownPreview {...mockProps} />);
 
       await waitFor(() => {
-        const rendered = document.querySelector('.text-xs.text-xp-text');
+        const rendered = document.querySelector('.prose-sm.text-xs');
         if (rendered) {
           expect(rendered.innerHTML).toContain('<code');
         }
@@ -211,7 +211,7 @@ describe('MarkdownPreview', () => {
       render(<MarkdownPreview {...mockProps} />);
 
       await waitFor(() => {
-        const rendered = document.querySelector('.text-xs.text-xp-text');
+        const rendered = document.querySelector('.prose-sm.text-xs');
         if (rendered) {
           expect(rendered.innerHTML).toContain('href="https://example.com"');
           expect(rendered.innerHTML).toContain('Click here');
@@ -240,7 +240,7 @@ describe('MarkdownPreview', () => {
       render(<MarkdownPreview {...mockProps} />);
 
       await waitFor(() => {
-        const rendered = document.querySelector('.text-xs.text-xp-text');
+        const rendered = document.querySelector('.prose-sm.text-xs');
         if (rendered) {
           expect(rendered.innerHTML).not.toContain('<script');
           expect(rendered.innerHTML).not.toContain('alert');
@@ -401,7 +401,7 @@ describe('MarkdownPreview', () => {
       render(<MarkdownPreview {...mockProps} />);
 
       await waitFor(() => {
-        const rendered = document.querySelector('.text-xs.text-xp-text');
+        const rendered = document.querySelector('.prose-sm.text-xs');
         if (rendered) {
           expect(rendered.innerHTML).toContain('<pre');
           expect(rendered.innerHTML).toContain('<code');

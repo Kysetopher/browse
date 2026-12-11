@@ -20,7 +20,7 @@ const TypeIcon = ({ type }: { type: AppNotification['type'] }) => {
           width={size}
           height={size}
           viewBox="0 0 20 20"
-          fill="var(--xp-green, var(--color-good))"
+          fill="var(--color-muted-foreground)"
           style={{ flexShrink: 0 }}
         >
           <path
@@ -42,7 +42,7 @@ const TypeIcon = ({ type }: { type: AppNotification['type'] }) => {
           <circle cx="10" cy="10" r="8" />
           <path
             d="M7.5 7.5l5 5M12.5 7.5l-5 5"
-            stroke="var(--xp-bg, var(--color-primary))"
+            stroke="var(--color-surface)"
             strokeWidth="1.5"
             strokeLinecap="round"
           />
@@ -136,9 +136,8 @@ const NotificationCenter = () => {
           alignItems: 'center',
           gap: 4,
           padding: '4px 12px',
-          borderBottom: '1px solid var(--xp-border)',
-          background:
-            'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 3%, transparent))',
+          borderBottom: '1px solid var(--color-border)',
+          background: 'var(--color-hover)',
         }}
       >
         {filterTabs.map((tab) => {
@@ -159,12 +158,9 @@ const NotificationCenter = () => {
                 cursor: 'pointer',
                 background:
                   filter === tab.key
-                    ? 'var(--xp-blue-alpha, color-mix(in srgb, var(--color-primary) 20%, transparent))'
+                    ? 'color-mix(in srgb, var(--color-primary) 20%, transparent)'
                     : 'transparent',
-                color:
-                  filter === tab.key
-                    ? 'var(--xp-blue, var(--color-primary))'
-                    : 'var(--xp-text-muted, var(--color-muted-foreground))',
+                color: filter === tab.key ? 'var(--color-foreground)' : 'var(--color-text-dim)',
               }}
             >
               {tab.label} ({count})
@@ -185,7 +181,7 @@ const NotificationCenter = () => {
               border: 'none',
               cursor: 'pointer',
               background: 'transparent',
-              color: 'var(--xp-text-muted, var(--color-muted-foreground))',
+              color: 'var(--color-text-dim)',
             }}
             title={t('panels.notifications.clearAllTitle')}
           >
@@ -204,7 +200,7 @@ const NotificationCenter = () => {
               justifyContent: 'center',
               height: '100%',
               fontSize: 12,
-              color: 'var(--xp-text-muted, var(--color-muted-foreground))',
+              color: 'var(--color-text-dim)',
             }}
           >
             {t('panels.notifications.noNotifications')}
@@ -219,12 +215,11 @@ const NotificationCenter = () => {
                 gap: 8,
                 padding: '6px 12px',
                 borderBottom:
-                  '1px solid var(--xp-border-alpha, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
+                  '1px solid color-mix(in srgb, var(--color-primary-foreground) 6%, transparent)',
                 cursor: 'default',
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLDivElement).style.background =
-                  'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 4%, transparent))';
+                (e.currentTarget as HTMLDivElement).style.background = 'var(--color-hover)';
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.background = 'transparent';
@@ -239,7 +234,7 @@ const NotificationCenter = () => {
                   style={{
                     fontSize: 12,
                     fontWeight: 500,
-                    color: 'var(--xp-text, var(--color-foreground))',
+                    color: 'var(--color-foreground)',
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
@@ -251,7 +246,7 @@ const NotificationCenter = () => {
                   <div
                     style={{
                       fontSize: 11,
-                      color: 'var(--xp-text-muted, var(--color-muted-foreground))',
+                      color: 'var(--color-text-dim)',
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
@@ -266,7 +261,7 @@ const NotificationCenter = () => {
               <div
                 style={{
                   fontSize: 10,
-                  color: 'var(--xp-text-muted, var(--color-muted-foreground))',
+                  color: 'var(--color-text-dim)',
                   whiteSpace: 'nowrap',
                   flexShrink: 0,
                   marginTop: 2,
@@ -282,7 +277,7 @@ const NotificationCenter = () => {
                   border: 'none',
                   cursor: 'pointer',
                   padding: 2,
-                  color: 'var(--xp-text-muted, var(--color-muted-foreground))',
+                  color: 'var(--color-text-dim)',
                   opacity: 0.5,
                   flexShrink: 0,
                   marginTop: 1,

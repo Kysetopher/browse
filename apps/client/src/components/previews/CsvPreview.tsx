@@ -68,25 +68,25 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
   return (
     <div className="mt-4">
       <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-xp-text-muted text-xs font-medium">CSV Preview</h4>
+        <h4 className="text-text-dim text-xs font-medium">CSV Preview</h4>
         {meta && (
-          <span className="text-xp-text-muted text-xs">
+          <span className="text-text-dim text-xs">
             {meta.rowCount} rows • delimiter: "{meta.delimiter}"
           </span>
         )}
       </div>
 
       {loading && (
-        <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
           <div className="animate-pulse">
-            <div className="bg-xp-bg mb-2 h-48 w-full rounded" />
+            <div className="bg-surface mb-2 h-48 w-full rounded" />
             <p className="text-xs">Loading CSV...</p>
           </div>
         </div>
       )}
 
       {error ? (
-        <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
           <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -100,16 +100,16 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
       ) : null}
       {!error && data.length > 0 && (
         <>
-          <div className="bg-xp-surface border-xp-border overflow-hidden rounded border">
+          <div className="bg-surface-dim border-border overflow-hidden rounded border">
             <div className="max-h-64 overflow-auto">
               <table className="w-full text-xs">
-                <thead className="bg-xp-bg sticky top-0">
+                <thead className="bg-surface sticky top-0">
                   <tr>
                     {headers.map((header, index) => (
                       <th
                         // eslint-disable-next-line react/no-array-index-key
                         key={index}
-                        className="border-xp-border text-xp-text truncate border-b border-r px-2 py-1 text-left font-medium"
+                        className="border-border text-foreground truncate border-r border-b px-2 py-1 text-left font-medium"
                         title={header}
                       >
                         {header}
@@ -120,12 +120,12 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 <tbody>
                   {data.map((row, rowIndex) => (
                     // eslint-disable-next-line react/no-array-index-key
-                    <tr key={rowIndex} className="hover:bg-xp-bg">
+                    <tr key={rowIndex} className="hover:bg-surface">
                       {row.map((cell, cellIndex) => (
                         <td
                           // eslint-disable-next-line react/no-array-index-key
                           key={cellIndex}
-                          className="border-xp-border text-xp-text max-w-32 truncate border-b border-r px-2 py-1"
+                          className="border-border text-foreground max-w-32 truncate border-r border-b px-2 py-1"
                           title={cell}
                         >
                           {cell}
@@ -139,14 +139,14 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
           </div>
 
           {data.length >= 99 && (
-            <p className="text-xp-text-muted mt-2 text-center text-xs">
+            <p className="text-text-dim mt-2 text-center text-xs">
               Showing first 100 rows. Double-click to open full file.
             </p>
           )}
         </>
       )}
       {!error && data.length === 0 && (
-        <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
           <p className="text-xs">No data found in CSV file</p>
         </div>
       )}

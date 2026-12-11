@@ -167,8 +167,8 @@ const TabContextMenu = ({
     left: menu.x,
     zIndex: 9999,
     minWidth: 180,
-    background: 'var(--xp-surface)',
-    border: '1px solid var(--xp-border)',
+    background: 'var(--color-surface-dim)',
+    border: '1px solid var(--color-border)',
     borderRadius: 6,
     padding: '4px 0',
     boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
@@ -180,7 +180,7 @@ const TabContextMenu = ({
     alignItems: 'center',
     padding: '6px 12px',
     fontSize: 12,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     cursor: 'pointer',
     border: 'none',
     background: 'transparent',
@@ -190,14 +190,14 @@ const TabContextMenu = ({
 
   const disabledStyle: React.CSSProperties = {
     ...itemBaseStyle,
-    color: 'var(--xp-text-muted)',
+    color: 'var(--color-text-dim)',
     cursor: 'default',
     opacity: 0.5,
   };
 
   const separatorStyle: React.CSSProperties = {
     height: 1,
-    background: 'var(--xp-border)',
+    background: 'var(--color-border)',
     margin: '4px 8px',
   };
 
@@ -209,7 +209,7 @@ const TabContextMenu = ({
             style={item.disabled ? disabledStyle : itemBaseStyle}
             onMouseEnter={(e) => {
               if (!item.disabled) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
+                (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
               }
             }}
             onMouseLeave={(e) => {
@@ -423,7 +423,7 @@ const PaneTabBar = ({
     marginRight: 3,
     flexShrink: 0,
     transform: 'rotate(-45deg)',
-    color: 'var(--xp-blue)',
+    color: 'var(--color-foreground)',
   };
 
   // Drop indicator style
@@ -432,7 +432,7 @@ const PaneTabBar = ({
     top: 2,
     bottom: 2,
     width: 2,
-    background: 'var(--xp-blue)',
+    background: 'var(--color-foreground)',
     borderRadius: 1,
     zIndex: 10,
     pointerEvents: 'none',
@@ -443,9 +443,9 @@ const PaneTabBar = ({
       style={{
         display: 'flex',
         alignItems: 'center',
-        borderBottom: `1px solid ${isActiveGroup ? 'var(--xp-blue)' : 'var(--xp-border)'}`,
+        borderBottom: `1px solid ${isActiveGroup ? 'var(--color-foreground)' : 'var(--color-border)'}`,
         flexShrink: 0,
-        background: 'var(--xp-surface)',
+        background: 'var(--color-surface-dim)',
       }}
       onMouseDown={onFocus}
       onDoubleClick={(e) => {
@@ -501,24 +501,25 @@ const PaneTabBar = ({
                 display: 'flex',
                 alignItems: 'center',
                 padding: isPinned ? '6px 8px' : '6px 12px',
-                borderRight: '1px solid var(--xp-border)',
+                borderRight: '1px solid var(--color-border)',
                 cursor: 'pointer',
                 minWidth: 0,
                 maxWidth: isPinned ? 120 : 180,
                 userSelect: 'none',
                 background: (() => {
                   if (isCrossDropTarget) {
-                    return 'color-mix(in srgb, var(--xp-blue) 20%, var(--xp-surface))';
+                    return 'color-mix(in srgb, var(--color-foreground) 20%, var(--color-surface-dim))';
                   }
-                  if (isActive) return 'var(--xp-bg)';
-                  if (isPinned) return 'color-mix(in srgb, var(--xp-blue) 8%, var(--xp-surface))';
+                  if (isActive) return 'var(--color-surface)';
+                  if (isPinned)
+                    {return 'color-mix(in srgb, var(--color-foreground) 8%, var(--color-surface-dim))';}
                   return 'transparent';
                 })(),
                 borderBottom: (() => {
-                  if (isCrossDropTarget || isActive) return '2px solid var(--xp-blue)';
+                  if (isCrossDropTarget || isActive) return '2px solid var(--color-foreground)';
                   return '2px solid transparent';
                 })(),
-                outline: isCrossDropTarget ? '1px dashed var(--xp-blue)' : 'none',
+                outline: isCrossDropTarget ? '1px dashed var(--color-foreground)' : 'none',
                 outlineOffset: -1,
                 opacity: isBeingDragged ? 0.5 : 1,
                 transition: 'background 0.15s ease, outline 0.15s ease',
@@ -526,14 +527,14 @@ const PaneTabBar = ({
               onMouseEnter={(e) => {
                 if (!isActive) {
                   (e.currentTarget as HTMLElement).style.background = isPinned
-                    ? 'color-mix(in srgb, var(--xp-blue) 12%, var(--xp-surface-light))'
-                    : 'var(--xp-surface-light)';
+                    ? 'color-mix(in srgb, var(--color-foreground) 12%, var(--color-hover))'
+                    : 'var(--color-hover)';
                 }
               }}
               onMouseLeave={(e) => {
                 if (!isActive) {
                   (e.currentTarget as HTMLElement).style.background = isPinned
-                    ? 'color-mix(in srgb, var(--xp-blue) 8%, var(--xp-surface))'
+                    ? 'color-mix(in srgb, var(--color-foreground) 8%, var(--color-surface-dim))'
                     : 'transparent';
                 }
               }}
@@ -555,7 +556,7 @@ const PaneTabBar = ({
                 style={{
                   marginRight: 6,
                   flexShrink: 0,
-                  color: 'var(--xp-text-secondary)',
+                  color: 'var(--color-muted-foreground)',
                 }}
               />
               <span
@@ -565,7 +566,7 @@ const PaneTabBar = ({
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap',
-                  color: 'var(--xp-text)',
+                  color: 'var(--color-foreground)',
                 }}
               >
                 {tab.name}
@@ -578,10 +579,10 @@ const PaneTabBar = ({
                     width: 7,
                     height: 7,
                     borderRadius: '50%',
-                    background: 'var(--xp-blue)',
+                    background: 'var(--color-foreground)',
                     flexShrink: 0,
                     marginLeft: 4,
-                    boxShadow: '0 0 4px var(--xp-blue)',
+                    boxShadow: '0 0 4px var(--color-foreground)',
                   }}
                   title={t('splitView.crossTabBadgeTitle')}
                 />
@@ -605,19 +606,19 @@ const PaneTabBar = ({
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
-                    color: 'var(--xp-text-muted)',
+                    color: 'var(--color-text-dim)',
                     opacity: 0,
                     transition: 'opacity 0.1s',
                   }}
                   className="tab-close-btn"
                   aria-label={`Close ${tab.name}`}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--xp-text)';
+                    (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
                   }}
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLElement).style.background = 'transparent';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--xp-text-muted)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
                   }}
                 >
                   <X size={12} />
@@ -640,17 +641,17 @@ const PaneTabBar = ({
             border: 'none',
             background: 'transparent',
             cursor: 'pointer',
-            color: 'var(--xp-text-muted)',
+            color: 'var(--color-text-dim)',
             display: 'flex',
             alignItems: 'center',
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
-            (e.currentTarget as HTMLElement).style.color = 'var(--xp-text)';
+            (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
           }}
           onMouseLeave={(e) => {
             (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.color = 'var(--xp-text-muted)';
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
           }}
           title={t('splitView.newTab')}
         >
@@ -670,29 +671,29 @@ const PaneTabBar = ({
             style={{
               padding: 4,
               borderRadius: 4,
-              border: paneSyncEnabled ? '1px solid var(--xp-blue)' : 'none',
+              border: paneSyncEnabled ? '1px solid var(--color-foreground)' : 'none',
               background: paneSyncEnabled
-                ? 'color-mix(in srgb, var(--xp-blue) 15%, transparent)'
+                ? 'color-mix(in srgb, var(--color-foreground) 15%, transparent)'
                 : 'transparent',
               cursor: 'pointer',
-              color: paneSyncEnabled ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
+              color: paneSyncEnabled ? 'var(--color-foreground)' : 'var(--color-text-dim)',
               display: 'flex',
               alignItems: 'center',
               position: 'relative',
             }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLElement).style.background = paneSyncEnabled
-                ? 'color-mix(in srgb, var(--xp-blue) 25%, transparent)'
-                : 'var(--xp-surface-light)';
-              (e.currentTarget as HTMLElement).style.color = 'var(--xp-blue)';
+                ? 'color-mix(in srgb, var(--color-foreground) 25%, transparent)'
+                : 'var(--color-hover)';
+              (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.background = paneSyncEnabled
-                ? 'color-mix(in srgb, var(--xp-blue) 15%, transparent)'
+                ? 'color-mix(in srgb, var(--color-foreground) 15%, transparent)'
                 : 'transparent';
               (e.currentTarget as HTMLElement).style.color = paneSyncEnabled
-                ? 'var(--xp-blue)'
-                : 'var(--xp-text-muted)';
+                ? 'var(--color-foreground)'
+                : 'var(--color-text-dim)';
             }}
             title={
               paneSyncEnabled
@@ -716,17 +717,17 @@ const PaneTabBar = ({
             border: 'none',
             background: 'transparent',
             cursor: 'pointer',
-            color: 'var(--xp-text-muted)',
+            color: 'var(--color-text-dim)',
             display: 'flex',
             alignItems: 'center',
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
-            (e.currentTarget as HTMLElement).style.color = 'var(--xp-text)';
+            (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
           }}
           onMouseLeave={(e) => {
             (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.color = 'var(--xp-text-muted)';
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
           }}
           title={t('splitView.splitRight')}
         >
@@ -740,17 +741,17 @@ const PaneTabBar = ({
             border: 'none',
             background: 'transparent',
             cursor: 'pointer',
-            color: 'var(--xp-text-muted)',
+            color: 'var(--color-text-dim)',
             display: 'flex',
             alignItems: 'center',
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
-            (e.currentTarget as HTMLElement).style.color = 'var(--xp-text)';
+            (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
           }}
           onMouseLeave={(e) => {
             (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.color = 'var(--xp-text-muted)';
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
           }}
           title={t('splitView.splitDown')}
         >
@@ -765,19 +766,19 @@ const PaneTabBar = ({
               border: 'none',
               background: 'transparent',
               cursor: 'pointer',
-              color: isMaximized ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
+              color: isMaximized ? 'var(--color-foreground)' : 'var(--color-text-dim)',
               display: 'flex',
               alignItems: 'center',
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
-              (e.currentTarget as HTMLElement).style.color = 'var(--xp-blue)';
+              (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
+              (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.background = 'transparent';
               (e.currentTarget as HTMLElement).style.color = isMaximized
-                ? 'var(--xp-blue)'
-                : 'var(--xp-text-muted)';
+                ? 'var(--color-foreground)'
+                : 'var(--color-text-dim)';
             }}
             title={isMaximized ? t('splitView.restorePane') : t('splitView.maximizePane')}
           >
@@ -793,18 +794,18 @@ const PaneTabBar = ({
               border: 'none',
               background: 'transparent',
               cursor: 'pointer',
-              color: 'var(--xp-text-muted)',
+              color: 'var(--color-text-dim)',
               display: 'flex',
               alignItems: 'center',
             }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLElement).style.background =
                 'color-mix(in srgb, var(--color-bad) 20%, transparent)';
-              (e.currentTarget as HTMLElement).style.color = 'var(--xp-red)';
+              (e.currentTarget as HTMLElement).style.color = 'var(--color-bad)';
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.background = 'transparent';
-              (e.currentTarget as HTMLElement).style.color = 'var(--xp-text-muted)';
+              (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
             }}
             title={t('splitView.closePane')}
           >

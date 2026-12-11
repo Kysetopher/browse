@@ -34,11 +34,11 @@ const BetaWarningDialog = () => {
 
   return (
     <div className="animate-in fade-in fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm duration-200">
-      <div className="bg-xp-bg border-xp-border relative mx-4 w-full max-w-md overflow-hidden rounded-xl border shadow-2xl">
+      <div className="bg-surface border-border relative mx-4 w-full max-w-md overflow-hidden rounded-xl border shadow-2xl">
         {/* Close button */}
         <button
           onClick={handleDismiss}
-          className="text-xp-muted hover:text-xp-text hover:bg-xp-hover absolute top-3 right-3 rounded-md p-1 transition-colors"
+          className="text-text-dim hover:text-foreground hover:bg-hover absolute top-3 right-3 rounded-md p-1 transition-colors"
           aria-label={t('common.close')}
         >
           <X size={16} />
@@ -51,12 +51,12 @@ const BetaWarningDialog = () => {
               <AlertTriangle className="text-warn h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-xp-text text-lg font-semibold">{t('dialogs.beta.title')}</h2>
-              <p className="text-xp-muted text-xs">{t('dialogs.beta.subtitle')}</p>
+              <h2 className="text-foreground text-lg font-semibold">{t('dialogs.beta.title')}</h2>
+              <p className="text-text-dim text-xs">{t('dialogs.beta.subtitle')}</p>
             </div>
           </div>
 
-          <div className="text-xp-muted space-y-3 text-sm leading-relaxed">
+          <div className="text-text-dim space-y-3 text-sm leading-relaxed">
             <p>{t('dialogs.beta.intro')}</p>
             <ul className="ml-1 space-y-1.5">
               <li className="flex items-start gap-2">
@@ -78,7 +78,7 @@ const BetaWarningDialog = () => {
                 href="https://github.com/kimlimjustin/xplorer/issues"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xp-blue hover:underline"
+                className="text-foreground hover:underline"
               >
                 {t('dialogs.beta.githubIssues')}
               </a>
@@ -91,11 +91,11 @@ const BetaWarningDialog = () => {
         <div className="border-primary/20 bg-primary/5 mx-6 mb-4 rounded-lg border p-3">
           <div className="mb-1.5 flex items-center gap-2">
             <Heart className="text-primary h-4 w-4" />
-            <span className="text-xp-text text-sm font-medium">
+            <span className="text-foreground text-sm font-medium">
               {t('dialogs.beta.supportTitle')}
             </span>
           </div>
-          <p className="text-xp-muted mb-2.5 text-xs">{t('dialogs.beta.supportDesc')}</p>
+          <p className="text-text-dim mb-2.5 text-xs">{t('dialogs.beta.supportDesc')}</p>
           <a
             href={SPONSOR_URL}
             target="_blank"
@@ -109,11 +109,11 @@ const BetaWarningDialog = () => {
         </div>
 
         {/* Footer */}
-        <div className="bg-xp-hover/50 border-xp-border flex items-center justify-between border-t px-6 py-3">
-          <span className="text-xp-muted text-xs">{t('dialogs.beta.showAgainHint')}</span>
+        <div className="bg-hover/50 border-border flex items-center justify-between border-t px-6 py-3">
+          <span className="text-text-dim text-xs">{t('dialogs.beta.showAgainHint')}</span>
           <button
             onClick={handleDismiss}
-            className="bg-xp-blue text-primary-foreground rounded-md px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-90"
+            className="bg-selection text-foreground rounded-md px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-90"
           >
             {t('dialogs.beta.iUnderstand')}
           </button>

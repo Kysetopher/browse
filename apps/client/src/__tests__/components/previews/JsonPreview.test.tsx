@@ -94,10 +94,10 @@ describe('JsonPreview', () => {
 
       await waitFor(() => {
         const formattedButton = screen.getByText('Formatted');
-        expect(formattedButton).toHaveClass('bg-xp-blue', 'text-white');
+        expect(formattedButton).toHaveClass('bg-selection', 'text-foreground');
 
         const rawButton = screen.getByText('Raw');
-        expect(rawButton).not.toHaveClass('bg-xp-blue', 'text-white');
+        expect(rawButton).not.toHaveClass('bg-selection', 'text-foreground');
       });
     });
 
@@ -110,10 +110,10 @@ describe('JsonPreview', () => {
         const rawButton = screen.getByText('Raw');
         fireEvent.click(rawButton);
 
-        expect(rawButton).toHaveClass('bg-xp-blue', 'text-white');
+        expect(rawButton).toHaveClass('bg-selection', 'text-foreground');
 
         const formattedButton = screen.getByText('Formatted');
-        expect(formattedButton).not.toHaveClass('bg-xp-blue', 'text-white');
+        expect(formattedButton).not.toHaveClass('bg-selection', 'text-foreground');
       });
     });
 
@@ -134,7 +134,7 @@ describe('JsonPreview', () => {
 
       await waitFor(() => {
         const stringElement = screen.getByText('"hello world"');
-        expect(stringElement).toHaveClass('text-xp-green');
+        expect(stringElement).toHaveClass('text-muted-foreground');
       });
     });
 
@@ -149,7 +149,7 @@ describe('JsonPreview', () => {
         );
 
         numberElements.forEach((element) => {
-          expect(element).toHaveClass('text-xp-blue');
+          expect(element).toHaveClass('text-foreground');
         });
       });
     });
@@ -165,7 +165,7 @@ describe('JsonPreview', () => {
         );
 
         booleanElements.forEach((element) => {
-          expect(element).toHaveClass('text-xp-purple');
+          expect(element).toHaveClass('text-muted-foreground');
         });
       });
     });
@@ -177,7 +177,7 @@ describe('JsonPreview', () => {
 
       await waitFor(() => {
         const nullElement = screen.getByText('null');
-        expect(nullElement).toHaveClass('text-xp-text-muted');
+        expect(nullElement).toHaveClass('text-text-dim');
       });
     });
 
@@ -188,7 +188,7 @@ describe('JsonPreview', () => {
 
       await waitFor(() => {
         const keyElement = screen.getByText('"keyName"');
-        expect(keyElement).toHaveClass('text-xp-cyan');
+        expect(keyElement).toHaveClass('text-muted-foreground');
       });
     });
 
@@ -284,7 +284,7 @@ describe('JsonPreview', () => {
       await waitFor(() => {
         const rawButton = screen.getByText('Raw');
         fireEvent.click(rawButton);
-        expect(rawButton).toHaveClass('bg-xp-blue');
+        expect(rawButton).toHaveClass('bg-selection');
       });
 
       // Update with new content
@@ -295,7 +295,7 @@ describe('JsonPreview', () => {
       await waitFor(() => {
         // Should still be in raw view
         const rawButton = screen.getByText('Raw');
-        expect(rawButton).toHaveClass('bg-xp-blue');
+        expect(rawButton).toHaveClass('bg-selection');
       });
     });
   });
@@ -307,11 +307,11 @@ describe('JsonPreview', () => {
       render(<JsonPreview {...mockProps} />);
 
       await waitFor(() => {
-        const container = screen.getByText('true').closest('.bg-xp-surface');
+        const container = screen.getByText('true').closest('.bg-surface-dim');
         expect(container).toHaveClass(
-          'bg-xp-surface',
+          'bg-surface-dim',
           'border',
-          'border-xp-border',
+          'border-border',
           'rounded',
           'p-3',
           'max-h-64',
@@ -327,7 +327,7 @@ describe('JsonPreview', () => {
 
       await waitFor(() => {
         const formattedContainer = screen.getByText('true').closest('div.text-xs');
-        expect(formattedContainer).toHaveClass('text-xs', 'font-mono', 'text-xp-text');
+        expect(formattedContainer).toHaveClass('text-xs', 'font-mono', 'text-foreground');
       });
     });
 
@@ -345,7 +345,7 @@ describe('JsonPreview', () => {
           'text-xs',
           'font-mono',
           'whitespace-pre-wrap',
-          'text-xp-text',
+          'text-foreground',
           'break-words',
         );
       });

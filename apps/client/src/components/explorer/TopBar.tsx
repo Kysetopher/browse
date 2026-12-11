@@ -39,7 +39,7 @@ const TopBar = React.memo(
       const { t } = useTranslation();
       if (!hasMultiTabSelection || crossTabTotalCount <= 0) return null;
       return (
-        <div data-tour={dataTour} className="bg-xp-surface border-xp-border flex-none border-b">
+        <div data-tour={dataTour} className="bg-surface-dim border-border flex-none border-b">
           {/* browse: no title bar (Hyprland's tabs hold the window; no window buttons) */}
           {/* Cross-tab selection floating action bar */}
           {hasMultiTabSelection && crossTabTotalCount > 0 && (
@@ -49,10 +49,12 @@ const TopBar = React.memo(
                 alignItems: 'center',
                 gap: 8,
                 padding: '4px 12px',
-                background: 'color-mix(in srgb, var(--xp-blue) 12%, var(--xp-surface))',
-                borderTop: '1px solid color-mix(in srgb, var(--xp-blue) 25%, var(--xp-border))',
+                background:
+                  'color-mix(in srgb, var(--color-foreground) 12%, var(--color-surface-dim))',
+                borderTop:
+                  '1px solid color-mix(in srgb, var(--color-foreground) 25%, var(--color-border))',
                 fontSize: 12,
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
               }}
             >
               {/* Selection badge */}
@@ -63,7 +65,7 @@ const TopBar = React.memo(
                   gap: 4,
                   padding: '2px 8px',
                   borderRadius: 10,
-                  background: 'var(--xp-blue)',
+                  background: 'var(--color-foreground)',
                   color: 'var(--color-primary-foreground)',
                   fontSize: 11,
                   fontWeight: 600,
@@ -93,7 +95,7 @@ const TopBar = React.memo(
                     })}
               </span>
 
-              <span style={{ color: 'var(--xp-text-muted)', fontSize: 11 }}>
+              <span style={{ color: 'var(--color-text-dim)', fontSize: 11 }}>
                 {t('topBar.crossTabHint')}
               </span>
 
@@ -109,8 +111,8 @@ const TopBar = React.memo(
                     fontSize: 11,
                     fontWeight: 500,
                     borderRadius: 5,
-                    border: '1px solid var(--xp-blue)',
-                    background: 'var(--xp-blue)',
+                    border: '1px solid var(--color-foreground)',
+                    background: 'var(--color-foreground)',
                     color: 'var(--color-primary-foreground)',
                     cursor: 'pointer',
                     display: 'flex',
@@ -153,9 +155,9 @@ const TopBar = React.memo(
                     fontSize: 11,
                     fontWeight: 500,
                     borderRadius: 5,
-                    border: '1px solid var(--xp-border)',
-                    background: 'var(--xp-surface-light)',
-                    color: 'var(--xp-text-muted)',
+                    border: '1px solid var(--color-border)',
+                    background: 'var(--color-hover)',
+                    color: 'var(--color-text-dim)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -163,12 +165,12 @@ const TopBar = React.memo(
                     transition: 'background 0.15s ease',
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface)';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--xp-text)';
+                    (e.currentTarget as HTMLElement).style.background = 'var(--color-surface-dim)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--xp-text-muted)';
+                    (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
                   }}
                   title={t('topBar.clearSelectionDesc')}
                 >

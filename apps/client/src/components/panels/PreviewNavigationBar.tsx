@@ -31,8 +31,8 @@ const getExt = (name: string): string => {
 const barStyle: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
-  borderBottom: '1px solid var(--xp-border)',
-  background: 'var(--xp-surface)',
+  borderBottom: '1px solid var(--color-border)',
+  background: 'var(--color-surface-dim)',
   flexShrink: 0,
 };
 
@@ -50,9 +50,9 @@ const arrowBtnStyle: React.CSSProperties = {
   width: 24,
   height: 24,
   borderRadius: 4,
-  border: '1px solid var(--xp-border)',
+  border: '1px solid var(--color-border)',
   background: 'transparent',
-  color: 'var(--xp-text-secondary)',
+  color: 'var(--color-muted-foreground)',
   cursor: 'pointer',
   flexShrink: 0,
   fontSize: 12,
@@ -68,7 +68,7 @@ const arrowBtnDisabledStyle: React.CSSProperties = {
 
 const posIndicatorStyle: React.CSSProperties = {
   fontSize: 11,
-  color: 'var(--xp-text-secondary)',
+  color: 'var(--color-muted-foreground)',
   whiteSpace: 'nowrap',
   userSelect: 'none',
   minWidth: 40,
@@ -92,7 +92,7 @@ const tabStyle: React.CSSProperties = {
   borderRadius: 4,
   border: '1px solid transparent',
   background: 'transparent',
-  color: 'var(--xp-text-secondary)',
+  color: 'var(--color-muted-foreground)',
   fontSize: 11,
   cursor: 'pointer',
   whiteSpace: 'nowrap',
@@ -105,10 +105,9 @@ const tabStyle: React.CSSProperties = {
 
 const activeTabStyle: React.CSSProperties = {
   ...tabStyle,
-  background:
-    'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 8%, transparent))',
-  borderColor: 'var(--xp-border)',
-  color: 'var(--xp-text)',
+  background: 'var(--color-hover)',
+  borderColor: 'var(--color-border)',
+  color: 'var(--color-foreground)',
 };
 
 const thumbStyle: React.CSSProperties = {
@@ -126,8 +125,8 @@ const extBadgeStyle: React.CSSProperties = {
   width: 20,
   height: 20,
   borderRadius: 3,
-  background: 'var(--xp-bg, rgba(0,0,0,0.2))',
-  color: 'var(--xp-text-secondary)',
+  background: 'var(--color-surface)',
+  color: 'var(--color-muted-foreground)',
   fontSize: 8,
   fontWeight: 600,
   flexShrink: 0,
@@ -142,9 +141,9 @@ const recentDropdownBtnStyle: React.CSSProperties = {
   gap: 2,
   padding: '2px 6px',
   borderRadius: 4,
-  border: '1px solid var(--xp-border)',
+  border: '1px solid var(--color-border)',
   background: 'transparent',
-  color: 'var(--xp-text-secondary)',
+  color: 'var(--color-muted-foreground)',
   fontSize: 10,
   cursor: 'pointer',
   marginLeft: 'auto',
@@ -161,8 +160,8 @@ const dropdownStyle: React.CSSProperties = {
   maxWidth: 300,
   maxHeight: 240,
   overflowY: 'auto',
-  background: 'var(--xp-surface)',
-  border: '1px solid var(--xp-border)',
+  background: 'var(--color-surface-dim)',
+  border: '1px solid var(--color-border)',
   borderRadius: 6,
   boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
   padding: '4px 0',
@@ -175,7 +174,7 @@ const dropdownItemStyle: React.CSSProperties = {
   gap: 8,
   padding: '6px 12px',
   fontSize: 11,
-  color: 'var(--xp-text)',
+  color: 'var(--color-foreground)',
   cursor: 'pointer',
   background: 'transparent',
   border: 'none',
@@ -190,9 +189,9 @@ const compareToggleStyle: React.CSSProperties = {
   gap: 4,
   padding: '2px 8px',
   borderRadius: 4,
-  border: '1px solid var(--xp-border)',
+  border: '1px solid var(--color-border)',
   background: 'transparent',
-  color: 'var(--xp-text-secondary)',
+  color: 'var(--color-muted-foreground)',
   fontSize: 10,
   cursor: 'pointer',
   flexShrink: 0,
@@ -202,8 +201,8 @@ const compareToggleStyle: React.CSSProperties = {
 const compareToggleActiveStyle: React.CSSProperties = {
   ...compareToggleStyle,
   background: 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
-  borderColor: 'var(--xp-blue, var(--color-primary))',
-  color: 'var(--xp-blue, var(--color-primary))',
+  borderColor: 'var(--color-foreground)',
+  color: 'var(--color-foreground)',
 };
 
 // ─── Component ───────────────────────────────────────────────────────────────
@@ -327,8 +326,7 @@ const PreviewNavigationBar = ({
           aria-label="Previous file"
           onMouseEnter={(e) => {
             if (canPrev) {
-              e.currentTarget.style.background =
-                'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))';
+              e.currentTarget.style.background = 'var(--color-hover)';
             }
           }}
           onMouseLeave={(e) => {
@@ -350,8 +348,7 @@ const PreviewNavigationBar = ({
           aria-label="Next file"
           onMouseEnter={(e) => {
             if (canNext) {
-              e.currentTarget.style.background =
-                'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))';
+              e.currentTarget.style.background = 'var(--color-hover)';
             }
           }}
           onMouseLeave={(e) => {
@@ -370,8 +367,7 @@ const PreviewNavigationBar = ({
             aria-label="Compare with previous file"
             onMouseEnter={(e) => {
               if (!compareMode) {
-                e.currentTarget.style.background =
-                  'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))';
+                e.currentTarget.style.background = 'var(--color-hover)';
               }
             }}
             onMouseLeave={(e) => {
@@ -398,8 +394,7 @@ const PreviewNavigationBar = ({
             title="Recently previewed files"
             aria-label="Recently previewed files"
             onMouseEnter={(e) => {
-              e.currentTarget.style.background =
-                'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))';
+              e.currentTarget.style.background = 'var(--color-hover)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'transparent';
@@ -417,7 +412,7 @@ const PreviewNavigationBar = ({
                   style={{
                     padding: '12px 16px',
                     fontSize: 11,
-                    color: 'var(--xp-text-secondary)',
+                    color: 'var(--color-muted-foreground)',
                     textAlign: 'center',
                   }}
                 >
@@ -433,8 +428,7 @@ const PreviewNavigationBar = ({
                       setRecentOpen(false);
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.background =
-                        'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))';
+                      e.currentTarget.style.background = 'var(--color-hover)';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.background = 'transparent';
@@ -487,8 +481,7 @@ const PreviewNavigationBar = ({
               aria-current={isActive ? 'true' : undefined}
               onMouseEnter={(e) => {
                 if (!isActive) {
-                  e.currentTarget.style.background =
-                    'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))';
+                  e.currentTarget.style.background = 'var(--color-hover)';
                 }
               }}
               onMouseLeave={(e) => {

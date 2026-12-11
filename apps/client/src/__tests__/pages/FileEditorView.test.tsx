@@ -264,12 +264,12 @@ describe('FileEditorView', () => {
 
       const wrapButton = screen.getByTitle('Toggle word wrap');
       // Initially word wrap is on (blue color class)
-      expect(wrapButton.className).toContain('text-xp-blue');
+      expect(wrapButton.className).toContain('text-foreground');
 
       fireEvent.click(wrapButton);
 
-      // After toggle, word wrap is off (no text-xp-blue)
-      expect(wrapButton.className).not.toContain('text-xp-blue');
+      // After toggle, word wrap is off (no text-foreground)
+      expect(wrapButton.className).not.toContain('text-foreground');
     });
   });
 

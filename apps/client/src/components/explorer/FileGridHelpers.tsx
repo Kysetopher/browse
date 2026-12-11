@@ -79,7 +79,7 @@ export const LockBadge = ({ isReadonly }: { isReadonly: boolean }) => {
       title="Read-only"
       aria-label="Read-only"
     >
-      <Lock size={10} className="text-xp-text-muted opacity-70" />
+      <Lock size={10} className="text-text-dim opacity-70" />
     </span>
   );
 };

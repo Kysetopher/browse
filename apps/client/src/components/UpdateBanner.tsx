@@ -11,7 +11,7 @@ const UpdateBanner = () => {
     <div
       className="flex items-center justify-between px-4 py-2 text-sm"
       style={{
-        backgroundColor: 'var(--xp-accent, var(--color-primary))',
+        backgroundColor: 'var(--color-foreground)',
         color: 'white',
       }}
     >

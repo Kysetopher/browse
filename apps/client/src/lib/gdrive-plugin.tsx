@@ -340,7 +340,7 @@ export class GoogleDriveContextMenuExtension implements ContextMenuExtension {
             label: `${account.displayName} (${account.email})`,
             icon: React.createElement(CircleDot, {
               size: '1em',
-              className: `inline-block ${account.isConnected ? 'text-xp-green' : 'text-xp-red'}`,
+              className: `inline-block ${account.isConnected ? 'text-muted-foreground' : 'text-bad'}`,
             }),
             action: () => {
               window.dispatchEvent(

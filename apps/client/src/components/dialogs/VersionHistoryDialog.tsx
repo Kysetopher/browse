@@ -188,19 +188,19 @@ const VersionHistoryDialog = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="bg-xp-bg border-xp-border relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border shadow-2xl">
+      <div className="bg-surface border-border relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border shadow-2xl">
         {/* Header */}
-        <div className="border-xp-border/50 flex items-center justify-between border-b px-5 py-4">
+        <div className="border-border/50 flex items-center justify-between border-b px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="bg-xp-accent/10 flex h-9 w-9 items-center justify-center rounded-lg">
-              <History size={18} className="text-xp-accent" />
+            <div className="bg-foreground/10 flex h-9 w-9 items-center justify-center rounded-lg">
+              <History size={18} className="text-foreground" />
             </div>
             <div>
-              <h2 className="text-xp-text text-sm font-semibold">
+              <h2 className="text-foreground text-sm font-semibold">
                 {t('dialogs.versionHistory.title')}
               </h2>
               <p
-                className="text-xp-text-secondary mt-0.5 max-w-[360px] truncate text-xs"
+                className="text-muted-foreground mt-0.5 max-w-[360px] truncate text-xs"
                 title={filePath}
               >
                 {fileName}
@@ -209,18 +209,18 @@ const VersionHistoryDialog = ({
           </div>
           <button
             onClick={onClose}
-            className="text-xp-text-secondary hover:bg-xp-surface hover:text-xp-text flex h-8 w-8 items-center justify-center rounded-md transition-colors"
+            className="text-muted-foreground hover:bg-surface-dim hover:text-foreground flex h-8 w-8 items-center justify-center rounded-md transition-colors"
           >
             <X size={16} />
           </button>
         </div>
 
         {/* Actions bar */}
-        <div className="border-xp-border/30 flex items-center gap-2 border-b px-5 py-3">
+        <div className="border-border/30 flex items-center gap-2 border-b px-5 py-3">
           <button
             onClick={handleCreateVersion}
             disabled={!!actionInProgress}
-            className="bg-xp-accent/10 text-xp-accent hover:bg-xp-accent/20 flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-50"
+            className="bg-foreground/10 text-foreground hover:bg-foreground/20 flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-50"
           >
             <Plus size={14} />
             {t('dialogs.versionHistory.createSnapshot')}
@@ -235,7 +235,7 @@ const VersionHistoryDialog = ({
               {t('dialogs.versionHistory.deleteAll')}
             </button>
           )}
-          <div className="text-xp-text-secondary ml-auto text-xs">
+          <div className="text-muted-foreground ml-auto text-xs">
             {t('dialogs.versionHistory.versionCount', { count: versions.length })}
           </div>
         </div>
@@ -245,8 +245,8 @@ const VersionHistoryDialog = ({
           {/* eslint-disable-next-line no-nested-ternary */}
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <div className="border-xp-accent h-5 w-5 animate-spin rounded-full border-2 border-t-transparent" />
-              <span className="text-xp-text-secondary ml-3 text-sm">
+              <div className="border-foreground h-5 w-5 animate-spin rounded-full border-2 border-t-transparent" />
+              <span className="text-muted-foreground ml-3 text-sm">
                 {t('dialogs.versionHistory.loading')}
               </span>
             </div>
@@ -257,49 +257,49 @@ const VersionHistoryDialog = ({
               <p className="text-bad text-sm">{error}</p>
               <button
                 onClick={loadVersions}
-                className="text-xp-accent mt-3 text-xs hover:underline"
+                className="text-foreground mt-3 text-xs hover:underline"
               >
                 {t('dialogs.versionHistory.tryAgain')}
               </button>
             </div>
           ) : versions.length === 0 ? (
             <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-              <History size={32} className="text-xp-text-secondary/40 mb-3" />
-              <p className="text-xp-text-secondary text-sm">
+              <History size={32} className="text-muted-foreground/40 mb-3" />
+              <p className="text-muted-foreground text-sm">
                 {t('dialogs.versionHistory.noVersions')}
               </p>
-              <p className="text-xp-text-secondary/60 mt-1 text-xs">
+              <p className="text-muted-foreground/60 mt-1 text-xs">
                 {t('dialogs.versionHistory.noVersionsHint')}
               </p>
             </div>
           ) : (
-            <div className="divide-xp-border/30 divide-y">
+            <div className="divide-border/30 divide-y">
               {versions.map((version) => (
                 <div
                   key={version.version_number}
-                  className="hover:bg-xp-surface-light/30 group px-5 py-3 transition-colors"
+                  className="hover:bg-hover/30 group px-5 py-3 transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="bg-xp-surface flex h-8 w-8 shrink-0 items-center justify-center rounded-md">
-                        <span className="text-xp-text-secondary text-xs font-bold">
+                      <div className="bg-surface-dim flex h-8 w-8 shrink-0 items-center justify-center rounded-md">
+                        <span className="text-muted-foreground text-xs font-bold">
                           v{version.version_number}
                         </span>
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-xp-text text-sm font-medium">
+                          <span className="text-foreground text-sm font-medium">
                             {t('dialogs.versionHistory.versionLabel', {
                               n: version.version_number,
                             })}
                           </span>
                         </div>
                         <div className="mt-0.5 flex items-center gap-3">
-                          <span className="text-xp-text-secondary flex items-center gap-1 text-xs">
+                          <span className="text-muted-foreground flex items-center gap-1 text-xs">
                             <Clock size={11} />
                             {formatTimestamp(version.timestamp)}
                           </span>
-                          <span className="text-xp-text-secondary flex items-center gap-1 text-xs">
+                          <span className="text-muted-foreground flex items-center gap-1 text-xs">
                             <HardDrive size={11} />
                             {formatFileSize(version.size)}
                           </span>
@@ -313,8 +313,8 @@ const VersionHistoryDialog = ({
                         title={t('dialogs.versionHistory.previewTitle')}
                         className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-50 ${
                           previewVersion === version.version_number
-                            ? 'bg-xp-accent/20 text-xp-accent'
-                            : 'text-xp-text-secondary hover:bg-xp-surface hover:text-xp-text'
+                            ? 'bg-foreground/20 text-foreground'
+                            : 'text-muted-foreground hover:bg-surface-dim hover:text-foreground'
                         }`}
                       >
                         <Eye size={14} />
@@ -323,7 +323,7 @@ const VersionHistoryDialog = ({
                         onClick={() => handleRestore(version.version_number)}
                         disabled={!!actionInProgress}
                         title={t('dialogs.versionHistory.restoreTitle')}
-                        className="text-xp-text-secondary hover:bg-good/10 hover:text-good flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-50"
+                        className="text-muted-foreground hover:bg-good/10 hover:text-good flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-50"
                       >
                         <RotateCcw size={14} />
                       </button>
@@ -331,7 +331,7 @@ const VersionHistoryDialog = ({
                         onClick={() => handleDelete(version.version_number)}
                         disabled={!!actionInProgress}
                         title={t('dialogs.versionHistory.deleteTitle')}
-                        className="text-xp-text-secondary hover:bg-bad/10 hover:text-bad flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-50"
+                        className="text-muted-foreground hover:bg-bad/10 hover:text-bad flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-50"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -340,9 +340,9 @@ const VersionHistoryDialog = ({
 
                   {/* Inline preview */}
                   {previewVersion === version.version_number && previewContent !== null && (
-                    <div className="border-xp-border/50 bg-xp-bg mt-3 overflow-hidden rounded-md border">
-                      <div className="border-xp-border/30 bg-xp-surface/50 flex items-center justify-between border-b px-3 py-1.5">
-                        <span className="text-xp-text-secondary text-[10px] font-medium tracking-wider uppercase">
+                    <div className="border-border/50 bg-surface mt-3 overflow-hidden rounded-md border">
+                      <div className="border-border/30 bg-surface-dim/50 flex items-center justify-between border-b px-3 py-1.5">
+                        <span className="text-muted-foreground text-[10px] font-medium tracking-wider uppercase">
                           {t('dialogs.versionHistory.previewLabel', { n: version.version_number })}
                         </span>
                         <button
@@ -350,12 +350,12 @@ const VersionHistoryDialog = ({
                             setPreviewContent(null);
                             setPreviewVersion(null);
                           }}
-                          className="text-xp-text-secondary hover:text-xp-text"
+                          className="text-muted-foreground hover:text-foreground"
                         >
                           <X size={12} />
                         </button>
                       </div>
-                      <pre className="text-xp-text max-h-[200px] overflow-x-auto overflow-y-auto px-3 py-2 font-mono text-xs break-words whitespace-pre-wrap">
+                      <pre className="text-foreground max-h-[200px] overflow-x-auto overflow-y-auto px-3 py-2 font-mono text-xs break-words whitespace-pre-wrap">
                         {previewContent.length > 10000
                           ? `${previewContent.slice(0, 10000)}\n\n${t('dialogs.versionHistory.truncated')}`
                           : previewContent}
@@ -369,10 +369,10 @@ const VersionHistoryDialog = ({
         </ScrollArea>
 
         {/* Footer */}
-        <div className="border-xp-border/50 flex items-center justify-end gap-2 border-t px-5 py-3">
+        <div className="border-border/50 flex items-center justify-end gap-2 border-t px-5 py-3">
           <button
             onClick={onClose}
-            className="text-xp-text-secondary hover:bg-xp-surface rounded-md px-4 py-1.5 text-xs font-medium transition-colors"
+            className="text-muted-foreground hover:bg-surface-dim rounded-md px-4 py-1.5 text-xs font-medium transition-colors"
           >
             {t('common.close')}
           </button>

@@ -90,23 +90,23 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-xp-surface border-xp-border mx-4 flex max-h-[80vh] w-full max-w-md flex-col overflow-hidden rounded-lg border shadow-2xl">
+      <div className="bg-surface-dim border-border mx-4 flex max-h-[80vh] w-full max-w-md flex-col overflow-hidden rounded-lg border shadow-2xl">
         {/* Header */}
-        <div className="border-xp-border flex flex-shrink-0 items-center justify-between border-b px-4 py-3">
+        <div className="border-border flex flex-shrink-0 items-center justify-between border-b px-4 py-3">
           <div className="flex items-center space-x-2">
-            <MessageSquare className="text-xp-text-muted h-4 w-4" />
+            <MessageSquare className="text-text-dim h-4 w-4" />
             <div>
-              <h2 className="text-xp-text text-sm font-semibold">
+              <h2 className="text-foreground text-sm font-semibold">
                 {t('dialogs.annotations.title')}
               </h2>
-              <p className="text-xp-text-muted max-w-xs truncate text-xs" title={filePath}>
+              <p className="text-text-dim max-w-xs truncate text-xs" title={filePath}>
                 {fileName}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1 transition-colors"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1 transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -117,9 +117,9 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
           <div className="space-y-3 px-4 py-3">
             {/* eslint-disable-next-line no-nested-ternary */}
             {loading ? (
-              <p className="text-xp-text-muted text-sm">{t('common.loading')}</p>
+              <p className="text-text-dim text-sm">{t('common.loading')}</p>
             ) : annotations.length === 0 ? (
-              <p className="text-xp-text-muted text-sm italic">{t('dialogs.annotations.empty')}</p>
+              <p className="text-text-dim text-sm italic">{t('dialogs.annotations.empty')}</p>
             ) : (
               <>
                 {/* Active annotations */}
@@ -128,24 +128,24 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
                     {activeAnnotations.map((a) => (
                       <div
                         key={a.id}
-                        className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 transition-colors"
+                        className="hover:bg-hover group flex items-start space-x-2 rounded px-2 py-2 transition-colors"
                       >
                         <button
                           onClick={() => handleToggleResolved(a.id)}
-                          className="text-xp-text-muted hover:text-good mt-0.5 flex-shrink-0 transition-colors"
+                          className="text-text-dim hover:text-good mt-0.5 flex-shrink-0 transition-colors"
                           title={t('dialogs.annotations.markResolved')}
                         >
                           <Circle className="h-4 w-4" />
                         </button>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xp-text text-sm">{a.text}</p>
-                          <p className="text-xp-text-muted mt-0.5 text-xs">
+                          <p className="text-foreground text-sm">{a.text}</p>
+                          <p className="text-text-dim mt-0.5 text-xs">
                             {a.author} &middot; {new Date(a.created_at).toLocaleString()}
                           </p>
                         </div>
                         <button
                           onClick={() => handleDelete(a.id)}
-                          className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          className="hover:bg-hover text-text-dim hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
                           title={t('common.delete')}
                         >
                           <Trash2 className="h-3 w-3" />
@@ -158,30 +158,30 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
                 {/* Resolved annotations */}
                 {resolvedAnnotations.length > 0 && (
                   <div className="space-y-1">
-                    <p className="text-xp-text-muted pt-1 text-xs font-medium tracking-wide uppercase">
+                    <p className="text-text-dim pt-1 text-xs font-medium tracking-wide uppercase">
                       {t('dialogs.annotations.resolved', { count: resolvedAnnotations.length })}
                     </p>
                     {resolvedAnnotations.map((a) => (
                       <div
                         key={a.id}
-                        className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 opacity-60 transition-colors"
+                        className="hover:bg-hover group flex items-start space-x-2 rounded px-2 py-2 opacity-60 transition-colors"
                       >
                         <button
                           onClick={() => handleToggleResolved(a.id)}
-                          className="hover:text-xp-text-muted text-good mt-0.5 flex-shrink-0 transition-colors"
+                          className="hover:text-text-dim text-good mt-0.5 flex-shrink-0 transition-colors"
                           title={t('dialogs.annotations.unresolve')}
                         >
                           <CheckCircle className="h-4 w-4" />
                         </button>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xp-text text-sm line-through">{a.text}</p>
-                          <p className="text-xp-text-muted mt-0.5 text-xs">
+                          <p className="text-foreground text-sm line-through">{a.text}</p>
+                          <p className="text-text-dim mt-0.5 text-xs">
                             {a.author} &middot; {new Date(a.created_at).toLocaleString()}
                           </p>
                         </div>
                         <button
                           onClick={() => handleDelete(a.id)}
-                          className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          className="hover:bg-hover text-text-dim hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
                           title={t('common.delete')}
                         >
                           <Trash2 className="h-3 w-3" />
@@ -203,7 +203,7 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
         </ScrollArea>
 
         {/* Add annotation form */}
-        <div className="border-xp-border flex-shrink-0 border-t px-4 py-3">
+        <div className="border-border flex-shrink-0 border-t px-4 py-3">
           <div className="flex items-center space-x-2">
             <input
               ref={inputRef}
@@ -221,12 +221,12 @@ const FileAnnotationsDialog = ({ isOpen, onClose, filePath }: FileAnnotationsDia
               }}
               placeholder={t('dialogs.annotations.inputPlaceholder')}
               maxLength={500}
-              className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue flex-1 rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+              className="bg-surface border-border text-foreground placeholder-text-dim focus:border-foreground flex-1 rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
             />
             <button
               onClick={handleAdd}
               disabled={saving || !newText.trim()}
-              className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+              className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
             >
               {saving ? (
                 <span className="border-border h-3.5 w-3.5 animate-spin rounded-full border-2 border-t-transparent" />

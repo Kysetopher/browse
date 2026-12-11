@@ -160,7 +160,7 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
           justifyContent: 'center',
           height: '100%',
           gap: 8,
-          color: 'var(--xp-text-muted)',
+          color: 'var(--color-text-dim)',
           fontSize: 12,
         }}
       >
@@ -187,12 +187,12 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '4px 12px',
-          borderBottom: '1px solid var(--xp-border)',
-          backgroundColor: 'rgba(var(--xp-surface-light-rgb, 255,255,255), 0.03)',
+          borderBottom: '1px solid var(--color-border)',
+          backgroundColor: 'rgba(255,255,255, 0.03)',
           flexShrink: 0,
         }}
       >
-        <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--xp-text-muted)' }}>
+        <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--color-text-dim)' }}>
           {entries.length} entr{entries.length === 1 ? 'y' : 'ies'}
         </span>
         <button
@@ -204,14 +204,14 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
             gap: 4,
             padding: '2px 8px',
             fontSize: 11,
-            color: 'var(--xp-text-muted)',
+            color: 'var(--color-text-dim)',
             background: 'none',
             border: 'none',
             borderRadius: 4,
             cursor: 'pointer',
           }}
           onMouseEnter={(e) => {
-            (e.target as HTMLElement).style.backgroundColor = 'var(--xp-surface-light)';
+            (e.target as HTMLElement).style.backgroundColor = 'var(--color-hover)';
           }}
           onMouseLeave={(e) => {
             (e.target as HTMLElement).style.backgroundColor = 'transparent';
@@ -232,13 +232,12 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
               alignItems: 'flex-start',
               gap: 8,
               padding: '6px 12px',
-              borderBottom:
-                '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
+              borderBottom: '1px solid var(--color-border)',
               cursor: 'default',
               transition: 'background-color 0.1s',
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--xp-surface-light)';
+              (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
@@ -251,8 +250,8 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
                 marginTop: 2,
                 color:
                   entry.operation === 'cut'
-                    ? 'var(--xp-yellow, var(--color-warn))'
-                    : 'var(--xp-blue, var(--color-primary))',
+                    ? 'var(--color-muted-foreground)'
+                    : 'var(--color-foreground)',
               }}
               title={entry.operation === 'cut' ? 'Cut' : 'Copy'}
             >
@@ -272,10 +271,10 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
                       alignItems: 'center',
                       gap: 4,
                       fontSize: 12,
-                      color: 'var(--xp-text)',
+                      color: 'var(--color-foreground)',
                     }}
                   >
-                    <span style={{ flexShrink: 0, color: 'var(--xp-text-muted)' }}>
+                    <span style={{ flexShrink: 0, color: 'var(--color-text-dim)' }}>
                       {f.isDir ? <FolderIcon /> : <FileIcon />}
                     </span>
                     <span
@@ -290,7 +289,7 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
                   </div>
                 ))}
                 {entry.files.length > 3 && (
-                  <span style={{ fontSize: 11, color: 'var(--xp-text-muted)' }}>
+                  <span style={{ fontSize: 11, color: 'var(--color-text-dim)' }}>
                     +{entry.files.length - 3} more
                   </span>
                 )}
@@ -300,7 +299,7 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
               <div
                 style={{
                   fontSize: 10,
-                  color: 'var(--xp-text-muted)',
+                  color: 'var(--color-text-dim)',
                   marginTop: 2,
                   opacity: 0.7,
                 }}
@@ -318,7 +317,7 @@ const ClipboardHistoryPanel = ({ onPaste }: ClipboardHistoryPanelProps) => {
                 padding: '3px 10px',
                 fontSize: 11,
                 fontWeight: 500,
-                color: 'var(--xp-blue, var(--color-primary))',
+                color: 'var(--color-foreground)',
                 backgroundColor: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
                 border: '1px solid color-mix(in srgb, var(--color-primary) 20%, transparent)',
                 borderRadius: 4,

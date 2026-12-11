@@ -62,23 +62,23 @@ const FileDetailsDialog = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-xp-surface/95 border-xp-border/60 shadow-background/30 animate-in fade-in zoom-in-95 mx-4 flex max-h-[80vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border shadow-2xl backdrop-blur-xl duration-150">
+      <div className="bg-surface-dim/95 border-border/60 shadow-background/30 animate-in fade-in zoom-in-95 mx-4 flex max-h-[80vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border shadow-2xl backdrop-blur-xl duration-150">
         {/* Header */}
-        <div className="border-xp-border/40 flex flex-shrink-0 items-center justify-between border-b px-5 py-3.5">
+        <div className="border-border/40 flex flex-shrink-0 items-center justify-between border-b px-5 py-3.5">
           <div className="flex min-w-0 items-center space-x-2.5">
-            <div className="bg-xp-blue/10 rounded-md p-1.5">
-              <FileText className="text-xp-blue h-4 w-4" />
+            <div className="bg-selection/10 rounded-md p-1.5">
+              <FileText className="text-foreground h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-xp-text text-sm font-semibold">File Details</h2>
-              <p className="text-xp-text-muted max-w-[280px] truncate text-xs" title={filePath}>
+              <h2 className="text-foreground text-sm font-semibold">File Details</h2>
+              <p className="text-text-dim max-w-[280px] truncate text-xs" title={filePath}>
                 {fileName}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-xp-text-muted hover:text-xp-text hover:bg-foreground/5 rounded-md p-1.5 transition-colors"
+            className="text-text-dim hover:text-foreground hover:bg-foreground/5 rounded-md p-1.5 transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -146,15 +146,15 @@ const TabBar = ({
   ];
 
   return (
-    <div className="border-xp-border/40 bg-foreground/[0.02] flex flex-shrink-0 border-b px-2 pt-1">
+    <div className="border-border/40 bg-foreground/[0.02] flex flex-shrink-0 border-b px-2 pt-1">
       {tabs.map((tab) => (
         <button
           key={tab.id}
           onClick={() => setActiveTab(tab.id)}
           className={`relative flex items-center gap-1.5 rounded-t-md px-3 py-2 text-xs font-medium transition-all ${
             activeTab === tab.id
-              ? 'text-xp-blue bg-xp-blue/[0.08]'
-              : 'text-xp-text-muted hover:text-xp-text hover:bg-foreground/[0.03]'
+              ? 'text-foreground bg-selection text-foreground/[0.08]'
+              : 'text-text-dim hover:text-foreground hover:bg-foreground/[0.03]'
           }`}
         >
           {tab.icon}
@@ -163,15 +163,15 @@ const TabBar = ({
             <span
               className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold ${
                 activeTab === tab.id
-                  ? 'bg-xp-blue/20 text-xp-blue'
-                  : 'text-xp-text-muted bg-foreground/5'
+                  ? 'bg-selection/20 text-foreground'
+                  : 'text-text-dim bg-foreground/5'
               }`}
             >
               {tab.count}
             </span>
           )}
           {activeTab === tab.id && (
-            <div className="bg-xp-blue absolute right-2 bottom-0 left-2 h-[2px] rounded-full" />
+            <div className="bg-selection text-foreground absolute right-2 bottom-0 left-2 h-[2px] rounded-full" />
           )}
         </button>
       ))}
@@ -278,23 +278,25 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
         <div className="space-y-3 px-4 py-3">
           {/* eslint-disable-next-line no-nested-ternary */}
           {loading ? (
-            <p className="text-xp-text-muted text-sm">Loading...</p>
+            <p className="text-text-dim text-sm">Loading...</p>
           ) : notes.length === 0 && !showAddForm ? (
-            <p className="text-xp-text-muted text-sm italic">No notes yet — add one below.</p>
+            <p className="text-text-dim text-sm italic">No notes yet — add one below.</p>
           ) : (
             notes.map((note) => (
-              <div key={note.id} className="border-xp-border overflow-hidden rounded-md border">
+              <div key={note.id} className="border-border overflow-hidden rounded-md border">
                 <button
-                  className="hover:bg-xp-surface-light flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
+                  className="hover:bg-hover flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
                   onClick={() => setExpandedNoteId(expandedNoteId === note.id ? null : note.id)}
                 >
                   <div className="flex min-w-0 items-center space-x-2">
                     {expandedNoteId === note.id ? (
-                      <ChevronDown className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                      <ChevronDown className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
                     ) : (
-                      <ChevronRight className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                      <ChevronRight className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
                     )}
-                    <span className="text-xp-text truncate text-sm font-medium">{note.title}</span>
+                    <span className="text-foreground truncate text-sm font-medium">
+                      {note.title}
+                    </span>
                   </div>
                   <div className="ml-2 flex flex-shrink-0 items-center space-x-1">
                     <button
@@ -302,7 +304,7 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                         e.stopPropagation();
                         startEditing(note);
                       }}
-                      className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-blue rounded p-1 transition-colors"
+                      className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1 transition-colors"
                       title="Edit"
                     >
                       <Pencil className="h-3 w-3" />
@@ -312,7 +314,7 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                         e.stopPropagation();
                         handleDeleteNote(note.id);
                       }}
-                      className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1 transition-colors"
+                      className="hover:bg-hover text-text-dim hover:text-bad rounded p-1 transition-colors"
                       title="Delete"
                     >
                       <Trash2 className="h-3 w-3" />
@@ -321,34 +323,34 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                 </button>
 
                 {expandedNoteId === note.id && (
-                  <div className="border-xp-border border-t px-3 pb-3">
+                  <div className="border-border border-t px-3 pb-3">
                     {editingNoteId === note.id ? (
                       <div className="space-y-2 pt-2">
                         <input
                           type="text"
                           value={editTitle}
                           onChange={(e) => setEditTitle(e.target.value)}
-                          className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                          className="bg-surface border-border text-foreground focus:border-foreground w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                           placeholder="Title"
                         />
                         <textarea
                           value={editContent}
                           onChange={(e) => setEditContent(e.target.value)}
                           rows={5}
-                          className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                          className="bg-surface border-border text-foreground focus:border-foreground w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                           placeholder="Note content (markdown supported)..."
                         />
                         <div className="flex items-center justify-end space-x-2">
                           <button
                             onClick={() => setEditingNoteId(null)}
-                            className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
+                            className="text-text-dim hover:text-foreground rounded px-2.5 py-1 text-xs transition-colors"
                           >
                             Cancel
                           </button>
                           <button
                             onClick={() => handleUpdateNote(note.id)}
                             disabled={saving || !editTitle.trim()}
-                            className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
+                            className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
                           >
                             <Check className="h-3 w-3" />
                             <span>Save</span>
@@ -357,12 +359,10 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                       </div>
                     ) : (
                       <div className="pt-2">
-                        <p className="text-xp-text text-sm whitespace-pre-wrap">
-                          {note.content || (
-                            <span className="text-xp-text-muted italic">No content</span>
-                          )}
+                        <p className="text-foreground text-sm whitespace-pre-wrap">
+                          {note.content || <span className="text-text-dim italic">No content</span>}
                         </p>
-                        <p className="text-xp-text-muted mt-2 text-xs">
+                        <p className="text-text-dim mt-2 text-xs">
                           Updated {new Date(note.updated_at).toLocaleString()}
                         </p>
                       </div>
@@ -374,7 +374,7 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
           )}
 
           {showAddForm && (
-            <div className="border-xp-blue border-opacity-50 space-y-2 rounded-md border p-3">
+            <div className="border-foreground border-opacity-50 space-y-2 rounded-md border p-3">
               <input
                 ref={titleInputRef}
                 type="text"
@@ -383,7 +383,7 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                 onKeyDown={(e) => {
                   if (e.key === 'Escape') setShowAddForm(false);
                 }}
-                className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                className="bg-surface border-border text-foreground placeholder-text-dim focus:border-foreground w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                 placeholder="Note title..."
                 maxLength={100}
               />
@@ -391,20 +391,20 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                 value={newContent}
                 onChange={(e) => setNewContent(e.target.value)}
                 rows={4}
-                className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                className="bg-surface border-border text-foreground placeholder-text-dim focus:border-foreground w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                 placeholder="Note content (markdown supported)..."
               />
               <div className="flex items-center justify-end space-x-2">
                 <button
                   onClick={() => setShowAddForm(false)}
-                  className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
+                  className="text-text-dim hover:text-foreground rounded px-2.5 py-1 text-xs transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleAddNote}
                   disabled={saving || !newTitle.trim()}
-                  className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
+                  className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
                 >
                   {saving ? (
                     <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
@@ -426,14 +426,14 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
       </ScrollArea>
 
       {/* Footer */}
-      <div className="border-xp-border flex flex-shrink-0 items-center justify-between border-t px-4 py-3">
-        <span className="text-xp-text-muted text-xs">
+      <div className="border-border flex flex-shrink-0 items-center justify-between border-t px-4 py-3">
+        <span className="text-text-dim text-xs">
           {notes.length} note{notes.length !== 1 ? 's' : ''}
         </span>
         {!showAddForm && (
           <button
             onClick={() => setShowAddForm(true)}
-            className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors"
+            className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Note</span>
@@ -516,12 +516,10 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
       <ScrollArea className="flex-1">
         <div className="space-y-3 px-4 py-3">
           {(() => {
-            if (loading) return <p className="text-xp-text-muted text-sm">Loading...</p>;
+            if (loading) return <p className="text-text-dim text-sm">Loading...</p>;
             if (annotations.length === 0) {
               return (
-                <p className="text-xp-text-muted text-sm italic">
-                  No annotations yet — add one below.
-                </p>
+                <p className="text-text-dim text-sm italic">No annotations yet — add one below.</p>
               );
             }
             return (
@@ -531,24 +529,24 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                     {activeAnnotations.map((a) => (
                       <div
                         key={a.id}
-                        className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 transition-colors"
+                        className="hover:bg-hover group flex items-start space-x-2 rounded px-2 py-2 transition-colors"
                       >
                         <button
                           onClick={() => handleToggleResolved(a.id)}
-                          className="text-xp-text-muted hover:text-good mt-0.5 flex-shrink-0 transition-colors"
+                          className="text-text-dim hover:text-good mt-0.5 flex-shrink-0 transition-colors"
                           title="Mark as resolved"
                         >
                           <Circle className="h-4 w-4" />
                         </button>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xp-text text-sm">{a.text}</p>
-                          <p className="text-xp-text-muted mt-0.5 text-xs">
+                          <p className="text-foreground text-sm">{a.text}</p>
+                          <p className="text-text-dim mt-0.5 text-xs">
                             {a.author} &middot; {new Date(a.created_at).toLocaleString()}
                           </p>
                         </div>
                         <button
                           onClick={() => handleDelete(a.id)}
-                          className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          className="hover:bg-hover text-text-dim hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
                           title="Delete"
                         >
                           <Trash2 className="h-3 w-3" />
@@ -560,30 +558,30 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
 
                 {resolvedAnnotations.length > 0 && (
                   <div className="space-y-1">
-                    <p className="text-xp-text-muted pt-1 text-xs font-medium tracking-wide uppercase">
+                    <p className="text-text-dim pt-1 text-xs font-medium tracking-wide uppercase">
                       Resolved ({resolvedAnnotations.length})
                     </p>
                     {resolvedAnnotations.map((a) => (
                       <div
                         key={a.id}
-                        className="hover:bg-xp-surface-light group flex items-start space-x-2 rounded px-2 py-2 opacity-60 transition-colors"
+                        className="hover:bg-hover group flex items-start space-x-2 rounded px-2 py-2 opacity-60 transition-colors"
                       >
                         <button
                           onClick={() => handleToggleResolved(a.id)}
-                          className="hover:text-xp-text-muted text-good mt-0.5 flex-shrink-0 transition-colors"
+                          className="hover:text-text-dim text-good mt-0.5 flex-shrink-0 transition-colors"
                           title="Unresolve"
                         >
                           <CheckCircle className="h-4 w-4" />
                         </button>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xp-text text-sm line-through">{a.text}</p>
-                          <p className="text-xp-text-muted mt-0.5 text-xs">
+                          <p className="text-foreground text-sm line-through">{a.text}</p>
+                          <p className="text-text-dim mt-0.5 text-xs">
                             {a.author} &middot; {new Date(a.created_at).toLocaleString()}
                           </p>
                         </div>
                         <button
                           onClick={() => handleDelete(a.id)}
-                          className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
+                          className="hover:bg-hover text-text-dim hover:text-bad flex-shrink-0 rounded p-1 opacity-0 transition-all group-hover:opacity-100"
                           title="Delete"
                         >
                           <Trash2 className="h-3 w-3" />
@@ -605,7 +603,7 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
       </ScrollArea>
 
       {/* Add annotation form in footer */}
-      <div className="border-xp-border flex-shrink-0 border-t px-4 py-3">
+      <div className="border-border flex-shrink-0 border-t px-4 py-3">
         <div className="flex items-center space-x-2">
           <input
             ref={inputRef}
@@ -623,12 +621,12 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
             }}
             placeholder="Add an annotation..."
             maxLength={500}
-            className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue flex-1 rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+            className="bg-surface border-border text-foreground placeholder-text-dim focus:border-foreground flex-1 rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
           />
           <button
             onClick={handleAdd}
             disabled={saving || !newText.trim()}
-            className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+            className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
           >
             {saving ? (
               <span className="border-border h-3.5 w-3.5 animate-spin rounded-full border-2 border-t-transparent" />
@@ -738,10 +736,10 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
       <ScrollArea className="flex-1">
         <div className="space-y-2 px-4 py-3">
           {(() => {
-            if (loading) return <p className="text-xp-text-muted text-sm">Loading...</p>;
+            if (loading) return <p className="text-text-dim text-sm">Loading...</p>;
             if (fields.length === 0) {
               return (
-                <p className="text-xp-text-muted text-sm italic">
+                <p className="text-text-dim text-sm italic">
                   No metadata fields — click Add Field below.
                 </p>
               );
@@ -749,13 +747,13 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
             return (
               <>
                 <div className="grid grid-cols-[1fr_1fr_90px_28px] gap-2 px-1">
-                  <span className="text-xp-text-muted text-xs font-medium tracking-wide uppercase">
+                  <span className="text-text-dim text-xs font-medium tracking-wide uppercase">
                     Key
                   </span>
-                  <span className="text-xp-text-muted text-xs font-medium tracking-wide uppercase">
+                  <span className="text-text-dim text-xs font-medium tracking-wide uppercase">
                     Value
                   </span>
-                  <span className="text-xp-text-muted text-xs font-medium tracking-wide uppercase">
+                  <span className="text-text-dim text-xs font-medium tracking-wide uppercase">
                     Type
                   </span>
                   <span />
@@ -777,7 +775,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                         onChange={(e) => handleFieldChange(field._localId, 'key', e.target.value)}
                         onFocus={() => setShowKeySuggestions(field._localId)}
                         onBlur={() => setTimeout(() => setShowKeySuggestions(null), 150)}
-                        className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
+                        className="bg-surface border-border text-foreground focus:border-foreground w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
                         placeholder="Key"
                         maxLength={50}
                       />
@@ -786,7 +784,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                           const suggestions = getFilteredSuggestions(field.key);
                           if (suggestions.length === 0) return null;
                           return (
-                            <ScrollArea className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-10 mt-0.5 max-h-32 rounded border shadow-xl backdrop-blur-xl">
+                            <ScrollArea className="bg-popover border-border absolute top-full right-0 left-0 z-10 mt-0.5 max-h-32 rounded border shadow-xl backdrop-blur-xl">
                               {suggestions.map((key) => (
                                 <button
                                   key={key}
@@ -795,7 +793,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                                     handleFieldChange(field._localId, 'key', key);
                                     setShowKeySuggestions(null);
                                   }}
-                                  className="text-xp-text hover:bg-xp-surface-light w-full px-2 py-1 text-left text-sm transition-colors"
+                                  className="text-foreground hover:bg-hover w-full px-2 py-1 text-left text-sm transition-colors"
                                 >
                                   {key}
                                 </button>
@@ -830,7 +828,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                         }
                         value={field.value}
                         onChange={(e) => handleFieldChange(field._localId, 'value', e.target.value)}
-                        className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
+                        className="bg-surface border-border text-foreground focus:border-foreground w-full rounded border px-2 py-1.5 text-sm transition-colors focus:outline-none"
                         placeholder="Value"
                       />
                     )}
@@ -853,7 +851,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
 
                     <button
                       onClick={() => handleRemoveField(field._localId)}
-                      className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1.5 transition-colors"
+                      className="hover:bg-hover text-text-dim hover:text-bad rounded p-1.5 transition-colors"
                       title="Remove field"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -866,7 +864,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
 
           <button
             onClick={handleAddField}
-            className="text-xp-blue hover:bg-xp-surface-light border-xp-border flex w-full items-center justify-center space-x-1.5 rounded border border-dashed px-2 py-1.5 text-sm transition-colors"
+            className="text-foreground hover:bg-hover border-border flex w-full items-center justify-center space-x-1.5 rounded border border-dashed px-2 py-1.5 text-sm transition-colors"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Field</span>
@@ -881,17 +879,17 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
       </ScrollArea>
 
       {/* Footer */}
-      <div className="border-xp-border flex flex-shrink-0 items-center justify-end space-x-2 border-t px-4 py-3">
+      <div className="border-border flex flex-shrink-0 items-center justify-end space-x-2 border-t px-4 py-3">
         <button
           onClick={onClose}
-          className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light rounded px-3 py-1.5 text-sm transition-colors"
+          className="text-text-dim hover:text-foreground hover:bg-hover rounded px-3 py-1.5 text-sm transition-colors"
         >
           Cancel
         </button>
         <button
           onClick={handleSave}
           disabled={saving || loading || !dirty}
-          className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {saving ? (
             <>

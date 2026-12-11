@@ -532,7 +532,7 @@ const EditorGroupPane = ({
       (activeTab?.type === 'gdrive' && activeTab.gdriveData)
     ) {
       return (
-        <ScrollArea className="text-xp-text-muted flex-1 text-sm">
+        <ScrollArea className="text-text-dim flex-1 text-sm">
           <div className="flex min-h-full items-center justify-center">
             Google Drive is not available
           </div>
@@ -556,7 +556,7 @@ const EditorGroupPane = ({
         <div className="flex flex-1 flex-col overflow-hidden">
           <React.Suspense
             fallback={
-              <div className="text-xp-text-muted flex h-full items-center justify-center">
+              <div className="text-text-dim flex h-full items-center justify-center">
                 Loading editor...
               </div>
             }
@@ -620,7 +620,7 @@ const EditorGroupPane = ({
 
   return (
     <div
-      className={`flex h-full flex-col overflow-hidden ${isActive ? 'ring-xp-blue/30 ring-1' : ''}`}
+      className={`flex h-full flex-col overflow-hidden ${isActive ? 'ring-foreground/30 ring-1' : ''}`}
       data-drop-target={isDroppablePath ? currentPath : undefined}
       onMouseDown={() => {
         if (!isActive) onSetActiveGroup(group.id);

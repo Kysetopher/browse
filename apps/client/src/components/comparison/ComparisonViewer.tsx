@@ -34,7 +34,7 @@ export const SideBySideView = ({
       {/* Left */}
       <div
         ref={leftRef as React.RefObject<HTMLDivElement>}
-        style={{ overflow: 'auto', borderRight: '1px solid var(--xp-border)' }}
+        style={{ overflow: 'auto', borderRight: '1px solid var(--color-border)' }}
         onScroll={() => onScroll('left')}
       >
         <div
@@ -178,14 +178,14 @@ const DiffRowEnhanced = ({
   let bgColor = 'transparent';
   let gutterBg = 'transparent';
   let gutterMarker = ' ';
-  let gutterColor = 'var(--xp-text-muted)';
+  let gutterColor = 'var(--color-text-dim)';
 
   if (row.type === 'removed') {
     if (side === 'left') {
       bgColor = 'color-mix(in srgb, var(--color-bad) 8%, transparent)';
       gutterBg = 'color-mix(in srgb, var(--color-bad) 15%, transparent)';
       gutterMarker = '-';
-      gutterColor = 'var(--xp-red)';
+      gutterColor = 'var(--color-bad)';
     } else {
       bgColor = 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';
     }
@@ -194,7 +194,7 @@ const DiffRowEnhanced = ({
       bgColor = 'color-mix(in srgb, var(--color-good) 8%, transparent)';
       gutterBg = 'color-mix(in srgb, var(--color-good) 15%, transparent)';
       gutterMarker = '+';
-      gutterColor = 'var(--xp-green)';
+      gutterColor = 'var(--color-muted-foreground)';
     } else {
       bgColor = 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';
     }
@@ -202,7 +202,7 @@ const DiffRowEnhanced = ({
 
   // Syntax highlighting tokens
   const tokens = useMemo(() => {
-    if (isPadding || !content) return [{ text: content || '', color: 'var(--xp-text)' }];
+    if (isPadding || !content) return [{ text: content || '', color: 'var(--color-foreground)' }];
     return tokenizeLine(content, language);
   }, [content, language, isPadding]);
 
@@ -277,20 +277,20 @@ const UnifiedDiffRow = ({
   let bgColor = 'transparent';
   let gutterBg = 'transparent';
   let marker = ' ';
-  let markerColor = 'var(--xp-text-muted)';
+  let markerColor = 'var(--color-text-dim)';
   let content = '';
 
   if (row.type === 'removed') {
     bgColor = 'color-mix(in srgb, var(--color-bad) 8%, transparent)';
     gutterBg = 'color-mix(in srgb, var(--color-bad) 15%, transparent)';
     marker = '-';
-    markerColor = 'var(--xp-red)';
+    markerColor = 'var(--color-bad)';
     content = row.contentLeft;
   } else if (row.type === 'added') {
     bgColor = 'color-mix(in srgb, var(--color-good) 8%, transparent)';
     gutterBg = 'color-mix(in srgb, var(--color-good) 15%, transparent)';
     marker = '+';
-    markerColor = 'var(--xp-green)';
+    markerColor = 'var(--color-muted-foreground)';
     content = row.contentRight;
   } else {
     content = row.contentLeft || row.contentRight;
@@ -317,7 +317,7 @@ const UnifiedDiffRow = ({
           textAlign: 'right',
           paddingRight: 4,
           userSelect: 'none',
-          color: 'var(--xp-text-muted)',
+          color: 'var(--color-text-dim)',
           backgroundColor: gutterBg,
           fontSize: 11,
           opacity: row.lineLeft != null ? 1 : 0.3,
@@ -333,7 +333,7 @@ const UnifiedDiffRow = ({
           textAlign: 'right',
           paddingRight: 8,
           userSelect: 'none',
-          color: 'var(--xp-text-muted)',
+          color: 'var(--color-text-dim)',
           backgroundColor: gutterBg,
           fontSize: 11,
           opacity: row.lineRight != null ? 1 : 0.3,
@@ -395,8 +395,10 @@ const CollapsedSection = ({ count, onExpand }: { count: number; onExpand: () => 
       }}
       title={`Click to expand ${count} unchanged lines`}
     >
-      <ChevronDown style={{ width: 12, height: 12, color: 'var(--xp-blue)', marginRight: 6 }} />
-      <span style={{ fontSize: 11, color: 'var(--xp-blue)', userSelect: 'none' }}>
+      <ChevronDown
+        style={{ width: 12, height: 12, color: 'var(--color-foreground)', marginRight: 6 }}
+      />
+      <span style={{ fontSize: 11, color: 'var(--color-foreground)', userSelect: 'none' }}>
         Show {count} unchanged line{count !== 1 ? 's' : ''}
       </span>
     </div>

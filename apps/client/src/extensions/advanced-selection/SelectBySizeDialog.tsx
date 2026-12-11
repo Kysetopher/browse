@@ -117,11 +117,11 @@ export const SelectBySizeDialog = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-xp-surface border-xp-border flex max-h-[80vh] w-[450px] flex-col rounded-lg border shadow-xl">
+      <div className="bg-surface-dim border-border flex max-h-[80vh] w-[450px] flex-col rounded-lg border shadow-xl">
         {/* Header */}
-        <div className="border-xp-border flex items-center justify-between border-b p-4">
-          <h2 className="text-xp-text text-lg font-semibold">Select by Size</h2>
-          <button onClick={onClose} className="hover:bg-xp-surface-light rounded p-1">
+        <div className="border-border flex items-center justify-between border-b p-4">
+          <h2 className="text-foreground text-lg font-semibold">Select by Size</h2>
+          <button onClick={onClose} className="hover:bg-hover rounded p-1">
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
@@ -137,20 +137,20 @@ export const SelectBySizeDialog = ({
         <ScrollArea className="flex-1">
           <div className="space-y-4 p-4">
             {/* File Size Info */}
-            <div className="bg-xp-bg space-y-1 rounded-md p-3 text-sm">
-              <div className="text-xp-text-muted flex justify-between">
+            <div className="bg-surface space-y-1 rounded-md p-3 text-sm">
+              <div className="text-text-dim flex justify-between">
                 <span>Total files:</span>
                 <span>{totalFileCount}</span>
               </div>
-              <div className="text-xp-text-muted flex justify-between">
+              <div className="text-text-dim flex justify-between">
                 <span>Smallest:</span>
                 <span>{formatSize(sizeStats.min)}</span>
               </div>
-              <div className="text-xp-text-muted flex justify-between">
+              <div className="text-text-dim flex justify-between">
                 <span>Largest:</span>
                 <span>{formatSize(sizeStats.max)}</span>
               </div>
-              <div className="text-xp-text-muted flex justify-between">
+              <div className="text-text-dim flex justify-between">
                 <span>Average:</span>
                 <span>{formatSize(sizeStats.avg)}</span>
               </div>
@@ -158,7 +158,7 @@ export const SelectBySizeDialog = ({
 
             {/* Presets */}
             <div>
-              <h3 className="text-xp-text-muted mb-2 text-sm font-medium">Quick Select</h3>
+              <h3 className="text-text-dim mb-2 text-sm font-medium">Quick Select</h3>
               <div className="grid grid-cols-2 gap-2">
                 {SIZE_RANGE_PRESETS.map((preset) => (
                   <button
@@ -166,8 +166,8 @@ export const SelectBySizeDialog = ({
                     onClick={() => applyPreset(preset)}
                     className={`rounded-md px-3 py-2 text-left text-sm transition-colors ${
                       selectedPreset === preset.label
-                        ? 'bg-xp-primary text-primary-foreground'
-                        : 'bg-xp-bg hover:bg-xp-surface-light border-xp-border border'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-surface hover:bg-hover border-border border'
                     }`}
                   >
                     {preset.label}
@@ -178,11 +178,11 @@ export const SelectBySizeDialog = ({
 
             {/* Custom Size Range */}
             <div>
-              <h3 className="text-xp-text-muted mb-2 text-sm font-medium">Custom Range</h3>
+              <h3 className="text-text-dim mb-2 text-sm font-medium">Custom Range</h3>
               <div className="space-y-3">
                 {/* Min Size */}
                 <div className="flex items-center gap-2">
-                  <span className="text-xp-text-muted w-12 text-sm">Min:</span>
+                  <span className="text-text-dim w-12 text-sm">Min:</span>
                   <input
                     type="number"
                     value={minValue}
@@ -192,12 +192,12 @@ export const SelectBySizeDialog = ({
                     }}
                     min="0"
                     placeholder="0"
-                    className="bg-xp-bg border-xp-border flex-1 rounded-md border px-3 py-2 text-sm"
+                    className="bg-surface border-border flex-1 rounded-md border px-3 py-2 text-sm"
                   />
                   <select
                     value={minUnit}
                     onChange={(e) => setMinUnit(e.target.value as SizeUnit)}
-                    className="bg-xp-bg border-xp-border rounded-md border px-3 py-2 text-sm"
+                    className="bg-surface border-border rounded-md border px-3 py-2 text-sm"
                   >
                     <option value="B">B</option>
                     <option value="KB">KB</option>
@@ -208,7 +208,7 @@ export const SelectBySizeDialog = ({
 
                 {/* Max Size */}
                 <div className="flex items-center gap-2">
-                  <span className="text-xp-text-muted w-12 text-sm">Max:</span>
+                  <span className="text-text-dim w-12 text-sm">Max:</span>
                   <input
                     type="number"
                     value={maxValue}
@@ -220,13 +220,13 @@ export const SelectBySizeDialog = ({
                     min="0"
                     placeholder="No limit"
                     disabled={includeUnlimited}
-                    className="bg-xp-bg border-xp-border flex-1 rounded-md border px-3 py-2 text-sm disabled:opacity-50"
+                    className="bg-surface border-border flex-1 rounded-md border px-3 py-2 text-sm disabled:opacity-50"
                   />
                   <select
                     value={maxUnit}
                     onChange={(e) => setMaxUnit(e.target.value as SizeUnit)}
                     disabled={includeUnlimited}
-                    className="bg-xp-bg border-xp-border rounded-md border px-3 py-2 text-sm disabled:opacity-50"
+                    className="bg-surface border-border rounded-md border px-3 py-2 text-sm disabled:opacity-50"
                   >
                     <option value="B">B</option>
                     <option value="KB">KB</option>
@@ -246,37 +246,37 @@ export const SelectBySizeDialog = ({
                         setMaxValue('');
                       }
                     }}
-                    className="border-xp-border rounded"
+                    className="border-border rounded"
                   />
-                  <span className="text-xp-text-muted text-sm">No maximum limit</span>
+                  <span className="text-text-dim text-sm">No maximum limit</span>
                 </label>
               </div>
             </div>
 
             {/* Preview Count */}
-            <div className="bg-xp-primary/10 border-xp-primary/30 flex items-center justify-between rounded-md border p-3">
-              <span className="text-xp-text text-sm">Files matching:</span>
-              <span className="text-xp-primary text-lg font-semibold">{matchCount}</span>
+            <div className="bg-primary/10 border-primary/30 flex items-center justify-between rounded-md border p-3">
+              <span className="text-foreground text-sm">Files matching:</span>
+              <span className="text-primary text-lg font-semibold">{matchCount}</span>
             </div>
           </div>
         </ScrollArea>
 
         {/* Footer */}
-        <div className="border-xp-border flex items-center justify-between border-t p-4">
-          <button onClick={clearValues} className="text-xp-text-muted hover:text-xp-text text-sm">
+        <div className="border-border flex items-center justify-between border-t p-4">
+          <button onClick={clearValues} className="text-text-dim hover:text-foreground text-sm">
             Clear
           </button>
           <div className="flex gap-2">
             <button
               onClick={onClose}
-              className="text-xp-text-muted hover:text-xp-text px-4 py-2 text-sm"
+              className="text-text-dim hover:text-foreground px-4 py-2 text-sm"
             >
               Cancel
             </button>
             <button
               onClick={handleSelect}
               disabled={matchCount === 0}
-              className="bg-xp-primary text-primary-foreground rounded-md px-4 py-2 text-sm disabled:opacity-50"
+              className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm disabled:opacity-50"
             >
               Select {matchCount} Files
             </button>

@@ -44,8 +44,8 @@ const DetailsPopover = React.memo(
           top: Math.min(state.y, window.innerHeight - 300),
           width: '300px',
           maxHeight: '280px',
-          backgroundColor: 'var(--xp-surface, var(--color-primary))',
-          border: '1px solid var(--xp-border)',
+          backgroundColor: 'var(--color-surface-dim)',
+          border: '1px solid var(--color-border)',
           borderRadius: '8px',
           boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
           zIndex: 10000,
@@ -58,7 +58,7 @@ const DetailsPopover = React.memo(
         <div
           style={{
             padding: '8px 12px',
-            borderBottom: '1px solid var(--xp-border)',
+            borderBottom: '1px solid var(--color-border)',
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
@@ -67,16 +67,16 @@ const DetailsPopover = React.memo(
           <span style={{ color: operationColor(opType), display: 'flex' }}>
             {operationIcon(opType)}
           </span>
-          <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--xp-text)' }}>
+          <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-foreground)' }}>
             {opType} Details
           </span>
-          <span style={{ marginLeft: 'auto', fontSize: '10px', color: 'var(--xp-text-muted)' }}>
+          <span style={{ marginLeft: 'auto', fontSize: '10px', color: 'var(--color-text-dim)' }}>
             {formatTimestamp(timestamp)}
           </span>
         </div>
 
         {entries.length > 1 && durationMs > 0 && (
-          <div style={{ padding: '4px 12px', fontSize: '10px', color: 'var(--xp-text-muted)' }}>
+          <div style={{ padding: '4px 12px', fontSize: '10px', color: 'var(--color-text-dim)' }}>
             Duration: {durationMs < 1000 ? `${durationMs}ms` : `${(durationMs / 1000).toFixed(1)}s`}{' '}
             -- {entries.length} file{entries.length !== 1 ? 's' : ''}
           </div>
@@ -99,7 +99,7 @@ const DetailsPopover = React.memo(
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <span
                   style={{
-                    color: 'var(--xp-text)',
+                    color: 'var(--color-foreground)',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -117,7 +117,7 @@ const DetailsPopover = React.memo(
                       display: 'flex',
                       alignItems: 'center',
                       gap: '4px',
-                      color: 'var(--xp-text-muted)',
+                      color: 'var(--color-text-dim)',
                       fontSize: '9px',
                     }}
                   >
@@ -218,7 +218,7 @@ const ContextMenu = React.memo(
       gap: '8px',
       padding: '5px 12px',
       fontSize: '11px',
-      color: 'var(--xp-text)',
+      color: 'var(--color-foreground)',
       cursor: 'pointer',
       border: 'none',
       backgroundColor: 'transparent',
@@ -243,8 +243,8 @@ const ContextMenu = React.memo(
           left: Math.min(state.x, window.innerWidth - 220),
           top: Math.min(state.y, window.innerHeight - 200),
           width: '210px',
-          backgroundColor: 'var(--xp-surface, var(--color-primary))',
-          border: '1px solid var(--xp-border)',
+          backgroundColor: 'var(--color-surface-dim)',
+          border: '1px solid var(--color-border)',
           borderRadius: '6px',
           boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
           zIndex: 10001,
@@ -381,10 +381,10 @@ const ContextMenu = React.memo(
           Replay on Selection
         </button>
 
-        <div style={{ height: '1px', backgroundColor: 'var(--xp-border)', margin: '4px 8px' }} />
+        <div style={{ height: '1px', backgroundColor: 'var(--color-border)', margin: '4px 8px' }} />
 
         <button
-          style={{ ...menuItemStyle, color: 'var(--xp-red, var(--color-bad))' }}
+          style={{ ...menuItemStyle, color: 'var(--color-bad)' }}
           onMouseEnter={menuItemHover}
           onMouseLeave={menuItemLeave}
           onClick={() => {
@@ -452,8 +452,8 @@ const ReplayConfirmDialog = React.memo(
           ref={ref}
           style={{
             width: '380px',
-            backgroundColor: 'var(--xp-surface, var(--color-primary))',
-            border: '1px solid var(--xp-border)',
+            backgroundColor: 'var(--color-surface-dim)',
+            border: '1px solid var(--color-border)',
             borderRadius: '10px',
             boxShadow: '0 16px 48px rgba(0,0,0,0.6)',
             padding: '20px',
@@ -464,14 +464,14 @@ const ReplayConfirmDialog = React.memo(
             <span style={{ color: operationColor(operationType), display: 'flex' }}>
               {operationIcon(operationType)}
             </span>
-            <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--xp-text)' }}>
+            <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-foreground)' }}>
               Replay {operationType}
             </span>
           </div>
           <p
             style={{
               fontSize: '12px',
-              color: 'var(--xp-text-muted)',
+              color: 'var(--color-text-dim)',
               marginBottom: '8px',
               lineHeight: '1.5',
             }}
@@ -481,12 +481,12 @@ const ReplayConfirmDialog = React.memo(
           <div
             style={{
               fontSize: '11px',
-              color: 'var(--xp-text)',
+              color: 'var(--color-foreground)',
               backgroundColor: 'color-mix(in srgb, var(--color-foreground) 4%, transparent)',
               borderRadius: '6px',
               padding: '8px 10px',
               marginBottom: '16px',
-              border: '1px solid var(--xp-border)',
+              border: '1px solid var(--color-border)',
             }}
           >
             <strong>Operation:</strong> {operationDescription}
@@ -504,9 +504,9 @@ const ReplayConfirmDialog = React.memo(
                 fontSize: '11px',
                 fontWeight: 500,
                 borderRadius: '5px',
-                border: '1px solid var(--xp-border)',
+                border: '1px solid var(--color-border)',
                 backgroundColor: 'transparent',
-                color: 'var(--xp-text-muted)',
+                color: 'var(--color-text-dim)',
                 cursor: 'pointer',
               }}
             >
@@ -568,8 +568,8 @@ const Toolbar = ({
       alignItems: 'center',
       gap: '6px',
       padding: '4px 10px',
-      borderBottom: '1px solid var(--xp-border)',
-      backgroundColor: 'var(--xp-surface-light)',
+      borderBottom: '1px solid var(--color-border)',
+      backgroundColor: 'var(--color-hover)',
       flexShrink: 0,
     }}
   >
@@ -587,7 +587,7 @@ const Toolbar = ({
         borderRadius: '4px',
         border: 'none',
         cursor: canUndo && !actionInProgress ? 'pointer' : 'default',
-        color: canUndo ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
+        color: canUndo ? 'var(--color-foreground)' : 'var(--color-text-dim)',
         backgroundColor: canUndo
           ? 'color-mix(in srgb, var(--color-primary) 12%, transparent)'
           : 'transparent',
@@ -624,7 +624,7 @@ const Toolbar = ({
         borderRadius: '4px',
         border: 'none',
         cursor: canRedo && !actionInProgress ? 'pointer' : 'default',
-        color: canRedo ? 'var(--xp-green, var(--color-good))' : 'var(--xp-text-muted)',
+        color: canRedo ? 'var(--color-muted-foreground)' : 'var(--color-text-dim)',
         backgroundColor: canRedo
           ? 'color-mix(in srgb, var(--color-good) 12%, transparent)'
           : 'transparent',
@@ -649,7 +649,7 @@ const Toolbar = ({
 
     <div style={{ flex: 1 }} />
 
-    <span style={{ fontSize: '10px', color: 'var(--xp-text-muted)' }}>
+    <span style={{ fontSize: '10px', color: 'var(--color-text-dim)' }}>
       {undoCount} undo{undoCount !== 1 ? 's' : ''} / {totalEntries - undoCount} redo
       {totalEntries - undoCount !== 1 ? 's' : ''}
     </span>
@@ -668,7 +668,7 @@ const Toolbar = ({
         borderRadius: '4px',
         border: 'none',
         cursor: totalEntries > 0 && !actionInProgress ? 'pointer' : 'default',
-        color: 'var(--xp-text-muted)',
+        color: 'var(--color-text-dim)',
         backgroundColor: 'transparent',
         opacity: totalEntries > 0 && !actionInProgress ? 1 : 0.4,
       }}
@@ -700,7 +700,7 @@ const Toolbar = ({
         borderRadius: '4px',
         border: 'none',
         cursor: loading ? 'default' : 'pointer',
-        color: 'var(--xp-text-muted)',
+        color: 'var(--color-text-dim)',
         backgroundColor: 'transparent',
         opacity: loading ? 0.5 : 1,
       }}

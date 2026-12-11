@@ -40,8 +40,8 @@ const s = {
     maxHeight: '80vh',
     margin: '0 16px',
     borderRadius: '12px',
-    backgroundColor: 'var(--xp-popover)',
-    border: '1px solid var(--xp-border)',
+    backgroundColor: 'var(--color-popover)',
+    border: '1px solid var(--color-border)',
     boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
     display: 'flex',
     flexDirection: 'column' as const,
@@ -53,19 +53,19 @@ const s = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '16px 20px 12px',
-    borderBottom: '1px solid var(--xp-border)',
+    borderBottom: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   title: {
     fontSize: '16px',
     fontWeight: 600,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     margin: 0,
   },
   closeBtn: {
     background: 'none',
     border: 'none',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     cursor: 'pointer',
     padding: '4px',
     borderRadius: '6px',
@@ -82,7 +82,7 @@ const s = {
   sidebar: {
     width: '160px',
     flexShrink: 0,
-    borderRight: '1px solid var(--xp-border)',
+    borderRight: '1px solid var(--color-border)',
     padding: '12px 8px',
     display: 'flex',
     flexDirection: 'column' as const,
@@ -99,8 +99,8 @@ const s = {
     cursor: 'pointer',
     fontSize: '13px',
     fontWeight: active ? 600 : 400,
-    color: active ? 'var(--xp-text)' : 'var(--xp-text-secondary)',
-    backgroundColor: active ? 'var(--xp-surface-hover)' : 'transparent',
+    color: active ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
+    backgroundColor: active ? 'var(--color-hover)' : 'transparent',
     transition: 'background-color 120ms, color 120ms',
   }),
   mainPanel: {
@@ -122,8 +122,8 @@ const s = {
   templateCard: (selected: boolean) => ({
     padding: '12px',
     borderRadius: '8px',
-    border: `1px solid ${selected ? 'var(--xp-blue)' : 'var(--xp-border)'}`,
-    backgroundColor: selected ? 'var(--xp-surface-hover)' : 'var(--xp-surface)',
+    border: `1px solid ${selected ? 'var(--color-foreground)' : 'var(--color-border)'}`,
+    backgroundColor: selected ? 'var(--color-hover)' : 'var(--color-surface-dim)',
     cursor: 'pointer',
     transition: 'border-color 120ms, background-color 120ms',
     display: 'flex',
@@ -133,19 +133,19 @@ const s = {
   cardName: {
     fontSize: '13px',
     fontWeight: 600,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     overflow: 'hidden' as const,
     textOverflow: 'ellipsis' as const,
     whiteSpace: 'nowrap' as const,
   },
   cardExt: {
     fontSize: '11px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     fontFamily: 'monospace',
   },
   cardSnippet: {
     fontSize: '10px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     fontFamily: 'monospace',
     whiteSpace: 'pre' as const,
     overflow: 'hidden' as const,
@@ -155,12 +155,12 @@ const s = {
   },
   cardCategory: {
     fontSize: '10px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     textTransform: 'uppercase' as const,
     letterSpacing: '0.5px',
   },
   configPanel: {
-    borderTop: '1px solid var(--xp-border)',
+    borderTop: '1px solid var(--color-border)',
     padding: '16px 20px',
     flexShrink: 0,
     display: 'flex',
@@ -181,15 +181,15 @@ const s = {
   label: {
     fontSize: '12px',
     fontWeight: 500,
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
   },
   input: {
     width: '100%',
     padding: '6px 10px',
     borderRadius: '6px',
-    border: '1px solid var(--xp-border)',
-    backgroundColor: 'var(--xp-surface)',
-    color: 'var(--xp-text)',
+    border: '1px solid var(--color-border)',
+    backgroundColor: 'var(--color-surface-dim)',
+    color: 'var(--color-foreground)',
     fontSize: '13px',
     outline: 'none',
     fontFamily: 'inherit',
@@ -199,11 +199,11 @@ const s = {
     overflowY: 'auto' as const,
     padding: '10px 12px',
     borderRadius: '6px',
-    border: '1px solid var(--xp-border)',
-    backgroundColor: 'var(--xp-bg)',
+    border: '1px solid var(--color-border)',
+    backgroundColor: 'var(--color-surface)',
     fontFamily: 'monospace',
     fontSize: '11px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     whiteSpace: 'pre-wrap' as const,
     lineHeight: '1.5',
     wordBreak: 'break-all' as const,
@@ -213,12 +213,12 @@ const s = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '12px 20px',
-    borderTop: '1px solid var(--xp-border)',
+    borderTop: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   footerLink: {
     fontSize: '12px',
-    color: 'var(--xp-blue)',
+    color: 'var(--color-foreground)',
     background: 'none',
     border: 'none',
     cursor: 'pointer',
@@ -232,9 +232,9 @@ const s = {
   btnCancel: {
     padding: '6px 16px',
     borderRadius: '6px',
-    border: '1px solid var(--xp-border)',
+    border: '1px solid var(--color-border)',
     backgroundColor: 'transparent',
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     cursor: 'pointer',
     fontSize: '13px',
     fontWeight: 500,
@@ -243,8 +243,8 @@ const s = {
     padding: '6px 16px',
     borderRadius: '6px',
     border: 'none',
-    backgroundColor: disabled ? 'var(--xp-surface-hover)' : 'var(--xp-blue)',
-    color: disabled ? 'var(--xp-text-secondary)' : 'var(--color-primary-foreground)',
+    backgroundColor: disabled ? 'var(--color-hover)' : 'var(--color-foreground)',
+    color: disabled ? 'var(--color-muted-foreground)' : 'var(--color-primary-foreground)',
     cursor: disabled ? 'not-allowed' : 'pointer',
     fontSize: '13px',
     fontWeight: 500,
@@ -256,7 +256,7 @@ const s = {
     justifyContent: 'center',
     height: '100%',
     padding: '40px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     fontSize: '13px',
     fontStyle: 'italic' as const,
   },
@@ -264,7 +264,7 @@ const s = {
     background: 'none',
     border: 'none',
     cursor: 'pointer',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     padding: '2px',
     borderRadius: '4px',
     display: 'flex',
@@ -283,13 +283,13 @@ const s = {
 // ── File icon SVG ───────────────────────────────────────────────────────────
 
 const FileIcon = ({ extension }: { extension: string }) => {
-  let color = 'var(--xp-text-secondary)';
-  if (['.ts', '.tsx'].includes(extension)) color = 'var(--xp-blue)';
-  else if (['.js', '.jsx'].includes(extension)) color = 'var(--xp-yellow)';
-  else if (['.json'].includes(extension)) color = 'var(--xp-green)';
-  else if (['.md'].includes(extension)) color = 'var(--xp-purple)';
-  else if (['.html'].includes(extension)) color = 'var(--xp-orange, var(--color-warn))';
-  else if (['.yml', '.yaml'].includes(extension)) color = 'var(--xp-cyan, var(--xp-blue))';
+  let color = 'var(--color-muted-foreground)';
+  if (['.ts', '.tsx'].includes(extension)) color = 'var(--color-foreground)';
+  else if (['.js', '.jsx'].includes(extension)) color = 'var(--color-muted-foreground)';
+  else if (['.json'].includes(extension)) color = 'var(--color-muted-foreground)';
+  else if (['.md'].includes(extension)) color = 'var(--color-muted-foreground)';
+  else if (['.html'].includes(extension)) color = 'var(--color-muted-foreground)';
+  else if (['.yml', '.yaml'].includes(extension)) color = 'var(--color-muted-foreground)';
 
   return (
     <svg
@@ -437,8 +437,7 @@ const TemplatePickerDialog = ({
                 onClick={() => setActiveCategory(cat.value)}
                 onMouseEnter={(e) => {
                   if (activeCategory !== cat.value) {
-                    (e.currentTarget as HTMLElement).style.backgroundColor =
-                      'var(--xp-surface-hover)';
+                    (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -465,12 +464,13 @@ const TemplatePickerDialog = ({
                     onClick={() => setSelectedTemplate(template)}
                     onMouseEnter={(e) => {
                       if (selectedTemplate?.id !== template.id) {
-                        (e.currentTarget as HTMLElement).style.borderColor = 'var(--xp-blue)';
+                        (e.currentTarget as HTMLElement).style.borderColor =
+                          'var(--color-foreground)';
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (selectedTemplate?.id !== template.id) {
-                        (e.currentTarget as HTMLElement).style.borderColor = 'var(--xp-border)';
+                        (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-border)';
                       }
                     }}
                     role="button"

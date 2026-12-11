@@ -369,9 +369,9 @@ describe('LeftSidebar', () => {
 
       const sidebar = container.firstChild as HTMLElement;
       expect(sidebar).toHaveClass(
-        'bg-xp-surface',
+        'bg-surface-dim',
         'border-r',
-        'border-xp-border',
+        'border-border',
         'flex',
         'flex-col',
       );

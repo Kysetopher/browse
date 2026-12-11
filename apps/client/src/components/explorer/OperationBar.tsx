@@ -125,13 +125,13 @@ const OperationBar = ({
   }, [isViewDropdownOpen, isSortDropdownOpen]);
 
   return (
-    <div ref={barRef} className="bg-xp-surface border-xp-border border-b px-3 py-1.5">
+    <div ref={barRef} className="bg-surface-dim border-border border-b px-3 py-1.5">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-1">
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="hover:bg-xp-surface-light rounded p-1.5 transition-colors"
+              className="hover:bg-hover rounded p-1.5 transition-colors"
               title={t('topBar.refresh')}
               aria-label={t('topBar.refresh')}
             >
@@ -147,7 +147,7 @@ const OperationBar = ({
           <div className="relative">
             <button
               onClick={() => setIsSortDropdownOpen(!isSortDropdownOpen)}
-              className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
+              className="text-text-dim hover:text-foreground hover:bg-hover flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
               aria-label={t('operationBar.sortBy', {
                 name: sortOptions?.[sortBy]?.name || 'Name',
                 order: sortOrder === 'asc' ? 'ascending' : 'descending',
@@ -158,7 +158,7 @@ const OperationBar = ({
             </button>
 
             {isSortDropdownOpen && sortOptions && (
-              <div className="bg-xp-popover border-xp-border absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
+              <div className="bg-popover border-border absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
                 {Object.values(sortOptions).map((option) => (
                   <button
                     key={option.id}
@@ -170,8 +170,8 @@ const OperationBar = ({
                       }
                       setIsSortDropdownOpen(false);
                     }}
-                    className={`hover:bg-xp-surface-light flex w-full items-center justify-between px-3 py-1.5 text-left transition-colors ${
-                      sortBy === option.id ? 'text-xp-blue' : ''
+                    className={`hover:bg-hover flex w-full items-center justify-between px-3 py-1.5 text-left transition-colors ${
+                      sortBy === option.id ? 'text-foreground' : ''
                     }`}
                   >
                     <span className="text-xs">{option.name}</span>
@@ -183,14 +183,14 @@ const OperationBar = ({
                 {/* Group by Date toggle inside sort dropdown */}
                 {setGroupByDate && (
                   <>
-                    <div className="border-xp-border my-1 border-t" />
+                    <div className="border-border my-1 border-t" />
                     <button
                       onClick={() => {
                         setGroupByDate(!groupByDate);
                         setIsSortDropdownOpen(false);
                       }}
-                      className={`hover:bg-xp-surface-light flex w-full items-center justify-between px-3 py-1.5 text-left transition-colors ${
-                        groupByDate ? 'text-xp-blue' : ''
+                      className={`hover:bg-hover flex w-full items-center justify-between px-3 py-1.5 text-left transition-colors ${
+                        groupByDate ? 'text-foreground' : ''
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -214,12 +214,12 @@ const OperationBar = ({
           </div>
 
           {/* Separator */}
-          <div className="bg-xp-border h-4 w-px" />
+          <div className="bg-border h-4 w-px" />
           {/* View Mode Dropdown */}
           <div className="relative flex items-center gap-1">
             <button
               onClick={() => setIsViewDropdownOpen(!isViewDropdownOpen)}
-              className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
+              className="text-text-dim hover:text-foreground hover:bg-hover flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
               aria-label={t('operationBar.viewMode', {
                 name: viewModes[viewMode]?.name || 'Medium Icons',
               })}
@@ -230,7 +230,7 @@ const OperationBar = ({
             </button>
 
             {isViewDropdownOpen && (
-              <div className="bg-xp-popover border-xp-border absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
+              <div className="bg-popover border-border absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
                 {Object.values(viewModes).map((mode) => (
                   <button
                     key={mode.id}
@@ -238,8 +238,8 @@ const OperationBar = ({
                       setViewMode(mode.id);
                       setIsViewDropdownOpen(false);
                     }}
-                    className={`hover:bg-xp-surface-light flex w-full items-center gap-2.5 px-3 py-1.5 text-left transition-colors ${
-                      viewMode === mode.id ? 'text-xp-blue' : ''
+                    className={`hover:bg-hover flex w-full items-center gap-2.5 px-3 py-1.5 text-left transition-colors ${
+                      viewMode === mode.id ? 'text-foreground' : ''
                     }`}
                   >
                     <span className="text-sm">{mode.icon}</span>
@@ -254,7 +254,7 @@ const OperationBar = ({
             <button
               onClick={onCopy}
               disabled={selectedFiles.size === 0}
-              className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+              className="text-text-dim hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.copy')}
             >
               <Copy size={15} />
@@ -264,7 +264,7 @@ const OperationBar = ({
             <button
               onClick={onCut}
               disabled={selectedFiles.size === 0}
-              className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+              className="text-text-dim hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.cut')}
             >
               <Scissors size={15} />
@@ -274,7 +274,7 @@ const OperationBar = ({
             <button
               onClick={onPaste}
               disabled={!hasClipboard}
-              className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+              className="text-text-dim hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.paste')}
             >
               <Clipboard size={15} />
@@ -283,14 +283,14 @@ const OperationBar = ({
           <button
             onClick={handleDelete}
             disabled={selectedFiles.size === 0}
-            className="text-xp-text-muted hover:text-xp-red hover:bg-xp-red/10 rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+            className="text-text-dim hover:text-bad hover:bg-bad/10 rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
             title={t('contextMenu.delete')}
           >
             <Trash2 size={15} />
           </button>
 
           {/* Separator */}
-          <div className="bg-xp-border h-4 w-px" />
+          <div className="bg-border h-4 w-px" />
 
           {/* Size Map toggle */}
           {onToggleSizeBadges && (
@@ -298,8 +298,8 @@ const OperationBar = ({
               onClick={onToggleSizeBadges}
               className={`flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors ${
                 showSizeBadges
-                  ? 'text-xp-blue bg-xp-blue/10'
-                  : 'text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light'
+                  ? 'text-foreground bg-selection/10'
+                  : 'text-text-dim hover:text-foreground hover:bg-hover'
               }`}
               title={
                 showSizeBadges
@@ -319,7 +319,7 @@ const OperationBar = ({
           )}
 
           {/* Separator */}
-          <div className="bg-xp-border h-4 w-px" />
+          <div className="bg-border h-4 w-px" />
         </div>
 
         <div className="flex items-center space-x-1">
@@ -328,7 +328,7 @@ const OperationBar = ({
           {selectedFiles.size > 0 && (
             <button
               onClick={handleDelete}
-              className="hover:bg-xp-red/20 text-xp-red rounded p-1.5 transition-colors"
+              className="hover:bg-bad/20 text-bad rounded p-1.5 transition-colors"
               title={t('operationBar.deleteItems', { count: selectedFiles.size })}
               aria-label={t('operationBar.deleteItemsAria', { count: selectedFiles.size })}
             >
@@ -346,7 +346,7 @@ const OperationBar = ({
             onClick={() => {
               if (currentPath) TauriAPI.openInTerminal(currentPath).catch(() => {});
             }}
-            className="hover:bg-xp-surface-light rounded p-1.5 transition-colors"
+            className="hover:bg-hover rounded p-1.5 transition-colors"
             title={t('operationBar.openTerminal')}
             aria-label={t('operationBar.openTerminal')}
           >

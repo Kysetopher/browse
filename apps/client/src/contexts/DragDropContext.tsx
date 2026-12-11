@@ -346,8 +346,8 @@ const DragOverlay = ({
         background: isCopy
           ? 'color-mix(in srgb, var(--color-good) 15%, transparent)'
           : 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
-        border: `1px solid ${isCopy ? 'var(--xp-green)' : 'var(--xp-blue)'}`,
-        color: isCopy ? 'var(--xp-green)' : 'var(--xp-blue)',
+        border: `1px solid ${isCopy ? 'var(--color-muted-foreground)' : 'var(--color-foreground)'}`,
+        color: isCopy ? 'var(--color-muted-foreground)' : 'var(--color-foreground)',
         boxShadow: isCopy
           ? '0 2px 12px color-mix(in srgb, var(--color-good) 25%, transparent)'
           : '0 2px 12px color-mix(in srgb, var(--color-primary) 25%, transparent)',

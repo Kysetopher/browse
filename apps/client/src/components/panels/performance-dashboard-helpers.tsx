@@ -25,11 +25,11 @@ export interface PerformanceDashboardProps {
 // ── Inline style helpers ────────────────────────────────────────────────────
 
 export const cardStyle: React.CSSProperties = {
-  background: 'var(--xp-surface-light)',
+  background: 'var(--color-hover)',
   borderRadius: 8,
   padding: '12px 14px',
   marginBottom: 10,
-  border: '1px solid var(--xp-border)',
+  border: '1px solid var(--color-border)',
 };
 
 export const cardTitleStyle: React.CSSProperties = {
@@ -37,7 +37,7 @@ export const cardTitleStyle: React.CSSProperties = {
   fontWeight: 600,
   textTransform: 'uppercase' as const,
   letterSpacing: '0.5px',
-  color: 'var(--xp-text-secondary)',
+  color: 'var(--color-muted-foreground)',
   marginBottom: 10,
 };
 
@@ -50,11 +50,11 @@ export const statRowStyle: React.CSSProperties = {
 };
 
 export const statLabelStyle: React.CSSProperties = {
-  color: 'var(--xp-text-secondary)',
+  color: 'var(--color-muted-foreground)',
 };
 
 export const statValueStyle: React.CSSProperties = {
-  color: 'var(--xp-text)',
+  color: 'var(--color-foreground)',
   fontWeight: 500,
   fontVariantNumeric: 'tabular-nums',
 };
@@ -63,7 +63,7 @@ export const progressBarContainer: React.CSSProperties = {
   width: '100%',
   height: 4,
   borderRadius: 2,
-  background: 'var(--xp-border)',
+  background: 'var(--color-border)',
   marginTop: 6,
   overflow: 'hidden',
 };
@@ -72,9 +72,9 @@ export const smallBtnStyle: React.CSSProperties = {
   fontSize: 11,
   padding: '3px 8px',
   borderRadius: 4,
-  border: '1px solid var(--xp-border)',
-  background: 'var(--xp-surface)',
-  color: 'var(--xp-text)',
+  border: '1px solid var(--color-border)',
+  background: 'var(--color-surface-dim)',
+  color: 'var(--color-foreground)',
   cursor: 'pointer',
   transition: 'background 0.15s',
   whiteSpace: 'nowrap' as const,
@@ -86,7 +86,7 @@ export const suggestionRowStyle: React.CSSProperties = {
   alignItems: 'center',
   gap: 8,
   padding: '6px 0',
-  borderBottom: '1px solid var(--xp-border)',
+  borderBottom: '1px solid var(--color-border)',
 };
 
 export const sectionHeaderStyle: React.CSSProperties = {
@@ -102,7 +102,7 @@ export const sectionHeaderStyle: React.CSSProperties = {
   fontWeight: 600,
   textTransform: 'uppercase' as const,
   letterSpacing: '0.05em',
-  color: 'var(--xp-text-secondary)',
+  color: 'var(--color-muted-foreground)',
   transition: 'background 0.15s',
 };
 
@@ -213,7 +213,7 @@ export const OrganizerSectionHeader = ({
         marginBottom: 4,
         fontSize: 12,
         fontWeight: 500,
-        color: 'var(--xp-text-secondary)',
+        color: 'var(--color-muted-foreground)',
         background: 'none',
         border: 'none',
         cursor: 'pointer',
@@ -263,10 +263,10 @@ export const OrganizerSuggestionItem = ({
         marginBottom: 4,
         padding: '8px 10px',
         cursor: 'pointer',
-        borderColor: selected ? 'var(--xp-blue, var(--color-primary))' : 'var(--xp-border)',
+        borderColor: selected ? 'var(--color-foreground)' : 'var(--color-border)',
         background: selected
           ? 'color-mix(in srgb, var(--color-primary) 8%, transparent)'
-          : 'var(--xp-surface-light)',
+          : 'var(--color-hover)',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -284,7 +284,7 @@ export const OrganizerSuggestionItem = ({
               style={{
                 fontSize: 12,
                 fontWeight: 500,
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -292,14 +292,14 @@ export const OrganizerSuggestionItem = ({
             >
               {suggestion.suggested_name}/
             </span>
-            <span style={{ fontSize: 11, color: 'var(--xp-text-secondary)', flexShrink: 0 }}>
+            <span style={{ fontSize: 11, color: 'var(--color-muted-foreground)', flexShrink: 0 }}>
               ({suggestion.files_to_move.length} files)
             </span>
           </div>
           <div
             style={{
               fontSize: 11,
-              color: 'var(--xp-text-secondary)',
+              color: 'var(--color-muted-foreground)',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',

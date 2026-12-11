@@ -93,7 +93,7 @@ const SimilarFilesTab = ({
 
   if (!selectedFile || selectedFile.is_dir) {
     return (
-      <div className="text-xp-text-muted flex flex-1 items-center justify-center text-sm">
+      <div className="text-text-dim flex flex-1 items-center justify-center text-sm">
         <div className="px-4 text-center">
           <Search className="mx-auto mb-2 h-10 w-10 opacity-40" />
           <p>{t('panels.recommendations.selectFileSimilar')}</p>
@@ -104,9 +104,9 @@ const SimilarFilesTab = ({
 
   if (isLoading) {
     return (
-      <div className="text-xp-text-muted flex flex-1 items-center justify-center">
+      <div className="text-text-dim flex flex-1 items-center justify-center">
         <div className="text-center">
-          <Loader2 className="text-xp-blue mx-auto mb-2 h-8 w-8 animate-spin" />
+          <Loader2 className="text-foreground mx-auto mb-2 h-8 w-8 animate-spin" />
           <p className="text-sm">{t('panels.recommendations.findingSimilar')}</p>
         </div>
       </div>
@@ -115,11 +115,11 @@ const SimilarFilesTab = ({
 
   if (error) {
     return (
-      <div className="text-xp-red flex flex-1 items-center justify-center p-4 text-sm">
+      <div className="text-bad flex flex-1 items-center justify-center p-4 text-sm">
         <div className="text-center">
           <X className="mx-auto mb-2 h-8 w-8" />
           <p>{t('panels.recommendations.failedLoad')}</p>
-          <p className="text-xp-text-muted mt-1 text-xs">{error}</p>
+          <p className="text-text-dim mt-1 text-xs">{error}</p>
         </div>
       </div>
     );
@@ -127,7 +127,7 @@ const SimilarFilesTab = ({
 
   if (recommendations.length === 0) {
     return (
-      <div className="text-xp-text-muted flex flex-1 items-center justify-center text-sm">
+      <div className="text-text-dim flex flex-1 items-center justify-center text-sm">
         <div className="px-4 text-center">
           <Search className="mx-auto mb-2 h-10 w-10 opacity-40" />
           <p>{t('panels.recommendations.noSimilar')}</p>
@@ -139,10 +139,10 @@ const SimilarFilesTab = ({
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
-      <div className="border-xp-border bg-xp-surface/30 border-b px-4 py-2">
-        <p className="text-xp-text-muted text-xs">
+      <div className="border-border bg-surface-dim/30 border-b px-4 py-2">
+        <p className="text-text-dim text-xs">
           {t('panels.recommendations.similarTo')}{' '}
-          <span className="text-xp-blue">{selectedFile.name}</span>
+          <span className="text-foreground">{selectedFile.name}</span>
         </p>
       </div>
 
@@ -151,7 +151,7 @@ const SimilarFilesTab = ({
           <div
             key={rec.path}
             onClick={() => onFileClick?.(rec.path)}
-            className="hover:bg-xp-surface border-xp-border/30 cursor-pointer border-b px-4 py-2.5 transition-colors"
+            className="hover:bg-surface-dim border-border/30 cursor-pointer border-b px-4 py-2.5 transition-colors"
           >
             <div className="flex items-start gap-2">
               <div className="mt-0.5 flex-shrink-0">
@@ -159,28 +159,28 @@ const SimilarFilesTab = ({
               </div>
               <div className="min-w-0 flex-1">
                 <div className="mb-0.5 flex items-center gap-2">
-                  <span className="text-xp-text truncate text-xs">{rec.name}</span>
-                  <span className="bg-xp-blue/20 text-xp-blue border-xp-blue/30 flex-shrink-0 rounded border px-1.5 py-0.5 text-[10px]">
+                  <span className="text-foreground truncate text-xs">{rec.name}</span>
+                  <span className="bg-selection/20 text-foreground border-foreground/30 flex-shrink-0 rounded border px-1.5 py-0.5 text-[10px]">
                     {Math.round(rec.score * 100)}%
                   </span>
                 </div>
-                <p className="text-xp-text-muted truncate text-[10px]" title={rec.path}>
+                <p className="text-text-dim truncate text-[10px]" title={rec.path}>
                   {rec.path}
                 </p>
                 {rec.snippet && (
-                  <p className="text-xp-text-muted bg-xp-surface mt-1 line-clamp-2 rounded px-2 py-1 text-[10px]">
+                  <p className="text-text-dim bg-surface-dim mt-1 line-clamp-2 rounded px-2 py-1 text-[10px]">
                     {rec.snippet}
                   </p>
                 )}
               </div>
-              <div className="text-xp-text-muted flex-shrink-0 text-[10px]">#{index + 1}</div>
+              <div className="text-text-dim flex-shrink-0 text-[10px]">#{index + 1}</div>
             </div>
           </div>
         ))}
       </ScrollArea>
 
-      <div className="border-xp-border bg-xp-surface/30 border-t px-4 py-1.5">
-        <p className="text-xp-text-muted text-[10px]">
+      <div className="border-border bg-surface-dim/30 border-t px-4 py-1.5">
+        <p className="text-text-dim text-[10px]">
           {t('panels.recommendations.similarFileCount', { count: recommendations.length })}
         </p>
       </div>
@@ -329,23 +329,23 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       {/* Controls */}
-      <div className="border-xp-border space-y-1.5 border-b px-3 py-2">
+      <div className="border-border space-y-1.5 border-b px-3 py-2">
         <input
           type="text"
           value={scanPath}
           onChange={(e) => setScanPath(e.target.value)}
           placeholder={t('panels.recommendations.pathPlaceholder')}
-          className="bg-xp-surface border-xp-border focus:border-xp-blue w-full rounded border px-2 py-1 text-xs transition-colors focus:outline-none"
+          className="bg-surface-dim border-border focus:border-foreground w-full rounded border px-2 py-1 text-xs transition-colors focus:outline-none"
           disabled={isScanning}
         />
         <div className="flex items-center gap-2">
-          <label className="text-xp-text-muted flex items-center gap-1 text-[10px]">
+          <label className="text-text-dim flex items-center gap-1 text-[10px]">
             <span>{t('panels.recommendations.minSize')}</span>
             <input
               type="number"
               value={minFileSize}
               onChange={(e) => setMinFileSize(parseInt(e.target.value) || 0)}
-              className="bg-xp-surface border-xp-border focus:border-xp-blue w-16 rounded border px-1 py-0.5 text-[10px] focus:outline-none"
+              className="bg-surface-dim border-border focus:border-foreground w-16 rounded border px-1 py-0.5 text-[10px] focus:outline-none"
               disabled={isScanning}
             />
             <span>B</span>
@@ -354,7 +354,7 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
           {isScanning ? (
             <button
               onClick={handleCancelScan}
-              className="bg-xp-red/10 text-xp-red border-xp-red/20 hover:bg-xp-red/20 flex items-center gap-1 rounded border px-2 py-1 text-[10px] font-medium transition-colors"
+              className="bg-bad/10 text-bad border-bad/20 hover:bg-bad/20 flex items-center gap-1 rounded border px-2 py-1 text-[10px] font-medium transition-colors"
             >
               <X className="h-3 w-3" />
               {t('common.cancel')}
@@ -362,7 +362,7 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
           ) : (
             <button
               onClick={handleStartScan}
-              className="bg-xp-blue hover:bg-xp-blue/80 text-primary-foreground flex items-center gap-1 rounded px-2 py-1 text-[10px] font-medium transition-colors"
+              className="bg-selection text-foreground hover:bg-selection/80 flex items-center gap-1 rounded px-2 py-1 text-[10px] font-medium transition-colors"
             >
               <Search className="h-3 w-3" />
               {t('panels.recommendations.scan')}
@@ -373,8 +373,8 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
 
       {/* Progress */}
       {isScanning && progress && (
-        <div className="border-xp-border bg-xp-surface/50 border-b px-3 py-1.5">
-          <div className="text-xp-text-muted mb-1 flex items-center justify-between text-[10px]">
+        <div className="border-border bg-surface-dim/50 border-b px-3 py-1.5">
+          <div className="text-text-dim mb-1 flex items-center justify-between text-[10px]">
             <span className="capitalize">{progress.currentPhase}</span>
             <span>
               {progress.processedFiles}
@@ -382,9 +382,9 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
               {t('panels.recommendations.files')}
             </span>
           </div>
-          <div className="bg-xp-surface h-1 w-full rounded-full">
+          <div className="bg-surface-dim h-1 w-full rounded-full">
             <div
-              className="bg-xp-blue h-1 rounded-full transition-all duration-300"
+              className="bg-selection text-foreground h-1 rounded-full transition-all duration-300"
               style={{
                 width:
                   progress.totalFiles > 0
@@ -402,19 +402,19 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
 
       {/* Summary */}
       {results && results.duplicate_groups.length > 0 && (
-        <div className="border-xp-border bg-xp-surface/30 border-b px-3 py-1.5">
+        <div className="border-border bg-surface-dim/30 border-b px-3 py-1.5">
           <div className="flex flex-wrap items-center gap-2 text-[10px]">
-            <span className="text-xp-text-muted">
-              <span className="text-xp-text font-medium">{results.duplicate_groups.length}</span>{' '}
+            <span className="text-text-dim">
+              <span className="text-foreground font-medium">{results.duplicate_groups.length}</span>{' '}
               {t('panels.recommendations.groups')}
             </span>
-            <span className="text-xp-border">|</span>
-            <span className="text-xp-text-muted">
-              <span className="text-xp-text font-medium">{results.total_duplicates}</span>{' '}
+            <span className="text-border">|</span>
+            <span className="text-text-dim">
+              <span className="text-foreground font-medium">{results.total_duplicates}</span>{' '}
               {t('panels.recommendations.files')}
             </span>
-            <span className="text-xp-border">|</span>
-            <span className="text-xp-red font-medium">
+            <span className="text-border">|</span>
+            <span className="text-bad font-medium">
               {formatSize(results.total_wasted_space)} {t('panels.recommendations.wasted')}
             </span>
           </div>
@@ -431,15 +431,15 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
               const allDupsSelected = group.files.slice(1).every((f) => selectedFiles.has(f.path));
 
               return (
-                <div key={group.hash} className="border-xp-border/50 border-b">
+                <div key={group.hash} className="border-border/50 border-b">
                   <div
-                    className="hover:bg-xp-surface/50 flex cursor-pointer items-center gap-1.5 px-3 py-1.5 transition-colors"
+                    className="hover:bg-surface-dim/50 flex cursor-pointer items-center gap-1.5 px-3 py-1.5 transition-colors"
                     onClick={() => toggleGroupExpansion(group.hash)}
                   >
                     {isExpanded ? (
-                      <ChevronDown className="text-xp-text-muted h-3 w-3 flex-shrink-0" />
+                      <ChevronDown className="text-text-dim h-3 w-3 flex-shrink-0" />
                     ) : (
-                      <ChevronRight className="text-xp-text-muted h-3 w-3 flex-shrink-0" />
+                      <ChevronRight className="text-text-dim h-3 w-3 flex-shrink-0" />
                     )}
                     <span
                       className={cn(
@@ -450,14 +450,14 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
                       {formatSize(group.size)}
                     </span>
                     <span
-                      className="text-xp-text-muted max-w-[60px] truncate font-mono text-[10px]"
+                      className="text-text-dim max-w-[60px] truncate font-mono text-[10px]"
                       title={group.hash}
                     >
                       {group.hash.slice(0, 8)}
                     </span>
-                    <span className="text-xp-text-muted text-[10px]">{fileCount}x</span>
+                    <span className="text-text-dim text-[10px]">{fileCount}x</span>
                     <span className="flex-1" />
-                    <span className="text-xp-red text-[10px] font-medium">
+                    <span className="text-bad text-[10px] font-medium">
                       -{formatSize(group.total_wasted_space)}
                     </span>
                     <button
@@ -468,8 +468,8 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
                       className={cn(
                         'rounded border px-1 py-0.5 text-[10px] transition-colors',
                         allDupsSelected
-                          ? 'bg-xp-blue/20 text-xp-blue border-xp-blue/30'
-                          : 'bg-xp-surface border-xp-border text-xp-text-muted hover:border-xp-blue/50',
+                          ? 'bg-selection/20 text-foreground border-foreground/30'
+                          : 'bg-surface-dim border-border text-text-dim hover:border-foreground/50',
                       )}
                     >
                       {allDupsSelected ? t('panels.recommendations.undo') : t('common.select')}
@@ -486,40 +486,38 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
                             className={cn(
                               'flex items-center gap-1.5 rounded px-1.5 py-1 text-[11px] transition-colors',
                               selectedFiles.has(file.path)
-                                ? 'bg-xp-blue/10 border-xp-blue/20 border'
-                                : 'hover:bg-xp-surface/50',
+                                ? 'bg-selection/10 border-foreground/20 border'
+                                : 'hover:bg-surface-dim/50',
                             )}
                           >
                             <input
                               type="checkbox"
                               checked={selectedFiles.has(file.path)}
                               onChange={() => toggleFile(file.path)}
-                              className="accent-xp-blue h-3 w-3 flex-shrink-0"
+                              className="accent-foreground h-3 w-3 flex-shrink-0"
                             />
                             {isKeep ? (
-                              <Check className="text-xp-green h-3 w-3 flex-shrink-0" />
+                              <Check className="text-muted-foreground h-3 w-3 flex-shrink-0" />
                             ) : (
-                              <Copy className="text-xp-text-muted h-3 w-3 flex-shrink-0" />
+                              <Copy className="text-text-dim h-3 w-3 flex-shrink-0" />
                             )}
                             <div className="min-w-0 flex-1">
-                              <div className="text-xp-text truncate">
+                              <div className="text-foreground truncate">
                                 {file.name}
                                 {isKeep && (
-                                  <span className="text-xp-green ml-1 text-[10px]">
+                                  <span className="text-muted-foreground ml-1 text-[10px]">
                                     ({t('panels.recommendations.keep')})
                                   </span>
                                 )}
                               </div>
-                              <div className="text-xp-text-muted truncate text-[10px]">
-                                {file.path}
-                              </div>
+                              <div className="text-text-dim truncate text-[10px]">{file.path}</div>
                             </div>
                             <button
                               onClick={() => handleOpenFolder(file.path)}
-                              className="hover:bg-xp-surface flex-shrink-0 rounded p-0.5 transition-colors"
+                              className="hover:bg-surface-dim flex-shrink-0 rounded p-0.5 transition-colors"
                               title={t('panels.recommendations.openFolder')}
                             >
-                              <FolderOpen className="text-xp-text-muted h-3 w-3" />
+                              <FolderOpen className="text-text-dim h-3 w-3" />
                             </button>
                           </div>
                         );
@@ -533,14 +531,14 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
         )}
 
         {results && results.duplicate_groups.length === 0 && (
-          <div className="text-xp-text-muted flex flex-col items-center justify-center py-10">
-            <Check className="text-xp-green mb-2 h-8 w-8" />
+          <div className="text-text-dim flex flex-col items-center justify-center py-10">
+            <Check className="text-muted-foreground mb-2 h-8 w-8" />
             <div className="text-xs font-medium">{t('panels.recommendations.noDuplicates')}</div>
           </div>
         )}
 
         {!isScanning && !results && (
-          <div className="text-xp-text-muted flex flex-col items-center justify-center py-10">
+          <div className="text-text-dim flex flex-col items-center justify-center py-10">
             <Search className="mb-2 h-8 w-8 opacity-40" />
             <div className="text-xs">{t('panels.recommendations.setPathHint')}</div>
           </div>
@@ -549,13 +547,13 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
 
       {/* Actions */}
       {results && results.duplicate_groups.length > 0 && selectedFiles.size > 0 && (
-        <div className="border-xp-border bg-xp-surface/30 flex items-center gap-2 border-t px-3 py-1.5">
-          <span className="text-xp-text-muted text-[10px]">
+        <div className="border-border bg-surface-dim/30 flex items-center gap-2 border-t px-3 py-1.5">
+          <span className="text-text-dim text-[10px]">
             {t('common.selected', { count: selectedFiles.size })}
           </span>
           <button
             onClick={handleMoveToTrash}
-            className="bg-xp-red/10 text-xp-red border-xp-red/20 hover:bg-xp-red/20 flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-medium transition-colors"
+            className="bg-bad/10 text-bad border-bad/20 hover:bg-bad/20 flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-medium transition-colors"
           >
             <Trash2 className="h-3 w-3" />
             {t('common.delete')}
@@ -571,10 +569,10 @@ const DuplicatesTab = ({ currentPath }: { currentPath: string }) => {
               ]);
               navigator.clipboard.writeText(lines.join('\n'));
             }}
-            className="hover:bg-xp-surface rounded p-1 transition-colors"
+            className="hover:bg-surface-dim rounded p-1 transition-colors"
             title={t('panels.recommendations.copyReport')}
           >
-            <ClipboardCopy className="text-xp-text-muted h-3 w-3" />
+            <ClipboardCopy className="text-text-dim h-3 w-3" />
           </button>
         </div>
       )}
@@ -595,16 +593,16 @@ const RecommendationsPanel = ({
   const [activeTab, setActiveTab] = useState<TabMode>('similar');
 
   return (
-    <div className="text-xp-text flex h-full flex-col">
+    <div className="text-foreground flex h-full flex-col">
       {/* Tab switcher */}
-      <div className="border-xp-border flex flex-shrink-0 border-b">
+      <div className="border-border flex flex-shrink-0 border-b">
         <button
           onClick={() => setActiveTab('similar')}
           className={cn(
             'flex-1 px-3 py-2 text-xs font-medium transition-colors',
             activeTab === 'similar'
-              ? 'text-xp-blue border-xp-blue bg-xp-surface/50 border-b-2'
-              : 'text-xp-text-muted hover:text-xp-text hover:bg-xp-surface/30',
+              ? 'text-foreground border-foreground bg-surface-dim/50 border-b-2'
+              : 'text-text-dim hover:text-foreground hover:bg-surface-dim/30',
           )}
         >
           {t('panels.recommendations.tabSimilar')}
@@ -614,8 +612,8 @@ const RecommendationsPanel = ({
           className={cn(
             'flex-1 px-3 py-2 text-xs font-medium transition-colors',
             activeTab === 'duplicates'
-              ? 'text-xp-blue border-xp-blue bg-xp-surface/50 border-b-2'
-              : 'text-xp-text-muted hover:text-xp-text hover:bg-xp-surface/30',
+              ? 'text-foreground border-foreground bg-surface-dim/50 border-b-2'
+              : 'text-text-dim hover:text-foreground hover:bg-surface-dim/30',
           )}
         >
           {t('panels.recommendations.tabDuplicates')}

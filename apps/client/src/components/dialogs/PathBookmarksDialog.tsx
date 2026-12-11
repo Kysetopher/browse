@@ -28,8 +28,8 @@ const styles = {
     maxHeight: '80vh',
     margin: '0 16px',
     borderRadius: '12px',
-    backgroundColor: 'var(--xp-popover)',
-    border: '1px solid var(--xp-border)',
+    backgroundColor: 'var(--color-popover)',
+    border: '1px solid var(--color-border)',
     boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
     display: 'flex',
     flexDirection: 'column' as const,
@@ -41,7 +41,7 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '16px 20px 12px',
-    borderBottom: '1px solid var(--xp-border)',
+    borderBottom: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   titleRow: {
@@ -52,7 +52,7 @@ const styles = {
   title: {
     fontSize: '16px',
     fontWeight: 600,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     margin: 0,
   },
   closeButton: {
@@ -60,7 +60,7 @@ const styles = {
     borderRadius: '6px',
     border: 'none',
     backgroundColor: 'transparent',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -86,20 +86,20 @@ const styles = {
     gap: '6px',
     padding: '14px 10px',
     borderRadius: '10px',
-    border: '1px solid var(--xp-border)',
-    backgroundColor: 'var(--xp-surface)',
+    border: '1px solid var(--color-border)',
+    backgroundColor: 'var(--color-surface-dim)',
     cursor: 'pointer',
     transition: 'background-color 150ms, border-color 150ms, box-shadow 150ms',
     minHeight: '90px',
     textAlign: 'center' as const,
   },
   slotHover: {
-    backgroundColor: 'var(--xp-surface-light)',
-    borderColor: 'var(--xp-blue)',
+    backgroundColor: 'var(--color-hover)',
+    borderColor: 'var(--color-foreground)',
   },
   slotActive: {
-    borderColor: 'var(--xp-blue)',
-    boxShadow: '0 0 0 1px var(--xp-blue)',
+    borderColor: 'var(--color-foreground)',
+    boxShadow: '0 0 0 1px var(--color-foreground)',
   },
   numberBadge: {
     position: 'absolute' as const,
@@ -108,19 +108,19 @@ const styles = {
     width: '20px',
     height: '20px',
     borderRadius: '5px',
-    backgroundColor: 'var(--xp-surface-light)',
-    border: '1px solid var(--xp-border)',
+    backgroundColor: 'var(--color-hover)',
+    border: '1px solid var(--color-border)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     fontSize: '11px',
     fontWeight: 600,
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
   },
   numberBadgeActive: {
-    backgroundColor: 'var(--xp-blue)',
-    borderColor: 'var(--xp-blue)',
+    backgroundColor: 'var(--color-foreground)',
+    borderColor: 'var(--color-foreground)',
     color: 'var(--color-primary-foreground)',
   },
   slotIcon: {
@@ -130,7 +130,7 @@ const styles = {
   slotLabel: {
     fontSize: '12px',
     fontWeight: 500,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     maxWidth: '100%',
     overflow: 'hidden' as const,
     textOverflow: 'ellipsis' as const,
@@ -138,7 +138,7 @@ const styles = {
   },
   slotPath: {
     fontSize: '10px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     maxWidth: '100%',
     overflow: 'hidden' as const,
     textOverflow: 'ellipsis' as const,
@@ -147,7 +147,7 @@ const styles = {
   },
   slotEmpty: {
     fontSize: '12px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     opacity: 0.5,
   },
   currentIndicator: {
@@ -157,17 +157,17 @@ const styles = {
     width: '6px',
     height: '6px',
     borderRadius: '50%',
-    backgroundColor: 'var(--xp-green, var(--color-good))',
+    backgroundColor: 'var(--color-muted-foreground)',
   },
   contextMenu: {
     position: 'fixed' as const,
     zIndex: 9999,
     minWidth: '160px',
     borderRadius: '8px',
-    backgroundColor: 'var(--xp-surface)',
+    backgroundColor: 'var(--color-surface-dim)',
     backdropFilter: 'blur(12px)',
     WebkitBackdropFilter: 'blur(12px)',
-    border: '1px solid var(--xp-border)',
+    border: '1px solid var(--color-border)',
     boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
     padding: '4px',
     animation: 'fadeIn 100ms ease-out',
@@ -180,7 +180,7 @@ const styles = {
     fontSize: '12px',
     border: 'none',
     backgroundColor: 'transparent',
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     cursor: 'pointer',
     borderRadius: '4px',
     transition: 'background-color 150ms',
@@ -189,13 +189,13 @@ const styles = {
   },
   footer: {
     padding: '10px 20px',
-    borderTop: '1px solid var(--xp-border)',
+    borderTop: '1px solid var(--color-border)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     flexShrink: 0,
     fontSize: '11px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
   },
   kbd: {
     display: 'inline-flex',
@@ -205,21 +205,21 @@ const styles = {
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
     fontSize: '10px',
     fontWeight: 500,
-    color: 'var(--xp-text-secondary)',
-    backgroundColor: 'var(--xp-surface-light)',
-    border: '1px solid var(--xp-border)',
+    color: 'var(--color-muted-foreground)',
+    backgroundColor: 'var(--color-hover)',
+    border: '1px solid var(--color-border)',
     borderRadius: '3px',
     lineHeight: '16px',
-    boxShadow: '0 1px 0 var(--xp-border)',
+    boxShadow: '0 1px 0 var(--color-border)',
   },
   editInput: {
     width: '100%',
     padding: '4px 8px',
     fontSize: '12px',
     borderRadius: '6px',
-    border: '1px solid var(--xp-border)',
-    backgroundColor: 'var(--xp-surface)',
-    color: 'var(--xp-text)',
+    border: '1px solid var(--color-border)',
+    backgroundColor: 'var(--color-surface-dim)',
+    color: 'var(--color-foreground)',
     outline: 'none',
     transition: 'border-color 150ms',
   },
@@ -380,7 +380,7 @@ const PathBookmarksDialog = React.memo(
                 height="18"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="var(--xp-text-secondary)"
+                stroke="var(--color-muted-foreground)"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -394,12 +394,12 @@ const PathBookmarksDialog = React.memo(
               style={styles.closeButton}
               aria-label="Close"
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
-                e.currentTarget.style.color = 'var(--xp-text)';
+                e.currentTarget.style.backgroundColor = 'var(--color-hover)';
+                e.currentTarget.style.color = 'var(--color-foreground)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = 'var(--xp-text-secondary)';
+                e.currentTarget.style.color = 'var(--color-muted-foreground)';
               }}
             >
               <svg
@@ -467,7 +467,7 @@ const PathBookmarksDialog = React.memo(
                               width="20"
                               height="20"
                               viewBox="0 0 24 24"
-                              fill="var(--xp-blue)"
+                              fill="var(--color-foreground)"
                               stroke="none"
                             >
                               <path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z" />
@@ -543,7 +543,7 @@ const PathBookmarksDialog = React.memo(
               style={styles.contextMenuItem}
               onClick={() => handleAssignCurrent(contextMenu.slot)}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
+                e.currentTarget.style.backgroundColor = 'var(--color-hover)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = 'transparent';
@@ -571,7 +571,7 @@ const PathBookmarksDialog = React.memo(
                   style={styles.contextMenuItem}
                   onClick={() => handleEditLabel(contextMenu.slot)}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
+                    e.currentTarget.style.backgroundColor = 'var(--color-hover)';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = 'transparent';
@@ -596,11 +596,11 @@ const PathBookmarksDialog = React.memo(
                 <button
                   style={{
                     ...styles.contextMenuItem,
-                    color: 'var(--xp-red, var(--color-bad))',
+                    color: 'var(--color-bad)',
                   }}
                   onClick={() => handleClearSlot(contextMenu.slot)}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
+                    e.currentTarget.style.backgroundColor = 'var(--color-hover)';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = 'transparent';

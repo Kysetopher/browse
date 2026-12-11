@@ -279,44 +279,44 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
 
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
-    <div className="text-xp-text flex h-full flex-col">
+    <div className="text-foreground flex h-full flex-col">
       {/* Header */}
-      <div className="border-xp-border flex items-center justify-between border-b px-4 py-3">
+      <div className="border-border flex items-center justify-between border-b px-4 py-3">
         <div className="flex items-center gap-2">
-          <Copy className="text-xp-blue h-4 w-4" />
-          <h3 className="text-xp-text text-xs font-semibold tracking-wider uppercase">
+          <Copy className="text-foreground h-4 w-4" />
+          <h3 className="text-foreground text-xs font-semibold tracking-wider uppercase">
             {t('panels.duplicateFinder.title')}
           </h3>
         </div>
         {scanPath && (
-          <span className="text-xp-text-muted max-w-[140px] truncate text-[10px]" title={scanPath}>
+          <span className="text-text-dim max-w-[140px] truncate text-[10px]" title={scanPath}>
             {scanPath}
           </span>
         )}
       </div>
 
       {/* Controls */}
-      <div className="border-xp-border space-y-2 border-b px-4 py-3">
+      <div className="border-border space-y-2 border-b px-4 py-3">
         <div className="flex items-center gap-2">
           <input
             type="text"
             value={scanPath}
             onChange={(e) => setScanPath(e.target.value)}
             placeholder={t('panels.duplicateFinder.pathPlaceholder')}
-            className="bg-xp-surface border-xp-border focus:border-xp-blue flex-1 rounded border px-2 py-1.5 text-xs transition-colors focus:outline-none"
+            className="bg-surface-dim border-border focus:border-foreground flex-1 rounded border px-2 py-1.5 text-xs transition-colors focus:outline-none"
             disabled={isScanning}
             aria-label={t('panels.duplicateFinder.pathAriaLabel')}
           />
         </div>
 
         <div className="flex items-center gap-3">
-          <label className="text-xp-text-muted flex items-center gap-1 text-xs">
+          <label className="text-text-dim flex items-center gap-1 text-xs">
             <span>{t('panels.duplicateFinder.minLabel')}</span>
             <input
               type="number"
               value={minFileSize}
               onChange={(e) => setMinFileSize(parseInt(e.target.value) || 0)}
-              className="bg-xp-surface border-xp-border focus:border-xp-blue w-20 rounded border px-1.5 py-1 text-xs focus:outline-none"
+              className="bg-surface-dim border-border focus:border-foreground w-20 rounded border px-1.5 py-1 text-xs focus:outline-none"
               disabled={isScanning}
               aria-label={t('panels.duplicateFinder.minAriaLabel')}
             />
@@ -326,7 +326,7 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
           {isScanning ? (
             <button
               onClick={handleCancelScan}
-              className="bg-xp-red/10 text-xp-red border-xp-red/20 hover:bg-xp-red/20 flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors"
+              className="bg-bad/10 text-bad border-bad/20 hover:bg-bad/20 flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors"
               aria-label={t('panels.duplicateFinder.cancelAriaLabel')}
             >
               <X className="h-3 w-3" />
@@ -335,7 +335,7 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
           ) : (
             <button
               onClick={handleStartScan}
-              className="bg-xp-blue hover:bg-xp-blue/80 text-primary-foreground flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors"
+              className="bg-selection text-foreground hover:bg-selection/80 flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors"
               aria-label={t('panels.duplicateFinder.scanAriaLabel')}
             >
               <Search className="h-3 w-3" />
@@ -347,8 +347,8 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
 
       {/* Progress */}
       {isScanning && progress && (
-        <div className="border-xp-border bg-xp-surface/50 border-b px-4 py-2">
-          <div className="text-xp-text-muted mb-1 flex items-center justify-between text-[10px]">
+        <div className="border-border bg-surface-dim/50 border-b px-4 py-2">
+          <div className="text-text-dim mb-1 flex items-center justify-between text-[10px]">
             <span className="capitalize">{progress.currentPhase}</span>
             <span>
               {progress.processedFiles}
@@ -356,9 +356,9 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
               {t('panels.duplicateFinder.files')}
             </span>
           </div>
-          <div className="bg-xp-surface h-1.5 w-full rounded-full">
+          <div className="bg-surface-dim h-1.5 w-full rounded-full">
             <div
-              className="bg-xp-blue h-1.5 rounded-full transition-all duration-300"
+              className="bg-selection text-foreground h-1.5 rounded-full transition-all duration-300"
               style={{
                 width:
                   progress.totalFiles > 0
@@ -372,10 +372,7 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
             />
           </div>
           {progress.currentFile && (
-            <div
-              className="text-xp-text-muted mt-1 truncate text-[10px]"
-              title={progress.currentFile}
-            >
+            <div className="text-text-dim mt-1 truncate text-[10px]" title={progress.currentFile}>
               {progress.currentFile}
             </div>
           )}
@@ -384,26 +381,26 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
 
       {/* Summary Row */}
       {results && results.duplicate_groups.length > 0 && (
-        <div className="border-xp-border bg-xp-surface/30 border-b px-4 py-2">
+        <div className="border-border bg-surface-dim/30 border-b px-4 py-2">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-xp-text-muted">
+            <span className="text-text-dim">
               {t('panels.duplicateFinder.foundLabel')}{' '}
-              <span className="text-xp-text font-medium">{results.duplicate_groups.length}</span>{' '}
+              <span className="text-foreground font-medium">{results.duplicate_groups.length}</span>{' '}
               {t('panels.duplicateFinder.duplicateGroupsLabel')}
             </span>
-            <span className="text-xp-border">|</span>
-            <span className="text-xp-text-muted">
-              <span className="text-xp-text font-medium">{results.total_duplicates}</span>{' '}
+            <span className="text-border">|</span>
+            <span className="text-text-dim">
+              <span className="text-foreground font-medium">{results.total_duplicates}</span>{' '}
               {t('panels.duplicateFinder.duplicateFilesLabel')}
             </span>
-            <span className="text-xp-border">|</span>
-            <span className="text-xp-red font-medium">
+            <span className="text-border">|</span>
+            <span className="text-bad font-medium">
               {t('panels.duplicateFinder.wasted', {
                 size: formatFileSize(results.total_wasted_space),
               })}
             </span>
           </div>
-          <div className="text-xp-text-muted mt-0.5 text-[10px]">
+          <div className="text-text-dim mt-0.5 text-[10px]">
             {t('panels.duplicateFinder.scannedSummary', {
               files: results.files_scanned,
               ms: results.scan_time_ms,
@@ -422,16 +419,16 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
               const allDupsSelected = group.files.slice(1).every((f) => selectedFiles.has(f.path));
 
               return (
-                <div key={group.hash} className="border-xp-border/50 border-b">
+                <div key={group.hash} className="border-border/50 border-b">
                   {/* Group header */}
                   <div
-                    className="hover:bg-xp-surface/50 flex cursor-pointer items-center gap-2 px-4 py-2 transition-colors"
+                    className="hover:bg-surface-dim/50 flex cursor-pointer items-center gap-2 px-4 py-2 transition-colors"
                     onClick={() => toggleGroupExpansion(group.hash)}
                   >
                     {isExpanded ? (
-                      <ChevronDown className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                      <ChevronDown className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
                     ) : (
-                      <ChevronRight className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                      <ChevronRight className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
                     )}
 
                     {/* Size badge */}
@@ -446,21 +443,21 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
 
                     {/* Hash (truncated) */}
                     <span
-                      className="text-xp-text-muted max-w-[80px] truncate font-mono text-[10px]"
+                      className="text-text-dim max-w-[80px] truncate font-mono text-[10px]"
                       title={group.hash}
                     >
                       {group.hash.slice(0, 8)}...
                     </span>
 
                     {/* File count */}
-                    <span className="text-xp-text-muted text-xs">
+                    <span className="text-text-dim text-xs">
                       {fileCount} {t('panels.duplicateFinder.files')}
                     </span>
 
                     <span className="flex-1" />
 
                     {/* Wasted space */}
-                    <span className="text-xp-red text-[10px] font-medium">
+                    <span className="text-bad text-[10px] font-medium">
                       -{formatFileSize(group.total_wasted_space)}
                     </span>
 
@@ -473,8 +470,8 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
                       className={cn(
                         'rounded border px-1.5 py-0.5 text-[10px] transition-colors',
                         allDupsSelected
-                          ? 'bg-xp-blue/20 text-xp-blue border-xp-blue/30'
-                          : 'bg-xp-surface border-xp-border text-xp-text-muted hover:border-xp-blue/50',
+                          ? 'bg-selection/20 text-foreground border-foreground/30'
+                          : 'bg-surface-dim border-border text-text-dim hover:border-foreground/50',
                       )}
                       title={
                         allDupsSelected
@@ -503,49 +500,47 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
                             className={cn(
                               'flex items-center gap-2 rounded px-2 py-1 text-xs transition-colors',
                               selectedFiles.has(file.path)
-                                ? 'bg-xp-blue/10 border-xp-blue/20 border'
-                                : 'hover:bg-xp-surface/50',
+                                ? 'bg-selection/10 border-foreground/20 border'
+                                : 'hover:bg-surface-dim/50',
                             )}
                           >
                             <input
                               type="checkbox"
                               checked={selectedFiles.has(file.path)}
                               onChange={() => toggleFile(file.path)}
-                              className="accent-xp-blue h-3 w-3 flex-shrink-0"
+                              className="accent-foreground h-3 w-3 flex-shrink-0"
                               aria-label={t('panels.duplicateFinder.selectFileAriaLabel', {
                                 name: file.name,
                               })}
                             />
 
                             {isKeep ? (
-                              <Check className="text-xp-green h-3.5 w-3.5 flex-shrink-0" />
+                              <Check className="text-muted-foreground h-3.5 w-3.5 flex-shrink-0" />
                             ) : (
-                              <Copy className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                              <Copy className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
                             )}
 
                             <div className="min-w-0 flex-1">
-                              <div className="text-xp-text truncate">
+                              <div className="text-foreground truncate">
                                 {file.name}
                                 {isKeep && (
-                                  <span className="text-xp-green ml-1 text-[10px]">
+                                  <span className="text-muted-foreground ml-1 text-[10px]">
                                     {t('panels.duplicateFinder.keepBadge')}
                                   </span>
                                 )}
                               </div>
-                              <div className="text-xp-text-muted truncate text-[10px]">
-                                {file.path}
-                              </div>
+                              <div className="text-text-dim truncate text-[10px]">{file.path}</div>
                             </div>
 
                             <button
                               onClick={() => handleOpenFolder(file.path)}
-                              className="hover:bg-xp-surface-light flex-shrink-0 rounded p-1 transition-colors"
+                              className="hover:bg-hover flex-shrink-0 rounded p-1 transition-colors"
                               title={t('panels.duplicateFinder.openFolderTitle')}
                               aria-label={t('panels.duplicateFinder.openFolderAriaLabel', {
                                 name: file.name,
                               })}
                             >
-                              <FolderOpen className="text-xp-text-muted h-3 w-3" />
+                              <FolderOpen className="text-text-dim h-3 w-3" />
                             </button>
                           </div>
                         );
@@ -560,8 +555,8 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
 
         {/* Empty results state */}
         {results && results.duplicate_groups.length === 0 && (
-          <div className="text-xp-text-secondary flex flex-col items-center justify-center py-12">
-            <Check className="text-xp-green mb-3 h-10 w-10" />
+          <div className="text-muted-foreground flex flex-col items-center justify-center py-12">
+            <Check className="text-muted-foreground mb-3 h-10 w-10" />
             <div className="text-sm font-medium">
               {t('panels.duplicateFinder.noDuplicatesTitle')}
             </div>
@@ -571,7 +566,7 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
 
         {/* Initial empty state */}
         {!isScanning && !results && (
-          <div className="text-xp-text-secondary flex flex-col items-center justify-center py-12">
+          <div className="text-muted-foreground flex flex-col items-center justify-center py-12">
             <Search className="mb-3 h-10 w-10 opacity-40" />
             <div className="text-sm">{t('panels.duplicateFinder.emptyStateHint')}</div>
             <div className="mt-1 text-xs">{t('panels.duplicateFinder.emptyStateHint2')}</div>
@@ -581,15 +576,15 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
 
       {/* Actions Bar (bottom) */}
       {results && results.duplicate_groups.length > 0 && (
-        <div className="border-xp-border bg-xp-surface/30 flex items-center gap-2 border-t px-4 py-2">
+        <div className="border-border bg-surface-dim/30 flex items-center gap-2 border-t px-4 py-2">
           {selectedFiles.size > 0 && (
             <>
-              <span className="text-xp-text-muted mr-1 text-[10px]">
+              <span className="text-text-dim mr-1 text-[10px]">
                 {t('panels.duplicateFinder.selectedCount', { count: selectedFiles.size })}
               </span>
               <button
                 onClick={handleMoveToTrash}
-                className="bg-xp-red/10 text-xp-red border-xp-red/20 hover:bg-xp-red/20 flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors"
+                className="bg-bad/10 text-bad border-bad/20 hover:bg-bad/20 flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors"
                 aria-label={t('panels.duplicateFinder.deleteSelectedAriaLabel', {
                   count: selectedFiles.size,
                 })}
@@ -602,7 +597,7 @@ const DuplicateFinderPanel = ({ currentPath = '' }: DuplicateFinderPanelProps) =
           <span className="flex-1" />
           <button
             onClick={handleExportReport}
-            className="bg-xp-surface border-xp-border text-xp-text-muted hover:text-xp-text hover:border-xp-blue/50 flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors"
+            className="bg-surface-dim border-border text-text-dim hover:text-foreground hover:border-foreground/50 flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors"
             aria-label={t('panels.duplicateFinder.exportReportAriaLabel')}
           >
             <ClipboardCopy className="h-3 w-3" />

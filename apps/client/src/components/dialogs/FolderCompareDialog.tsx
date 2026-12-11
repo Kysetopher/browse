@@ -73,7 +73,7 @@ const overlayStyle: React.CSSProperties = {
 };
 
 const dialogStyle: React.CSSProperties = {
-  backgroundColor: 'var(--xp-surface)',
+  backgroundColor: 'var(--color-surface-dim)',
   borderRadius: 8,
   boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)',
   width: 900,
@@ -89,7 +89,7 @@ const headerStyle: React.CSSProperties = {
   alignItems: 'center',
   justifyContent: 'space-between',
   padding: '16px 24px',
-  borderBottom: '1px solid var(--xp-border)',
+  borderBottom: '1px solid var(--color-border)',
 };
 
 const contentStyle: React.CSSProperties = {
@@ -103,27 +103,27 @@ const footerStyle: React.CSSProperties = {
   justifyContent: 'flex-end',
   gap: 8,
   padding: '12px 24px',
-  borderTop: '1px solid var(--xp-border)',
-  backgroundColor: 'var(--xp-bg)',
+  borderTop: '1px solid var(--color-border)',
+  backgroundColor: 'var(--color-surface)',
 };
 
 const inputStyle: React.CSSProperties = {
   flex: 1,
   padding: '6px 10px',
-  border: '1px solid var(--xp-border)',
+  border: '1px solid var(--color-border)',
   borderRadius: 6,
-  backgroundColor: 'var(--xp-bg)',
-  color: 'var(--xp-text)',
+  backgroundColor: 'var(--color-surface)',
+  color: 'var(--color-foreground)',
   fontSize: 13,
   outline: 'none',
 };
 
 const btnSecondary: React.CSSProperties = {
   padding: '6px 12px',
-  border: '1px solid var(--xp-border)',
+  border: '1px solid var(--color-border)',
   borderRadius: 6,
   backgroundColor: 'transparent',
-  color: 'var(--xp-text)',
+  color: 'var(--color-foreground)',
   cursor: 'pointer',
   fontSize: 13,
   transition: 'background-color 0.15s',
@@ -133,7 +133,7 @@ const btnPrimary: React.CSSProperties = {
   padding: '6px 16px',
   border: 'none',
   borderRadius: 6,
-  backgroundColor: 'var(--xp-blue)',
+  backgroundColor: 'var(--color-foreground)',
   color: 'var(--color-primary-foreground)',
   cursor: 'pointer',
   fontSize: 13,
@@ -147,9 +147,9 @@ const summaryBarStyle: React.CSSProperties = {
   gap: 16,
   padding: '10px 14px',
   borderRadius: 6,
-  backgroundColor: 'var(--xp-bg)',
+  backgroundColor: 'var(--color-surface)',
   fontSize: 12,
-  color: 'var(--xp-text-muted)',
+  color: 'var(--color-text-dim)',
   marginBottom: 12,
 };
 
@@ -168,19 +168,19 @@ const tableStyle: React.CSSProperties = {
 const thStyle: React.CSSProperties = {
   textAlign: 'left',
   padding: '8px 10px',
-  borderBottom: '1px solid var(--xp-border)',
-  color: 'var(--xp-text-muted)',
+  borderBottom: '1px solid var(--color-border)',
+  color: 'var(--color-text-dim)',
   fontWeight: 600,
   position: 'sticky',
   top: 0,
-  backgroundColor: 'var(--xp-surface)',
+  backgroundColor: 'var(--color-surface-dim)',
   zIndex: 1,
 };
 
 const tdStyle: React.CSSProperties = {
   padding: '6px 10px',
-  borderBottom: '1px solid var(--xp-border)',
-  color: 'var(--xp-text)',
+  borderBottom: '1px solid var(--color-border)',
+  color: 'var(--color-foreground)',
   verticalAlign: 'middle',
 };
 
@@ -491,9 +491,9 @@ const FolderCompareDialog = ({
 
   const filterBtnStyle = (mode: FilterMode): React.CSSProperties => ({
     ...btnSecondary,
-    backgroundColor: filter === mode ? 'var(--xp-blue)' : 'transparent',
-    color: filter === mode ? 'var(--color-primary-foreground)' : 'var(--xp-text-muted)',
-    borderColor: filter === mode ? 'var(--xp-blue)' : 'var(--xp-border)',
+    backgroundColor: filter === mode ? 'var(--color-foreground)' : 'transparent',
+    color: filter === mode ? 'var(--color-primary-foreground)' : 'var(--color-text-dim)',
+    borderColor: filter === mode ? 'var(--color-foreground)' : 'var(--color-border)',
     fontSize: 12,
     padding: '4px 12px',
   });
@@ -508,7 +508,9 @@ const FolderCompareDialog = ({
       <div style={dialogStyle} onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div style={headerStyle}>
-          <h2 style={{ fontSize: 18, fontWeight: 600, color: 'var(--xp-text)', margin: 0 }}>
+          <h2
+            style={{ fontSize: 18, fontWeight: 600, color: 'var(--color-foreground)', margin: 0 }}
+          >
             {t('dialogs.folderCompare.title')}
           </h2>
           <button
@@ -537,7 +539,7 @@ const FolderCompareDialog = ({
                   display: 'block',
                   fontSize: 12,
                   fontWeight: 500,
-                  color: 'var(--xp-text-muted)',
+                  color: 'var(--color-text-dim)',
                   marginBottom: 4,
                 }}
               >
@@ -573,7 +575,7 @@ const FolderCompareDialog = ({
                   display: 'block',
                   fontSize: 12,
                   fontWeight: 500,
-                  color: 'var(--xp-text-muted)',
+                  color: 'var(--color-text-dim)',
                   marginBottom: 4,
                 }}
               >
@@ -668,13 +670,13 @@ const FolderCompareDialog = ({
                   display: 'inline-block',
                   width: 24,
                   height: 24,
-                  border: '2px solid var(--xp-border)',
-                  borderTopColor: 'var(--xp-blue)',
+                  border: '2px solid var(--color-border)',
+                  borderTopColor: 'var(--color-foreground)',
                   borderRadius: '50%',
                   animation: 'spin 0.6s linear infinite',
                 }}
               />
-              <span style={{ marginLeft: 10, color: 'var(--xp-text-muted)', fontSize: 13 }}>
+              <span style={{ marginLeft: 10, color: 'var(--color-text-dim)', fontSize: 13 }}>
                 {t('dialogs.folderCompare.comparingFolders')}
               </span>
             </div>
@@ -687,12 +689,16 @@ const FolderCompareDialog = ({
               <div style={summaryBarStyle}>
                 <span>
                   {t('dialogs.folderCompare.summaryLeft')}{' '}
-                  <strong style={{ color: 'var(--xp-text)' }}>{result.summary.totalLeft}</strong>{' '}
+                  <strong style={{ color: 'var(--color-foreground)' }}>
+                    {result.summary.totalLeft}
+                  </strong>{' '}
                   {t('dialogs.folderCompare.summaryFiles')}
                 </span>
                 <span>
                   {t('dialogs.folderCompare.summaryRight')}{' '}
-                  <strong style={{ color: 'var(--xp-text)' }}>{result.summary.totalRight}</strong>{' '}
+                  <strong style={{ color: 'var(--color-foreground)' }}>
+                    {result.summary.totalRight}
+                  </strong>{' '}
                   {t('dialogs.folderCompare.summaryFiles')}
                 </span>
                 <span style={{ color: 'var(--color-warn)' }}>
@@ -737,7 +743,7 @@ const FolderCompareDialog = ({
                   maxHeight: 380,
                   overflowY: 'auto',
                   borderRadius: 6,
-                  border: '1px solid var(--xp-border)',
+                  border: '1px solid var(--color-border)',
                 }}
               >
                 <table style={tableStyle}>
@@ -750,7 +756,7 @@ const FolderCompareDialog = ({
                             filteredRows.length > 0 && selectedRows.size === filteredRows.length
                           }
                           onChange={toggleAll}
-                          style={{ accentColor: 'var(--xp-blue)' }}
+                          style={{ accentColor: 'var(--color-foreground)' }}
                         />
                       </th>
                       <th style={{ ...thStyle, width: 90 }}>
@@ -783,7 +789,7 @@ const FolderCompareDialog = ({
                             ...tdStyle,
                             textAlign: 'center',
                             padding: 24,
-                            color: 'var(--xp-text-muted)',
+                            color: 'var(--color-text-dim)',
                           }}
                         >
                           {t('dialogs.folderCompare.noFilesMatchFilter')}
@@ -805,7 +811,7 @@ const FolderCompareDialog = ({
                               type="checkbox"
                               checked={selectedRows.has(row.name)}
                               onChange={() => toggleRow(row.name)}
-                              style={{ accentColor: 'var(--xp-blue)' }}
+                              style={{ accentColor: 'var(--color-foreground)' }}
                             />
                           </td>
                           <td style={tdStyle}>{statusBadge(row.status, t)}</td>
@@ -844,7 +850,7 @@ const FolderCompareDialog = ({
                                   ...btnSecondary,
                                   padding: '2px 8px',
                                   fontSize: 11,
-                                  border: '1px solid var(--xp-border)',
+                                  border: '1px solid var(--color-border)',
                                 }}
                                 title={t('dialogs.folderCompare.diffViewerTitle')}
                               >

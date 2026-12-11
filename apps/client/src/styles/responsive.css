@@ -10,7 +10,6 @@
 :root {
   --sidebar-width: 256px;
   --right-sidebar-width: 320px;
-  --extensions-bar-width: 48px;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -148,14 +147,8 @@
     display: none !important;
   }
 
-  /* Vertical extensions bar: hidden on mobile */
-  .xp-extensions-bar {
-    display: none !important;
-  }
-
   /* Resize handles next to right sidebar: hidden */
-  .xp-right-sidebar ~ .xp-resize-handle,
-  .xp-extensions-bar + .xp-resize-handle {
+  .xp-right-sidebar ~ .xp-resize-handle {
     display: none;
   }
 

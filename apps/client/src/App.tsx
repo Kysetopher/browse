@@ -13,7 +13,7 @@ const Router = () => {
   return (
     <React.Suspense
       fallback={
-        <div className="bg-xp-bg text-xp-text flex h-screen items-center justify-center text-sm">
+        <div className="bg-surface text-foreground flex h-screen items-center justify-center text-sm">
           Loading...
         </div>
       }

@@ -294,7 +294,7 @@ export const DiffText = ({ spans }: { spans: DiffSpan[] }) => {
               key={i}
               style={{
                 backgroundColor: 'color-mix(in srgb, var(--color-bad) 25%, transparent)',
-                color: 'var(--xp-red)',
+                color: 'var(--color-bad)',
                 textDecoration: 'line-through',
                 borderRadius: 2,
                 padding: '0 1px',
@@ -311,7 +311,7 @@ export const DiffText = ({ spans }: { spans: DiffSpan[] }) => {
             key={i}
             style={{
               backgroundColor: 'color-mix(in srgb, var(--color-good) 25%, transparent)',
-              color: 'var(--xp-green)',
+              color: 'var(--color-muted-foreground)',
               borderRadius: 2,
               padding: '0 1px',
             }}
@@ -335,9 +335,9 @@ export const WarningIcon = () => {
     >
       <path
         d="M8 1L15 14H1L8 1Z"
-        fill="var(--xp-orange)"
+        fill="var(--color-muted-foreground)"
         fillOpacity="0.2"
-        stroke="var(--xp-orange)"
+        stroke="var(--color-muted-foreground)"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
@@ -345,7 +345,7 @@ export const WarningIcon = () => {
         x="8"
         y="12.5"
         textAnchor="middle"
-        fill="var(--xp-orange)"
+        fill="var(--color-muted-foreground)"
         fontSize="9"
         fontWeight="bold"
       >
@@ -366,7 +366,7 @@ export const CheckIcon = () => {
     >
       <path
         d="M3 8.5L6.5 12L13 4"
-        stroke="var(--xp-green)"
+        stroke="var(--color-muted-foreground)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

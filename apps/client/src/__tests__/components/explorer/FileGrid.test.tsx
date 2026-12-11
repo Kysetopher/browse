@@ -180,14 +180,14 @@ describe('FileGrid', () => {
       render(<FileGrid {...selectedProps} />);
 
       const selectedFile = screen.getByText('document.txt').closest('[role="option"]');
-      expect(selectedFile?.className).toContain('bg-xp-blue');
+      expect(selectedFile?.className).toContain('bg-selection');
     });
 
     it('does not highlight unselected files', () => {
       render(<FileGrid {...mockProps} />);
 
       const unselectedFile = screen.getByText('document.txt').closest('[role="option"]');
-      expect(unselectedFile?.className).not.toContain('bg-xp-blue');
+      expect(unselectedFile?.className).not.toContain('bg-selection');
     });
   });
 
@@ -305,7 +305,7 @@ describe('FileGrid', () => {
     it('provides hover states', () => {
       render(<FileGrid {...mockProps} />);
 
-      const fileElements = document.querySelectorAll('[class*="hover:bg-xp-surface-light"]');
+      const fileElements = document.querySelectorAll('[class*="hover:bg-hover"]');
       expect(fileElements.length).toBeGreaterThan(0);
     });
   });

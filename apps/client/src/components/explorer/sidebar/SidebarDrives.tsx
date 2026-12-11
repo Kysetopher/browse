@@ -125,7 +125,7 @@ const SidebarDrives = ({
           <div key={drive.path} className="group relative">
             <button
               onClick={() => navigateToPath(drive.path)}
-              className={`hover:bg-xp-surface-light w-full rounded px-2 py-1.5 text-left text-xs transition-colors ${drive.mounted ? '' : 'opacity-60'}`}
+              className={`hover:bg-hover w-full rounded px-2 py-1.5 text-left text-xs transition-colors ${drive.mounted ? '' : 'opacity-60'}`}
               title={`${KIND_NAMES[drive.kind] ?? 'Drive'} · ${
                 drive.mounted ? drive.path : `${drive.device}, not mounted. Opens its health page.`
               }`}
@@ -139,29 +139,27 @@ const SidebarDrives = ({
                   return (
                     <KindIcon
                       size={15}
-                      className="text-xp-text-muted mr-2.5 flex-shrink-0"
+                      className="text-text-dim mr-2.5 flex-shrink-0"
                       aria-hidden="true"
                     />
                   );
                 })()}
-                <span className="text-xp-text flex-1 truncate">
+                <span className="text-foreground flex-1 truncate">
                   {drive.letter ? `${drive.letter}:` : drive.label}
                 </span>
                 {drive.mounted && totalGB > 0 && (
-                  <span className="text-xp-text-muted ml-2 flex-shrink-0 pr-5">
-                    {freeGB} GB free
-                  </span>
+                  <span className="text-text-dim ml-2 flex-shrink-0 pr-5">{freeGB} GB free</span>
                 )}
                 {!drive.mounted && (
-                  <span className="text-xp-text-muted ml-2 flex-shrink-0 pr-1">
+                  <span className="text-text-dim ml-2 flex-shrink-0 pr-1">
                     {totalGB} GB · not mounted
                   </span>
                 )}
               </div>
               {drive.mounted && totalGB > 0 && (
-                <div className="bg-xp-border mt-1 ml-[25px] h-1 overflow-hidden rounded-full">
+                <div className="bg-border mt-1 ml-[25px] h-1 overflow-hidden rounded-full">
                   <div
-                    className={`h-full rounded-full transition-all ${usedPct > 90 ? 'bg-xp-red' : 'bg-xp-blue'}`}
+                    className={`h-full rounded-full transition-all ${usedPct > 90 ? 'bg-bad' : 'bg-selection text-foreground'}`}
                     style={{ width: `${usedPct}%` }}
                   />
                 </div>
@@ -173,7 +171,7 @@ const SidebarDrives = ({
               drive.path !== 'C:\\' &&
               !/^\/(boot|home|nix|var|usr)(\/|$)/.test(drive.path) && (
                 <button
-                  className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light absolute top-1/2 right-1 -translate-y-1/2 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100"
+                  className="text-text-dim hover:text-foreground hover:bg-hover absolute top-1/2 right-1 -translate-y-1/2 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100"
                   onClick={(e) => handleEjectVolume(drive.path, e)}
                   title={t('drives.eject')}
                   aria-label={t('drives.eject')}

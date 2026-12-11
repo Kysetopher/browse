@@ -115,7 +115,7 @@ const MetricCards = ({
               alignItems: 'center',
             }}
           >
-            <span style={{ fontSize: 12, color: 'var(--xp-text-secondary)' }}>AI Indexer</span>
+            <span style={{ fontSize: 12, color: 'var(--color-muted-foreground)' }}>AI Indexer</span>
             <span
               style={{
                 fontSize: 11,
@@ -138,7 +138,7 @@ const MetricCards = ({
             <div
               style={{
                 fontSize: 11,
-                color: 'var(--xp-text-secondary)',
+                color: 'var(--color-muted-foreground)',
                 marginTop: 4,
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -159,7 +159,7 @@ const MetricCards = ({
         </div>
 
         {/* Separator */}
-        <div style={{ borderTop: '1px solid var(--xp-border)', margin: '8px 0' }} />
+        <div style={{ borderTop: '1px solid var(--color-border)', margin: '8px 0' }} />
 
         {/* Search Tokenizer */}
         <div>
@@ -170,7 +170,7 @@ const MetricCards = ({
               alignItems: 'center',
             }}
           >
-            <span style={{ fontSize: 12, color: 'var(--xp-text-secondary)' }}>
+            <span style={{ fontSize: 12, color: 'var(--color-muted-foreground)' }}>
               Search Tokenizer
             </span>
             <span
@@ -222,7 +222,7 @@ const MetricCards = ({
         <div style={cardTitleStyle}>Recent Operations</div>
 
         {recentOps.length === 0 ? (
-          <div style={{ fontSize: 12, color: 'var(--xp-text-secondary)', padding: '4px 0' }}>
+          <div style={{ fontSize: 12, color: 'var(--color-muted-foreground)', padding: '4px 0' }}>
             No recent operations
           </div>
         ) : (
@@ -241,7 +241,7 @@ const MetricCards = ({
                 style={{
                   flex: 1,
                   height: 2,
-                  background: 'var(--xp-border)',
+                  background: 'var(--color-border)',
                   borderRadius: 1,
                   position: 'relative',
                   display: 'flex',
@@ -258,7 +258,7 @@ const MetricCards = ({
                       height: 8,
                       borderRadius: '50%',
                       background: opColor(op.operation, op.success),
-                      border: '1px solid var(--xp-surface)',
+                      border: '1px solid var(--color-surface-dim)',
                       flexShrink: 0,
                       cursor: 'default',
                     }}
@@ -277,7 +277,8 @@ const MetricCards = ({
                     alignItems: 'center',
                     gap: 8,
                     padding: '4px 0',
-                    borderBottom: i < recentOps.length - 1 ? '1px solid var(--xp-border)' : 'none',
+                    borderBottom:
+                      i < recentOps.length - 1 ? '1px solid var(--color-border)' : 'none',
                     fontSize: 12,
                   }}
                 >
@@ -296,7 +297,7 @@ const MetricCards = ({
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
-                      color: 'var(--xp-text)',
+                      color: 'var(--color-foreground)',
                     }}
                     title={op.details || op.operation}
                   >
@@ -305,7 +306,7 @@ const MetricCards = ({
                   {op.paths.length > 0 && (
                     <span
                       style={{
-                        color: 'var(--xp-text-secondary)',
+                        color: 'var(--color-muted-foreground)',
                         fontSize: 11,
                         flexShrink: 0,
                       }}
@@ -315,7 +316,7 @@ const MetricCards = ({
                   )}
                   <span
                     style={{
-                      color: 'var(--xp-text-secondary)',
+                      color: 'var(--color-muted-foreground)',
                       fontSize: 11,
                       flexShrink: 0,
                     }}
@@ -338,14 +339,14 @@ const MetricCards = ({
               key={s.id}
               style={{
                 ...suggestionRowStyle,
-                borderBottom: i < suggestions.length - 1 ? '1px solid var(--xp-border)' : 'none',
+                borderBottom: i < suggestions.length - 1 ? '1px solid var(--color-border)' : 'none',
               }}
             >
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div
                   style={{
                     fontSize: 12,
-                    color: 'var(--xp-text)',
+                    color: 'var(--color-foreground)',
                     fontWeight: 500,
                   }}
                 >
@@ -354,7 +355,7 @@ const MetricCards = ({
                 <div
                   style={{
                     fontSize: 11,
-                    color: 'var(--xp-text-secondary)',
+                    color: 'var(--color-muted-foreground)',
                     marginTop: 2,
                   }}
                 >

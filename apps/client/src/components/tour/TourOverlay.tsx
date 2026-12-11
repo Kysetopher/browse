@@ -231,7 +231,7 @@ const TourOverlay = () => {
             height={spotlight.height}
             rx="8"
             fill="none"
-            stroke="var(--xp-blue, var(--color-primary))"
+            stroke="var(--color-foreground)"
             strokeWidth="2"
             className="tour-spotlight-glow"
             style={{ transition: 'all 0.5s ease-in-out' }}
@@ -243,7 +243,7 @@ const TourOverlay = () => {
       <div
         key={stepKey}
         className={cn(
-          'border-xp-border bg-xp-surface fixed rounded-xl border shadow-2xl',
+          'border-border bg-surface-dim fixed rounded-xl border shadow-2xl',
           'tour-tooltip-enter',
           isCentered && 'text-center',
         )}
@@ -256,12 +256,12 @@ const TourOverlay = () => {
       >
         {/* Header */}
         <div className={cn('flex items-center gap-2.5 p-4 pb-2', isCentered && 'justify-center')}>
-          {Icon && <Icon size={20} className="text-xp-blue shrink-0" />}
-          <h3 className="text-xp-text text-base font-semibold">{step.title}</h3>
+          {Icon && <Icon size={20} className="text-foreground shrink-0" />}
+          <h3 className="text-foreground text-base font-semibold">{step.title}</h3>
           {!isCentered && (
             <button
               onClick={() => endTour(false)}
-              className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light ml-auto rounded-md p-1 transition-colors"
+              className="text-text-dim hover:text-foreground hover:bg-hover ml-auto rounded-md p-1 transition-colors"
               aria-label={t('tour.closeTour')}
             >
               <X size={16} />
@@ -271,18 +271,18 @@ const TourOverlay = () => {
 
         {/* Description */}
         <div className="px-4 pb-3">
-          <p className="text-xp-text-secondary text-sm leading-relaxed">{step.description}</p>
+          <p className="text-muted-foreground text-sm leading-relaxed">{step.description}</p>
         </div>
 
         {/* Footer */}
-        <div className="border-xp-border/50 flex items-center justify-between border-t p-4 pt-2">
+        <div className="border-border/50 flex items-center justify-between border-t p-4 pt-2">
           {/* Step dots */}
           <div className="flex items-center gap-1.5">
             {steps.map((_, i) => {
               const dotStyle = (() => {
-                if (i === currentStep) return 'bg-xp-blue w-4';
-                if (i < currentStep) return 'bg-xp-blue/40 w-2';
-                return 'bg-xp-border w-2';
+                if (i === currentStep) return 'bg-selection text-foreground w-4';
+                if (i < currentStep) return 'bg-selection/40 w-2';
+                return 'bg-border w-2';
               })();
               return (
                 <button
@@ -301,7 +301,7 @@ const TourOverlay = () => {
             {isFirst && (
               <button
                 onClick={() => endTour(false)}
-                className="text-xp-text-secondary hover:text-xp-text hover:bg-xp-surface-light rounded-md px-3 py-1.5 text-sm transition-colors"
+                className="text-muted-foreground hover:text-foreground hover:bg-hover rounded-md px-3 py-1.5 text-sm transition-colors"
               >
                 {t('tour.skip')}
               </button>
@@ -309,7 +309,7 @@ const TourOverlay = () => {
             {!isFirst && (
               <button
                 onClick={() => prevStep()}
-                className="text-xp-text-secondary hover:text-xp-text hover:bg-xp-surface-light flex items-center gap-1 rounded-md px-3 py-1.5 text-sm transition-colors"
+                className="text-muted-foreground hover:text-foreground hover:bg-hover flex items-center gap-1 rounded-md px-3 py-1.5 text-sm transition-colors"
               >
                 <ChevronLeft size={14} />
                 {t('tour.back')}
@@ -317,7 +317,7 @@ const TourOverlay = () => {
             )}
             <button
               onClick={isLast ? () => endTour(true) : () => nextStep()}
-              className="bg-xp-blue text-primary-foreground flex items-center gap-1 rounded-md px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-90"
+              className="bg-selection text-foreground flex items-center gap-1 rounded-md px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-90"
             >
               {isLast ? t('tour.getStarted') : t('tour.next')}
               {!isLast && <ChevronRight size={14} />}
@@ -326,7 +326,7 @@ const TourOverlay = () => {
         </div>
 
         {/* Step counter */}
-        <div className="text-xp-text-muted pb-3 text-center text-[10px]">
+        <div className="text-text-dim pb-3 text-center text-[10px]">
           {t('tour.stepOf', { current: currentStep + 1, total: steps.length })}
         </div>
       </div>

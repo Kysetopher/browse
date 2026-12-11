@@ -18,12 +18,12 @@ const FileAssociationsSettings = () => {
   return (
     <div className="space-y-1">
       <SectionTitle title={t('settings.fileAssociations.title')} />
-      <p className="text-xp-text-secondary px-4 pb-2 text-xs">
+      <p className="text-muted-foreground px-4 pb-2 text-xs">
         {t('settings.fileAssociations.description')}
       </p>
 
       {entries.length === 0 ? (
-        <div className="text-xp-text-secondary px-4 py-6 text-center text-sm">
+        <div className="text-muted-foreground px-4 py-6 text-center text-sm">
           {t('settings.fileAssociations.noPreferences')}
         </div>
       ) : (
@@ -32,20 +32,20 @@ const FileAssociationsSettings = () => {
             {entries.map(([ext, handler]) => (
               <div
                 key={ext}
-                className="hover:bg-xp-surface-light/50 flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors"
+                className="hover:bg-hover/50 flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <FileCode size={16} className="text-xp-text-secondary shrink-0" />
+                  <FileCode size={16} className="text-muted-foreground shrink-0" />
                   <div>
-                    <span className="text-xp-text text-sm font-medium">.{ext}</span>
-                    <span className="text-xp-text-secondary ml-2 text-xs">
+                    <span className="text-foreground text-sm font-medium">.{ext}</span>
+                    <span className="text-muted-foreground ml-2 text-xs">
                       → {t(HANDLER_LABELS[handler])}
                     </span>
                   </div>
                 </div>
                 <button
                   onClick={() => clearPreference(ext)}
-                  className="text-xp-text-secondary hover:text-bad rounded-md p-1.5 transition-colors"
+                  className="text-muted-foreground hover:text-bad rounded-md p-1.5 transition-colors"
                   title={t('settings.fileAssociations.reset')}
                   aria-label={t('settings.fileAssociations.resetExt', { ext })}
                 >
@@ -60,7 +60,7 @@ const FileAssociationsSettings = () => {
           <div className="px-4 py-2">
             <button
               onClick={clearAll}
-              className="text-xp-text-secondary hover:text-bad text-sm transition-colors"
+              className="text-muted-foreground hover:text-bad text-sm transition-colors"
             >
               {t('settings.fileAssociations.resetAll')}
             </button>

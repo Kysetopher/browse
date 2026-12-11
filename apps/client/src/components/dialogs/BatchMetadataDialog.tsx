@@ -314,8 +314,8 @@ const BatchMetadataDialog = React.memo(
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            backgroundColor: 'var(--xp-surface)',
-            border: '1px solid var(--xp-border)',
+            backgroundColor: 'var(--color-surface-dim)',
+            border: '1px solid var(--color-border)',
             borderRadius: '12px',
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
           }}
@@ -327,18 +327,23 @@ const BatchMetadataDialog = React.memo(
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '12px 16px',
-              borderBottom: '1px solid var(--xp-border)',
+              borderBottom: '1px solid var(--color-border)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Tag style={{ width: '16px', height: '16px', color: 'var(--xp-text-muted)' }} />
+              <Tag style={{ width: '16px', height: '16px', color: 'var(--color-text-dim)' }} />
               <div>
                 <h2
-                  style={{ fontSize: '14px', fontWeight: 600, color: 'var(--xp-text)', margin: 0 }}
+                  style={{
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    color: 'var(--color-foreground)',
+                    margin: 0,
+                  }}
                 >
                   {t('dialogs.batchMetadata.title')}
                 </h2>
-                <p style={{ fontSize: '11px', color: 'var(--xp-text-muted)', margin: 0 }}>
+                <p style={{ fontSize: '11px', color: 'var(--color-text-dim)', margin: 0 }}>
                   {t('dialogs.batchMetadata.filesSelected', { count: files.length })}
                 </p>
               </div>
@@ -350,7 +355,7 @@ const BatchMetadataDialog = React.memo(
                 borderRadius: '4px',
                 border: 'none',
                 background: 'transparent',
-                color: 'var(--xp-text-muted)',
+                color: 'var(--color-text-dim)',
                 cursor: 'pointer',
               }}
               aria-label={t('dialogs.batchMetadata.closeDialog')}
@@ -366,7 +371,7 @@ const BatchMetadataDialog = React.memo(
               style={{
                 width: '200px',
                 flexShrink: 0,
-                borderRight: '1px solid var(--xp-border)',
+                borderRight: '1px solid var(--color-border)',
                 overflowY: 'auto',
                 padding: '8px 0',
               }}
@@ -375,7 +380,7 @@ const BatchMetadataDialog = React.memo(
                 style={{
                   fontSize: '10px',
                   fontWeight: 600,
-                  color: 'var(--xp-text-muted)',
+                  color: 'var(--color-text-dim)',
                   textTransform: 'uppercase',
                   letterSpacing: '0.05em',
                   padding: '0 12px',
@@ -395,7 +400,7 @@ const BatchMetadataDialog = React.memo(
                       gap: '6px',
                       padding: '4px 12px',
                       fontSize: '12px',
-                      color: 'var(--xp-text)',
+                      color: 'var(--color-foreground)',
                     }}
                     title={file.path}
                   >
@@ -433,7 +438,7 @@ const BatchMetadataDialog = React.memo(
                             />
                           ))}
                           {currentTags.length > 3 && (
-                            <span style={{ fontSize: '9px', color: 'var(--xp-text-muted)' }}>
+                            <span style={{ fontSize: '9px', color: 'var(--color-text-dim)' }}>
                               +{currentTags.length - 3}
                             </span>
                           )}
@@ -451,7 +456,7 @@ const BatchMetadataDialog = React.memo(
               <div
                 style={{
                   display: 'flex',
-                  borderBottom: '1px solid var(--xp-border)',
+                  borderBottom: '1px solid var(--color-border)',
                   padding: '0 12px',
                 }}
               >
@@ -466,11 +471,14 @@ const BatchMetadataDialog = React.memo(
                       padding: '8px 12px',
                       fontSize: '12px',
                       fontWeight: activeTab === tab ? 600 : 400,
-                      color: activeTab === tab ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
+                      color:
+                        activeTab === tab ? 'var(--color-foreground)' : 'var(--color-text-dim)',
                       background: 'transparent',
                       border: 'none',
                       borderBottom:
-                        activeTab === tab ? '2px solid var(--xp-blue)' : '2px solid transparent',
+                        activeTab === tab
+                          ? '2px solid var(--color-foreground)'
+                          : '2px solid transparent',
                       cursor: 'pointer',
                     }}
                   >
@@ -496,7 +504,7 @@ const BatchMetadataDialog = React.memo(
                       justifyContent: 'center',
                       height: '100%',
                       gap: '8px',
-                      color: 'var(--xp-text-muted)',
+                      color: 'var(--color-text-dim)',
                       fontSize: '13px',
                     }}
                   >
@@ -523,7 +531,7 @@ const BatchMetadataDialog = React.memo(
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '10px 16px',
-              borderTop: '1px solid var(--xp-border)',
+              borderTop: '1px solid var(--color-border)',
               gap: '12px',
             }}
           >
@@ -531,7 +539,7 @@ const BatchMetadataDialog = React.memo(
             <p
               style={{
                 fontSize: '11px',
-                color: 'var(--xp-text-muted)',
+                color: 'var(--color-text-dim)',
                 margin: 0,
                 flex: 1,
                 minWidth: 0,
@@ -549,7 +557,7 @@ const BatchMetadataDialog = React.memo(
                 style={{
                   width: '120px',
                   height: '4px',
-                  backgroundColor: 'var(--xp-bg)',
+                  backgroundColor: 'var(--color-surface)',
                   borderRadius: '2px',
                   overflow: 'hidden',
                   flexShrink: 0,
@@ -559,7 +567,7 @@ const BatchMetadataDialog = React.memo(
                   style={{
                     width: `${progress}%`,
                     height: '100%',
-                    backgroundColor: 'var(--xp-blue)',
+                    backgroundColor: 'var(--color-foreground)',
                     borderRadius: '2px',
                     transition: 'width 0.3s ease',
                   }}
@@ -575,7 +583,7 @@ const BatchMetadataDialog = React.memo(
                 style={{
                   padding: '6px 12px',
                   fontSize: '12px',
-                  color: 'var(--xp-text-muted)',
+                  color: 'var(--color-text-dim)',
                   background: 'transparent',
                   border: 'none',
                   borderRadius: '6px',
@@ -597,7 +605,7 @@ const BatchMetadataDialog = React.memo(
                   fontWeight: 600,
                   color: 'var(--color-primary-foreground)',
                   backgroundColor:
-                    hasChanges && !applying ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
+                    hasChanges && !applying ? 'var(--color-foreground)' : 'var(--color-text-dim)',
                   border: 'none',
                   borderRadius: '6px',
                   cursor: hasChanges && !applying ? 'pointer' : 'not-allowed',

@@ -81,7 +81,7 @@ export const PasswordPromptDialog = ({
         aria-describedby="password-dialog-description"
         aria-modal="true"
         tabIndex={-1}
-        className="bg-xp-surface border-xp-border w-96 max-w-full rounded-lg border p-6"
+        className="bg-surface-dim border-border w-96 max-w-full rounded-lg border p-6"
         onKeyDown={(e) => {
           if (e.key === 'Escape' && !isLoading) {
             handleClose();
@@ -115,7 +115,7 @@ export const PasswordPromptDialog = ({
           <button
             onClick={handleClose}
             disabled={isLoading}
-            className="text-xp-text-muted hover:text-xp-text transition-colors disabled:opacity-50"
+            className="text-text-dim hover:text-foreground transition-colors disabled:opacity-50"
             aria-label="Close"
           >
             ✕
@@ -125,7 +125,7 @@ export const PasswordPromptDialog = ({
         <div className="mb-4">
           {/* Legacy SSH connection details for backward compatibility */}
           {connectionName && username && host && (
-            <div className="text-xp-text-muted mb-3 text-sm">
+            <div className="text-text-dim mb-3 text-sm">
               <p>
                 <strong>Connection:</strong> {connectionName}
               </p>
@@ -134,7 +134,7 @@ export const PasswordPromptDialog = ({
               </p>
             </div>
           )}
-          <p id="password-dialog-description" className="text-xp-text text-sm">
+          <p id="password-dialog-description" className="text-foreground text-sm">
             {displayDescription}
           </p>
         </div>
@@ -156,7 +156,7 @@ export const PasswordPromptDialog = ({
                     onSubmit(password, remember);
                   }
                 }}
-                className="bg-xp-bg border-xp-border focus:ring-xp-blue w-full rounded border px-3 py-2 pr-10 text-sm focus:border-transparent focus:ring-2 focus:outline-none"
+                className="bg-surface border-border focus:ring-foreground w-full rounded border px-3 py-2 pr-10 text-sm focus:border-transparent focus:ring-2 focus:outline-none"
                 placeholder="Enter your password"
                 autoFocus
                 required
@@ -165,7 +165,7 @@ export const PasswordPromptDialog = ({
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-xp-text-muted hover:text-xp-text absolute top-1/2 right-3 -translate-y-1/2 transform transition-colors"
+                className="text-text-dim hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2 transform transition-colors"
                 disabled={isLoading}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
@@ -202,7 +202,7 @@ export const PasswordPromptDialog = ({
                 className="rounded"
                 disabled={isLoading}
               />
-              <label htmlFor="remember" className="text-xp-text-muted text-sm">
+              <label htmlFor="remember" className="text-text-dim text-sm">
                 Remember password for this session
               </label>
             </div>
@@ -240,7 +240,7 @@ export const PasswordPromptDialog = ({
               type="button"
               onClick={handleClose}
               disabled={isLoading}
-              className="border-xp-border hover:bg-xp-surface-light rounded border px-4 py-2 text-sm transition-colors disabled:opacity-50"
+              className="border-border hover:bg-hover rounded border px-4 py-2 text-sm transition-colors disabled:opacity-50"
               aria-label="Cancel authentication"
             >
               Cancel
@@ -248,7 +248,7 @@ export const PasswordPromptDialog = ({
             <button
               type="submit"
               disabled={isLoading || !password.trim()}
-              className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground flex items-center space-x-2 rounded px-4 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-selection text-foreground hover:bg-pressed flex items-center space-x-2 rounded px-4 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50"
               aria-label={isLoading ? 'Authenticating' : 'Continue with authentication'}
             >
               {isLoading && (

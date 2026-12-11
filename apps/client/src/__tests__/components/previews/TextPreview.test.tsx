@@ -241,7 +241,7 @@ describe('TextPreview', () => {
           'text-xs',
           'font-mono',
           'whitespace-pre-wrap',
-          'text-xp-text',
+          'text-foreground',
           'break-words',
         );
       });
@@ -256,9 +256,9 @@ describe('TextPreview', () => {
         const preElement = screen.getByText('test content').closest('pre');
         const container = preElement?.parentElement;
         expect(container).toHaveClass(
-          'bg-xp-surface',
+          'bg-surface-dim',
           'border',
-          'border-xp-border',
+          'border-border',
           'rounded',
           'p-3',
           'max-h-64',

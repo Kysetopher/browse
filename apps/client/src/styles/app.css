@@ -1,0 +1,160 @@
+/* App-wide CSS that is not a colour: focus/selection styling, animations, small utilities.
+   Colours come from the shared design tokens (@chris/tokens/theme.css). */
+
+/* Close/destructive button hover — 20% opacity background */
+.xp-close-btn:hover {
+  background-color: var(--color-pressed);
+  color: var(--color-foreground);
+}
+
+/* Grid auto-fill utility */
+.grid-cols-auto-fill {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+/* Transition utilities */
+.transition-all {
+  transition: all 0.2s ease-in-out;
+}
+
+.transition-colors {
+  transition:
+    color 0.2s ease-in-out,
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+}
+
+/* Focus styling */
+input:focus,
+select:focus {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--color-foreground);
+  color: var(--color-surface);
+}
+
+/* Backdrop blur for dropdowns */
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+}
+
+/* Custom shadows */
+.shadow-2xl {
+  box-shadow: none;
+}
+
+/* Resize handle */
+.cursor-col-resize {
+  cursor: col-resize;
+}
+
+/* File icons hover effect */
+.file-icon-hover:hover {
+  transform: scale(1.1);
+  transition: transform 0.15s ease-in-out;
+}
+
+/* Context menu animation */
+.context-menu-enter {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.context-menu-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.1s ease-out,
+    transform 0.1s ease-out;
+}
+
+.context-menu-exit {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.context-menu-exit-active {
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 0.1s ease-in,
+    transform 0.1s ease-in;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Proactive agent suggestion fade-in */
+@keyframes proactive-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* File selection animation */
+.file-selected {
+  animation: selectPulse 0.3s ease-out;
+}
+
+@keyframes selectPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Dragging effect */
+.dragging {
+  opacity: 0.5;
+  transform: rotate(5deg);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+
+/* Drop zone highlighting */
+.drop-zone-active {
+  background-color: var(--color-foreground);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    var(--color-border) 10px,
+    var(--color-border) 20px
+  );
+  animation: dropZonePulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes dropZonePulse {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}

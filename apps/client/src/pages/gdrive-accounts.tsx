@@ -216,33 +216,33 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
   if (!credentialsConfigured) {
     accountsSection = (
       <div className="flex min-h-[300px] flex-1 items-center justify-center">
-        <div className="text-xp-text-muted max-w-md py-8 text-center">
-          <div className="bg-xp-surface-light mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+        <div className="text-text-dim max-w-md py-8 text-center">
+          <div className="bg-hover mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
             <Cloud className="h-8 w-8" />
           </div>
-          <h3 className="text-xp-text mb-2 text-lg font-medium">
+          <h3 className="text-foreground mb-2 text-lg font-medium">
             {t('pages.gdrive.noCredentialsTitle')}
           </h3>
-          <p className="text-xp-text-muted">{t('pages.gdrive.noCredentialsDesc')}</p>
+          <p className="text-text-dim">{t('pages.gdrive.noCredentialsDesc')}</p>
         </div>
       </div>
     );
   } else if (accounts.length === 0) {
     accountsSection = (
       <div className="flex min-h-[300px] flex-1 items-center justify-center">
-        <div className="text-xp-text-muted max-w-md py-8 text-center">
-          <div className="bg-xp-surface-light mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+        <div className="text-text-dim max-w-md py-8 text-center">
+          <div className="bg-hover mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
             <Cloud className="h-8 w-8" />
           </div>
-          <h3 className="text-xp-text mb-2 text-lg font-medium">
+          <h3 className="text-foreground mb-2 text-lg font-medium">
             {t('pages.gdrive.noAccountsTitle')}
           </h3>
-          <p className="text-xp-text-muted mb-4">{t('pages.gdrive.noAccountsDesc')}</p>
+          <p className="text-text-dim mb-4">{t('pages.gdrive.noAccountsDesc')}</p>
 
           <button
             onClick={handleAddAccount}
             disabled={isAuthenticating}
-            className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue text-primary-foreground rounded-md px-6 py-2 transition-colors focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-selection text-foreground hover:bg-pressed focus:ring-foreground rounded-md px-6 py-2 transition-colors focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.gdrive.ariaSignIn')}
           >
             {isAuthenticating ? (
@@ -264,19 +264,19 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
           {accounts.map((account) => (
             <div
               key={account.id}
-              className="bg-xp-surface border-xp-border rounded-lg border p-4 transition-all hover:shadow-md"
+              className="bg-surface-dim border-border rounded-lg border p-4 transition-all hover:shadow-md"
             >
               {/* Account Header */}
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex min-w-0 items-center space-x-2">
-                  <Cloud className="text-xp-blue h-5 w-5 flex-shrink-0" />
-                  <h3 className="text-xp-text truncate font-medium">{account.email}</h3>
+                  <Cloud className="text-foreground h-5 w-5 flex-shrink-0" />
+                  <h3 className="text-foreground truncate font-medium">{account.email}</h3>
                 </div>
 
                 <div className="flex flex-shrink-0 items-center space-x-1">
                   <button
                     onClick={() => handleRemoveAccount(account)}
-                    className="text-xp-text-muted hover:text-xp-red focus:ring-xp-blue p-1 transition-colors focus:ring-1 focus:outline-none"
+                    className="text-text-dim hover:text-bad focus:ring-foreground p-1 transition-colors focus:ring-1 focus:outline-none"
                     title={t('pages.gdrive.ariaRemoveAccount', { email: account.email })}
                     aria-label={t('pages.gdrive.ariaRemoveAccount', { email: account.email })}
                   >
@@ -286,7 +286,7 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
               </div>
 
               {/* Account Details */}
-              <div className="text-xp-text-muted mb-4 space-y-2 text-sm">
+              <div className="text-text-dim mb-4 space-y-2 text-sm">
                 {account.displayName && (
                   <div className="flex items-center space-x-2">
                     <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
@@ -330,7 +330,7 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
               <div className="flex space-x-2">
                 <button
                   onClick={() => openAccountInExplorer(account)}
-                  className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue text-primary-foreground flex flex-1 items-center justify-center space-x-2 rounded px-3 py-2 text-sm font-medium transition-colors focus:ring-1 focus:outline-none"
+                  className="bg-selection text-foreground hover:bg-pressed focus:ring-foreground flex flex-1 items-center justify-center space-x-2 rounded px-3 py-2 text-sm font-medium transition-colors focus:ring-1 focus:outline-none"
                   aria-label={t('pages.gdrive.ariaOpenAccount', { email: account.email })}
                 >
                   <ExternalLink className="h-4 w-4" />
@@ -339,7 +339,7 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
 
                 <button
                   onClick={() => handleDisconnect(account)}
-                  className="bg-xp-red hover:bg-xp-red/80 focus:ring-xp-blue text-primary-foreground rounded px-3 py-2 text-sm font-medium transition-colors focus:ring-1 focus:outline-none"
+                  className="bg-bad hover:bg-bad/80 focus:ring-foreground text-primary-foreground rounded px-3 py-2 text-sm font-medium transition-colors focus:ring-1 focus:outline-none"
                   aria-label={t('pages.gdrive.ariaDisconnect', { email: account.email })}
                 >
                   {t('pages.gdrive.disconnect')}
@@ -353,14 +353,14 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
   }
 
   return (
-    <div className={`bg-xp-bg flex min-h-0 flex-1 flex-col ${className || ''}`}>
+    <div className={`bg-surface flex min-h-0 flex-1 flex-col ${className || ''}`}>
       {/* Header */}
-      <div className="border-xp-border bg-xp-surface flex items-center justify-between border-b p-6">
+      <div className="border-border bg-surface-dim flex items-center justify-between border-b p-6">
         <div className="flex items-center space-x-3">
           {!isEmbed && (
             <button
               onClick={() => setLocation('/explorer')}
-              className="hover:bg-xp-surface-light focus:ring-xp-blue rounded-md p-2 transition-colors focus:ring-1 focus:outline-none"
+              className="hover:bg-hover focus:ring-foreground rounded-md p-2 transition-colors focus:ring-1 focus:outline-none"
               title={t('pages.gdrive.backToExplorer')}
               aria-label={t('pages.gdrive.ariaBackToExplorer')}
             >
@@ -374,8 +374,8 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
             </button>
           )}
           <div>
-            <h1 className="text-xp-text text-xl font-semibold">{t('pages.gdrive.pageTitle')}</h1>
-            <p className="text-xp-text-muted text-sm">{t('pages.gdrive.pageSubtitle')}</p>
+            <h1 className="text-foreground text-xl font-semibold">{t('pages.gdrive.pageTitle')}</h1>
+            <p className="text-text-dim text-sm">{t('pages.gdrive.pageSubtitle')}</p>
           </div>
         </div>
 
@@ -383,7 +383,7 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
           <button
             onClick={handleAddAccount}
             disabled={isAuthenticating || !credentialsConfigured}
-            className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue text-primary-foreground flex items-center space-x-2 rounded-md px-4 py-2 transition-colors focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-selection text-foreground hover:bg-pressed focus:ring-foreground flex items-center space-x-2 rounded-md px-4 py-2 transition-colors focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.gdrive.ariaAddAccount')}
           >
             {isAuthenticating ? (
@@ -404,27 +404,27 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
       {/* Content */}
       <ScrollArea className="flex-1">
         {/* API Credentials Section */}
-        <div className="border-xp-border border-b p-6">
+        <div className="border-border border-b p-6">
           <button
             onClick={() => setShowSetup(!showSetup)}
-            className="focus:ring-xp-blue mb-2 flex w-full items-center space-x-2 text-left focus:ring-1 focus:outline-none"
+            className="focus:ring-foreground mb-2 flex w-full items-center space-x-2 text-left focus:ring-1 focus:outline-none"
             aria-label={t('pages.gdrive.ariaToggleCredentials')}
           >
             {showSetup ? (
-              <ChevronDown className="text-xp-text-muted h-4 w-4" />
+              <ChevronDown className="text-text-dim h-4 w-4" />
             ) : (
-              <ChevronRight className="text-xp-text-muted h-4 w-4" />
+              <ChevronRight className="text-text-dim h-4 w-4" />
             )}
-            <h2 className="text-xp-text text-sm font-semibold">
+            <h2 className="text-foreground text-sm font-semibold">
               {t('pages.gdrive.apiCredentials')}
             </h2>
             {credentialsConfigured ? (
-              <span className="text-xp-green flex items-center space-x-1 text-xs">
+              <span className="text-muted-foreground flex items-center space-x-1 text-xs">
                 <CheckCircle className="h-3 w-3" />
                 <span>{t('pages.gdrive.configured')}</span>
               </span>
             ) : (
-              <span className="text-xp-yellow flex items-center space-x-1 text-xs">
+              <span className="text-muted-foreground flex items-center space-x-1 text-xs">
                 <AlertCircle className="h-3 w-3" />
                 <span>{t('pages.gdrive.notConfigured')}</span>
               </span>
@@ -434,38 +434,39 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
           {showSetup && (
             <div className="mt-4 space-y-4">
               {/* Setup Guide */}
-              <div className="bg-xp-surface border-xp-border rounded-lg border p-4">
-                <h3 className="text-xp-text mb-3 text-sm font-medium">
+              <div className="bg-surface-dim border-border rounded-lg border p-4">
+                <h3 className="text-foreground mb-3 text-sm font-medium">
                   {t('pages.gdrive.setupGuide')}
                 </h3>
-                <ol className="text-xp-text-muted list-inside list-decimal space-y-2 text-sm">
+                <ol className="text-text-dim list-inside list-decimal space-y-2 text-sm">
                   <li>
                     Go to the{' '}
                     <a
                       href="https://console.cloud.google.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xp-blue hover:underline"
+                      className="text-foreground hover:underline"
                     >
                       Google Cloud Console
                     </a>
                   </li>
                   <li>Create a new project or select an existing one</li>
                   <li>
-                    Navigate to <strong className="text-xp-text">APIs &amp; Services</strong> and
-                    enable the <strong className="text-xp-text">Google Drive API</strong>
+                    Navigate to <strong className="text-foreground">APIs &amp; Services</strong> and
+                    enable the <strong className="text-foreground">Google Drive API</strong>
                   </li>
                   <li>
-                    Go to <strong className="text-xp-text">Credentials</strong> &rarr;{' '}
-                    <strong className="text-xp-text">Create Credentials</strong> &rarr;{' '}
-                    <strong className="text-xp-text">OAuth 2.0 Client ID</strong>
+                    Go to <strong className="text-foreground">Credentials</strong> &rarr;{' '}
+                    <strong className="text-foreground">Create Credentials</strong> &rarr;{' '}
+                    <strong className="text-foreground">OAuth 2.0 Client ID</strong>
                   </li>
                   <li>
-                    Set application type to <strong className="text-xp-text">Desktop app</strong>
+                    Set application type to <strong className="text-foreground">Desktop app</strong>
                   </li>
                   <li>
-                    Copy the <strong className="text-xp-text">Client ID</strong> and{' '}
-                    <strong className="text-xp-text">Client Secret</strong>, then paste them below
+                    Copy the <strong className="text-foreground">Client ID</strong> and{' '}
+                    <strong className="text-foreground">Client Secret</strong>, then paste them
+                    below
                   </li>
                 </ol>
               </div>
@@ -475,7 +476,7 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
                 <div>
                   <label
                     htmlFor="gdrive-client-id"
-                    className="text-xp-text mb-1 block text-sm font-medium"
+                    className="text-foreground mb-1 block text-sm font-medium"
                   >
                     {t('pages.gdrive.clientIdLabel')}
                   </label>
@@ -485,14 +486,14 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
                     value={clientId}
                     onChange={(e) => setClientId(e.target.value)}
                     placeholder="xxxxxxxxxxxx.apps.googleusercontent.com"
-                    className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue w-full rounded-md border px-3 py-2 text-sm focus:ring-1 focus:outline-none"
+                    className="bg-surface border-border text-foreground placeholder-text-dim focus:ring-foreground focus:border-foreground w-full rounded-md border px-3 py-2 text-sm focus:ring-1 focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="gdrive-client-secret"
-                    className="text-xp-text mb-1 block text-sm font-medium"
+                    className="text-foreground mb-1 block text-sm font-medium"
                   >
                     {t('pages.gdrive.clientSecretLabel')}
                   </label>
@@ -503,12 +504,12 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
                       value={clientSecret}
                       onChange={(e) => setClientSecret(e.target.value)}
                       placeholder="GOCSPX-..."
-                      className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:ring-xp-blue focus:border-xp-blue w-full rounded-md border px-3 py-2 pr-20 text-sm focus:ring-1 focus:outline-none"
+                      className="bg-surface border-border text-foreground placeholder-text-dim focus:ring-foreground focus:border-foreground w-full rounded-md border px-3 py-2 pr-20 text-sm focus:ring-1 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => setShowSecret(!showSecret)}
-                      className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light focus:ring-xp-blue absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1 rounded px-2 py-1 text-xs transition-colors focus:ring-1 focus:outline-none"
+                      className="text-text-dim hover:text-foreground hover:bg-hover focus:ring-foreground absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1 rounded px-2 py-1 text-xs transition-colors focus:ring-1 focus:outline-none"
                       aria-label={
                         showSecret
                           ? t('pages.gdrive.ariaHideSecret')
@@ -524,7 +525,7 @@ const GoogleDriveAccountsPage = (props: GoogleDriveAccountsPageProps) => {
                 <button
                   onClick={handleSaveCredentials}
                   disabled={credentialsSaving || !clientId.trim() || !clientSecret.trim()}
-                  className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue text-primary-foreground rounded-md px-4 py-2 text-sm transition-colors focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                  className="bg-selection text-foreground hover:bg-pressed focus:ring-foreground rounded-md px-4 py-2 text-sm transition-colors focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                   aria-label={t('pages.gdrive.saveCredentials')}
                 >
                   {credentialsSaving ? t('pages.gdrive.saving') : t('pages.gdrive.saveCredentials')}

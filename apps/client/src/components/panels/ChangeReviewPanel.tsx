@@ -26,10 +26,8 @@ const sectionHeaderStyle = (color: string): React.CSSProperties => ({
   fontSize: 11,
   fontWeight: 600,
   color,
-  background:
-    'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 3%, transparent))',
-  borderBottom:
-    '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
+  background: 'var(--color-hover)',
+  borderBottom: '1px solid var(--color-border)',
   position: 'sticky',
   top: 0,
   zIndex: 1,
@@ -42,8 +40,7 @@ const rowStyle: React.CSSProperties = {
   padding: '4px 12px 4px 24px',
   fontSize: 11,
   cursor: 'pointer',
-  borderBottom:
-    '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 3%, transparent))',
+  borderBottom: '1px solid var(--color-border)',
   transition: 'background 0.1s',
 };
 
@@ -60,12 +57,12 @@ const nameStyle: React.CSSProperties = {
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
-  color: 'var(--xp-text, var(--color-primary))',
+  color: 'var(--color-foreground)',
 };
 
 const metaStyle: React.CSSProperties = {
   fontSize: 10,
-  color: 'var(--xp-text-muted, var(--color-primary))',
+  color: 'var(--color-text-dim)',
   whiteSpace: 'nowrap',
 };
 
@@ -78,7 +75,7 @@ const FileIcon = React.memo(() => {
       stroke="currentColor"
       strokeWidth={1.5}
       viewBox="0 0 24 24"
-      style={{ color: 'var(--xp-text-muted, var(--color-primary))', flexShrink: 0 }}
+      style={{ color: 'var(--color-text-dim)', flexShrink: 0 }}
     >
       <path
         strokeLinecap="round"
@@ -117,8 +114,7 @@ const ChangeSection = ({
           style={rowStyle}
           onClick={() => onClickChange(change)}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLDivElement).style.background =
-              'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))';
+            (e.currentTarget as HTMLDivElement).style.background = 'var(--color-hover)';
           }}
           onMouseLeave={(e) => {
             (e.currentTarget as HTMLDivElement).style.background = '';
@@ -163,16 +159,14 @@ const ChangeReviewPanel = React.memo(
       alignItems: 'center',
       gap: 8,
       padding: '6px 12px',
-      borderBottom:
-        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
-      background:
-        'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 3%, transparent))',
+      borderBottom: '1px solid var(--color-border)',
+      background: 'var(--color-hover)',
     };
 
     const summaryStyle: React.CSSProperties = {
       flex: 1,
       fontSize: 11,
-      color: 'var(--xp-text-muted, var(--color-primary))',
+      color: 'var(--color-text-dim)',
     };
 
     const acceptBtnStyle: React.CSSProperties = {
@@ -182,7 +176,7 @@ const ChangeReviewPanel = React.memo(
       borderRadius: 4,
       border: 'none',
       cursor: 'pointer',
-      background: 'var(--xp-blue, var(--color-primary))',
+      background: 'var(--color-foreground)',
       color: 'var(--color-primary-foreground)',
       transition: 'opacity 0.15s',
     };
@@ -198,7 +192,7 @@ const ChangeReviewPanel = React.memo(
             stroke="currentColor"
             strokeWidth={2}
             viewBox="0 0 24 24"
-            style={{ color: 'var(--xp-blue, var(--color-primary))', flexShrink: 0 }}
+            style={{ color: 'var(--color-foreground)', flexShrink: 0 }}
           >
             <path
               strokeLinecap="round"
@@ -301,7 +295,7 @@ const ChangeReviewPanel = React.memo(
                 justifyContent: 'center',
                 height: '100%',
                 fontSize: 12,
-                color: 'var(--xp-text-muted, var(--color-primary))',
+                color: 'var(--color-text-dim)',
               }}
             >
               {t('panels.changeReview.noChanges')}

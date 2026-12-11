@@ -51,20 +51,20 @@ export const StatsHeader = ({
 
   let sizeTextColor: string;
   if (sizeDiff === 0) {
-    sizeTextColor = 'var(--xp-text-muted)';
+    sizeTextColor = 'var(--color-text-dim)';
   } else if (sizeDiff > 0) {
-    sizeTextColor = 'var(--xp-green)';
+    sizeTextColor = 'var(--color-muted-foreground)';
   } else {
-    sizeTextColor = 'var(--xp-red)';
+    sizeTextColor = 'var(--color-bad)';
   }
 
   let similarityColor: string;
   if (identical) {
-    similarityColor = 'var(--xp-green)';
+    similarityColor = 'var(--color-muted-foreground)';
   } else if (similarity > 0.8) {
-    similarityColor = 'var(--xp-yellow)';
+    similarityColor = 'var(--color-muted-foreground)';
   } else {
-    similarityColor = 'var(--xp-red)';
+    similarityColor = 'var(--color-bad)';
   }
 
   return (
@@ -74,23 +74,23 @@ export const StatsHeader = ({
         alignItems: 'center',
         gap: 16,
         padding: '6px 16px',
-        borderBottom: '1px solid var(--xp-border)',
+        borderBottom: '1px solid var(--color-border)',
         fontSize: 11,
-        backgroundColor: 'var(--xp-surface-light)',
+        backgroundColor: 'var(--color-hover)',
         flexShrink: 0,
         flexWrap: 'wrap',
       }}
     >
       {/* Change counts */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ color: 'var(--xp-green)', fontWeight: 600 }}>
+        <span style={{ color: 'var(--color-muted-foreground)', fontWeight: 600 }}>
           +{metadata.linesAdded} {t('comparison.additions', { count: metadata.linesAdded })}
         </span>
-        <span style={{ color: 'var(--xp-red)', fontWeight: 600 }}>
+        <span style={{ color: 'var(--color-bad)', fontWeight: 600 }}>
           -{metadata.linesRemoved} {t('comparison.deletions', { count: metadata.linesRemoved })}
         </span>
         {metadata.linesModified > 0 && (
-          <span style={{ color: 'var(--xp-yellow)', fontWeight: 600 }}>
+          <span style={{ color: 'var(--color-muted-foreground)', fontWeight: 600 }}>
             ~{metadata.linesModified}{' '}
             {t('comparison.modifications', { count: metadata.linesModified })}
           </span>
@@ -98,14 +98,19 @@ export const StatsHeader = ({
       </div>
 
       {/* Separator */}
-      <span style={{ color: 'var(--xp-border)', userSelect: 'none' }}>|</span>
+      <span style={{ color: 'var(--color-border)', userSelect: 'none' }}>|</span>
 
       {/* File sizes */}
       <div
-        style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--xp-text-secondary)' }}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 6,
+          color: 'var(--color-muted-foreground)',
+        }}
       >
         <span>{formatSize(file1.size)}</span>
-        <span style={{ color: 'var(--xp-text-muted)' }}>{t('comparison.vs')}</span>
+        <span style={{ color: 'var(--color-text-dim)' }}>{t('comparison.vs')}</span>
         <span>{formatSize(file2.size)}</span>
         <span
           style={{
@@ -121,11 +126,11 @@ export const StatsHeader = ({
       </div>
 
       {/* Separator */}
-      <span style={{ color: 'var(--xp-border)', userSelect: 'none' }}>|</span>
+      <span style={{ color: 'var(--color-border)', userSelect: 'none' }}>|</span>
 
       {/* Similarity */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-        <span style={{ color: 'var(--xp-text-secondary)' }}>{t('comparison.similarity')}</span>
+        <span style={{ color: 'var(--color-muted-foreground)' }}>{t('comparison.similarity')}</span>
         <span
           style={{
             fontWeight: 600,
@@ -142,12 +147,12 @@ export const StatsHeader = ({
           display: 'flex',
           alignItems: 'center',
           gap: 4,
-          color: 'var(--xp-text-muted)',
+          color: 'var(--color-text-dim)',
           marginLeft: 'auto',
         }}
       >
         <span>UTF-8</span>
-        <span style={{ color: 'var(--xp-border)' }}>|</span>
+        <span style={{ color: 'var(--color-border)' }}>|</span>
         <span>{metadata.algorithm}</span>
       </div>
     </div>
@@ -182,17 +187,17 @@ export const DiffToolbar = ({
     padding: '3px 8px',
     fontSize: 11,
     borderRadius: 4,
-    border: '1px solid var(--xp-border)',
+    border: '1px solid var(--color-border)',
     backgroundColor: 'transparent',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     cursor: 'pointer',
     transition: 'background-color 0.15s, color 0.15s',
   };
   const btnActiveStyle: React.CSSProperties = {
     ...btnStyle,
-    backgroundColor: 'var(--xp-blue)',
+    backgroundColor: 'var(--color-foreground)',
     color: 'var(--color-primary-foreground)',
-    borderColor: 'var(--xp-blue)',
+    borderColor: 'var(--color-foreground)',
   };
   const navBtnStyle: React.CSSProperties = {
     ...btnStyle,
@@ -206,7 +211,7 @@ export const DiffToolbar = ({
         alignItems: 'center',
         gap: 8,
         padding: '4px 16px',
-        borderBottom: '1px solid var(--xp-border)',
+        borderBottom: '1px solid var(--color-border)',
         fontSize: 11,
         flexShrink: 0,
       }}
@@ -253,7 +258,7 @@ export const DiffToolbar = ({
             style={{
               padding: '2px 8px',
               fontSize: 10,
-              color: 'var(--xp-text-secondary)',
+              color: 'var(--color-muted-foreground)',
               backgroundColor: 'color-mix(in srgb, var(--color-foreground) 4%, transparent)',
               borderRadius: 3,
               fontVariantNumeric: 'tabular-nums',
@@ -318,22 +323,26 @@ export const FileNameBar = ({
           alignItems: 'center',
           gap: 12,
           padding: '5px 16px',
-          borderBottom: '1px solid var(--xp-border)',
+          borderBottom: '1px solid var(--color-border)',
           fontSize: 12,
           flexShrink: 0,
         }}
       >
-        <FileIcon style={{ width: 14, height: 14, color: 'var(--xp-red)', flexShrink: 0 }} />
-        <span style={{ color: 'var(--xp-text)', fontWeight: 500 }} title={file1.path}>
+        <FileIcon style={{ width: 14, height: 14, color: 'var(--color-bad)', flexShrink: 0 }} />
+        <span style={{ color: 'var(--color-foreground)', fontWeight: 500 }} title={file1.path}>
           {file1.name}
         </span>
-        <span style={{ color: 'var(--xp-text-muted)' }}>{formatSize(file1.size)}</span>
-        <span style={{ color: 'var(--xp-text-muted)', margin: '0 4px' }}>{t('comparison.vs')}</span>
-        <FileIcon style={{ width: 14, height: 14, color: 'var(--xp-green)', flexShrink: 0 }} />
-        <span style={{ color: 'var(--xp-text)', fontWeight: 500 }} title={file2.path}>
+        <span style={{ color: 'var(--color-text-dim)' }}>{formatSize(file1.size)}</span>
+        <span style={{ color: 'var(--color-text-dim)', margin: '0 4px' }}>
+          {t('comparison.vs')}
+        </span>
+        <FileIcon
+          style={{ width: 14, height: 14, color: 'var(--color-muted-foreground)', flexShrink: 0 }}
+        />
+        <span style={{ color: 'var(--color-foreground)', fontWeight: 500 }} title={file2.path}>
           {file2.name}
         </span>
-        <span style={{ color: 'var(--xp-text-muted)' }}>{formatSize(file2.size)}</span>
+        <span style={{ color: 'var(--color-text-dim)' }}>{formatSize(file2.size)}</span>
       </div>
     );
   }
@@ -343,7 +352,7 @@ export const FileNameBar = ({
       style={{
         display: 'flex',
         alignItems: 'center',
-        borderBottom: '1px solid var(--xp-border)',
+        borderBottom: '1px solid var(--color-border)',
         fontSize: 12,
         flexShrink: 0,
       }}
@@ -356,14 +365,14 @@ export const FileNameBar = ({
           alignItems: 'center',
           gap: 8,
           padding: '5px 16px',
-          borderRight: '1px solid var(--xp-border)',
+          borderRight: '1px solid var(--color-border)',
           minWidth: 0,
         }}
       >
-        <FileIcon style={{ width: 14, height: 14, color: 'var(--xp-red)', flexShrink: 0 }} />
+        <FileIcon style={{ width: 14, height: 14, color: 'var(--color-bad)', flexShrink: 0 }} />
         <span
           style={{
-            color: 'var(--xp-text)',
+            color: 'var(--color-foreground)',
             fontWeight: 500,
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -373,7 +382,7 @@ export const FileNameBar = ({
         >
           {file1.name}
         </span>
-        <span style={{ color: 'var(--xp-text-muted)', flexShrink: 0, fontSize: 11 }}>
+        <span style={{ color: 'var(--color-text-dim)', flexShrink: 0, fontSize: 11 }}>
           {formatSize(file1.size)}
         </span>
       </div>
@@ -388,10 +397,12 @@ export const FileNameBar = ({
           minWidth: 0,
         }}
       >
-        <FileIcon style={{ width: 14, height: 14, color: 'var(--xp-green)', flexShrink: 0 }} />
+        <FileIcon
+          style={{ width: 14, height: 14, color: 'var(--color-muted-foreground)', flexShrink: 0 }}
+        />
         <span
           style={{
-            color: 'var(--xp-text)',
+            color: 'var(--color-foreground)',
             fontWeight: 500,
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -401,7 +412,7 @@ export const FileNameBar = ({
         >
           {file2.name}
         </span>
-        <span style={{ color: 'var(--xp-text-muted)', flexShrink: 0, fontSize: 11 }}>
+        <span style={{ color: 'var(--color-text-dim)', flexShrink: 0, fontSize: 11 }}>
           {formatSize(file2.size)}
         </span>
       </div>

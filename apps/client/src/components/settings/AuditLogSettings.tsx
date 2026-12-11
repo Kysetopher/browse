@@ -138,7 +138,7 @@ const AuditLogSettings = () => {
 
       <div className="flex flex-wrap items-end gap-3 px-4 py-2">
         <div className="flex flex-col gap-1">
-          <label className="text-xp-text-secondary flex items-center gap-1 text-xs">
+          <label className="text-muted-foreground flex items-center gap-1 text-xs">
             <Filter size={12} />
             {t('settings.audit.operationLabel')}
           </label>
@@ -150,7 +150,7 @@ const AuditLogSettings = () => {
         </div>
 
         <div className="flex flex-col gap-1">
-          <label className="text-xp-text-secondary flex items-center gap-1 text-xs">
+          <label className="text-muted-foreground flex items-center gap-1 text-xs">
             <Calendar size={12} />
             {t('settings.audit.fromLabel')}
           </label>
@@ -158,12 +158,12 @@ const AuditLogSettings = () => {
             type="date"
             value={dateFrom}
             onChange={(e) => setDateFrom(e.target.value)}
-            className="border-xp-border bg-xp-bg text-xp-text h-9 rounded-md border px-2 text-sm"
+            className="border-border bg-surface text-foreground h-9 rounded-md border px-2 text-sm"
           />
         </div>
 
         <div className="flex flex-col gap-1">
-          <label className="text-xp-text-secondary flex items-center gap-1 text-xs">
+          <label className="text-muted-foreground flex items-center gap-1 text-xs">
             <Calendar size={12} />
             {t('settings.audit.toLabel')}
           </label>
@@ -171,7 +171,7 @@ const AuditLogSettings = () => {
             type="date"
             value={dateTo}
             onChange={(e) => setDateTo(e.target.value)}
-            className="border-xp-border bg-xp-bg text-xp-text h-9 rounded-md border px-2 text-sm"
+            className="border-border bg-surface text-foreground h-9 rounded-md border px-2 text-sm"
           />
         </div>
       </div>
@@ -189,10 +189,10 @@ const AuditLogSettings = () => {
 
       {/* Table */}
       <div className="px-4">
-        <div className="border-xp-border overflow-hidden rounded-lg border">
+        <div className="border-border overflow-hidden rounded-lg border">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-xp-surface-light/50 text-xp-text-secondary text-xs tracking-wider uppercase">
+              <tr className="bg-hover/50 text-muted-foreground text-xs tracking-wider uppercase">
                 <th className="px-3 py-2 text-left font-medium">
                   {t('settings.audit.colTimestamp')}
                 </th>
@@ -208,7 +208,7 @@ const AuditLogSettings = () => {
             <tbody>
               {entries.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="text-xp-text-secondary py-8 text-center text-sm">
+                  <td colSpan={4} className="text-muted-foreground py-8 text-center text-sm">
                     {loading ? t('settings.audit.loading') : t('settings.audit.noEntries')}
                   </td>
                 </tr>
@@ -216,9 +216,9 @@ const AuditLogSettings = () => {
                 entries.map((entry) => (
                   <tr
                     key={entry.id}
-                    className="border-xp-border/30 hover:bg-xp-surface-light/30 border-t transition-colors"
+                    className="border-border/30 hover:bg-hover/30 border-t transition-colors"
                   >
-                    <td className="text-xp-text-secondary px-3 py-2 text-xs whitespace-nowrap">
+                    <td className="text-muted-foreground px-3 py-2 text-xs whitespace-nowrap">
                       {formatTimestamp(entry.timestamp)}
                     </td>
                     <td className="px-3 py-2">
@@ -228,7 +228,7 @@ const AuditLogSettings = () => {
                         {entry.operation}
                       </span>
                     </td>
-                    <td className="text-xp-text max-w-[300px] px-3 py-2 text-xs">
+                    <td className="text-foreground max-w-[300px] px-3 py-2 text-xs">
                       <div className="space-y-0.5">
                         {entry.paths.map((p) => (
                           <div key={p} className="truncate" title={p}>
@@ -237,7 +237,7 @@ const AuditLogSettings = () => {
                         ))}
                       </div>
                       {entry.details && (
-                        <div className="text-xp-text-secondary mt-0.5 italic">{entry.details}</div>
+                        <div className="text-muted-foreground mt-0.5 italic">{entry.details}</div>
                       )}
                     </td>
                     <td className="px-3 py-2 text-center">
@@ -258,21 +258,21 @@ const AuditLogSettings = () => {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between px-4 py-2">
-          <div className="text-xp-text-secondary text-xs">
+          <div className="text-muted-foreground text-xs">
             {t('settings.audit.pageOf', { page: page + 1, total: totalPages })}
           </div>
           <div className="flex items-center gap-1">
             <button
               onClick={() => setPage((p) => Math.max(0, p - 1))}
               disabled={page === 0}
-              className="text-xp-text-secondary hover:bg-xp-surface hover:text-xp-text rounded-md p-1.5 transition-colors disabled:cursor-not-allowed disabled:opacity-30"
+              className="text-muted-foreground hover:bg-surface-dim hover:text-foreground rounded-md p-1.5 transition-colors disabled:cursor-not-allowed disabled:opacity-30"
             >
               <ChevronLeft size={16} />
             </button>
             <button
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
               disabled={page >= totalPages - 1}
-              className="text-xp-text-secondary hover:bg-xp-surface hover:text-xp-text rounded-md p-1.5 transition-colors disabled:cursor-not-allowed disabled:opacity-30"
+              className="text-muted-foreground hover:bg-surface-dim hover:text-foreground rounded-md p-1.5 transition-colors disabled:cursor-not-allowed disabled:opacity-30"
             >
               <ChevronRight size={16} />
             </button>
@@ -287,7 +287,7 @@ const AuditLogSettings = () => {
       <div className="flex flex-wrap items-center gap-3 px-4 py-2">
         <button
           onClick={handleExport}
-          className="bg-xp-accent/15 text-xp-accent hover:bg-xp-accent/25 flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors"
+          className="bg-foreground/15 text-foreground hover:bg-foreground/25 flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors"
         >
           <Download size={16} />
           {t('settings.audit.exportCsv')}
@@ -309,7 +309,7 @@ const AuditLogSettings = () => {
 
       {exportStatus && (
         <div className="px-4 py-2">
-          <div className="text-xp-text-secondary bg-xp-surface rounded-md px-3 py-2 text-xs">
+          <div className="text-muted-foreground bg-surface-dim rounded-md px-3 py-2 text-xs">
             {exportStatus}
           </div>
         </div>
@@ -339,7 +339,7 @@ const operationBadgeClass = (operation: string): string => {
     case 'decrypt':
       return 'bg-good/15 text-good';
     default:
-      return 'bg-xp-surface text-xp-text-secondary';
+      return 'bg-surface-dim text-muted-foreground';
   }
 };
 

@@ -97,10 +97,10 @@ const FileRow = React.memo(
         tabIndex={0}
         data-file-path={file.path}
         data-drop-target={file.is_dir ? file.path : undefined}
-        className={`hover:bg-xp-surface-light grid cursor-pointer grid-cols-12 items-center gap-3 px-3 py-2.5 transition-colors ${
+        className={`hover:bg-hover grid cursor-pointer grid-cols-12 items-center gap-3 px-3 py-2.5 transition-colors ${
           selectedFiles.has(file.path)
-            ? 'bg-xp-purple/20 border-xp-purple/40 border'
-            : 'text-xp-text border border-transparent'
+            ? 'bg-muted-foreground/20 border-muted-foreground/40 border'
+            : 'text-foreground border border-transparent'
         } `}
         onClick={handleClick}
         onDoubleClick={handleDoubleClick}
@@ -113,7 +113,7 @@ const FileRow = React.memo(
         <div className="col-span-5 min-w-0">
           <div className="truncate font-medium">{file.name}</div>
         </div>
-        <div className="text-xp-text-muted col-span-2 text-right text-xs">
+        <div className="text-text-dim col-span-2 text-right text-xs">
           {(() => {
             if (!file.is_dir) return formatFileSize(file.size);
             if (getFolderSize(file.path) || isCalculatingSize(file.path)) {
@@ -121,7 +121,7 @@ const FileRow = React.memo(
             }
             return (
               <button
-                className="text-xp-text-muted hover:text-xp-accent underline decoration-dotted transition-colors"
+                className="text-text-dim hover:text-foreground underline decoration-dotted transition-colors"
                 onClick={handleCalculateClick}
                 title={t('explorer.details.calculateTitle')}
               >
@@ -130,12 +130,12 @@ const FileRow = React.memo(
             );
           })()}
         </div>
-        <div className="text-xp-text-muted col-span-2 text-center text-xs">
-          <span className="bg-xp-surface inline-block rounded px-2 py-1 font-mono text-xs capitalize">
+        <div className="text-text-dim col-span-2 text-center text-xs">
+          <span className="bg-surface-dim inline-block rounded px-2 py-1 font-mono text-xs capitalize">
             {file.is_dir ? t('common.folder') : file.file_type}
           </span>
         </div>
-        <div className="text-xp-text-muted col-span-2 text-right font-mono text-xs">
+        <div className="text-text-dim col-span-2 text-right font-mono text-xs">
           {formatDate(file.modified)}
         </div>
       </div>
@@ -145,13 +145,13 @@ const FileRow = React.memo(
 
 const GroupHeader = React.memo(({ name, count }: { name: string; count: number }) => (
   <div
-    className="bg-xp-surface-secondary border-xp-border flex items-center border-b px-3 py-2"
+    className="bg-surface-dim border-border flex items-center border-b px-3 py-2"
     style={{ height: GROUP_HEADER_HEIGHT }}
   >
-    <span className="text-xp-text-secondary text-xs font-semibold tracking-wide uppercase">
+    <span className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
       {name}
     </span>
-    <span className="text-xp-text-muted ml-2 text-xs">({count})</span>
+    <span className="text-text-dim ml-2 text-xs">({count})</span>
   </div>
 ));
 
@@ -260,8 +260,8 @@ const DetailsView = (props: DetailsViewProps) => {
   });
 
   const header = (
-    <div className="bg-xp-surface border-xp-border sticky top-0 z-20 border-b" role="row">
-      <div className="text-xp-text-muted grid grid-cols-12 items-center gap-3 px-3 py-3 text-xs font-medium">
+    <div className="bg-surface-dim border-border sticky top-0 z-20 border-b" role="row">
+      <div className="text-text-dim grid grid-cols-12 items-center gap-3 px-3 py-3 text-xs font-medium">
         <div
           className="col-span-1"
           role="columnheader"
@@ -313,7 +313,7 @@ const DetailsView = (props: DetailsViewProps) => {
         onContextMenu={handleBackgroundRightClick || undefined}
       >
         {header}
-        <div className="divide-xp-border divide-opacity-30 divide-y" role="rowgroup">
+        <div className="divide-border divide-opacity-30 divide-y" role="rowgroup">
           {flatItems.map((item) => (
             <div key={item.type === 'header' ? `group-${item.group.name}` : item.file.path}>
               {renderFlatItem(item)}

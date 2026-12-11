@@ -86,7 +86,7 @@ const PerformanceDashboard = React.memo(
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <button
                 onClick={() => setMetricsExpanded((v) => !v)}
-                className="hover:bg-xp-surface-light"
+                className="hover:bg-hover"
                 style={sectionHeaderStyle}
               >
                 {metricsExpanded ? (
@@ -100,7 +100,7 @@ const PerformanceDashboard = React.memo(
                 onClick={handleCollapseAll}
                 style={{
                   fontSize: 10,
-                  color: 'var(--xp-text-secondary)',
+                  color: 'var(--color-muted-foreground)',
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
@@ -135,7 +135,7 @@ const PerformanceDashboard = React.memo(
           <div>
             <button
               onClick={() => setOrganizerExpanded((v) => !v)}
-              className="hover:bg-xp-surface-light"
+              className="hover:bg-hover"
               style={sectionHeaderStyle}
             >
               {organizerExpanded ? (

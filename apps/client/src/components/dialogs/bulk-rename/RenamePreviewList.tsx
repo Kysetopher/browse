@@ -40,7 +40,7 @@ const RenamePreviewList = ({
           style={{
             fontSize: 12,
             fontWeight: 500,
-            color: 'var(--xp-text-muted)',
+            color: 'var(--color-text-dim)',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
           }}
@@ -53,7 +53,7 @@ const RenamePreviewList = ({
             alignItems: 'center',
             gap: 12,
             fontSize: 11,
-            color: 'var(--xp-text-muted)',
+            color: 'var(--color-text-dim)',
           }}
         >
           {hasConflicts && (
@@ -62,7 +62,7 @@ const RenamePreviewList = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: 4,
-                color: 'var(--xp-orange)',
+                color: 'var(--color-muted-foreground)',
               }}
             >
               <WarningIcon /> {conflictSet.size} conflict
@@ -75,9 +75,9 @@ const RenamePreviewList = ({
       </div>
       <div
         style={{
-          backgroundColor: 'var(--xp-bg)',
+          backgroundColor: 'var(--color-surface)',
           borderRadius: 8,
-          border: '1px solid var(--xp-border)',
+          border: '1px solid var(--color-border)',
           overflow: 'hidden',
         }}
       >
@@ -88,7 +88,7 @@ const RenamePreviewList = ({
                 style={{
                   position: 'sticky',
                   top: 0,
-                  backgroundColor: 'var(--xp-surface)',
+                  backgroundColor: 'var(--color-surface-dim)',
                   zIndex: 1,
                 }}
               >
@@ -96,10 +96,10 @@ const RenamePreviewList = ({
                   style={{
                     textAlign: 'left',
                     padding: '8px 10px',
-                    color: 'var(--xp-text-muted)',
+                    color: 'var(--color-text-dim)',
                     fontWeight: 500,
                     fontSize: 11,
-                    borderBottom: '1px solid var(--xp-border)',
+                    borderBottom: '1px solid var(--color-border)',
                     width: '42%',
                   }}
                 >
@@ -109,10 +109,10 @@ const RenamePreviewList = ({
                   style={{
                     textAlign: 'center',
                     padding: '8px 4px',
-                    color: 'var(--xp-text-muted)',
+                    color: 'var(--color-text-dim)',
                     fontWeight: 500,
                     fontSize: 11,
-                    borderBottom: '1px solid var(--xp-border)',
+                    borderBottom: '1px solid var(--color-border)',
                     width: '30px',
                   }}
                 />
@@ -120,10 +120,10 @@ const RenamePreviewList = ({
                   style={{
                     textAlign: 'left',
                     padding: '8px 10px',
-                    color: 'var(--xp-text-muted)',
+                    color: 'var(--color-text-dim)',
                     fontWeight: 500,
                     fontSize: 11,
-                    borderBottom: '1px solid var(--xp-border)',
+                    borderBottom: '1px solid var(--color-border)',
                     width: '42%',
                   }}
                 >
@@ -133,10 +133,10 @@ const RenamePreviewList = ({
                   style={{
                     textAlign: 'center',
                     padding: '8px 10px',
-                    color: 'var(--xp-text-muted)',
+                    color: 'var(--color-text-dim)',
                     fontWeight: 500,
                     fontSize: 11,
-                    borderBottom: '1px solid var(--xp-border)',
+                    borderBottom: '1px solid var(--color-border)',
                     width: '40px',
                   }}
                 >
@@ -175,7 +175,7 @@ const RenamePreviewList = ({
             alignItems: 'center',
             gap: 8,
             fontSize: 12,
-            color: 'var(--xp-orange)',
+            color: 'var(--color-muted-foreground)',
           }}
         >
           <WarningIcon />
@@ -196,7 +196,7 @@ const RenamePreviewList = ({
                 key={r.original_name}
                 style={{
                   fontSize: 11,
-                  color: 'var(--xp-red)',
+                  color: 'var(--color-bad)',
                   backgroundColor: 'color-mix(in srgb, var(--color-bad) 8%, transparent)',
                   padding: '4px 10px',
                   borderRadius: 4,
@@ -235,12 +235,15 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
   let statusCell: React.ReactNode;
   if (isResult) {
     statusCell = item.success ? (
-      <span style={{ color: 'var(--xp-green)', fontSize: 11, fontWeight: 600 }} title="Success">
+      <span
+        style={{ color: 'var(--color-muted-foreground)', fontSize: 11, fontWeight: 600 }}
+        title="Success"
+      >
         OK
       </span>
     ) : (
       <span
-        style={{ color: 'var(--xp-red)', fontSize: 11, fontWeight: 600, cursor: 'help' }}
+        style={{ color: 'var(--color-bad)', fontSize: 11, fontWeight: 600, cursor: 'help' }}
         title={item.error || 'Failed'}
       >
         ERR
@@ -260,7 +263,7 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
           width: 8,
           height: 8,
           borderRadius: '50%',
-          backgroundColor: 'var(--xp-blue)',
+          backgroundColor: 'var(--color-foreground)',
         }}
         title="Will be renamed"
       />
@@ -276,13 +279,13 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
   return (
     <tr
       style={{
-        borderBottom: index < totalCount - 1 ? '1px solid var(--xp-border)' : 'none',
+        borderBottom: index < totalCount - 1 ? '1px solid var(--color-border)' : 'none',
         backgroundColor: rowBg,
         transition: 'background-color 0.15s',
       }}
       onMouseEnter={(e) => {
         if (!(isResult && item.success === false) && !isConflict) {
-          (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--xp-surface-light)';
+          (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
         }
       }}
       onMouseLeave={(e) => {
@@ -303,7 +306,7 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
           padding: '6px 10px',
           fontFamily: 'monospace',
           fontSize: 12,
-          color: 'var(--xp-text)',
+          color: 'var(--color-foreground)',
           maxWidth: 0,
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -319,7 +322,7 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
         style={{
           padding: '6px 4px',
           textAlign: 'center',
-          color: nameChanged ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
+          color: nameChanged ? 'var(--color-foreground)' : 'var(--color-text-dim)',
           fontSize: 14,
         }}
       >
@@ -332,7 +335,7 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
           padding: '6px 10px',
           fontFamily: 'monospace',
           fontSize: 12,
-          color: nameChanged ? 'var(--xp-text)' : 'var(--xp-text-muted)',
+          color: nameChanged ? 'var(--color-foreground)' : 'var(--color-text-dim)',
           maxWidth: 0,
           overflow: 'hidden',
           textOverflow: 'ellipsis',

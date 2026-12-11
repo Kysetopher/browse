@@ -31,8 +31,8 @@ const overlayStyle: React.CSSProperties = {
 };
 
 const dialogStyle: React.CSSProperties = {
-  background: 'var(--xp-surface)',
-  border: '1px solid var(--xp-border)',
+  background: 'var(--color-surface-dim)',
+  border: '1px solid var(--color-border)',
   borderRadius: 12,
   width: 560,
   maxHeight: '80vh',
@@ -45,7 +45,7 @@ const dialogStyle: React.CSSProperties = {
 
 const headerStyle: React.CSSProperties = {
   padding: '16px 20px',
-  borderBottom: '1px solid var(--xp-border)',
+  borderBottom: '1px solid var(--color-border)',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
@@ -54,13 +54,13 @@ const headerStyle: React.CSSProperties = {
 const titleStyle: React.CSSProperties = {
   fontSize: 14,
   fontWeight: 600,
-  color: 'var(--xp-text)',
+  color: 'var(--color-foreground)',
   margin: 0,
 };
 
 const subtitleStyle: React.CSSProperties = {
   fontSize: 11,
-  color: 'var(--xp-text-muted)',
+  color: 'var(--color-text-dim)',
   marginTop: 2,
 };
 
@@ -81,7 +81,7 @@ const tabGroupHeaderStyle: React.CSSProperties = {
   padding: '6px 0',
   fontSize: 12,
   fontWeight: 600,
-  color: 'var(--xp-text-secondary)',
+  color: 'var(--color-muted-foreground)',
 };
 
 const fileItemStyle: React.CSSProperties = {
@@ -90,12 +90,12 @@ const fileItemStyle: React.CSSProperties = {
   gap: 6,
   padding: '3px 0 3px 20px',
   fontSize: 12,
-  color: 'var(--xp-text)',
+  color: 'var(--color-foreground)',
 };
 
 const destinationSectionStyle: React.CSSProperties = {
   padding: '12px 20px',
-  borderTop: '1px solid var(--xp-border)',
+  borderTop: '1px solid var(--color-border)',
 };
 
 const destinationRowStyle: React.CSSProperties = {
@@ -108,10 +108,10 @@ const destinationInputStyle: React.CSSProperties = {
   flex: 1,
   padding: '6px 10px',
   fontSize: 12,
-  background: 'var(--xp-bg)',
-  border: '1px solid var(--xp-border)',
+  background: 'var(--color-surface)',
+  border: '1px solid var(--color-border)',
   borderRadius: 6,
-  color: 'var(--xp-text)',
+  color: 'var(--color-foreground)',
   outline: 'none',
 };
 
@@ -119,17 +119,17 @@ const browseButtonStyle: React.CSSProperties = {
   padding: '6px 12px',
   fontSize: 12,
   fontWeight: 500,
-  background: 'var(--xp-surface-light)',
-  border: '1px solid var(--xp-border)',
+  background: 'var(--color-hover)',
+  border: '1px solid var(--color-border)',
   borderRadius: 6,
-  color: 'var(--xp-text)',
+  color: 'var(--color-foreground)',
   cursor: 'pointer',
   whiteSpace: 'nowrap',
 };
 
 const footerStyle: React.CSSProperties = {
   padding: '12px 20px',
-  borderTop: '1px solid var(--xp-border)',
+  borderTop: '1px solid var(--color-border)',
   display: 'flex',
   gap: 8,
   flexWrap: 'wrap',
@@ -140,7 +140,7 @@ const actionButtonBase: React.CSSProperties = {
   fontSize: 12,
   fontWeight: 500,
   borderRadius: 6,
-  border: '1px solid var(--xp-border)',
+  border: '1px solid var(--color-border)',
   cursor: 'pointer',
   display: 'flex',
   alignItems: 'center',
@@ -150,28 +150,28 @@ const actionButtonBase: React.CSSProperties = {
 
 const primaryButtonStyle: React.CSSProperties = {
   ...actionButtonBase,
-  background: 'var(--xp-blue)',
+  background: 'var(--color-foreground)',
   color: 'var(--color-primary-foreground)',
-  border: '1px solid var(--xp-blue)',
+  border: '1px solid var(--color-foreground)',
 };
 
 const dangerButtonStyle: React.CSSProperties = {
   ...actionButtonBase,
   background: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
-  color: 'var(--xp-red, var(--color-bad))',
+  color: 'var(--color-bad)',
   border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
 };
 
 const defaultButtonStyle: React.CSSProperties = {
   ...actionButtonBase,
-  background: 'var(--xp-surface-light)',
-  color: 'var(--xp-text)',
+  background: 'var(--color-hover)',
+  color: 'var(--color-foreground)',
 };
 
 const closeButtonStyle: React.CSSProperties = {
   background: 'transparent',
   border: 'none',
-  color: 'var(--xp-text-muted)',
+  color: 'var(--color-text-dim)',
   cursor: 'pointer',
   padding: 4,
   borderRadius: 4,
@@ -184,7 +184,7 @@ const progressBarContainerStyle: React.CSSProperties = {
   width: '100%',
   height: 4,
   borderRadius: 2,
-  background: 'var(--xp-border)',
+  background: 'var(--color-border)',
   overflow: 'hidden',
   marginTop: 8,
 };
@@ -192,14 +192,14 @@ const progressBarContainerStyle: React.CSSProperties = {
 const progressBarFillStyle = (pct: number): React.CSSProperties => ({
   height: '100%',
   width: `${pct}%`,
-  background: 'var(--xp-blue)',
+  background: 'var(--color-foreground)',
   borderRadius: 2,
   transition: 'width 0.3s ease',
 });
 
 const statusTextStyle: React.CSSProperties = {
   fontSize: 11,
-  color: 'var(--xp-text-muted)',
+  color: 'var(--color-text-dim)',
   marginTop: 6,
 };
 
@@ -216,7 +216,7 @@ const FolderIcon = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{ flexShrink: 0, color: 'var(--xp-yellow, var(--color-warn))' }}
+      style={{ flexShrink: 0, color: 'var(--color-muted-foreground)' }}
     >
       <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
     </svg>
@@ -234,7 +234,7 @@ const FileIcon = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{ flexShrink: 0, color: 'var(--xp-text-muted)' }}
+      style={{ flexShrink: 0, color: 'var(--color-text-dim)' }}
     >
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
       <polyline points="14 2 14 8 20 8" />
@@ -388,7 +388,7 @@ const CrossTabOperationsDialog = ({
             onClick={onClose}
             disabled={isProcessing}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
+              (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.background = 'transparent';
@@ -409,7 +409,7 @@ const CrossTabOperationsDialog = ({
                 <span
                   style={{
                     fontSize: 11,
-                    color: 'var(--xp-text-muted)',
+                    color: 'var(--color-text-dim)',
                     fontWeight: 400,
                   }}
                 >
@@ -432,7 +432,7 @@ const CrossTabOperationsDialog = ({
                     <span
                       style={{
                         fontSize: 10,
-                        color: 'var(--xp-text-muted)',
+                        color: 'var(--color-text-dim)',
                         marginLeft: 'auto',
                         flexShrink: 0,
                       }}
@@ -448,7 +448,7 @@ const CrossTabOperationsDialog = ({
 
         {/* Destination input */}
         <div style={destinationSectionStyle}>
-          <div style={{ fontSize: 11, color: 'var(--xp-text-muted)', marginBottom: 6 }}>
+          <div style={{ fontSize: 11, color: 'var(--color-text-dim)', marginBottom: 6 }}>
             {t('dialogs.crossTab.destinationLabel')}
           </div>
           <div style={destinationRowStyle}>
@@ -459,10 +459,10 @@ const CrossTabOperationsDialog = ({
               placeholder={t('dialogs.crossTab.destinationPlaceholder')}
               disabled={isProcessing}
               onFocus={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'var(--xp-blue)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-foreground)';
               }}
               onBlur={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'var(--xp-border)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-border)';
               }}
             />
             <button
@@ -470,10 +470,10 @@ const CrossTabOperationsDialog = ({
               onClick={handleBrowse}
               disabled={isProcessing}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface)';
+                (e.currentTarget as HTMLElement).style.background = 'var(--color-surface-dim)';
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
+                (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
               }}
             >
               {t('dialogs.crossTab.browse')}
@@ -525,12 +525,12 @@ const CrossTabOperationsDialog = ({
             disabled={!hasDestination || isProcessing}
             onMouseEnter={(e) => {
               if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface)';
+                (e.currentTarget as HTMLElement).style.background = 'var(--color-surface-dim)';
               }
             }}
             onMouseLeave={(e) => {
               if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
+                (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
               }
             }}
           >
@@ -547,12 +547,12 @@ const CrossTabOperationsDialog = ({
             disabled={!hasDestination || isProcessing}
             onMouseEnter={(e) => {
               if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface)';
+                (e.currentTarget as HTMLElement).style.background = 'var(--color-surface-dim)';
               }
             }}
             onMouseLeave={(e) => {
               if (hasDestination && !isProcessing) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--xp-surface-light)';
+                (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
               }
             }}
           >
@@ -590,7 +590,7 @@ const CrossTabOperationsDialog = ({
             style={{
               ...actionButtonBase,
               background: 'transparent',
-              color: 'var(--xp-text-muted)',
+              color: 'var(--color-text-dim)',
               cursor: isProcessing ? 'not-allowed' : 'pointer',
             }}
             onClick={onClose}

@@ -141,21 +141,21 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
   return (
     <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
       <div
-        className="bg-xp-surface w-[520px] max-w-[90vw] overflow-hidden rounded-lg shadow-2xl"
+        className="bg-surface-dim w-[520px] max-w-[90vw] overflow-hidden rounded-lg shadow-2xl"
         onKeyDown={handleKeyDown}
       >
         {/* Header */}
-        <div className="border-xp-border flex items-center justify-between border-b p-6">
+        <div className="border-border flex items-center justify-between border-b p-6">
           <div className="flex items-center space-x-3">
             <ShieldAlert size={20} className="text-bad" />
-            <h2 className="text-xp-text text-xl font-semibold">
+            <h2 className="text-foreground text-xl font-semibold">
               {t('dialogs.secureDelete.title')}
             </h2>
           </div>
           <button
             onClick={handleClose}
             disabled={processing}
-            className="hover:bg-xp-surface-light rounded-md p-2 transition-colors disabled:opacity-50"
+            className="hover:bg-hover rounded-md p-2 transition-colors disabled:opacity-50"
             aria-label={t('dialogs.secureDelete.closeAriaLabel')}
           >
             <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
@@ -180,14 +180,14 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
           </div>
 
           {/* File info */}
-          <div className="bg-xp-bg rounded-lg p-4">
-            <div className="text-xp-text-muted mb-1 text-sm">
+          <div className="bg-surface rounded-lg p-4">
+            <div className="text-text-dim mb-1 text-sm">
               {fileCount === 1
                 ? t('dialogs.secureDelete.fileLabel')
                 : t('dialogs.secureDelete.filesLabel', { count: fileCount })}
             </div>
             <div
-              className="text-xp-text truncate text-sm font-medium"
+              className="text-foreground truncate text-sm font-medium"
               title={files.map((f) => f.path).join('\n')}
             >
               {displayNames}
@@ -196,7 +196,7 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
 
           {/* Passes selector */}
           <div>
-            <label className="text-xp-text mb-2 block text-sm font-medium">
+            <label className="text-foreground mb-2 block text-sm font-medium">
               {t('dialogs.secureDelete.overwritePasses')}
             </label>
             <div className="flex items-center space-x-4">
@@ -204,13 +204,13 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
                 value={passes}
                 onChange={(e) => setPasses(Number(e.target.value))}
                 disabled={processing}
-                className="border-xp-border bg-xp-bg text-xp-text focus:ring-xp-blue focus:border-xp-blue rounded-md border px-3 py-2 focus:ring-2"
+                className="border-border bg-surface text-foreground focus:ring-foreground focus:border-foreground rounded-md border px-3 py-2 focus:ring-2"
               >
                 <option value={1}>{t('dialogs.secureDelete.passes1')}</option>
                 <option value={3}>{t('dialogs.secureDelete.passes3')}</option>
                 <option value={7}>{t('dialogs.secureDelete.passes7')}</option>
               </select>
-              <span className="text-xp-text-muted text-xs">
+              <span className="text-text-dim text-xs">
                 {passes === 1 && t('dialogs.secureDelete.passesDesc1')}
                 {passes === 3 && t('dialogs.secureDelete.passesDesc3')}
                 {passes === 7 && t('dialogs.secureDelete.passesDesc7')}
@@ -219,8 +219,8 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
           </div>
 
           {/* Overwrite method description */}
-          <div className="text-xp-text-muted bg-xp-bg space-y-1 rounded-lg p-3 text-xs">
-            <div className="text-xp-text mb-1 font-medium">
+          <div className="text-text-dim bg-surface space-y-1 rounded-lg p-3 text-xs">
+            <div className="text-foreground mb-1 font-medium">
               {t('dialogs.secureDelete.overwritePatternTitle')}
             </div>
             <div>{t('dialogs.secureDelete.pass1Desc')}</div>
@@ -237,9 +237,9 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
               checked={confirmed}
               onChange={(e) => setConfirmed(e.target.checked)}
               disabled={processing}
-              className="border-xp-border text-bad focus:ring-bad mt-1 rounded"
+              className="border-border text-bad focus:ring-bad mt-1 rounded"
             />
-            <span className="text-xp-text text-sm">
+            <span className="text-foreground text-sm">
               {t('dialogs.secureDelete.confirmText', {
                 fileRef:
                   fileCount === 1
@@ -260,7 +260,7 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
           {/* Progress indicator */}
           {processing && progress && (
             <div className="space-y-2">
-              <div className="text-xp-text-muted flex items-center justify-between text-sm">
+              <div className="text-text-dim flex items-center justify-between text-sm">
                 <span className="max-w-[260px] truncate" title={progress.file}>
                   {progress.file}
                 </span>
@@ -272,7 +272,7 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
                   })}
                 </span>
               </div>
-              <div className="bg-xp-bg h-2 w-full overflow-hidden rounded-full">
+              <div className="bg-surface h-2 w-full overflow-hidden rounded-full">
                 <div
                   className="bg-bad h-full rounded-full transition-all duration-300"
                   style={{ width: `${progressPercentage}%` }}
@@ -284,7 +284,7 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
           {processing && !progress && (
             <div className="flex items-center justify-center py-2">
               <div className="border-bad h-5 w-5 animate-spin rounded-full border-b-2" />
-              <span className="text-xp-text-muted ml-3 text-sm">
+              <span className="text-text-dim ml-3 text-sm">
                 {t('dialogs.secureDelete.preparing')}
               </span>
             </div>
@@ -292,11 +292,11 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
         </div>
 
         {/* Footer */}
-        <div className="border-xp-border bg-xp-bg flex justify-end space-x-3 border-t p-6">
+        <div className="border-border bg-surface flex justify-end space-x-3 border-t p-6">
           <button
             onClick={handleClose}
             disabled={processing}
-            className="text-xp-text hover:bg-xp-surface-light rounded px-4 py-2 transition-colors disabled:opacity-50"
+            className="text-foreground hover:bg-hover rounded px-4 py-2 transition-colors disabled:opacity-50"
           >
             {t('common.cancel')}
           </button>

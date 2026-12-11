@@ -115,11 +115,9 @@ const VimModeIndicator = React.memo(
       alignItems: 'center',
       padding: '1px 5px',
       borderRadius: '3px',
-      background:
-        'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))',
-      border:
-        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 8%, transparent))',
-      color: 'var(--xp-text-muted, var(--color-muted-foreground))',
+      background: 'var(--color-hover)',
+      border: '1px solid var(--color-border)',
+      color: 'var(--color-text-dim)',
       fontSize: '11px',
       fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
       lineHeight: '16px',
@@ -135,10 +133,9 @@ const VimModeIndicator = React.memo(
       marginBottom: '6px',
       padding: '4px 8px',
       borderRadius: '4px',
-      background: 'var(--xp-surface, color-mix(in srgb, var(--color-primary) 95%, transparent))',
-      border:
-        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 10%, transparent))',
-      color: 'var(--xp-text-muted, var(--color-muted-foreground))',
+      background: 'var(--color-surface-dim)',
+      border: '1px solid var(--color-border)',
+      color: 'var(--color-text-dim)',
       fontSize: '10px',
       fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
       lineHeight: '14px',

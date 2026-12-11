@@ -77,17 +77,17 @@ const BatchConfirmDialog = ({
     },
     move: {
       label: t('dialogs.batchConfirm.operationMove'),
-      icon: <FolderInput size={20} className="text-xp-blue" />,
+      icon: <FolderInput size={20} className="text-foreground" />,
       destructive: false,
       confirmLabel: t('dialogs.batchConfirm.confirmMove'),
-      confirmClass: 'bg-xp-blue hover:opacity-90 text-primary-foreground',
+      confirmClass: 'bg-selection text-foreground hover:opacity-90',
     },
     rename: {
       label: t('dialogs.batchConfirm.operationRename'),
-      icon: <FileEdit size={20} className="text-xp-yellow" />,
+      icon: <FileEdit size={20} className="text-muted-foreground" />,
       destructive: false,
       confirmLabel: t('dialogs.batchConfirm.confirmRename'),
-      confirmClass: 'bg-xp-blue hover:opacity-90 text-primary-foreground',
+      confirmClass: 'bg-selection text-foreground hover:opacity-90',
     },
     'secure-delete': {
       label: t('dialogs.batchConfirm.operationSecureDelete'),
@@ -101,10 +101,10 @@ const BatchConfirmDialog = ({
 
   const meta = OPERATION_META[operation] ?? {
     label: operation.charAt(0).toUpperCase() + operation.slice(1),
-    icon: <AlertTriangle size={20} className="text-xp-yellow" />,
+    icon: <AlertTriangle size={20} className="text-muted-foreground" />,
     destructive: false,
     confirmLabel: t('dialogs.batchConfirm.confirmGeneric', { operation }),
-    confirmClass: 'bg-xp-blue hover:opacity-90 text-primary-foreground',
+    confirmClass: 'bg-selection text-foreground hover:opacity-90',
   };
 
   const totalSize = files.reduce((sum, f) => sum + (f.is_dir ? 0 : f.size), 0);
@@ -138,23 +138,23 @@ const BatchConfirmDialog = ({
         aria-labelledby="batch-confirm-title"
         aria-modal="true"
         tabIndex={-1}
-        className="bg-xp-surface border-xp-border flex max-h-[80vh] w-[540px] max-w-[90vw] flex-col rounded-lg border shadow-2xl outline-none"
+        className="bg-surface-dim border-border flex max-h-[80vh] w-[540px] max-w-[90vw] flex-col rounded-lg border shadow-2xl outline-none"
         onKeyDown={handleKeyDown}
       >
         {/* Header */}
-        <div className="border-xp-border flex shrink-0 items-center justify-between border-b p-5">
+        <div className="border-border flex shrink-0 items-center justify-between border-b p-5">
           <div className="flex items-center gap-3">
             {meta.icon}
-            <h2 id="batch-confirm-title" className="text-xp-text text-lg font-semibold">
+            <h2 id="batch-confirm-title" className="text-foreground text-lg font-semibold">
               {t('dialogs.batchConfirm.title', { label: meta.label, count: files.length })}
             </h2>
           </div>
           <button
             onClick={onCancel}
-            className="hover:bg-xp-surface-light rounded-md p-2 transition-colors"
+            className="hover:bg-hover rounded-md p-2 transition-colors"
             aria-label={t('common.close')}
           >
-            <svg className="text-xp-text-muted h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+            <svg className="text-text-dim h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"
                 d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
@@ -174,13 +174,11 @@ const BatchConfirmDialog = ({
 
         {/* Destination (move operations) */}
         {operation === 'move' && destination && (
-          <div className="bg-xp-surface-light border-xp-border mx-5 mt-4 flex shrink-0 items-center gap-2 rounded-lg border p-3">
-            <ArrowRight size={16} className="text-xp-blue shrink-0" />
+          <div className="bg-hover border-border mx-5 mt-4 flex shrink-0 items-center gap-2 rounded-lg border p-3">
+            <ArrowRight size={16} className="text-foreground shrink-0" />
             <div className="min-w-0">
-              <div className="text-xp-text-muted text-xs">
-                {t('dialogs.batchConfirm.destination')}
-              </div>
-              <div className="text-xp-text truncate text-sm" title={destination}>
+              <div className="text-text-dim text-xs">{t('dialogs.batchConfirm.destination')}</div>
+              <div className="text-foreground truncate text-sm" title={destination}>
                 {destination}
               </div>
             </div>
@@ -189,41 +187,41 @@ const BatchConfirmDialog = ({
 
         {/* File list */}
         <div className="mx-5 mt-4 min-h-0 flex-1 overflow-hidden">
-          <div className="text-xp-text-muted mb-2 text-xs font-medium tracking-wide uppercase">
+          <div className="text-text-dim mb-2 text-xs font-medium tracking-wide uppercase">
             {t('dialogs.batchConfirm.affectedItems')}
           </div>
-          <ScrollArea className="border-xp-border bg-xp-bg max-h-[280px] rounded-lg border">
+          <ScrollArea className="border-border bg-surface max-h-[280px] rounded-lg border">
             {files.map((file, index) => (
               <div
                 key={file.path}
                 className={`flex items-center gap-3 px-3 py-2 text-sm ${
-                  index < files.length - 1 ? 'border-xp-border/50 border-b' : ''
+                  index < files.length - 1 ? 'border-border/50 border-b' : ''
                 }`}
               >
                 {/* Icon */}
                 {file.is_dir ? (
-                  <FolderClosed size={16} className="text-xp-blue shrink-0" />
+                  <FolderClosed size={16} className="text-foreground shrink-0" />
                 ) : (
-                  <FileIcon size={16} className="text-xp-text-muted shrink-0" />
+                  <FileIcon size={16} className="text-text-dim shrink-0" />
                 )}
 
                 {/* Name + path */}
                 <div className="min-w-0 flex-1">
-                  <div className="text-xp-text truncate" title={file.name}>
+                  <div className="text-foreground truncate" title={file.name}>
                     {file.name}
                   </div>
-                  <div className="text-xp-text-muted truncate text-xs" title={file.path}>
+                  <div className="text-text-dim truncate text-xs" title={file.path}>
                     {file.path}
                   </div>
                 </div>
 
                 {/* Type */}
-                <div className="text-xp-text-muted w-12 shrink-0 text-right text-xs">
+                <div className="text-text-dim w-12 shrink-0 text-right text-xs">
                   {file.is_dir ? t('common.folder') : getExtension(file.name) || t('common.file')}
                 </div>
 
                 {/* Size */}
-                <div className="text-xp-text-muted w-16 shrink-0 text-right text-xs">
+                <div className="text-text-dim w-16 shrink-0 text-right text-xs">
                   {file.is_dir ? '--' : formatFileSize(file.size)}
                 </div>
               </div>
@@ -232,16 +230,16 @@ const BatchConfirmDialog = ({
         </div>
 
         {/* Summary line */}
-        <div className="text-xp-text-muted mx-5 mt-3 shrink-0 text-xs">
+        <div className="text-text-dim mx-5 mt-3 shrink-0 text-xs">
           {summaryText}
           {sizeText ? t('dialogs.batchConfirm.sizeTotal', { size: sizeText }) : ''}
         </div>
 
         {/* Footer */}
-        <div className="border-xp-border mt-4 flex shrink-0 justify-end gap-3 border-t p-5">
+        <div className="border-border mt-4 flex shrink-0 justify-end gap-3 border-t p-5">
           <button
             onClick={onCancel}
-            className="text-xp-text hover:bg-xp-surface-light border-xp-border rounded-md border px-4 py-2 text-sm transition-colors"
+            className="text-foreground hover:bg-hover border-border rounded-md border px-4 py-2 text-sm transition-colors"
             aria-label={t('common.cancel')}
           >
             {t('common.cancel')}

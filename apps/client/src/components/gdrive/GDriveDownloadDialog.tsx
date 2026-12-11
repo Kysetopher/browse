@@ -102,15 +102,15 @@ export const GDriveDownloadDialog = ({
 
   return (
     <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
-      <div className="bg-xp-surface border-xp-border w-96 max-w-full rounded-lg border p-6">
+      <div className="bg-surface-dim border-border w-96 max-w-full rounded-lg border p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-xp-text text-lg font-medium">
+          <h3 className="text-foreground text-lg font-medium">
             {t('settings.gdrive.downloadFileTitle')}
           </h3>
           <button
             onClick={handleClose}
             disabled={downloadState === 'downloading'}
-            className="text-xp-text-muted hover:text-xp-text focus:ring-xp-blue focus:ring-1 focus:outline-none disabled:opacity-50"
+            className="text-text-dim hover:text-foreground focus:ring-foreground focus:ring-1 focus:outline-none disabled:opacity-50"
             aria-label={t('settings.gdrive.ariaCloseDownloadDialog')}
           >
             <XCircle className="h-5 w-5" />
@@ -120,46 +120,50 @@ export const GDriveDownloadDialog = ({
         <div className="py-4 text-center">
           {(downloadState === 'idle' || downloadState === 'picking') && (
             <>
-              <Download className="text-xp-blue mx-auto mb-3 h-12 w-12 animate-pulse" />
-              <p className="text-xp-text mb-1 text-sm">{t('settings.gdrive.preparingDownload')}</p>
-              <p className="text-xp-text-muted text-xs">{fileName}</p>
+              <Download className="text-foreground mx-auto mb-3 h-12 w-12 animate-pulse" />
+              <p className="text-foreground mb-1 text-sm">
+                {t('settings.gdrive.preparingDownload')}
+              </p>
+              <p className="text-text-dim text-xs">{fileName}</p>
             </>
           )}
 
           {downloadState === 'downloading' && (
             <>
               <div className="mx-auto mb-3 h-12 w-12">
-                <div className="border-xp-border border-t-tokyo-blue h-12 w-12 animate-spin rounded-full border-4" />
+                <div className="border-border border-t-tokyo-blue h-12 w-12 animate-spin rounded-full border-4" />
               </div>
-              <p className="text-xp-text mb-1 text-sm">{t('settings.gdrive.downloading')}</p>
-              <p className="text-xp-text-muted text-xs">{fileName}</p>
+              <p className="text-foreground mb-1 text-sm">{t('settings.gdrive.downloading')}</p>
+              <p className="text-text-dim text-xs">{fileName}</p>
             </>
           )}
 
           {downloadState === 'success' && (
             <>
-              <CheckCircle className="text-xp-green mx-auto mb-3 h-12 w-12" />
-              <p className="text-xp-text mb-1 text-sm">{t('settings.gdrive.downloadComplete')}</p>
-              <p className="text-xp-text-muted text-xs">{fileName}</p>
+              <CheckCircle className="text-muted-foreground mx-auto mb-3 h-12 w-12" />
+              <p className="text-foreground mb-1 text-sm">
+                {t('settings.gdrive.downloadComplete')}
+              </p>
+              <p className="text-text-dim text-xs">{fileName}</p>
             </>
           )}
 
           {downloadState === 'error' && (
             <>
-              <XCircle className="text-xp-red mx-auto mb-3 h-12 w-12" />
-              <p className="text-xp-text mb-1 text-sm">{t('settings.gdrive.downloadFailed')}</p>
-              <p className="text-xp-text-muted mb-3 text-xs">{errorMessage}</p>
+              <XCircle className="text-bad mx-auto mb-3 h-12 w-12" />
+              <p className="text-foreground mb-1 text-sm">{t('settings.gdrive.downloadFailed')}</p>
+              <p className="text-text-dim mb-3 text-xs">{errorMessage}</p>
               <div className="flex justify-center space-x-2">
                 <button
                   onClick={startDownload}
-                  className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue text-primary-foreground rounded px-4 py-2 text-sm transition-colors focus:ring-1 focus:outline-none"
+                  className="bg-selection text-foreground hover:bg-pressed focus:ring-foreground rounded px-4 py-2 text-sm transition-colors focus:ring-1 focus:outline-none"
                   aria-label={t('settings.gdrive.ariaRetryDownload')}
                 >
                   {t('settings.gdrive.retry')}
                 </button>
                 <button
                   onClick={handleClose}
-                  className="border-xp-border hover:bg-xp-surface-light text-xp-text focus:ring-xp-blue rounded border px-4 py-2 text-sm transition-colors focus:ring-1 focus:outline-none"
+                  className="border-border hover:bg-hover text-foreground focus:ring-foreground rounded border px-4 py-2 text-sm transition-colors focus:ring-1 focus:outline-none"
                   aria-label={t('settings.gdrive.ariaCancelDownload')}
                 >
                   {t('common.cancel')}

@@ -137,15 +137,15 @@ export const operationIcon = (type: string) => {
 export const operationColor = (type: string): string => {
   switch (type) {
     case 'Copy':
-      return 'var(--xp-blue)';
+      return 'var(--color-foreground)';
     case 'Move':
-      return 'var(--xp-purple, var(--color-primary))';
+      return 'var(--color-muted-foreground)';
     case 'Delete':
-      return 'var(--xp-red, var(--color-bad))';
+      return 'var(--color-bad)';
     case 'Rename':
-      return 'var(--xp-green, var(--color-good))';
+      return 'var(--color-muted-foreground)';
     default:
-      return 'var(--xp-text-muted)';
+      return 'var(--color-text-dim)';
   }
 };
 

@@ -271,7 +271,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                           padding: '1px 5px',
                           borderRadius: '3px',
                           background: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
-                          color: 'var(--xp-text-muted)',
+                          color: 'var(--color-text-dim)',
                         }}
                       >
                         {term}
@@ -342,7 +342,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                 justifyContent: 'center',
                 padding: '32px 16px',
                 gap: '8px',
-                color: 'var(--xp-text-muted)',
+                color: 'var(--color-text-dim)',
               }}
             >
               <Spinner />
@@ -362,7 +362,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                     padding: '4px 8px',
                     fontSize: '10px',
                     fontWeight: 600,
-                    color: 'var(--xp-text-muted)',
+                    color: 'var(--color-text-dim)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.5px',
                   }}
@@ -376,7 +376,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                   style={
                     matchedItems.includes(result.filename)
                       ? {
-                          borderLeft: '2px solid var(--xp-blue)',
+                          borderLeft: '2px solid var(--color-foreground)',
                           background: 'color-mix(in srgb, var(--color-primary) 5%, transparent)',
                         }
                       : undefined
@@ -417,15 +417,15 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                         onClick={showMore}
                         style={{
                           background: 'none',
-                          border: '1px solid var(--xp-border)',
+                          border: '1px solid var(--color-border)',
                           borderRadius: '4px',
                           padding: '4px 12px',
                           fontSize: '11px',
-                          color: 'var(--xp-blue)',
+                          color: 'var(--color-foreground)',
                           cursor: 'pointer',
                           transition: 'background 0.15s',
                         }}
-                        className="hover:bg-xp-surface-light"
+                        className="hover:bg-hover"
                       >
                         Show more... ({localTotalResultCount - localResultCount} remaining)
                       </button>
@@ -515,7 +515,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                 justifyContent: 'center',
                 padding: '32px 16px',
                 gap: '8px',
-                color: 'var(--xp-text-muted)',
+                color: 'var(--color-text-dim)',
               }}
             >
               <Spinner />
@@ -537,7 +537,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                   justifyContent: 'center',
                   padding: '24px 16px',
                   gap: '4px',
-                  color: 'var(--xp-text-muted)',
+                  color: 'var(--color-text-dim)',
                 }}
               >
                 <span style={{ fontSize: '12px' }}>
@@ -601,8 +601,8 @@ const SearchStatusBar = ({
     style={{
       padding: '4px 8px',
       fontSize: '10px',
-      color: 'var(--xp-text-muted)',
-      borderBottom: '1px solid var(--xp-border)',
+      color: 'var(--color-text-dim)',
+      borderBottom: '1px solid var(--color-border)',
       display: 'flex',
       alignItems: 'center',
       gap: '6px',
@@ -621,7 +621,7 @@ const EmptyState = ({ searchMode }: { searchMode: SearchMode }) => (
       justifyContent: 'center',
       padding: '32px 16px',
       gap: '12px',
-      color: 'var(--xp-text-muted)',
+      color: 'var(--color-text-dim)',
     }}
   >
     {searchMode === 'local' ? (
@@ -702,7 +702,7 @@ const NoResultsState = ({
       justifyContent: 'center',
       padding: '32px 16px',
       gap: '8px',
-      color: 'var(--xp-text-muted)',
+      color: 'var(--color-text-dim)',
     }}
   >
     <svg
@@ -730,9 +730,9 @@ const NoResultsState = ({
         style={{
           marginTop: '4px',
           fontSize: '11px',
-          color: 'var(--xp-blue)',
+          color: 'var(--color-foreground)',
           background: 'none',
-          border: '1px solid var(--xp-border)',
+          border: '1px solid var(--color-border)',
           borderRadius: '4px',
           padding: '4px 12px',
           cursor: isContentSearching ? 'wait' : 'pointer',
@@ -824,16 +824,16 @@ const ContentSearchResults = ({
   };
 
   return (
-    <div style={{ borderTop: '1px solid var(--xp-border)' }}>
+    <div style={{ borderTop: '1px solid var(--color-border)' }}>
       <div
         style={{
           padding: '6px 8px',
           fontSize: '10px',
           fontWeight: 600,
-          color: 'var(--xp-text-muted)',
+          color: 'var(--color-text-dim)',
           textTransform: 'uppercase',
           letterSpacing: '0.05em',
-          borderBottom: '1px solid var(--xp-border)',
+          borderBottom: '1px solid var(--color-border)',
           background: 'color-mix(in srgb, var(--color-primary) 5%, transparent)',
         }}
       >
@@ -849,10 +849,10 @@ const ContentSearchResults = ({
               padding: '4px 8px',
               fontSize: '11px',
               fontWeight: 500,
-              color: 'var(--xp-blue)',
+              color: 'var(--color-foreground)',
               background: 'color-mix(in srgb, var(--color-primary) 8%, transparent)',
               border: 'none',
-              borderBottom: '1px solid var(--xp-border)',
+              borderBottom: '1px solid var(--color-border)',
               cursor: 'pointer',
               textAlign: 'left',
               display: 'flex',
@@ -860,7 +860,7 @@ const ContentSearchResults = ({
               gap: '4px',
               transition: 'background 0.15s',
             }}
-            className="hover:bg-xp-surface-light"
+            className="hover:bg-hover"
             title={filePath}
           >
             <svg
@@ -889,7 +889,7 @@ const ContentSearchResults = ({
                 width: '100%',
                 padding: '2px 8px 2px 24px',
                 fontSize: '11px',
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
                 background: 'none',
                 border: 'none',
                 borderBottom: '1px solid color-mix(in srgb, var(--color-border) 30%, transparent)',
@@ -901,12 +901,12 @@ const ContentSearchResults = ({
                 transition: 'background 0.15s',
                 lineHeight: '20px',
               }}
-              className="hover:bg-xp-surface-light"
+              className="hover:bg-hover"
               title={`${match.file}:${match.line}`}
             >
               <span
                 style={{
-                  color: 'var(--xp-text-muted)',
+                  color: 'var(--color-text-dim)',
                   fontSize: '10px',
                   minWidth: '32px',
                   textAlign: 'right',

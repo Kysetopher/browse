@@ -89,9 +89,9 @@ describe('ImagePreview', () => {
         'flex',
         'items-center',
         'justify-center',
-        'bg-xp-surface',
+        'bg-surface-dim',
         'border',
-        'border-xp-border',
+        'border-border',
         'rounded',
         'overflow-hidden',
       );
@@ -143,9 +143,9 @@ describe('ImagePreview', () => {
         'flex',
         'items-center',
         'justify-center',
-        'bg-xp-surface',
+        'bg-surface-dim',
         'border',
-        'border-xp-border',
+        'border-border',
         'rounded',
       );
     });

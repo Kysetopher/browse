@@ -28,8 +28,8 @@ export const Toggle = ({
     role="switch"
     aria-checked={checked}
     aria-label={label}
-    className={`focus-visible:ring-xp-accent focus-visible:ring-offset-xp-bg relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
-      checked ? 'bg-xp-accent' : 'bg-xp-border'
+    className={`focus-visible:ring-foreground focus-visible:ring-offset-surface relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
+      checked ? 'bg-foreground' : 'bg-border'
     }`}
     onClick={() => onChange(!checked)}
   >
@@ -79,13 +79,13 @@ export const SettingRow = ({
   description?: string;
   children: React.ReactNode;
 }) => (
-  <div className="hover:bg-xp-surface-light/50 group flex items-center justify-between gap-4 rounded-lg px-4 py-3 transition-colors">
+  <div className="hover:bg-hover/50 group flex items-center justify-between gap-4 rounded-lg px-4 py-3 transition-colors">
     <div className="flex min-w-0 items-center gap-3">
-      {Icon && <Icon size={18} className="text-xp-text-secondary shrink-0" />}
+      {Icon && <Icon size={18} className="text-muted-foreground shrink-0" />}
       <div className="min-w-0">
-        <div className="text-xp-text text-sm font-medium">{label}</div>
+        <div className="text-foreground text-sm font-medium">{label}</div>
         {description && (
-          <div className="text-xp-text-secondary mt-0.5 text-xs leading-relaxed">{description}</div>
+          <div className="text-muted-foreground mt-0.5 text-xs leading-relaxed">{description}</div>
         )}
       </div>
     </div>
@@ -96,15 +96,15 @@ export const SettingRow = ({
 /** Section heading. */
 export const SectionTitle = ({ title, description }: { title: string; description?: string }) => (
   <div className="mb-1 px-4 pt-2 pb-1">
-    <h3 className="text-xp-text-secondary text-xs font-semibold tracking-wider uppercase">
+    <h3 className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
       {title}
     </h3>
-    {description && <p className="text-xp-text-secondary/70 mt-0.5 text-xs">{description}</p>}
+    {description && <p className="text-muted-foreground/70 mt-0.5 text-xs">{description}</p>}
   </div>
 );
 
 /** Horizontal divider. */
-export const Divider = () => <div className="bg-xp-border/50 mx-4 my-2 h-px" />;
+export const Divider = () => <div className="bg-border/50 mx-4 my-2 h-px" />;
 
 /** A single color picker field: label + native color input + hex text input. */
 export const ColorField = ({
@@ -117,7 +117,7 @@ export const ColorField = ({
   onChange: (v: string) => void;
 }) => (
   <div className="mb-2 flex items-center gap-2">
-    <span className="text-xp-text-secondary w-[120px] shrink-0 text-[13px]">{label}</span>
+    <span className="text-muted-foreground w-[120px] shrink-0 text-[13px]">{label}</span>
     <input
       type="color"
       value={value}
@@ -132,7 +132,7 @@ export const ColorField = ({
         const v = e.target.value;
         if (/^#[0-9a-fA-F]{0,6}$/.test(v) || v === '') onChange(v || '#000000');
       }}
-      className="border-xp-border bg-xp-bg text-xp-text w-[90px] rounded border px-2 py-1 font-mono text-xs"
+      className="border-border bg-surface text-foreground w-[90px] rounded border px-2 py-1 font-mono text-xs"
     />
   </div>
 );
@@ -174,7 +174,7 @@ export const SystemIntegrationSettings = () => {
   }, [isWindows]);
 
   if (!isWindows) return null;
-  if (loading) return <div className="text-xp-text-muted px-4 py-2 text-sm">Loading...</div>;
+  if (loading) return <div className="text-text-dim px-4 py-2 text-sm">Loading...</div>;
 
   return (
     <>

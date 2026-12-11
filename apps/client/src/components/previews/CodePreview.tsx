@@ -160,8 +160,8 @@ const CodePreview = ({ file, onError, onLoad }: PreviewProps) => {
       {loading && <PreviewSkeleton />}
 
       {error ? (
-        <div className="bg-xp-surface border-xp-border flex flex-1 items-center justify-center rounded border">
-          <div className="text-xp-text-muted text-center">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+          <div className="text-text-dim text-center">
             <svg className="mx-auto mb-2 h-12 w-12" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"
@@ -184,11 +184,9 @@ const CodePreview = ({ file, onError, onLoad }: PreviewProps) => {
             fileName={file.name}
           />
           <div className="mb-2 flex items-center justify-between px-2">
-            <span className="text-xp-text-muted bg-xp-bg rounded px-2 py-1 text-xs">
-              {language}
-            </span>
+            <span className="text-text-dim bg-surface rounded px-2 py-1 text-xs">{language}</span>
           </div>
-          <div className="bg-xp-surface border-xp-border flex-1 overflow-hidden rounded border">
+          <div className="bg-surface-dim border-border flex-1 overflow-hidden rounded border">
             <Suspense fallback={<PreviewSkeleton />}>
               <SyntaxHighlighter
                 language={language}
@@ -199,8 +197,8 @@ const CodePreview = ({ file, onError, onLoad }: PreviewProps) => {
                   fontSize: '11px',
                   lineHeight: '1.4',
                   height: '100%',
-                  backgroundColor: 'var(--xp-surface)',
-                  color: 'var(--xp-text)',
+                  backgroundColor: 'var(--color-surface-dim)',
+                  color: 'var(--color-foreground)',
                 }}
                 showLineNumbers={true}
                 wrapLines={true}

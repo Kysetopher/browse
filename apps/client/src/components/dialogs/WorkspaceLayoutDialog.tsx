@@ -1,7 +1,7 @@
 /**
  * WorkspaceLayoutDialog -- save / load / manage workspace layouts.
  *
- * Uses inline styles with CSS variables (--xp-*) to match the rest of the app.
+ * Uses inline styles with the shared design tokens (--color-*) to match the rest of the app.
  */
 
 import { useState, useEffect, useRef, useCallback } from 'react';
@@ -51,8 +51,8 @@ const s = {
     maxHeight: '75vh',
     margin: '0 16px',
     borderRadius: '12px',
-    backgroundColor: 'var(--xp-popover)',
-    border: '1px solid var(--xp-border)',
+    backgroundColor: 'var(--color-popover)',
+    border: '1px solid var(--color-border)',
     boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
     display: 'flex',
     flexDirection: 'column' as const,
@@ -64,7 +64,7 @@ const s = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '16px 20px 12px',
-    borderBottom: '1px solid var(--xp-border)',
+    borderBottom: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   titleRow: {
@@ -75,14 +75,14 @@ const s = {
   title: {
     fontSize: '16px',
     fontWeight: 600,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     margin: 0,
   },
   badge: {
     fontSize: '11px',
     fontWeight: 500,
-    color: 'var(--xp-text-secondary)',
-    backgroundColor: 'var(--xp-surface-light)',
+    color: 'var(--color-muted-foreground)',
+    backgroundColor: 'var(--color-hover)',
     padding: '2px 8px',
     borderRadius: '10px',
   },
@@ -91,7 +91,7 @@ const s = {
     borderRadius: '6px',
     border: 'none',
     backgroundColor: 'transparent',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -103,7 +103,7 @@ const s = {
     alignItems: 'center',
     gap: '8px',
     padding: '12px 20px',
-    borderBottom: '1px solid var(--xp-border)',
+    borderBottom: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   primaryBtn: {
@@ -115,7 +115,7 @@ const s = {
     fontWeight: 500,
     borderRadius: '6px',
     border: 'none',
-    backgroundColor: 'var(--xp-blue)',
+    backgroundColor: 'var(--color-foreground)',
     color: 'var(--color-primary-foreground)',
     cursor: 'pointer',
     transition: 'opacity 150ms',
@@ -129,9 +129,9 @@ const s = {
     fontSize: '12px',
     fontWeight: 500,
     borderRadius: '6px',
-    border: '1px solid var(--xp-border)',
+    border: '1px solid var(--color-border)',
     backgroundColor: 'transparent',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     cursor: 'pointer',
     transition: 'background-color 150ms, color 150ms',
     whiteSpace: 'nowrap' as const,
@@ -144,7 +144,7 @@ const s = {
   emptyState: {
     textAlign: 'center' as const,
     padding: '40px 0',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     fontSize: '13px',
   },
   row: {
@@ -164,14 +164,14 @@ const s = {
   rowName: {
     fontSize: '13px',
     fontWeight: 500,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     whiteSpace: 'nowrap' as const,
     overflow: 'hidden' as const,
     textOverflow: 'ellipsis' as const,
   },
   rowMeta: {
     fontSize: '11px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     marginTop: '2px',
   },
   rowActions: {
@@ -185,7 +185,7 @@ const s = {
     borderRadius: '4px',
     border: 'none',
     backgroundColor: 'transparent',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -196,22 +196,22 @@ const s = {
     width: '100%',
     height: '32px',
     borderRadius: '6px',
-    border: '1px solid var(--xp-blue)',
-    backgroundColor: 'var(--xp-surface)',
-    color: 'var(--xp-text)',
+    border: '1px solid var(--color-foreground)',
+    backgroundColor: 'var(--color-surface-dim)',
+    color: 'var(--color-foreground)',
     fontSize: '13px',
     padding: '0 10px',
     outline: 'none',
   },
   footer: {
     padding: '10px 20px',
-    borderTop: '1px solid var(--xp-border)',
+    borderTop: '1px solid var(--color-border)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     flexShrink: 0,
     fontSize: '11px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
   },
 } as const;
 
@@ -510,12 +510,12 @@ const WorkspaceLayoutDialog = ({
             style={s.closeBtn}
             aria-label="Close"
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
-              e.currentTarget.style.color = 'var(--xp-text)';
+              e.currentTarget.style.backgroundColor = 'var(--color-hover)';
+              e.currentTarget.style.color = 'var(--color-foreground)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'transparent';
-              e.currentTarget.style.color = 'var(--xp-text-secondary)';
+              e.currentTarget.style.color = 'var(--color-muted-foreground)';
             }}
           >
             <IconX />
@@ -575,12 +575,12 @@ const WorkspaceLayoutDialog = ({
                 style={s.ghostBtn}
                 onClick={handleResetDefault}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
-                  e.currentTarget.style.color = 'var(--xp-text)';
+                  e.currentTarget.style.backgroundColor = 'var(--color-hover)';
+                  e.currentTarget.style.color = 'var(--color-foreground)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'transparent';
-                  e.currentTarget.style.color = 'var(--xp-text-secondary)';
+                  e.currentTarget.style.color = 'var(--color-muted-foreground)';
                 }}
               >
                 <IconReset /> Default Layout
@@ -609,7 +609,7 @@ const WorkspaceLayoutDialog = ({
                   key={wl.id}
                   style={{
                     ...s.row,
-                    backgroundColor: isHovered ? 'var(--xp-surface-light)' : 'transparent',
+                    backgroundColor: isHovered ? 'var(--color-hover)' : 'transparent',
                   }}
                   onMouseEnter={() => setHoveredRow(wl.id)}
                   onMouseLeave={() => setHoveredRow(null)}
@@ -657,12 +657,12 @@ const WorkspaceLayoutDialog = ({
                         aria-label={`Load ${wl.name}`}
                         onClick={() => handleLoad(wl)}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
-                          e.currentTarget.style.color = 'var(--xp-blue)';
+                          e.currentTarget.style.backgroundColor = 'var(--color-hover)';
+                          e.currentTarget.style.color = 'var(--color-foreground)';
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.backgroundColor = 'transparent';
-                          e.currentTarget.style.color = 'var(--xp-text-secondary)';
+                          e.currentTarget.style.color = 'var(--color-muted-foreground)';
                         }}
                       >
                         <IconPlay />
@@ -677,12 +677,12 @@ const WorkspaceLayoutDialog = ({
                           setRenameValue(wl.name);
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
-                          e.currentTarget.style.color = 'var(--xp-text)';
+                          e.currentTarget.style.backgroundColor = 'var(--color-hover)';
+                          e.currentTarget.style.color = 'var(--color-foreground)';
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.backgroundColor = 'transparent';
-                          e.currentTarget.style.color = 'var(--xp-text-secondary)';
+                          e.currentTarget.style.color = 'var(--color-muted-foreground)';
                         }}
                       >
                         <IconEdit />
@@ -694,12 +694,12 @@ const WorkspaceLayoutDialog = ({
                         aria-label={`Delete ${wl.name}`}
                         onClick={() => handleDelete(wl.id)}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
+                          e.currentTarget.style.backgroundColor = 'var(--color-hover)';
                           e.currentTarget.style.color = 'var(--color-bad)';
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.backgroundColor = 'transparent';
-                          e.currentTarget.style.color = 'var(--xp-text-secondary)';
+                          e.currentTarget.style.color = 'var(--color-muted-foreground)';
                         }}
                       >
                         <IconTrash />
@@ -721,10 +721,10 @@ const WorkspaceLayoutDialog = ({
                 fontFamily: 'ui-monospace, monospace',
                 fontSize: '10px',
                 padding: '1px 5px',
-                backgroundColor: 'var(--xp-surface-light)',
-                border: '1px solid var(--xp-border)',
+                backgroundColor: 'var(--color-hover)',
+                border: '1px solid var(--color-border)',
                 borderRadius: '4px',
-                boxShadow: '0 1px 0 var(--xp-border)',
+                boxShadow: '0 1px 0 var(--color-border)',
               }}
             >
               Esc

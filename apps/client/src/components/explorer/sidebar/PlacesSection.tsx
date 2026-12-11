@@ -21,11 +21,11 @@ const PlacesSection = ({ userDirectories, currentPath, navigateToPath }: PlacesS
   const { t } = useTranslation();
   return (
     <div
-      className="border-xp-border border-b px-3 py-2"
+      className="border-border border-b px-3 py-2"
       role="region"
       aria-label={t('sidebar.quickAccess')}
     >
-      <h4 className="text-xp-text-muted mb-1.5 text-[10px] font-semibold tracking-widest uppercase">
+      <h4 className="text-text-dim mb-1.5 text-[10px] font-semibold tracking-widest uppercase">
         {t('sidebar.quickAccess')}
       </h4>
       <div className="space-y-0.5">

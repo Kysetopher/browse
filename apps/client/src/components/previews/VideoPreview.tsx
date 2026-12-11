@@ -91,10 +91,10 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
   return (
     <div className="flex h-full flex-col">
       {loading && (
-        <div className="bg-xp-surface border-xp-border flex flex-1 items-center justify-center rounded border">
-          <div className="text-xp-text-muted text-center">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+          <div className="text-text-dim text-center">
             <div className="animate-pulse">
-              <div className="bg-xp-bg mx-auto mb-2 h-16 w-16 rounded" />
+              <div className="bg-surface mx-auto mb-2 h-16 w-16 rounded" />
               <p className="text-xs">Loading video...</p>
             </div>
           </div>
@@ -118,9 +118,9 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
           </div>
           {/* Custom Controls */}
           {!loading && (
-            <div className="bg-xp-surface border-xp-border space-y-2 border-t px-3 py-2">
+            <div className="bg-surface-dim border-border space-y-2 border-t px-3 py-2">
               {/* Progress bar */}
-              <div className="text-xp-text flex items-center space-x-2 text-xs">
+              <div className="text-foreground flex items-center space-x-2 text-xs">
                 <span>{formatTime(currentTime)}</span>
                 <input
                   type="range"
@@ -141,7 +141,7 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 <button
                   onClick={togglePlay}
                   title={isPlaying ? 'Pause' : 'Play'}
-                  className="hover:bg-xp-surface-light text-xp-text rounded p-1.5"
+                  className="hover:bg-hover text-foreground rounded p-1.5"
                 >
                   {isPlaying ? (
                     <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
@@ -162,7 +162,7 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
                   )}
                 </button>
                 <div className="flex items-center space-x-1">
-                  <svg className="text-xp-text h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="text-foreground h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
                     <path
                       fillRule="evenodd"
                       d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217z"
@@ -194,8 +194,8 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </>
       )}
       {videoError && (
-        <div className="bg-xp-surface border-xp-border flex flex-1 items-center justify-center rounded border">
-          <div className="text-xp-text-muted text-center">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+          <div className="text-text-dim text-center">
             <svg className="mx-auto mb-2 h-12 w-12" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"

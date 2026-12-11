@@ -73,15 +73,13 @@ const isTextFile = (file: FileEntry): boolean => {
 const badgeStyle: React.CSSProperties = {
   padding: '1px 6px',
   borderRadius: '3px',
-  background:
-    'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))',
-  color: 'var(--xp-text-muted, var(--color-muted-foreground))',
+  background: 'var(--color-hover)',
+  color: 'var(--color-text-dim)',
   fontSize: '11px',
   lineHeight: '16px',
   cursor: 'default',
   whiteSpace: 'nowrap',
-  border:
-    '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 8%, transparent))',
+  border: '1px solid var(--color-border)',
 };
 
 const Badge = ({
@@ -105,8 +103,7 @@ const Badge = ({
 const separatorStyle: React.CSSProperties = {
   width: '1px',
   height: '12px',
-  background:
-    'var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 10%, transparent))',
+  background: 'var(--color-border)',
   flexShrink: 0,
 };
 
@@ -349,7 +346,7 @@ const StatusBar = ({ files, selectedFiles, currentPath, activeTab, vimState }: S
     <div
       role="status"
       aria-live="polite"
-      className="bg-xp-surface border-xp-border text-xp-text-secondary flex flex-shrink-0 items-center justify-between border-t px-3 text-xs select-none"
+      className="bg-surface-dim border-border text-muted-foreground flex flex-shrink-0 items-center justify-between border-t px-3 text-xs select-none"
       style={{ minHeight: '24px', height: '24px' }}
     >
       {/* Left section */}
@@ -440,8 +437,8 @@ const StatusBar = ({ files, selectedFiles, currentPath, activeTab, vimState }: S
                     fontSize: '10px',
                     lineHeight: '14px',
                     fontWeight: 600,
-                    background: 'var(--xp-orange, var(--color-warn))',
-                    color: 'var(--xp-bg, var(--color-primary))',
+                    background: 'var(--color-muted-foreground)',
+                    color: 'var(--color-surface)',
                   }}
                   title={`${gitInfo.modifiedCount}M ${gitInfo.stagedCount}S ${gitInfo.untrackedCount}U`}
                 >

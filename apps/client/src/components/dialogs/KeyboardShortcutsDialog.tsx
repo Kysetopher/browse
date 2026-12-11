@@ -15,14 +15,14 @@ interface CategoryDef {
 }
 
 const CATEGORIES: Record<string, CategoryDef> = {
-  'file-operations': { label: 'File Operations', color: 'var(--xp-blue)' },
-  navigation: { label: 'Navigation', color: 'var(--xp-green)' },
-  selection: { label: 'Selection', color: 'var(--xp-purple)' },
-  search: { label: 'Search & Filter', color: 'var(--xp-yellow)' },
-  view: { label: 'View & Layout', color: 'var(--xp-cyan, var(--xp-blue))' },
-  application: { label: 'Application', color: 'var(--xp-orange, var(--xp-yellow))' },
-  terminal: { label: 'Terminal', color: 'var(--xp-green)' },
-  extensions: { label: 'Extensions', color: 'var(--xp-purple)' },
+  'file-operations': { label: 'File Operations', color: 'var(--color-foreground)' },
+  navigation: { label: 'Navigation', color: 'var(--color-muted-foreground)' },
+  selection: { label: 'Selection', color: 'var(--color-muted-foreground)' },
+  search: { label: 'Search & Filter', color: 'var(--color-muted-foreground)' },
+  view: { label: 'View & Layout', color: 'var(--color-muted-foreground)' },
+  application: { label: 'Application', color: 'var(--color-muted-foreground)' },
+  terminal: { label: 'Terminal', color: 'var(--color-muted-foreground)' },
+  extensions: { label: 'Extensions', color: 'var(--color-muted-foreground)' },
 };
 
 const CATEGORY_ORDER = Object.keys(CATEGORIES);
@@ -48,8 +48,8 @@ const styles = {
     maxHeight: '80vh',
     margin: '0 16px',
     borderRadius: '12px',
-    backgroundColor: 'var(--xp-popover)',
-    border: '1px solid var(--xp-border)',
+    backgroundColor: 'var(--color-popover)',
+    border: '1px solid var(--color-border)',
     boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
     display: 'flex',
     flexDirection: 'column' as const,
@@ -61,7 +61,7 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '16px 20px 12px',
-    borderBottom: '1px solid var(--xp-border)',
+    borderBottom: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   titleRow: {
@@ -72,14 +72,14 @@ const styles = {
   title: {
     fontSize: '16px',
     fontWeight: 600,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     margin: 0,
   },
   badge: {
     fontSize: '11px',
     fontWeight: 500,
-    color: 'var(--xp-text-secondary)',
-    backgroundColor: 'var(--xp-surface-light)',
+    color: 'var(--color-muted-foreground)',
+    backgroundColor: 'var(--color-hover)',
     padding: '2px 8px',
     borderRadius: '10px',
   },
@@ -88,7 +88,7 @@ const styles = {
     borderRadius: '6px',
     border: 'none',
     backgroundColor: 'transparent',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -97,16 +97,16 @@ const styles = {
   },
   searchContainer: {
     padding: '12px 20px',
-    borderBottom: '1px solid var(--xp-border)',
+    borderBottom: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   searchInput: {
     width: '100%',
     height: '36px',
     borderRadius: '8px',
-    border: '1px solid var(--xp-border)',
-    backgroundColor: 'var(--xp-surface)',
-    color: 'var(--xp-text)',
+    border: '1px solid var(--color-border)',
+    backgroundColor: 'var(--color-surface-dim)',
+    color: 'var(--color-foreground)',
     fontSize: '13px',
     padding: '0 12px 0 36px',
     outline: 'none',
@@ -117,7 +117,7 @@ const styles = {
     left: '32px',
     top: '50%',
     transform: 'translateY(-50%)',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     pointerEvents: 'none' as const,
   },
   body: {
@@ -152,7 +152,7 @@ const styles = {
   },
   shortcutLabel: {
     fontSize: '13px',
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     flex: 1,
     minWidth: 0,
     overflow: 'hidden' as const,
@@ -173,34 +173,34 @@ const styles = {
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
     fontSize: '11px',
     fontWeight: 500,
-    color: 'var(--xp-text-secondary)',
-    backgroundColor: 'var(--xp-surface-light)',
-    border: '1px solid var(--xp-border)',
+    color: 'var(--color-muted-foreground)',
+    backgroundColor: 'var(--color-hover)',
+    border: '1px solid var(--color-border)',
     borderRadius: '4px',
     minWidth: '22px',
     lineHeight: '18px',
-    boxShadow: '0 1px 0 var(--xp-border)',
+    boxShadow: '0 1px 0 var(--color-border)',
   },
   kbdPlus: {
     fontSize: '10px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     opacity: 0.5,
   },
   emptyState: {
     textAlign: 'center' as const,
     padding: '32px 0',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     fontSize: '13px',
   },
   footer: {
     padding: '10px 20px',
-    borderTop: '1px solid var(--xp-border)',
+    borderTop: '1px solid var(--color-border)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     flexShrink: 0,
     fontSize: '11px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
   },
   footerHint: {
     display: 'flex',
@@ -209,7 +209,7 @@ const styles = {
   },
   settingsLink: {
     fontSize: '11px',
-    color: 'var(--xp-blue)',
+    color: 'var(--color-foreground)',
     border: 'none',
     backgroundColor: 'transparent',
     cursor: 'pointer',
@@ -379,7 +379,7 @@ const KeyboardShortcutsDialog = ({
               height="18"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="var(--xp-text-secondary)"
+              stroke="var(--color-muted-foreground)"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -402,12 +402,12 @@ const KeyboardShortcutsDialog = ({
             style={styles.closeButton}
             aria-label="Close"
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
-              e.currentTarget.style.color = 'var(--xp-text)';
+              e.currentTarget.style.backgroundColor = 'var(--color-hover)';
+              e.currentTarget.style.color = 'var(--color-foreground)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'transparent';
-              e.currentTarget.style.color = 'var(--xp-text-secondary)';
+              e.currentTarget.style.color = 'var(--color-muted-foreground)';
             }}
           >
             <svg
@@ -447,18 +447,18 @@ const KeyboardShortcutsDialog = ({
             </div>
           ) : (
             sortedCategories.map((cat) => {
-              const def = CATEGORIES[cat] || { label: cat, color: 'var(--xp-text-secondary)' };
+              const def = CATEGORIES[cat] || { label: cat, color: 'var(--color-muted-foreground)' };
               const items = grouped.get(cat)!;
 
               return (
                 <div key={cat}>
                   <div style={styles.categoryHeader}>
                     <span style={{ ...styles.categoryDot, backgroundColor: def.color }} />
-                    <span style={{ color: 'var(--xp-text-secondary)' }}>{def.label}</span>
+                    <span style={{ color: 'var(--color-muted-foreground)' }}>{def.label}</span>
                     <span
                       style={{
                         fontSize: '10px',
-                        color: 'var(--xp-text-secondary)',
+                        color: 'var(--color-muted-foreground)',
                         opacity: 0.5,
                         marginLeft: 'auto',
                       }}
@@ -477,7 +477,7 @@ const KeyboardShortcutsDialog = ({
                         key={rowId}
                         style={{
                           ...styles.shortcutRow,
-                          backgroundColor: isHovered ? 'var(--xp-surface-light)' : 'transparent',
+                          backgroundColor: isHovered ? 'var(--color-hover)' : 'transparent',
                         }}
                         onMouseEnter={() => setHoveredRow(rowId)}
                         onMouseLeave={() => setHoveredRow(null)}

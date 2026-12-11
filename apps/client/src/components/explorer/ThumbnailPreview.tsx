@@ -63,8 +63,8 @@ const ThumbnailPreview = React.memo(
     };
 
     const cardStyle: React.CSSProperties = {
-      background: 'var(--xp-surface)',
-      border: '1px solid var(--xp-border)',
+      background: 'var(--color-surface-dim)',
+      border: '1px solid var(--color-border)',
       borderRadius: 8,
       padding: 8,
       boxShadow: '0 8px 24px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.2)',
@@ -79,7 +79,7 @@ const ThumbnailPreview = React.memo(
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'var(--xp-bg)',
+      background: 'var(--color-surface)',
     };
 
     const imgStyle: React.CSSProperties = {
@@ -99,7 +99,7 @@ const ThumbnailPreview = React.memo(
     const fileNameStyle: React.CSSProperties = {
       fontSize: 11,
       fontWeight: 600,
-      color: 'var(--xp-text)',
+      color: 'var(--color-foreground)',
       overflow: 'hidden',
       textOverflow: 'ellipsis',
       whiteSpace: 'nowrap',
@@ -107,7 +107,7 @@ const ThumbnailPreview = React.memo(
 
     const metaStyle: React.CSSProperties = {
       fontSize: 10,
-      color: 'var(--xp-text-muted)',
+      color: 'var(--color-text-dim)',
       display: 'flex',
       gap: 8,
     };

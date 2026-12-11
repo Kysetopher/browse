@@ -1,6 +1,6 @@
 /**
  * Reusable collapsible file tree renderer.
- * Uses inline styles with CSS variables (--xp-*) for theming.
+ * Uses inline styles with the shared design tokens (--color-*) for theming.
  * Supports keyboard navigation, expand/collapse, and custom right-side content.
  */
 
@@ -61,18 +61,18 @@ const styles = {
     minHeight: '28px',
   },
   rowHover: {
-    backgroundColor: 'var(--xp-surface-light)',
+    backgroundColor: 'var(--color-hover)',
   },
   rowFocused: {
-    backgroundColor: 'var(--xp-surface-light)',
-    outline: '1px solid var(--xp-blue)',
+    backgroundColor: 'var(--color-hover)',
+    outline: '1px solid var(--color-foreground)',
     outlineOffset: '-1px',
   },
   indentGuide: {
     display: 'inline-block',
     width: '1px',
     height: '28px',
-    backgroundColor: 'var(--xp-border)',
+    backgroundColor: 'var(--color-border)',
     marginLeft: '9px',
     marginRight: '9px',
     flexShrink: 0,
@@ -84,7 +84,7 @@ const styles = {
     width: '16px',
     height: '16px',
     flexShrink: 0,
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
   },
   chevronPlaceholder: {
     width: '16px',
@@ -104,7 +104,7 @@ const styles = {
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap' as const,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
   },
   rightContent: {
     display: 'flex',
@@ -163,9 +163,10 @@ const TreeNodeRow = React.memo(
     };
 
     const defaultIcon = (() => {
-      if (!node.isDir) return <FileIcon size={16} style={{ color: 'var(--xp-text-secondary)' }} />;
-      if (isExpanded) return <FolderOpen size={16} style={{ color: 'var(--xp-blue)' }} />;
-      return <FolderClosed size={16} style={{ color: 'var(--xp-blue)' }} />;
+      if (!node.isDir)
+        {return <FileIcon size={16} style={{ color: 'var(--color-muted-foreground)' }} />;}
+      if (isExpanded) return <FolderOpen size={16} style={{ color: 'var(--color-foreground)' }} />;
+      return <FolderClosed size={16} style={{ color: 'var(--color-foreground)' }} />;
     })();
 
     return (

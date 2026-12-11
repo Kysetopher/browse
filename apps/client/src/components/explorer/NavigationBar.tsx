@@ -254,10 +254,10 @@ const NavigationBar = ({
   }));
 
   const navButton =
-    'hover:bg-xp-surface-light flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30';
+    'hover:bg-hover flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30';
 
   return (
-    <div className="bg-xp-surface border-xp-border flex items-center gap-1 border-b px-3 py-1.5">
+    <div className="bg-surface-dim border-border flex items-center gap-1 border-b px-3 py-1.5">
       {onBack && (
         <button
           onClick={onBack}

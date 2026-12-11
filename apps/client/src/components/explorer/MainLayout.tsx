@@ -370,7 +370,7 @@ const MainLayout = (props: MainLayoutProps) => {
     <DragDropProvider>
       <CrossTabSelectionProvider value={crossTabSelection}>
         <div
-          className="text-xp-text"
+          className="text-foreground"
           style={{
             position: 'absolute',
             top: 0,
@@ -380,7 +380,7 @@ const MainLayout = (props: MainLayoutProps) => {
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            background: 'var(--xp-bg-gradient, var(--xp-bg, var(--color-primary)))',
+            background: 'var(--color-surface)',
           }}
         >
           {/* Main Content Area: the sidebar runs the full height; the top bar sits inside the content column. */}
@@ -458,7 +458,7 @@ const MainLayout = (props: MainLayoutProps) => {
                       bottom: 0,
                       pointerEvents: 'none',
                       zIndex: 50,
-                      border: '2px solid var(--xp-blue)',
+                      border: '2px solid var(--color-foreground)',
                       opacity: 0.3,
                       borderRadius: 4,
                     }}

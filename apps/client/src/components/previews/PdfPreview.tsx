@@ -61,10 +61,10 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
   return (
     <div className="flex h-full flex-col">
       {(loading || !pdfLib) && (
-        <div className="bg-xp-surface border-xp-border flex flex-1 items-center justify-center rounded border">
-          <div className="text-xp-text-muted text-center">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+          <div className="text-text-dim text-center">
             <div className="animate-pulse">
-              <div className="bg-xp-bg mx-auto mb-2 h-20 w-16 rounded" />
+              <div className="bg-surface mx-auto mb-2 h-20 w-16 rounded" />
               <p className="text-xs">Loading PDF...</p>
             </div>
           </div>
@@ -72,8 +72,8 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
       )}
 
       {error ? (
-        <div className="bg-xp-surface border-xp-border flex flex-1 items-center justify-center rounded border">
-          <div className="text-xp-text-muted text-center">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+          <div className="text-text-dim text-center">
             <svg className="mx-auto mb-2 h-12 w-12" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"
@@ -89,7 +89,7 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
 
       {!error && pdfLib && Document && Page && (
         <div className="flex flex-1 flex-col">
-          <div className="bg-xp-surface border-xp-border flex flex-1 items-center justify-center overflow-hidden rounded border">
+          <div className="bg-surface-dim border-border flex flex-1 items-center justify-center overflow-hidden rounded border">
             <Document
               file={pdfSrc}
               onLoadSuccess={onDocumentLoadSuccess}
@@ -107,23 +107,23 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
           </div>
 
           {numPages > 0 && (
-            <div className="bg-xp-bg border-xp-border mt-2 flex items-center justify-between rounded border px-2 py-1 text-xs">
+            <div className="bg-surface border-border mt-2 flex items-center justify-between rounded border px-2 py-1 text-xs">
               <button
                 onClick={goToPrevPage}
                 disabled={pageNumber <= 1}
-                className="bg-xp-surface border-xp-border hover:bg-xp-surface-light rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-50"
+                className="bg-surface-dim border-border hover:bg-hover rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Previous
               </button>
 
-              <span className="text-xp-text-muted">
+              <span className="text-text-dim">
                 Page {pageNumber} of {numPages}
               </span>
 
               <button
                 onClick={goToNextPage}
                 disabled={pageNumber >= numPages}
-                className="bg-xp-surface border-xp-border hover:bg-xp-surface-light rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-50"
+                className="bg-surface-dim border-border hover:bg-hover rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Next
               </button>

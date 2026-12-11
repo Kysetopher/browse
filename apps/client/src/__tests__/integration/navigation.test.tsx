@@ -428,8 +428,8 @@ describe('Navigation Integration', () => {
       const testPath = 'C:\\Users\\Test';
       render(<NavigationBar currentPath={testPath} navigateToPath={vi.fn()} />);
 
-      // The NavigationBar renders a .bg-xp-bg inner div that toggles edit mode on click
-      const barInner = document.querySelector('.bg-xp-bg');
+      // The NavigationBar renders a .bg-surface inner div that toggles edit mode on click
+      const barInner = document.querySelector('.bg-surface');
       expect(barInner).toBeTruthy();
       fireEvent.click(barInner!);
 
@@ -443,7 +443,7 @@ describe('Navigation Integration', () => {
 
       render(<NavigationBar currentPath="C:\\Users\\Test" navigateToPath={navigateToPath} />);
 
-      const barInner = document.querySelector('.bg-xp-bg');
+      const barInner = document.querySelector('.bg-surface');
       fireEvent.click(barInner!);
 
       const input = screen.getByPlaceholderText('pathPlaceholder');
@@ -461,7 +461,7 @@ describe('Navigation Integration', () => {
 
       render(<NavigationBar currentPath="C:\\Users\\Test" navigateToPath={navigateToPath} />);
 
-      const barInner = document.querySelector('.bg-xp-bg');
+      const barInner = document.querySelector('.bg-surface');
       fireEvent.click(barInner!);
 
       const input = screen.getByPlaceholderText('pathPlaceholder');

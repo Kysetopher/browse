@@ -306,9 +306,9 @@ export const SearchHistoryDropdown = ({ onSelect, onClear }: SearchHistoryDropdo
   if (history.length === 0) return null;
 
   return (
-    <div className="bg-xp-popover border-xp-border absolute top-full right-0 left-0 z-50 mt-1 overflow-hidden rounded-lg border shadow-xl backdrop-blur-xl">
-      <div className="border-xp-border flex items-center justify-between border-b px-3 py-2">
-        <span className="text-xp-text-muted flex items-center gap-1.5 text-xs font-medium">
+    <div className="bg-popover border-border absolute top-full right-0 left-0 z-50 mt-1 overflow-hidden rounded-lg border shadow-xl backdrop-blur-xl">
+      <div className="border-border flex items-center justify-between border-b px-3 py-2">
+        <span className="text-text-dim flex items-center gap-1.5 text-xs font-medium">
           <Clock size={12} />
           {t('explorer.searchFilter.recentSearches')}
         </span>
@@ -318,7 +318,7 @@ export const SearchHistoryDropdown = ({ onSelect, onClear }: SearchHistoryDropdo
             e.stopPropagation();
             onClear();
           }}
-          className="text-xp-text-muted hover:text-xp-red text-xs transition-colors"
+          className="text-text-dim hover:text-bad text-xs transition-colors"
         >
           {t('common.clear')}
         </button>
@@ -330,9 +330,9 @@ export const SearchHistoryDropdown = ({ onSelect, onClear }: SearchHistoryDropdo
             e.preventDefault();
             onSelect(item);
           }}
-          className="hover:bg-xp-surface-light border-xp-border flex w-full items-center gap-2 border-b px-3 py-2 text-left text-sm transition-colors last:border-b-0"
+          className="hover:bg-hover border-border flex w-full items-center gap-2 border-b px-3 py-2 text-left text-sm transition-colors last:border-b-0"
         >
-          <Clock size={12} className="text-xp-text-muted flex-shrink-0" />
+          <Clock size={12} className="text-text-dim flex-shrink-0" />
           <span className="truncate">{item}</span>
         </button>
       ))}
@@ -392,15 +392,15 @@ const SearchFilterPanel = ({ filters, onChange, onClose }: SearchFilterPanelProp
 
   return (
     <div
-      className="bg-xp-popover border-xp-border overflow-hidden rounded-lg border shadow-xl backdrop-blur-xl"
+      className="bg-popover border-border overflow-hidden rounded-lg border shadow-xl backdrop-blur-xl"
       onMouseDown={(e) => e.preventDefault()}
     >
-      <div className="border-xp-border flex items-center justify-between border-b px-3 py-2">
+      <div className="border-border flex items-center justify-between border-b px-3 py-2">
         <span className="flex items-center gap-1.5 text-xs font-medium">
-          <Filter size={12} className="text-xp-blue" />
+          <Filter size={12} className="text-foreground" />
           {t('explorer.searchFilter.title')}
           {activeCount > 0 && (
-            <span className="bg-xp-blue text-xp-blue bg-opacity-20 rounded-full px-1.5 py-0.5 text-xs font-semibold">
+            <span className="bg-selection text-foreground text-foreground bg-opacity-20 rounded-full px-1.5 py-0.5 text-xs font-semibold">
               {activeCount}
             </span>
           )}
@@ -409,14 +409,14 @@ const SearchFilterPanel = ({ filters, onChange, onClose }: SearchFilterPanelProp
           {activeCount > 0 && (
             <button
               onClick={clearAll}
-              className="text-xp-text-muted hover:text-xp-red text-xs transition-colors"
+              className="text-text-dim hover:text-bad text-xs transition-colors"
             >
               {t('explorer.searchFilter.clearAll')}
             </button>
           )}
           <button
             onClick={onClose}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-0.5 transition-colors"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-0.5 transition-colors"
           >
             <X size={14} />
           </button>
@@ -440,8 +440,8 @@ const SearchFilterPanel = ({ filters, onChange, onClose }: SearchFilterPanelProp
                   onClick={() => toggleFileType(opt.value)}
                   className={`rounded px-2 py-1.5 text-center text-xs transition-colors ${
                     active
-                      ? 'bg-xp-blue text-xp-blue border-xp-blue border-opacity-40 bg-opacity-20 border'
-                      : 'bg-xp-surface hover:bg-xp-surface-light border-xp-border border'
+                      ? 'bg-selection text-foreground text-foreground border-foreground border-opacity-40 bg-opacity-20 border'
+                      : 'bg-surface-dim hover:bg-hover border-border border'
                   }`}
                 >
                   {opt.label}
@@ -465,8 +465,8 @@ const SearchFilterPanel = ({ filters, onChange, onClose }: SearchFilterPanelProp
                 onClick={() => setDateRange(opt.value)}
                 className={`rounded px-2 py-1.5 text-center text-xs transition-colors ${
                   filters.dateRange === opt.value
-                    ? 'bg-xp-blue text-xp-blue border-xp-blue border-opacity-40 bg-opacity-20 border'
-                    : 'bg-xp-surface hover:bg-xp-surface-light border-xp-border border'
+                    ? 'bg-selection text-foreground text-foreground border-foreground border-opacity-40 bg-opacity-20 border'
+                    : 'bg-surface-dim hover:bg-hover border-border border'
                 }`}
               >
                 {opt.label}
@@ -479,15 +479,15 @@ const SearchFilterPanel = ({ filters, onChange, onClose }: SearchFilterPanelProp
                 type="date"
                 value={filters.customDateAfter || ''}
                 onChange={(e) => onChange({ ...filters, customDateAfter: e.target.value })}
-                className="bg-xp-bg border-xp-border focus:ring-xp-blue flex-1 rounded border px-2 py-1 text-xs focus:ring-1 focus:outline-none"
+                className="bg-surface border-border focus:ring-foreground flex-1 rounded border px-2 py-1 text-xs focus:ring-1 focus:outline-none"
                 placeholder="From"
               />
-              <span className="text-xp-text-muted text-xs">{t('explorer.searchFilter.to')}</span>
+              <span className="text-text-dim text-xs">{t('explorer.searchFilter.to')}</span>
               <input
                 type="date"
                 value={filters.customDateBefore || ''}
                 onChange={(e) => onChange({ ...filters, customDateBefore: e.target.value })}
-                className="bg-xp-bg border-xp-border focus:ring-xp-blue flex-1 rounded border px-2 py-1 text-xs focus:ring-1 focus:outline-none"
+                className="bg-surface border-border focus:ring-foreground flex-1 rounded border px-2 py-1 text-xs focus:ring-1 focus:outline-none"
                 placeholder="To"
               />
             </div>
@@ -508,8 +508,8 @@ const SearchFilterPanel = ({ filters, onChange, onClose }: SearchFilterPanelProp
                 onClick={() => setSizeRange(opt.value)}
                 className={`rounded px-2 py-1.5 text-center text-xs transition-colors ${
                   filters.sizeRange === opt.value
-                    ? 'bg-xp-blue text-xp-blue border-xp-blue border-opacity-40 bg-opacity-20 border'
-                    : 'bg-xp-surface hover:bg-xp-surface-light border-xp-border border'
+                    ? 'bg-selection text-foreground text-foreground border-foreground border-opacity-40 bg-opacity-20 border'
+                    : 'bg-surface-dim hover:bg-hover border-border border'
                 }`}
               >
                 {opt.label}
@@ -530,14 +530,14 @@ const SearchFilterPanel = ({ filters, onChange, onClose }: SearchFilterPanelProp
             value={filters.extensions}
             onChange={(e) => setExtensions(e.target.value)}
             placeholder="e.g. .ts, .tsx, .json"
-            className="bg-xp-bg border-xp-border focus:ring-xp-blue placeholder-xp-text-muted w-full rounded border px-2 py-1.5 text-xs focus:ring-1 focus:outline-none"
+            className="bg-surface border-border focus:ring-foreground placeholder-text-dim w-full rounded border px-2 py-1.5 text-xs focus:ring-1 focus:outline-none"
           />
           {filters.extensions.trim() && (
             <div className="mt-1.5 flex flex-wrap gap-1">
               {parseExtensionFilter(filters.extensions).map((ext) => (
                 <span
                   key={ext}
-                  className="bg-xp-surface border-xp-border rounded border px-1.5 py-0.5 text-xs"
+                  className="bg-surface-dim border-border rounded border px-1.5 py-0.5 text-xs"
                 >
                   .{ext}
                 </span>
@@ -562,16 +562,16 @@ interface FilterSectionProps {
 
 const FilterSection = ({ title, expanded, onToggle, badge, children }: FilterSectionProps) => {
   return (
-    <div className="border-xp-border overflow-hidden rounded border">
+    <div className="border-border overflow-hidden rounded border">
       <button
         onClick={onToggle}
-        className="hover:bg-xp-surface-light flex w-full items-center justify-between px-2.5 py-1.5 text-xs font-medium transition-colors"
+        className="hover:bg-hover flex w-full items-center justify-between px-2.5 py-1.5 text-xs font-medium transition-colors"
       >
         <span className="flex items-center gap-1.5">
           {expanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
           {title}
           {badge && (
-            <span className="bg-xp-blue text-xp-blue bg-opacity-20 rounded-full px-1 py-0 text-xs">
+            <span className="bg-selection text-foreground text-foreground bg-opacity-20 rounded-full px-1 py-0 text-xs">
               {badge}
             </span>
           )}
@@ -665,15 +665,15 @@ export const GroupedSearchResults = ({
           <div key={group.folder}>
             <button
               onClick={() => toggleFolder(group.folder)}
-              className="bg-xp-bg border-xp-border hover:bg-xp-surface-light sticky top-0 z-10 flex w-full items-center gap-1.5 border-b px-3 py-1.5 text-xs font-medium transition-colors"
+              className="bg-surface border-border hover:bg-hover sticky top-0 z-10 flex w-full items-center gap-1.5 border-b px-3 py-1.5 text-xs font-medium transition-colors"
               onMouseDown={(e) => e.preventDefault()}
             >
               {isCollapsed ? <ChevronRight size={12} /> : <ChevronDown size={12} />}
-              <FolderOpen size={12} className="text-xp-blue" />
-              <span className="text-xp-text-muted truncate" title={group.folder}>
+              <FolderOpen size={12} className="text-foreground" />
+              <span className="text-text-dim truncate" title={group.folder}>
                 {group.folder}
               </span>
-              <span className="bg-xp-surface text-xp-text-muted ml-auto flex-shrink-0 rounded-full px-1.5 py-0 text-xs">
+              <span className="bg-surface-dim text-text-dim ml-auto flex-shrink-0 rounded-full px-1.5 py-0 text-xs">
                 {group.results.length}
               </span>
             </button>
@@ -686,8 +686,8 @@ export const GroupedSearchResults = ({
                   <button
                     key={result.path}
                     onClick={() => onSelect(result)}
-                    className={`hover:bg-xp-surface-light border-xp-border w-full border-b p-3 pl-6 text-left transition-colors last:border-b-0 ${
-                      currentFlatIndex === selectedIndex ? 'bg-xp-surface-light' : ''
+                    className={`hover:bg-hover border-border w-full border-b p-3 pl-6 text-left transition-colors last:border-b-0 ${
+                      currentFlatIndex === selectedIndex ? 'bg-hover' : ''
                     }`}
                   >
                     <div className="flex items-start space-x-3">
@@ -703,14 +703,14 @@ export const GroupedSearchResults = ({
                             >
                               {badge.label}
                             </span>
-                            <span className="bg-xp-blue text-xp-blue bg-opacity-20 rounded px-1.5 py-0.5 text-xs">
+                            <span className="bg-selection text-foreground text-foreground bg-opacity-20 rounded px-1.5 py-0.5 text-xs">
                               {result.score.toFixed(1)}
                             </span>
                           </div>
                         </div>
-                        <div className="text-xp-text-muted truncate text-xs">{result.filename}</div>
+                        <div className="text-text-dim truncate text-xs">{result.filename}</div>
                         {result.snippet && (
-                          <div className="text-xp-text-secondary mt-0.5 line-clamp-2 text-xs italic opacity-80">
+                          <div className="text-muted-foreground mt-0.5 line-clamp-2 text-xs italic opacity-80">
                             &ldquo;{result.snippet}&rdquo;
                           </div>
                         )}
@@ -718,19 +718,19 @@ export const GroupedSearchResults = ({
                           <div className="mt-1 space-y-0.5">
                             {result.matches.slice(0, 2).map((match) => (
                               <div key={match.token} className="text-xs">
-                                <span className="text-xp-text-muted">
+                                <span className="text-text-dim">
                                   {t('explorer.searchFilter.matchLabel')}{' '}
                                 </span>
                                 <span className="bg-warn bg-opacity-20 rounded px-1">
                                   {match.token}
                                 </span>
                                 {match.context && (
-                                  <span className="text-xp-text-muted ml-1">- {match.context}</span>
+                                  <span className="text-text-dim ml-1">- {match.context}</span>
                                 )}
                               </div>
                             ))}
                             {result.matches.length > 2 && (
-                              <div className="text-xp-text-muted text-xs">
+                              <div className="text-text-dim text-xs">
                                 {t('explorer.searchFilter.moreMatches', {
                                   count: result.matches.length - 2,
                                 })}
@@ -757,7 +757,7 @@ export const GroupedSearchResults = ({
         );
       })}
 
-      <div className="bg-xp-bg border-xp-border text-xp-text-muted border-t p-3 text-center text-xs">
+      <div className="bg-surface border-border text-text-dim border-t p-3 text-center text-xs">
         {t('explorer.searchFilter.foundResults', { count: results.length, folders: groups.length })}
         {results.length >= maxResults &&
           ` (${t('explorer.searchFilter.showingFirst', { max: maxResults })})`}

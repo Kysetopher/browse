@@ -320,16 +320,16 @@ const GDriveFileBrowser = ({
   };
 
   return (
-    <div className="bg-xp-bg flex h-full flex-1 flex-col">
+    <div className="bg-surface flex h-full flex-1 flex-col">
       {/* Operation Bar — matches normal file explorer style */}
-      <div className="bg-xp-surface border-xp-border border-b p-3">
+      <div className="bg-surface-dim border-border border-b p-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
             {/* Sort Dropdown */}
             <div className="relative" ref={sortDropdownRef}>
               <button
                 onClick={() => setIsSortDropdownOpen(!isSortDropdownOpen)}
-                className="bg-xp-bg border-xp-border hover:bg-xp-surface-light flex items-center space-x-2 rounded border px-3 py-2"
+                className="bg-surface border-border hover:bg-hover flex items-center space-x-2 rounded border px-3 py-2"
               >
                 <span className="text-sm">
                   {sortLabels[sortBy] || t('settings.gdrive.sortName')}
@@ -344,7 +344,7 @@ const GDriveFileBrowser = ({
                 </svg>
               </button>
               {isSortDropdownOpen && (
-                <div className="bg-xp-popover border-xp-border absolute top-full left-0 z-50 mt-1 min-w-[160px] rounded border shadow-xl backdrop-blur-xl">
+                <div className="bg-popover border-border absolute top-full left-0 z-50 mt-1 min-w-[160px] rounded border shadow-xl backdrop-blur-xl">
                   {(['name', 'size', 'dateModified'] as const).map((key) => (
                     <button
                       key={key}
@@ -352,8 +352,10 @@ const GDriveFileBrowser = ({
                         handleSortChange(key);
                         setIsSortDropdownOpen(false);
                       }}
-                      className={`hover:bg-xp-surface-light flex w-full items-center justify-between px-4 py-2 text-left ${
-                        sortBy === key ? 'bg-xp-blue text-xp-blue bg-opacity-20' : ''
+                      className={`hover:bg-hover flex w-full items-center justify-between px-4 py-2 text-left ${
+                        sortBy === key
+                          ? 'bg-selection text-foreground text-foreground bg-opacity-20'
+                          : ''
                       }`}
                     >
                       <span className="text-sm">{sortLabels[key]}</span>
@@ -376,7 +378,7 @@ const GDriveFileBrowser = ({
               }))}
               trailing={
                 accountEmail ? (
-                  <span className="text-xp-text-muted ml-2 text-xs">({accountEmail})</span>
+                  <span className="text-text-dim ml-2 text-xs">({accountEmail})</span>
                 ) : undefined
               }
             />
@@ -387,7 +389,7 @@ const GDriveFileBrowser = ({
             <button
               onClick={handleRefresh}
               disabled={loading}
-              className="hover:bg-xp-surface-light rounded p-2"
+              className="hover:bg-hover rounded p-2"
               title={t('common.refresh')}
             >
               <RefreshCw className={`h-4 w-4 ${loading || refreshing ? 'animate-spin' : ''}`} />
@@ -395,22 +397,22 @@ const GDriveFileBrowser = ({
             <button
               onClick={navigateUp}
               disabled={breadcrumbs.length <= 1}
-              className="hover:bg-xp-surface-light rounded p-2 disabled:opacity-50"
+              className="hover:bg-hover rounded p-2 disabled:opacity-50"
               title={t('settings.gdrive.goUp')}
             >
               <ChevronUp className="h-4 w-4" />
             </button>
-            <div className="bg-xp-border mx-0.5 h-5 w-px" />
+            <div className="bg-border mx-0.5 h-5 w-px" />
             <button
               onClick={handleNewFolder}
-              className="hover:bg-xp-surface-light rounded p-2"
+              className="hover:bg-hover rounded p-2"
               title={t('settings.gdrive.newFolder')}
             >
               <FolderPlus className="h-4 w-4" />
             </button>
             <button
               onClick={handleUpload}
-              className="hover:bg-xp-surface-light rounded p-2"
+              className="hover:bg-hover rounded p-2"
               title={t('settings.gdrive.upload')}
             >
               <Upload className="h-4 w-4" />
@@ -418,16 +420,16 @@ const GDriveFileBrowser = ({
             <button
               onClick={handleDownload}
               disabled={!selectedFile || selectedFile.is_dir}
-              className="hover:bg-xp-surface-light rounded p-2 disabled:opacity-50"
+              className="hover:bg-hover rounded p-2 disabled:opacity-50"
               title={t('settings.gdrive.download')}
             >
               <Download className="h-4 w-4" />
             </button>
-            <div className="bg-xp-border mx-0.5 h-5 w-px" />
+            <div className="bg-border mx-0.5 h-5 w-px" />
             <button
               onClick={() => handleRename()}
               disabled={!selectedFile}
-              className="hover:bg-xp-surface-light rounded p-2 disabled:opacity-50"
+              className="hover:bg-hover rounded p-2 disabled:opacity-50"
               title={t('common.rename')}
             >
               <Pencil className="h-4 w-4" />
@@ -435,7 +437,7 @@ const GDriveFileBrowser = ({
             <button
               onClick={() => handleDelete()}
               disabled={!selectedFile}
-              className="hover:bg-xp-surface-light hover:text-xp-red rounded p-2 disabled:opacity-50"
+              className="hover:bg-hover hover:text-bad rounded p-2 disabled:opacity-50"
               title={t('common.delete')}
             >
               <Trash2 className="h-4 w-4" />
@@ -448,16 +450,16 @@ const GDriveFileBrowser = ({
       <ScrollArea className="flex-1" onClick={() => setContextMenu(null)}>
         {error ? (
           <div className="p-8 text-center">
-            <div className="text-xp-red mb-4 text-6xl">
+            <div className="text-bad mb-4 text-6xl">
               <Cloud className="mx-auto h-16 w-16 opacity-50" />
             </div>
-            <h3 className="text-xp-text mb-2 text-lg font-medium">
+            <h3 className="text-foreground mb-2 text-lg font-medium">
               {t('settings.gdrive.connectionError')}
             </h3>
-            <p className="text-xp-text-muted mb-4">{error}</p>
+            <p className="text-text-dim mb-4">{error}</p>
             <button
               onClick={handleRefresh}
-              className="bg-xp-blue hover:bg-xp-blue-dark focus:ring-xp-blue text-primary-foreground rounded px-4 py-2 transition-colors focus:ring-1 focus:outline-none"
+              className="bg-selection text-foreground hover:bg-pressed focus:ring-foreground rounded px-4 py-2 transition-colors focus:ring-1 focus:outline-none"
               aria-label={t('settings.gdrive.ariaRetryLoading')}
             >
               {t('settings.gdrive.tryAgain')}
@@ -466,12 +468,12 @@ const GDriveFileBrowser = ({
         ) : null}
         {!error && loading && (
           <div className="p-8 text-center">
-            <RefreshCw className="text-xp-blue mx-auto mb-4 h-8 w-8 animate-spin" />
-            <p className="text-xp-text-muted">{t('settings.gdrive.loadingFiles')}</p>
+            <RefreshCw className="text-foreground mx-auto mb-4 h-8 w-8 animate-spin" />
+            <p className="text-text-dim">{t('settings.gdrive.loadingFiles')}</p>
           </div>
         )}
         {!error && !loading && sortedFiles.length === 0 ? (
-          <div className="text-xp-text-muted p-8 text-center">
+          <div className="text-text-dim p-8 text-center">
             <Cloud className="mx-auto mb-4 h-16 w-16 opacity-30" />
             <p className="text-lg">{t('settings.gdrive.emptyFolderTitle')}</p>
             <p className="mt-2 text-sm">{t('settings.gdrive.emptyFolderDesc')}</p>
@@ -482,9 +484,9 @@ const GDriveFileBrowser = ({
               <div
                 key={file.path}
                 tabIndex={0}
-                className={`hover:bg-xp-surface-light focus:ring-xp-blue flex cursor-pointer items-center rounded-md p-3 transition-colors focus:ring-1 focus:outline-none ${
+                className={`hover:bg-hover focus:ring-foreground flex cursor-pointer items-center rounded-md p-3 transition-colors focus:ring-1 focus:outline-none ${
                   selectedFile?.path === file.path
-                    ? 'bg-xp-blue border-xp-blue bg-opacity-20 border'
+                    ? 'bg-selection text-foreground border-foreground bg-opacity-20 border'
                     : 'border border-transparent'
                 }`}
                 onClick={() => handleFileClick(file)}
@@ -495,14 +497,14 @@ const GDriveFileBrowser = ({
                   <div className="mr-3 flex-shrink-0 text-2xl">{getFileIcon(file)}</div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="text-xp-text truncate font-medium">{file.name}</div>
+                    <div className="text-foreground truncate font-medium">{file.name}</div>
                     {file.is_dir && (
-                      <div className="text-xp-text-muted text-xs">{t('common.folder')}</div>
+                      <div className="text-text-dim text-xs">{t('common.folder')}</div>
                     )}
                   </div>
                 </div>
 
-                <div className="text-xp-text-muted flex items-center space-x-6 text-sm">
+                <div className="text-text-dim flex items-center space-x-6 text-sm">
                   <div className="w-20 text-right">
                     {file.is_dir ? '\u2014' : formatFileSize(file.size)}
                   </div>
@@ -519,13 +521,13 @@ const GDriveFileBrowser = ({
       {contextMenu && (
         <div
           ref={contextMenuRef}
-          className="bg-xp-surface border-xp-border fixed z-50 min-w-[160px] rounded-lg border py-1 shadow-lg"
+          className="bg-surface-dim border-border fixed z-50 min-w-[160px] rounded-lg border py-1 shadow-lg"
           style={{ left: contextMenu.x, top: contextMenu.y }}
         >
           {contextMenu.file.is_dir && (
             <button
               onClick={() => handleContextMenuAction('open')}
-              className="text-xp-text hover:bg-xp-surface-light focus:ring-xp-blue flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors focus:ring-1 focus:outline-none"
+              className="text-foreground hover:bg-hover focus:ring-foreground flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors focus:ring-1 focus:outline-none"
               aria-label={t('settings.gdrive.ariaOpenFolder')}
             >
               <FolderOpen className="h-4 w-4" />
@@ -535,7 +537,7 @@ const GDriveFileBrowser = ({
           {!contextMenu.file.is_dir && (
             <button
               onClick={() => handleContextMenuAction('download')}
-              className="text-xp-text hover:bg-xp-surface-light focus:ring-xp-blue flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors focus:ring-1 focus:outline-none"
+              className="text-foreground hover:bg-hover focus:ring-foreground flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors focus:ring-1 focus:outline-none"
               aria-label={t('settings.gdrive.ariaDownloadFile')}
             >
               <Download className="h-4 w-4" />
@@ -544,16 +546,16 @@ const GDriveFileBrowser = ({
           )}
           <button
             onClick={() => handleContextMenuAction('rename')}
-            className="text-xp-text hover:bg-xp-surface-light focus:ring-xp-blue flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors focus:ring-1 focus:outline-none"
+            className="text-foreground hover:bg-hover focus:ring-foreground flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors focus:ring-1 focus:outline-none"
             aria-label={t('settings.gdrive.ariaRenameFile')}
           >
             <Pencil className="h-4 w-4" />
             <span>{t('common.rename')}</span>
           </button>
-          <div className="border-xp-border my-1 border-t" />
+          <div className="border-border my-1 border-t" />
           <button
             onClick={() => handleContextMenuAction('delete')}
-            className="text-xp-red hover:bg-xp-surface-light focus:ring-xp-blue flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors focus:ring-1 focus:outline-none"
+            className="text-bad hover:bg-hover focus:ring-foreground flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors focus:ring-1 focus:outline-none"
             aria-label={t('settings.gdrive.ariaDeleteFile')}
           >
             <Trash2 className="h-4 w-4" />

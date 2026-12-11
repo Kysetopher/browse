@@ -277,7 +277,7 @@ const PaneFileExplorer = React.memo(
           />
         </div>
 
-        <div className="bg-xp-surface border-xp-border text-xp-text-muted flex-shrink-0 border-t px-4 py-2 text-xs">
+        <div className="bg-surface-dim border-border text-text-dim flex-shrink-0 border-t px-4 py-2 text-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <span>

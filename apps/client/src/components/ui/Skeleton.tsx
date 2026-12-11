@@ -86,7 +86,7 @@ export const FileGridSkeleton = ({ count = 12, viewMode = 'medium' }: FileGridSk
             alignItems: 'center',
             gap: 8,
             borderRadius: 8,
-            border: '1px solid var(--xp-border)',
+            border: '1px solid var(--color-border)',
             backgroundColor: 'transparent',
           }}
         >

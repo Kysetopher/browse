@@ -23,7 +23,7 @@ export const highlightMatch = (text: string, query: string): React.ReactNode => 
     if (isMatch) {
       return (
         // eslint-disable-next-line react/no-array-index-key
-        <span key={i} style={{ fontWeight: 700, color: 'var(--xp-blue)' }}>
+        <span key={i} style={{ fontWeight: 700, color: 'var(--color-foreground)' }}>
           {seg}
         </span>
       );
@@ -61,7 +61,7 @@ export const ResultRow = React.memo(
           borderRadius: '4px',
           transition: 'background 0.1s',
         }}
-        className="hover:bg-xp-surface-light text-xp-text"
+        className="hover:bg-hover text-foreground"
         onClick={() => onNavigate(item.parentDir, file)}
         onDoubleClick={() => onDoubleClick(file)}
         onKeyDown={(e) => {
@@ -91,7 +91,7 @@ export const ResultRow = React.memo(
             style={{
               flexShrink: 0,
               fontSize: '10px',
-              color: 'var(--xp-text-muted)',
+              color: 'var(--color-text-dim)',
               marginLeft: '4px',
             }}
           >
@@ -141,10 +141,10 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
         cursor: 'pointer',
         fontSize: '12px',
         lineHeight: '18px',
-        borderBottom: '1px solid var(--xp-border)',
+        borderBottom: '1px solid var(--color-border)',
         transition: 'background 0.1s',
       }}
-      className="hover:bg-xp-surface-light text-xp-text"
+      className="hover:bg-hover text-foreground"
       onClick={() => onSelect(result)}
       onKeyDown={(e) => {
         if (e.key === 'Enter') {
@@ -187,7 +187,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
             padding: '1px 5px',
             borderRadius: '8px',
             backgroundColor: 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
-            color: 'var(--xp-blue)',
+            color: 'var(--color-foreground)',
             fontWeight: 600,
           }}
         >
@@ -197,7 +197,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
       <div
         style={{
           fontSize: '10px',
-          color: 'var(--xp-text-muted)',
+          color: 'var(--color-text-dim)',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
@@ -209,7 +209,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
         <div
           style={{
             fontSize: '10px',
-            color: 'var(--xp-text-secondary)',
+            color: 'var(--color-muted-foreground)',
             marginTop: '2px',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -231,7 +231,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
                 padding: '0 4px',
                 borderRadius: '3px',
                 backgroundColor: 'color-mix(in srgb, var(--color-warn) 15%, transparent)',
-                color: 'var(--xp-text-muted)',
+                color: 'var(--color-text-dim)',
               }}
             >
               {match.token}
@@ -239,7 +239,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
             </span>
           ))}
           {result.matches.length > 3 && (
-            <span style={{ fontSize: '9px', color: 'var(--xp-text-muted)' }}>
+            <span style={{ fontSize: '9px', color: 'var(--color-text-dim)' }}>
               +{result.matches.length - 3}
             </span>
           )}
@@ -279,7 +279,7 @@ export const GroupHeader = React.memo(({ parentDir, basePath }: GroupHeaderProps
         letterSpacing: '0.03em',
         gap: '4px',
         marginTop: '4px',
-        color: 'var(--xp-text-muted)',
+        color: 'var(--color-text-dim)',
       }}
     >
       {/* Folder icon inline SVG */}

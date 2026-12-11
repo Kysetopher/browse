@@ -38,7 +38,7 @@ const getStatusColor = (status: string): string => {
     case 'Cancelled':
       return 'bg-warn';
     default:
-      return 'bg-xp-blue';
+      return 'bg-selection text-foreground';
   }
 };
 
@@ -124,7 +124,7 @@ const FileOperationProgressDialog = () => {
         return (
           <div
             key={op.operation_id}
-            className="bg-xp-surface border-xp-border rounded-lg border p-3 shadow-xl backdrop-blur-sm"
+            className="bg-surface-dim border-border rounded-lg border p-3 shadow-xl backdrop-blur-sm"
           >
             {/* Header */}
             <div className="mb-1.5 flex items-center justify-between">
@@ -132,7 +132,7 @@ const FileOperationProgressDialog = () => {
                 <span
                   className={`h-2 w-2 flex-shrink-0 rounded-full ${getStatusColor(op.status)} ${isActive ? 'animate-pulse' : ''}`}
                 />
-                <span className="text-xp-text truncate text-xs font-medium capitalize">
+                <span className="text-foreground truncate text-xs font-medium capitalize">
                   {op.operation_type || t('dialogs.fileOp.fileOperation')}
                 </span>
               </div>
@@ -140,7 +140,7 @@ const FileOperationProgressDialog = () => {
                 {isActive && (
                   <button
                     onClick={() => cancelOperation(op.operation_id)}
-                    className="text-xp-text-muted hover:text-bad p-0.5 transition-colors"
+                    className="text-text-dim hover:text-bad p-0.5 transition-colors"
                     title={t('dialogs.fileOp.cancelOperation')}
                   >
                     <Square size={10} />
@@ -148,7 +148,7 @@ const FileOperationProgressDialog = () => {
                 )}
                 <button
                   onClick={() => dismiss(op.operation_id)}
-                  className="text-xp-text-muted hover:text-xp-text p-0.5 transition-colors"
+                  className="text-text-dim hover:text-foreground p-0.5 transition-colors"
                 >
                   <X size={12} />
                 </button>
@@ -156,12 +156,12 @@ const FileOperationProgressDialog = () => {
             </div>
 
             {/* Current file */}
-            <div className="text-xp-text-muted mb-1.5 truncate text-[11px]" title={op.current_file}>
+            <div className="text-text-dim mb-1.5 truncate text-[11px]" title={op.current_file}>
               {fileName}
             </div>
 
             {/* Progress bar */}
-            <div className="bg-xp-bg mb-1.5 h-1.5 w-full overflow-hidden rounded-full">
+            <div className="bg-surface mb-1.5 h-1.5 w-full overflow-hidden rounded-full">
               <div
                 className={`h-full rounded-full transition-all duration-300 ${getStatusColor(op.status)}`}
                 style={{ width: `${Math.min(100, op.progress_percentage || 0)}%` }}
@@ -169,7 +169,7 @@ const FileOperationProgressDialog = () => {
             </div>
 
             {/* Stats */}
-            <div className="text-xp-text-muted flex items-center justify-between text-[10px]">
+            <div className="text-text-dim flex items-center justify-between text-[10px]">
               <span>
                 {getStatusLabel(op, t)}
                 {isActive &&

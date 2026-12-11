@@ -48,7 +48,7 @@ const UndoPositionMarker = React.forwardRef<HTMLDivElement>((_props, ref) => (
       style={{
         flex: 1,
         height: '2px',
-        background: 'linear-gradient(90deg, var(--xp-blue), transparent)',
+        background: 'linear-gradient(90deg, var(--color-foreground), transparent)',
         borderRadius: '1px',
       }}
     />
@@ -56,7 +56,7 @@ const UndoPositionMarker = React.forwardRef<HTMLDivElement>((_props, ref) => (
       style={{
         fontSize: '9px',
         fontWeight: 600,
-        color: 'var(--xp-blue)',
+        color: 'var(--color-foreground)',
         textTransform: 'uppercase',
         letterSpacing: '0.5px',
         flexShrink: 0,
@@ -68,7 +68,7 @@ const UndoPositionMarker = React.forwardRef<HTMLDivElement>((_props, ref) => (
       style={{
         flex: 1,
         height: '2px',
-        background: 'linear-gradient(270deg, var(--xp-blue), transparent)',
+        background: 'linear-gradient(270deg, var(--color-foreground), transparent)',
         borderRadius: '1px',
       }}
     />
@@ -115,14 +115,14 @@ const UndoHistoryList = ({
             gap: '8px',
             padding: inGroup ? '3px 10px 3px 28px' : '4px 10px',
             fontSize: '11px',
-            borderBottom: isCurrentDivider
-              ? 'none'
-              : '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
+            borderBottom: isCurrentDivider ? 'none' : '1px solid var(--color-border)',
             backgroundColor: (() => {
-              if (inGroup)
-                {return 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';}
-              if (isRedone)
-                {return 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';}
+              if (inGroup) {
+                return 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';
+              }
+              if (isRedone) {
+                return 'color-mix(in srgb, var(--color-primary-foreground) 2%, transparent)';
+              }
               return 'transparent';
             })(),
             opacity: isRedone ? 0.45 : 1,
@@ -157,20 +157,20 @@ const UndoHistoryList = ({
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
-              color: 'var(--xp-text)',
+              color: 'var(--color-foreground)',
             }}
           >
             {entry.description}
           </span>
           {entry.timestamp_ms > 0 && (
-            <span style={{ fontSize: '9px', color: 'var(--xp-text-muted)', flexShrink: 0 }}>
+            <span style={{ fontSize: '9px', color: 'var(--color-text-dim)', flexShrink: 0 }}>
               {formatTimestamp(entry.timestamp_ms)}
             </span>
           )}
           <span
             style={{
               fontSize: '9px',
-              color: entry.undoable ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
+              color: entry.undoable ? 'var(--color-foreground)' : 'var(--color-text-dim)',
               flexShrink: 0,
               fontWeight: 500,
             }}
@@ -202,9 +202,7 @@ const UndoHistoryList = ({
               padding: '5px 10px',
               fontSize: '11px',
               borderBottom:
-                hasMarker && !group.isExpanded
-                  ? 'none'
-                  : '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
+                hasMarker && !group.isExpanded ? 'none' : '1px solid var(--color-border)',
               backgroundColor: 'color-mix(in srgb, var(--color-foreground) 3%, transparent)',
               opacity: isRedone ? 0.45 : 1,
               cursor: 'pointer',
@@ -238,7 +236,7 @@ const UndoHistoryList = ({
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
                 fontWeight: 500,
               }}
             >
@@ -248,7 +246,7 @@ const UndoHistoryList = ({
               style={{
                 fontSize: '9px',
                 fontWeight: 600,
-                color: 'var(--xp-text-muted)',
+                color: 'var(--color-text-dim)',
                 backgroundColor: 'color-mix(in srgb, var(--color-foreground) 6%, transparent)',
                 padding: '1px 6px',
                 borderRadius: '8px',
@@ -258,7 +256,7 @@ const UndoHistoryList = ({
               {group.fileCount}
             </span>
             {group.timestamp > 0 && (
-              <span style={{ fontSize: '9px', color: 'var(--xp-text-muted)', flexShrink: 0 }}>
+              <span style={{ fontSize: '9px', color: 'var(--color-text-dim)', flexShrink: 0 }}>
                 {formatTimestamp(group.timestamp)}
               </span>
             )}
@@ -266,8 +264,7 @@ const UndoHistoryList = ({
           {group.isExpanded && (
             <div
               style={{
-                borderBottom:
-                  '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
+                borderBottom: '1px solid var(--color-border)',
               }}
             >
               {group.entries.map((entry) => renderEntry(entry, true))}
@@ -325,7 +322,7 @@ const UndoHistoryList = ({
             justifyContent: 'center',
             height: '100%',
             fontSize: '12px',
-            color: 'var(--xp-text-muted)',
+            color: 'var(--color-text-dim)',
             gap: '6px',
           }}
         >

@@ -96,19 +96,19 @@ const icon = (Icon: LucideIcon, color: string): React.ReactNode =>
 
 // File icon mapping utility
 export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
-  if (fileEntry.is_dir) return icon(FolderClosed, 'text-xp-blue');
+  if (fileEntry.is_dir) return icon(FolderClosed, 'text-foreground');
 
   const ext = fileEntry.name.split('.').pop()?.toLowerCase();
   switch (ext) {
     case 'txt':
     case 'md':
     case 'log':
-      return icon(FileText, 'text-xp-text-muted');
+      return icon(FileText, 'text-text-dim');
     case 'js':
     case 'ts':
     case 'jsx':
     case 'tsx':
-      return icon(FileCode, 'text-xp-yellow');
+      return icon(FileCode, 'text-muted-foreground');
     case 'py':
     case 'rb':
     case 'go':
@@ -117,18 +117,18 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
     case 'c':
     case 'cpp':
     case 'cs':
-      return icon(FileCode, 'text-xp-green');
+      return icon(FileCode, 'text-muted-foreground');
     case 'html':
     case 'css':
     case 'scss':
     case 'sass':
-      return icon(Globe, 'text-xp-orange');
+      return icon(Globe, 'text-muted-foreground');
     case 'json':
     case 'xml':
     case 'yaml':
     case 'yml':
     case 'toml':
-      return icon(FileJson, 'text-xp-green');
+      return icon(FileJson, 'text-muted-foreground');
     case 'jpg':
     case 'jpeg':
     case 'png':
@@ -136,53 +136,53 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
     case 'svg':
     case 'webp':
     case 'ico':
-      return icon(ImageIcon, 'text-xp-purple');
+      return icon(ImageIcon, 'text-muted-foreground');
     case 'mp4':
     case 'avi':
     case 'mkv':
     case 'mov':
     case 'webm':
-      return icon(Film, 'text-xp-red');
+      return icon(Film, 'text-bad');
     case 'mp3':
     case 'wav':
     case 'flac':
     case 'ogg':
     case 'aac':
-      return icon(Music, 'text-xp-cyan');
+      return icon(Music, 'text-muted-foreground');
     case 'pdf':
-      return icon(BookOpen, 'text-xp-red');
+      return icon(BookOpen, 'text-bad');
     case 'doc':
     case 'docx':
-      return icon(FileText, 'text-xp-blue');
+      return icon(FileText, 'text-foreground');
     case 'xls':
     case 'xlsx':
     case 'csv':
-      return icon(FileSpreadsheet, 'text-xp-green');
+      return icon(FileSpreadsheet, 'text-muted-foreground');
     case 'ppt':
     case 'pptx':
-      return icon(Presentation, 'text-xp-orange');
+      return icon(Presentation, 'text-muted-foreground');
     case 'zip':
     case 'rar':
     case '7z':
     case 'tar':
     case 'gz':
     case 'bz2':
-      return icon(Package, 'text-xp-orange');
+      return icon(Package, 'text-muted-foreground');
     case 'exe':
     case 'msi':
     case 'dmg':
     case 'app':
-      return icon(Settings, 'text-xp-text-muted');
+      return icon(Settings, 'text-text-dim');
     case 'sh':
     case 'bash':
     case 'zsh':
     case 'bat':
     case 'cmd':
-      return icon(Zap, 'text-xp-yellow');
+      return icon(Zap, 'text-muted-foreground');
     case 'chat':
-      return icon(MessageSquare, 'text-xp-purple');
+      return icon(MessageSquare, 'text-muted-foreground');
     default:
-      return icon(FileIcon, 'text-xp-text-muted');
+      return icon(FileIcon, 'text-text-dim');
   }
 };
 
@@ -636,10 +636,7 @@ export const slugifyThemeName = (name: string): string => {
 };
 
 // Theme utility function. Colours always come from the shared design tokens (data-theme is set by
-// lib/system-theme.ts), so any requested key means "system"; inline palette overrides are cleared.
+// lib/system-theme.ts), so any requested key means "system".
 export const applyTheme = (_requestedKey?: string) => {
-  const root = document.documentElement;
-  ['--xp-bg', '--xp-bg-gradient', '--xp-surface', '--xp-text', '--xp-blue'].forEach((v) =>
-    root.style.removeProperty(v),
-  );
+  // Nothing to apply: the shared tokens follow data-theme.
 };

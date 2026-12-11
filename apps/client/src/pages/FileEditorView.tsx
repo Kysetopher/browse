@@ -160,7 +160,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
 
   if (loading) {
     return (
-      <div className="text-xp-text-muted flex h-full items-center justify-center text-sm">
+      <div className="text-text-dim flex h-full items-center justify-center text-sm">
         {t('pages.editor.loading')}
       </div>
     );
@@ -168,39 +168,39 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
 
   if (error && !content) {
     return (
-      <div className="text-xp-text-muted flex h-full items-center justify-center px-4 text-center text-sm">
+      <div className="text-text-dim flex h-full items-center justify-center px-4 text-center text-sm">
         {error}
       </div>
     );
   }
 
   return (
-    <div className="bg-xp-bg flex min-h-0 flex-1 flex-col">
+    <div className="bg-surface flex min-h-0 flex-1 flex-col">
       {/* Toolbar */}
-      <div className="border-xp-border bg-xp-surface flex flex-shrink-0 items-center justify-between border-b px-4 py-2">
+      <div className="border-border bg-surface-dim flex flex-shrink-0 items-center justify-between border-b px-4 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="text-xp-text truncate text-sm font-medium" title={filePath}>
+          <span className="text-foreground truncate text-sm font-medium" title={filePath}>
             {fileName}
           </span>
           {isDirty && (
-            <span className="text-xp-orange bg-xp-orange/10 rounded px-1.5 py-0.5 text-xs font-medium">
+            <span className="text-muted-foreground bg-muted-foreground/10 rounded px-1.5 py-0.5 text-xs font-medium">
               {t('pages.editor.modified')}
             </span>
           )}
-          {saving && <span className="text-xp-text-muted text-xs">{t('pages.editor.saving')}</span>}
+          {saving && <span className="text-text-dim text-xs">{t('pages.editor.saving')}</span>}
         </div>
         <div className="flex items-center gap-1">
           <button
             onClick={handleCopy}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1.5 transition-colors"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1.5 transition-colors"
             title={t('pages.editor.titleCopyContents')}
           >
-            {copied ? <Check size={15} className="text-xp-green" /> : <Copy size={15} />}
+            {copied ? <Check size={15} className="text-muted-foreground" /> : <Copy size={15} />}
           </button>
           <button
             onClick={() => setWordWrap(!wordWrap)}
-            className={`hover:bg-xp-surface-light rounded p-1.5 transition-colors ${
-              wordWrap ? 'text-xp-blue' : 'text-xp-text-muted hover:text-xp-text'
+            className={`hover:bg-hover rounded p-1.5 transition-colors ${
+              wordWrap ? 'text-foreground' : 'text-text-dim hover:text-foreground'
             }`}
             title={t('pages.editor.titleToggleWordWrap')}
           >
@@ -209,7 +209,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
           <button
             onClick={handleRevert}
             disabled={!isDirty}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1.5 transition-colors disabled:opacity-30"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1.5 transition-colors disabled:opacity-30"
             title={t('pages.editor.titleRevertChanges')}
           >
             <RotateCcw size={15} />
@@ -217,7 +217,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
           <button
             onClick={handleSave}
             disabled={!isDirty || saving}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-blue rounded p-1.5 transition-colors disabled:opacity-30"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1.5 transition-colors disabled:opacity-30"
             title={t('pages.editor.titleSave')}
           >
             <Save size={15} />
@@ -225,18 +225,16 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
         </div>
       </div>
 
-      {error && (
-        <div className="bg-xp-red/10 text-xp-red flex-shrink-0 px-4 py-1.5 text-xs">{error}</div>
-      )}
+      {error && <div className="bg-bad/10 text-bad flex-shrink-0 px-4 py-1.5 text-xs">{error}</div>}
 
       {/* Editor area */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Line numbers */}
         <div
           ref={lineNumbersRef}
-          className="bg-xp-surface/50 border-xp-border flex-shrink-0 overflow-hidden border-r px-3 py-3 select-none"
+          className="bg-surface-dim/50 border-border flex-shrink-0 overflow-hidden border-r px-3 py-3 select-none"
         >
-          <div className="text-xp-text-muted text-right font-mono text-sm leading-[1.5rem]">
+          <div className="text-text-dim text-right font-mono text-sm leading-[1.5rem]">
             {Array.from({ length: lineCount }, (_, i) => (
               <div key={i}>{i + 1}</div>
             ))}
@@ -257,7 +255,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
           onSelect={emitCursorPosition}
           onScroll={handleScroll}
           spellCheck={false}
-          className={`text-xp-text flex-1 resize-none bg-transparent p-3 font-mono text-sm leading-[1.5rem] outline-none ${
+          className={`text-foreground flex-1 resize-none bg-transparent p-3 font-mono text-sm leading-[1.5rem] outline-none ${
             wordWrap ? 'break-words whitespace-pre-wrap' : 'overflow-x-auto whitespace-pre'
           }`}
           style={{ tabSize: 2 }}
@@ -265,7 +263,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
       </div>
 
       {/* Status bar */}
-      <div className="border-xp-border text-xp-text-muted bg-xp-surface flex flex-shrink-0 items-center justify-between border-t px-4 py-1.5 text-xs">
+      <div className="border-border text-text-dim bg-surface-dim flex flex-shrink-0 items-center justify-between border-t px-4 py-1.5 text-xs">
         <span>{t('pages.editor.lines', { count: lineCount })}</span>
         <span>{ext}</span>
       </div>

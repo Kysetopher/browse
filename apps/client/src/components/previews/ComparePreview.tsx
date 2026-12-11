@@ -108,8 +108,8 @@ const CompareHeader = React.memo(
           alignItems: 'center',
           gap: 8,
           padding: '8px 12px',
-          borderBottom: '1px solid var(--xp-border)',
-          background: 'var(--xp-surface)',
+          borderBottom: '1px solid var(--color-border)',
+          background: 'var(--color-surface-dim)',
           flexShrink: 0,
         }}
       >
@@ -120,7 +120,7 @@ const CompareHeader = React.memo(
             height="16"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="var(--xp-blue)"
+            stroke="var(--color-foreground)"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -131,7 +131,12 @@ const CompareHeader = React.memo(
             <path d="m15 9 6-6" />
           </svg>
           <span
-            style={{ fontSize: 12, fontWeight: 600, color: 'var(--xp-text)', whiteSpace: 'nowrap' }}
+            style={{
+              fontSize: 12,
+              fontWeight: 600,
+              color: 'var(--color-foreground)',
+              whiteSpace: 'nowrap',
+            }}
           >
             {t('previews.compare.comparing2Files')}
           </span>
@@ -148,10 +153,10 @@ const CompareHeader = React.memo(
             width: 28,
             height: 28,
             borderRadius: 4,
-            border: '1px solid var(--xp-border)',
+            border: '1px solid var(--color-border)',
             background: 'transparent',
             cursor: 'pointer',
-            color: 'var(--xp-text-secondary)',
+            color: 'var(--color-muted-foreground)',
             flexShrink: 0,
           }}
         >
@@ -184,7 +189,7 @@ const CompareHeader = React.memo(
             border: 'none',
             background: 'transparent',
             cursor: 'pointer',
-            color: 'var(--xp-text-secondary)',
+            color: 'var(--color-muted-foreground)',
             flexShrink: 0,
           }}
         >
@@ -218,9 +223,9 @@ const FileLabel: React.FC<{ file: FileEntry; side: 'left' | 'right' }> = ({
       padding: '6px 10px',
       fontSize: 11,
       fontWeight: 600,
-      color: 'var(--xp-text)',
-      background: 'var(--xp-bg)',
-      borderBottom: '1px solid var(--xp-border)',
+      color: 'var(--color-foreground)',
+      background: 'var(--color-surface)',
+      borderBottom: '1px solid var(--color-border)',
       overflow: 'hidden',
       textOverflow: 'ellipsis',
       whiteSpace: 'nowrap',
@@ -315,7 +320,7 @@ const TextCompare = React.memo(
             alignItems: 'center',
             justifyContent: 'center',
             flex: 1,
-            color: 'var(--xp-text-secondary)',
+            color: 'var(--color-muted-foreground)',
           }}
         >
           <div style={{ textAlign: 'center' }}>
@@ -333,7 +338,7 @@ const TextCompare = React.memo(
             alignItems: 'center',
             justifyContent: 'center',
             flex: 1,
-            color: 'var(--xp-red)',
+            color: 'var(--color-bad)',
             padding: 16,
           }}
         >
@@ -351,8 +356,8 @@ const TextCompare = React.memo(
             gap: 12,
             padding: '6px 10px',
             fontSize: 11,
-            color: 'var(--xp-text-secondary)',
-            borderBottom: '1px solid var(--xp-border)',
+            color: 'var(--color-muted-foreground)',
+            borderBottom: '1px solid var(--color-border)',
             flexShrink: 0,
             flexWrap: 'wrap',
           }}
@@ -371,8 +376,8 @@ const TextCompare = React.memo(
             })}
           </span>
           <span style={{ marginLeft: 'auto' }}>
-            <span style={{ color: 'var(--xp-green)' }}>+{stats.additions}</span>{' '}
-            <span style={{ color: 'var(--xp-red)' }}>-{stats.removals}</span>{' '}
+            <span style={{ color: 'var(--color-muted-foreground)' }}>+{stats.additions}</span>{' '}
+            <span style={{ color: 'var(--color-bad)' }}>-{stats.removals}</span>{' '}
             <span>
               {stats.unchanged} {t('previews.compare.same')}
             </span>
@@ -388,7 +393,7 @@ const TextCompare = React.memo(
               display: 'flex',
               flexDirection: 'column',
               minWidth: 0,
-              borderRight: '1px solid var(--xp-border)',
+              borderRight: '1px solid var(--color-border)',
             }}
           >
             <FileLabel file={leftFile} side="left" />
@@ -448,10 +453,11 @@ const DiffLineRow = React.memo(({ line, side }: { line: DiffLine; side: 'left' |
   let bgColor = 'transparent';
   if (!isBlank) {
     if (line.type === 'added') bgColor = 'color-mix(in srgb, var(--color-good) 12%, transparent)';
-    else if (line.type === 'removed')
-      {bgColor = 'color-mix(in srgb, var(--color-bad) 12%, transparent)';}
+    else if (line.type === 'removed') {
+      bgColor = 'color-mix(in srgb, var(--color-bad) 12%, transparent)';
+    }
   } else {
-    bgColor = 'var(--xp-bg)';
+    bgColor = 'var(--color-surface)';
   }
 
   return (
@@ -471,7 +477,7 @@ const DiffLineRow = React.memo(({ line, side }: { line: DiffLine; side: 'left' |
           flexShrink: 0,
           textAlign: 'right',
           paddingRight: 6,
-          color: 'var(--xp-text-secondary)',
+          color: 'var(--color-muted-foreground)',
           opacity: 0.5,
           userSelect: 'none',
         }}
@@ -488,7 +494,7 @@ const DiffLineRow = React.memo(({ line, side }: { line: DiffLine; side: 'left' |
           whiteSpace: 'pre',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
-          color: isBlank ? 'transparent' : 'var(--xp-text)',
+          color: isBlank ? 'transparent' : 'var(--color-foreground)',
         }}
       >
         {isBlank ? '\u00A0' : line.content}
@@ -520,7 +526,7 @@ const ImageCompare = React.memo(
             alignItems: 'center',
             gap: 12,
             padding: '6px 10px',
-            borderBottom: '1px solid var(--xp-border)',
+            borderBottom: '1px solid var(--color-border)',
             flexShrink: 0,
             fontSize: 11,
           }}
@@ -532,12 +538,12 @@ const ImageCompare = React.memo(
               style={{
                 padding: '2px 8px',
                 borderRadius: 4,
-                border: '1px solid var(--xp-border)',
-                background: mode === 'side-by-side' ? 'var(--xp-blue)' : 'transparent',
+                border: '1px solid var(--color-border)',
+                background: mode === 'side-by-side' ? 'var(--color-foreground)' : 'transparent',
                 color:
                   mode === 'side-by-side'
                     ? 'var(--color-primary-foreground)'
-                    : 'var(--xp-text-secondary)',
+                    : 'var(--color-muted-foreground)',
                 cursor: 'pointer',
                 fontSize: 11,
               }}
@@ -549,12 +555,12 @@ const ImageCompare = React.memo(
               style={{
                 padding: '2px 8px',
                 borderRadius: 4,
-                border: '1px solid var(--xp-border)',
-                background: mode === 'overlay' ? 'var(--xp-blue)' : 'transparent',
+                border: '1px solid var(--color-border)',
+                background: mode === 'overlay' ? 'var(--color-foreground)' : 'transparent',
                 color:
                   mode === 'overlay'
                     ? 'var(--color-primary-foreground)'
-                    : 'var(--xp-text-secondary)',
+                    : 'var(--color-muted-foreground)',
                 cursor: 'pointer',
                 fontSize: 11,
               }}
@@ -566,7 +572,7 @@ const ImageCompare = React.memo(
           {/* Opacity slider (overlay mode only) */}
           {mode === 'overlay' && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: 1 }}>
-              <span style={{ color: 'var(--xp-text-secondary)', fontSize: 11 }}>
+              <span style={{ color: 'var(--color-muted-foreground)', fontSize: 11 }}>
                 {t('previews.compare.opacity')}
               </span>
               <input
@@ -577,7 +583,7 @@ const ImageCompare = React.memo(
                 onChange={(e) => setOpacity(Number(e.target.value))}
                 style={{ flex: 1, maxWidth: 140 }}
               />
-              <span style={{ color: 'var(--xp-text-secondary)', fontSize: 11, minWidth: 32 }}>
+              <span style={{ color: 'var(--color-muted-foreground)', fontSize: 11, minWidth: 32 }}>
                 {opacity}%
               </span>
             </div>
@@ -593,7 +599,7 @@ const ImageCompare = React.memo(
                 flex: 1,
                 display: 'flex',
                 flexDirection: 'column',
-                borderRight: '1px solid var(--xp-border)',
+                borderRight: '1px solid var(--color-border)',
                 minWidth: 0,
               }}
             >
@@ -622,8 +628,8 @@ const ImageCompare = React.memo(
                 style={{
                   padding: '4px 8px',
                   fontSize: 10,
-                  color: 'var(--xp-text-secondary)',
-                  borderTop: '1px solid var(--xp-border)',
+                  color: 'var(--color-muted-foreground)',
+                  borderTop: '1px solid var(--color-border)',
                   textAlign: 'center',
                 }}
               >
@@ -659,8 +665,8 @@ const ImageCompare = React.memo(
                 style={{
                   padding: '4px 8px',
                   fontSize: 10,
-                  color: 'var(--xp-text-secondary)',
-                  borderTop: '1px solid var(--xp-border)',
+                  color: 'var(--color-muted-foreground)',
+                  borderTop: '1px solid var(--color-border)',
                   textAlign: 'center',
                 }}
               >
@@ -715,8 +721,8 @@ const ImageCompare = React.memo(
                 display: 'flex',
                 padding: '4px 8px',
                 fontSize: 10,
-                color: 'var(--xp-text-secondary)',
-                borderTop: '1px solid var(--xp-border)',
+                color: 'var(--color-muted-foreground)',
+                borderTop: '1px solid var(--color-border)',
                 justifyContent: 'space-around',
               }}
             >
@@ -791,8 +797,10 @@ const MetadataCompare = React.memo(
     return (
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
         {/* File labels */}
-        <div style={{ display: 'flex', borderBottom: '1px solid var(--xp-border)', flexShrink: 0 }}>
-          <div style={{ flex: 1, borderRight: '1px solid var(--xp-border)' }}>
+        <div
+          style={{ display: 'flex', borderBottom: '1px solid var(--color-border)', flexShrink: 0 }}
+        >
+          <div style={{ flex: 1, borderRight: '1px solid var(--color-border)' }}>
             <FileLabel file={leftFile} side="left" />
           </div>
           <div style={{ flex: 1 }}>
@@ -809,8 +817,8 @@ const MetadataCompare = React.memo(
                   style={{
                     textAlign: 'left',
                     padding: '4px 8px',
-                    borderBottom: '1px solid var(--xp-border)',
-                    color: 'var(--xp-text-secondary)',
+                    borderBottom: '1px solid var(--color-border)',
+                    color: 'var(--color-muted-foreground)',
                     fontWeight: 600,
                   }}
                 >
@@ -820,8 +828,8 @@ const MetadataCompare = React.memo(
                   style={{
                     textAlign: 'left',
                     padding: '4px 8px',
-                    borderBottom: '1px solid var(--xp-border)',
-                    color: 'var(--xp-text-secondary)',
+                    borderBottom: '1px solid var(--color-border)',
+                    color: 'var(--color-muted-foreground)',
                     fontWeight: 600,
                   }}
                 >
@@ -831,8 +839,8 @@ const MetadataCompare = React.memo(
                   style={{
                     textAlign: 'left',
                     padding: '4px 8px',
-                    borderBottom: '1px solid var(--xp-border)',
-                    color: 'var(--xp-text-secondary)',
+                    borderBottom: '1px solid var(--color-border)',
+                    color: 'var(--color-muted-foreground)',
                     fontWeight: 600,
                   }}
                 >
@@ -848,8 +856,8 @@ const MetadataCompare = React.memo(
                     <td
                       style={{
                         padding: '4px 8px',
-                        borderBottom: '1px solid var(--xp-border)',
-                        color: 'var(--xp-text-secondary)',
+                        borderBottom: '1px solid var(--color-border)',
+                        color: 'var(--color-muted-foreground)',
                         fontWeight: 500,
                       }}
                     >
@@ -858,8 +866,8 @@ const MetadataCompare = React.memo(
                     <td
                       style={{
                         padding: '4px 8px',
-                        borderBottom: '1px solid var(--xp-border)',
-                        color: 'var(--xp-text)',
+                        borderBottom: '1px solid var(--color-border)',
+                        color: 'var(--color-foreground)',
                         background: isDifferent
                           ? 'color-mix(in srgb, var(--color-warn) 10%, transparent)'
                           : 'transparent',
@@ -871,8 +879,8 @@ const MetadataCompare = React.memo(
                     <td
                       style={{
                         padding: '4px 8px',
-                        borderBottom: '1px solid var(--xp-border)',
-                        color: 'var(--xp-text)',
+                        borderBottom: '1px solid var(--color-border)',
+                        color: 'var(--color-foreground)',
                         background: isDifferent
                           ? 'color-mix(in srgb, var(--color-warn) 10%, transparent)'
                           : 'transparent',

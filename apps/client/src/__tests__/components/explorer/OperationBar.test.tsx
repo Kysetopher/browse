@@ -221,10 +221,10 @@ describe('OperationBar', () => {
 
       fireEvent.click(screen.getByText('Medium Icons'));
 
-      // The active mode button should have the text-xp-blue class
+      // The active mode button should have the text-foreground class
       const allMedium = screen.getAllByText('Medium Icons');
       const dropdownItem = allMedium[allMedium.length - 1].closest('button');
-      expect(dropdownItem).toHaveClass('text-xp-blue');
+      expect(dropdownItem).toHaveClass('text-foreground');
     });
   });
 

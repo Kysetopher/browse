@@ -35,7 +35,7 @@ export const SectionHeader = ({ label }: { label: string }) => {
       style={{
         fontSize: '10px',
         fontWeight: 600,
-        color: 'var(--xp-text-muted)',
+        color: 'var(--color-text-dim)',
         textTransform: 'uppercase',
         letterSpacing: '0.05em',
         margin: '0 0 6px 0',
@@ -239,12 +239,12 @@ export const TagsPanel = ({
               maxLength={32}
               style={{
                 width: '100%',
-                backgroundColor: 'var(--xp-bg)',
-                border: '1px solid var(--xp-border)',
+                backgroundColor: 'var(--color-surface)',
+                border: '1px solid var(--color-border)',
                 borderRadius: '6px',
                 padding: '5px 10px 5px 22px',
                 fontSize: '12px',
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
                 outline: 'none',
               }}
             />
@@ -260,7 +260,9 @@ export const TagsPanel = ({
               fontSize: '12px',
               fontWeight: 500,
               color: 'var(--color-primary-foreground)',
-              backgroundColor: newTagName.trim() ? 'var(--xp-blue)' : 'var(--xp-text-muted)',
+              backgroundColor: newTagName.trim()
+                ? 'var(--color-foreground)'
+                : 'var(--color-text-dim)',
               border: 'none',
               borderRadius: '6px',
               cursor: newTagName.trim() ? 'pointer' : 'not-allowed',
@@ -277,7 +279,7 @@ export const TagsPanel = ({
       {removableTags.length > 0 && (
         <div>
           <SectionHeader label={t('dialogs.batchMetadata.removeFromAll')} />
-          <p style={{ fontSize: '11px', color: 'var(--xp-text-muted)', margin: '0 0 6px 0' }}>
+          <p style={{ fontSize: '11px', color: 'var(--color-text-dim)', margin: '0 0 6px 0' }}>
             {t('dialogs.batchMetadata.clickToRemove')}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
@@ -321,7 +323,7 @@ export const TagsPanel = ({
                     borderRadius: '999px',
                     fontSize: '11px',
                     fontWeight: 500,
-                    color: 'var(--xp-text-muted)',
+                    color: 'var(--color-text-dim)',
                     backgroundColor: 'color-mix(in srgb, var(--color-bad) 15%, transparent)',
                     border: '1px solid color-mix(in srgb, var(--color-bad) 30%, transparent)',
                     textDecoration: 'line-through',
@@ -334,7 +336,7 @@ export const TagsPanel = ({
                       background: 'none',
                       border: 'none',
                       padding: 0,
-                      color: 'var(--xp-text-muted)',
+                      color: 'var(--color-text-dim)',
                       cursor: 'pointer',
                       fontSize: '10px',
                     }}
@@ -353,7 +355,7 @@ export const TagsPanel = ({
       {availableSystemTags.length > 0 && (
         <div>
           <SectionHeader label={t('dialogs.batchMetadata.availableTags')} />
-          <p style={{ fontSize: '11px', color: 'var(--xp-text-muted)', margin: '0 0 6px 0' }}>
+          <p style={{ fontSize: '11px', color: 'var(--color-text-dim)', margin: '0 0 6px 0' }}>
             {t('dialogs.batchMetadata.clickToAddToAll')}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
@@ -444,9 +446,10 @@ export const NotesPanel = ({
                 fontSize: '11px',
                 fontWeight: noteMode === mode ? 600 : 400,
                 color:
-                  noteMode === mode ? 'var(--color-primary-foreground)' : 'var(--xp-text-muted)',
-                backgroundColor: noteMode === mode ? 'var(--xp-blue)' : 'var(--xp-bg)',
-                border: `1px solid ${noteMode === mode ? 'var(--xp-blue)' : 'var(--xp-border)'}`,
+                  noteMode === mode ? 'var(--color-primary-foreground)' : 'var(--color-text-dim)',
+                backgroundColor:
+                  noteMode === mode ? 'var(--color-foreground)' : 'var(--color-surface)',
+                border: `1px solid ${noteMode === mode ? 'var(--color-foreground)' : 'var(--color-border)'}`,
                 borderRadius: '6px',
                 cursor: 'pointer',
               }}
@@ -457,7 +460,7 @@ export const NotesPanel = ({
             </button>
           ))}
         </div>
-        <p style={{ fontSize: '10px', color: 'var(--xp-text-muted)', margin: '4px 0 0 0' }}>
+        <p style={{ fontSize: '10px', color: 'var(--color-text-dim)', margin: '4px 0 0 0' }}>
           {noteMode === 'append'
             ? t('dialogs.batchMetadata.noteModeAppendDesc')
             : t('dialogs.batchMetadata.noteModeReplaceDesc')}
@@ -474,12 +477,12 @@ export const NotesPanel = ({
           placeholder={t('dialogs.batchMetadata.noteTitlePlaceholder')}
           style={{
             width: '100%',
-            backgroundColor: 'var(--xp-bg)',
-            border: '1px solid var(--xp-border)',
+            backgroundColor: 'var(--color-surface)',
+            border: '1px solid var(--color-border)',
             borderRadius: '6px',
             padding: '5px 10px',
             fontSize: '12px',
-            color: 'var(--xp-text)',
+            color: 'var(--color-foreground)',
             outline: 'none',
           }}
         />
@@ -495,12 +498,12 @@ export const NotesPanel = ({
           rows={5}
           style={{
             width: '100%',
-            backgroundColor: 'var(--xp-bg)',
-            border: '1px solid var(--xp-border)',
+            backgroundColor: 'var(--color-surface)',
+            border: '1px solid var(--color-border)',
             borderRadius: '6px',
             padding: '8px 10px',
             fontSize: '12px',
-            color: 'var(--xp-text)',
+            color: 'var(--color-foreground)',
             outline: 'none',
             resize: 'vertical',
             fontFamily: 'inherit',
@@ -517,8 +520,8 @@ export const NotesPanel = ({
             maxHeight: '140px',
             overflowY: 'auto',
             borderRadius: '6px',
-            border: '1px solid var(--xp-border)',
-            backgroundColor: 'var(--xp-bg)',
+            border: '1px solid var(--color-border)',
+            backgroundColor: 'var(--color-surface)',
           }}
         >
           {files.map((file) => {
@@ -528,14 +531,14 @@ export const NotesPanel = ({
                 key={file.path}
                 style={{
                   padding: '6px 10px',
-                  borderBottom: '1px solid var(--xp-border)',
+                  borderBottom: '1px solid var(--color-border)',
                   fontSize: '11px',
                 }}
               >
                 <div
                   style={{
                     fontWeight: 500,
-                    color: 'var(--xp-text)',
+                    color: 'var(--color-foreground)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '4px',
@@ -545,19 +548,19 @@ export const NotesPanel = ({
                     style={{
                       width: '10px',
                       height: '10px',
-                      color: 'var(--xp-text-muted)',
+                      color: 'var(--color-text-dim)',
                       flexShrink: 0,
                     }}
                   />
                   {file.name}
-                  <span style={{ color: 'var(--xp-text-muted)', fontWeight: 400 }}>
+                  <span style={{ color: 'var(--color-text-dim)', fontWeight: 400 }}>
                     {t('dialogs.batchMetadata.noteCount', { count: notes.length })}
                   </span>
                 </div>
                 {notes.length > 0 && (
                   <div
                     style={{
-                      color: 'var(--xp-text-muted)',
+                      color: 'var(--color-text-dim)',
                       marginTop: '2px',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',

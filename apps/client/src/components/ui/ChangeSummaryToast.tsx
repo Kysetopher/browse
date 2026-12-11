@@ -57,9 +57,8 @@ const ChangeSummaryToast = React.memo(
       zIndex: 9999,
       minWidth: 320,
       maxWidth: 420,
-      background: 'var(--xp-surface, color-mix(in srgb, var(--color-primary) 95%, transparent))',
-      border:
-        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 10%, transparent))',
+      background: 'var(--color-surface-dim)',
+      border: '1px solid var(--color-border)',
       borderRadius: 8,
       backdropFilter: 'blur(12px)',
       boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
@@ -79,7 +78,7 @@ const ChangeSummaryToast = React.memo(
     const iconStyle: React.CSSProperties = {
       width: 18,
       height: 18,
-      color: 'var(--xp-blue, var(--color-primary))',
+      color: 'var(--color-foreground)',
       flexShrink: 0,
     };
 
@@ -87,12 +86,12 @@ const ChangeSummaryToast = React.memo(
       flex: 1,
       fontSize: 12,
       fontWeight: 600,
-      color: 'var(--xp-text, var(--color-primary))',
+      color: 'var(--color-foreground)',
     };
 
     const subtitleStyle: React.CSSProperties = {
       fontSize: 11,
-      color: 'var(--xp-text-muted, var(--color-primary))',
+      color: 'var(--color-text-dim)',
       display: 'flex',
       alignItems: 'center',
       gap: 8,
@@ -123,28 +122,26 @@ const ChangeSummaryToast = React.memo(
 
     const reviewBtnStyle: React.CSSProperties = {
       ...btnBase,
-      background: 'var(--xp-blue, var(--color-primary))',
+      background: 'var(--color-foreground)',
       color: 'var(--color-primary-foreground)',
     };
 
     const expandBtnStyle: React.CSSProperties = {
       ...btnBase,
-      background:
-        'var(--xp-surface-light, color-mix(in srgb, var(--color-foreground) 6%, transparent))',
-      color: 'var(--xp-text-muted, var(--color-primary))',
+      background: 'var(--color-hover)',
+      color: 'var(--color-text-dim)',
     };
 
     const dismissBtnStyle: React.CSSProperties = {
       ...btnBase,
       background: 'transparent',
-      color: 'var(--xp-text-muted, var(--color-primary))',
+      color: 'var(--color-text-dim)',
     };
 
     const listStyle: React.CSSProperties = {
       maxHeight: 180,
       overflowY: 'auto',
-      borderTop:
-        '1px solid var(--xp-border, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))',
+      borderTop: '1px solid var(--color-border)',
       padding: '6px 0',
     };
 
@@ -154,7 +151,7 @@ const ChangeSummaryToast = React.memo(
       gap: 6,
       padding: '3px 12px',
       fontSize: 11,
-      color: 'var(--xp-text, var(--color-primary))',
+      color: 'var(--color-foreground)',
     });
 
     const typeIndicatorStyle = (color: string): React.CSSProperties => ({
@@ -233,9 +230,7 @@ const ChangeSummaryToast = React.memo(
                 >
                   {change.name}
                 </span>
-                <span style={{ fontSize: 10, color: 'var(--xp-text-muted, var(--color-primary))' }}>
-                  {change.type}
-                </span>
+                <span style={{ fontSize: 10, color: 'var(--color-text-dim)' }}>{change.type}</span>
               </div>
             ))}
           </div>

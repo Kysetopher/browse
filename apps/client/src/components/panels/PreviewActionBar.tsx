@@ -231,8 +231,8 @@ const PreviewActionBar = ({ file }: PreviewActionBarProps) => {
     flexWrap: 'wrap',
     gap: '2px',
     padding: '6px 8px',
-    borderBottom: '1px solid var(--xp-border)',
-    background: 'var(--xp-surface)',
+    borderBottom: '1px solid var(--color-border)',
+    background: 'var(--color-surface-dim)',
     alignItems: 'center',
     position: 'relative',
   };
@@ -246,7 +246,7 @@ const PreviewActionBar = ({ file }: PreviewActionBarProps) => {
     borderRadius: '4px',
     border: '1px solid transparent',
     background: 'transparent',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     fontSize: '11px',
     lineHeight: 1,
     cursor: 'pointer',
@@ -261,7 +261,7 @@ const PreviewActionBar = ({ file }: PreviewActionBarProps) => {
     top: '50%',
     transform: 'translateY(-50%)',
     fontSize: '10px',
-    color: 'var(--xp-green, var(--color-good))',
+    color: 'var(--color-muted-foreground)',
     pointerEvents: 'none',
     animation: 'fadeIn 0.15s ease-out',
   };
@@ -279,16 +279,16 @@ const PreviewActionBar = ({ file }: PreviewActionBarProps) => {
             const target = e.currentTarget;
             target.style.background = danger
               ? 'color-mix(in srgb, var(--color-bad) 15%, transparent)'
-              : 'var(--xp-surface-light, color-mix(in srgb, var(--color-primary-foreground) 6%, transparent))';
-            target.style.color = danger ? 'var(--xp-red, var(--color-bad))' : 'var(--xp-text)';
+              : 'var(--color-hover)';
+            target.style.color = danger ? 'var(--color-bad)' : 'var(--color-foreground)';
             target.style.borderColor = danger
               ? 'color-mix(in srgb, var(--color-bad) 30%, transparent)'
-              : 'var(--xp-border)';
+              : 'var(--color-border)';
           }}
           onMouseLeave={(e) => {
             const target = e.currentTarget;
             target.style.background = 'transparent';
-            target.style.color = 'var(--xp-text-secondary)';
+            target.style.color = 'var(--color-muted-foreground)';
             target.style.borderColor = 'transparent';
           }}
         >

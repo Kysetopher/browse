@@ -330,17 +330,17 @@ const CodeAIActions: React.FC<CodeAIActionsProps> = ({ filePath, language, conte
   // ── Render ──────────────────────────────────────────────────────────────
 
   return (
-    <div className="border-xp-border bg-xp-surface border-b">
+    <div className="border-border bg-surface-dim border-b">
       {/* Action buttons row */}
       <div className="flex flex-wrap items-center gap-1.5 px-2 py-1.5">
-        <span className="text-xp-text-muted mr-1 text-[10px] font-medium tracking-wider uppercase">
+        <span className="text-text-dim mr-1 text-[10px] font-medium tracking-wider uppercase">
           AI
         </span>
 
         <button
           onClick={handleExplain}
           disabled={loading !== null}
-          className="text-xp-text-secondary hover:bg-xp-surface-light hover:text-xp-text border-xp-border inline-flex items-center gap-1 rounded border border-transparent px-2 py-1 text-[11px] transition-colors disabled:opacity-50"
+          className="text-muted-foreground hover:bg-hover hover:text-foreground border-border inline-flex items-center gap-1 rounded border border-transparent px-2 py-1 text-[11px] transition-colors disabled:opacity-50"
           title="Send this code to AI Chat for explanation"
         >
           <ExplainIcon />
@@ -350,7 +350,7 @@ const CodeAIActions: React.FC<CodeAIActionsProps> = ({ filePath, language, conte
         <button
           onClick={handleFindReferences}
           disabled={loading !== null}
-          className="text-xp-text-secondary hover:bg-xp-surface-light hover:text-xp-text border-xp-border inline-flex items-center gap-1 rounded border border-transparent px-2 py-1 text-[11px] transition-colors disabled:opacity-50"
+          className="text-muted-foreground hover:bg-hover hover:text-foreground border-border inline-flex items-center gap-1 rounded border border-transparent px-2 py-1 text-[11px] transition-colors disabled:opacity-50"
           title="Search the workspace for references to functions/classes in this file"
         >
           {loading === 'references' ? <SpinnerIcon /> : <SearchIcon />}
@@ -360,7 +360,7 @@ const CodeAIActions: React.FC<CodeAIActionsProps> = ({ filePath, language, conte
         <button
           onClick={handleSuggestImprovements}
           disabled={loading !== null}
-          className="text-xp-text-secondary hover:bg-xp-surface-light hover:text-xp-text border-xp-border inline-flex items-center gap-1 rounded border border-transparent px-2 py-1 text-[11px] transition-colors disabled:opacity-50"
+          className="text-muted-foreground hover:bg-hover hover:text-foreground border-border inline-flex items-center gap-1 rounded border border-transparent px-2 py-1 text-[11px] transition-colors disabled:opacity-50"
           title="Ask AI to review this code and suggest improvements"
         >
           <ImprovementIcon />
@@ -368,28 +368,28 @@ const CodeAIActions: React.FC<CodeAIActionsProps> = ({ filePath, language, conte
         </button>
 
         {feedbackText && (
-          <span className="text-xp-green text-[10px] opacity-80">{feedbackText}</span>
+          <span className="text-muted-foreground text-[10px] opacity-80">{feedbackText}</span>
         )}
       </div>
 
       {/* Reference results panel */}
       {showReferences && references && references.length > 0 && (
-        <div className="border-xp-border border-t px-2 py-1.5">
+        <div className="border-border border-t px-2 py-1.5">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-xp-text-muted text-[10px] font-medium">
+            <span className="text-text-dim text-[10px] font-medium">
               {references.length} reference{references.length !== 1 ? 's' : ''} found
             </span>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleSendReferencesToChat}
-                className="text-xp-blue text-[10px] hover:underline"
+                className="text-foreground text-[10px] hover:underline"
                 title="Send references to AI Chat for analysis"
               >
                 Analyze in Chat
               </button>
               <button
                 onClick={() => setShowReferences(false)}
-                className="text-xp-text-muted text-[10px] hover:underline"
+                className="text-text-dim text-[10px] hover:underline"
               >
                 Close
               </button>
@@ -399,12 +399,12 @@ const CodeAIActions: React.FC<CodeAIActionsProps> = ({ filePath, language, conte
             {references.slice(0, 20).map((ref) => (
               <div
                 key={`${ref.file}-${ref.line}-${ref.text.slice(0, 40)}`}
-                className="hover:bg-xp-surface-light flex items-baseline gap-2 rounded px-1 py-0.5 text-[10px]"
+                className="hover:bg-hover flex items-baseline gap-2 rounded px-1 py-0.5 text-[10px]"
               >
-                <span className="text-xp-blue shrink-0 font-mono">
+                <span className="text-foreground shrink-0 font-mono">
                   {ref.file}:{ref.line}
                 </span>
-                <span className="text-xp-text-muted truncate">{ref.text}</span>
+                <span className="text-text-dim truncate">{ref.text}</span>
               </div>
             ))}
           </ScrollArea>

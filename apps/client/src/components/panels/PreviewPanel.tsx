@@ -104,9 +104,9 @@ const EnhancedFilePreview: React.FC<{
   if (error) {
     return (
       <div className="mt-4">
-        <h4 className="text-xp-text mb-2 text-xs font-semibold">Preview Error</h4>
+        <h4 className="text-foreground mb-2 text-xs font-semibold">Preview Error</h4>
         <div
-          className="bg-xp-surface border-xp-border text-xp-text-secondary rounded border p-4 text-center"
+          className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center"
           role="alert"
         >
           <svg
@@ -137,13 +137,13 @@ const EnhancedFilePreview: React.FC<{
     <div className="flex h-full items-center justify-center">
       <div className="text-center">
         <div className="mb-4 text-4xl">{getFileIcon(file)}</div>
-        <p className="text-xp-text-secondary mb-2 text-sm">No preview available</p>
-        <p className="text-xp-text-secondary text-xs">
+        <p className="text-muted-foreground mb-2 text-sm">No preview available</p>
+        <p className="text-muted-foreground text-xs">
           {file.size > 50 * 1024 * 1024
             ? 'File is too large for preview'
             : 'Preview not supported for this file type'}
         </p>
-        <p className="text-xp-text-secondary mt-1 text-xs">Double-click to open</p>
+        <p className="text-muted-foreground mt-1 text-xs">Double-click to open</p>
       </div>
     </div>
   );
@@ -161,33 +161,33 @@ const FolderDetails: React.FC<{
 
   return (
     <div className="flex h-full flex-col items-center justify-center">
-      <div className="bg-xp-surface border-xp-border max-w-sm rounded border p-6 text-center">
+      <div className="bg-surface-dim border-border max-w-sm rounded border p-6 text-center">
         <div className="mb-4 text-4xl">{getFileIcon(file)}</div>
-        <h4 className="text-xp-text mb-4 text-sm font-medium">Folder Contents</h4>
+        <h4 className="text-foreground mb-4 text-sm font-medium">Folder Contents</h4>
         <div className="space-y-3 text-sm">
           {folderSize && (
             <>
               <div className="flex justify-between">
-                <span className="text-xp-text-secondary">Total Size:</span>
+                <span className="text-muted-foreground">Total Size:</span>
                 <span>{formatFileSize(folderSize.total_size)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-xp-text-secondary">Files:</span>
+                <span className="text-muted-foreground">Files:</span>
                 <span>{folderSize.file_count}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-xp-text-secondary">Folders:</span>
+                <span className="text-muted-foreground">Folders:</span>
                 <span>{folderSize.dir_count}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-xp-text-secondary">Total Items:</span>
+                <span className="text-muted-foreground">Total Items:</span>
                 <span>{folderSize.file_count + folderSize.dir_count}</span>
               </div>
             </>
           )}
           {calculating && (
             <div className="py-2 text-center">
-              <div className="text-xp-text-secondary inline-flex items-center">
+              <div className="text-muted-foreground inline-flex items-center">
                 <svg className="mr-2 -ml-1 h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
                   <circle
                     className="opacity-25"
@@ -208,7 +208,7 @@ const FolderDetails: React.FC<{
             </div>
           )}
           {!folderSize && !calculating && (
-            <div className="text-xp-text-secondary py-2 text-center text-xs">
+            <div className="text-muted-foreground py-2 text-center text-xs">
               Click to calculate folder size
             </div>
           )}
@@ -302,7 +302,7 @@ const PreviewPanel = ({
   if (!selectedFile) {
     return (
       <div
-        className="text-xp-text-secondary flex h-full items-center justify-center text-center"
+        className="text-muted-foreground flex h-full items-center justify-center text-center"
         role="region"
         aria-label="No file selected for preview"
       >
@@ -374,11 +374,11 @@ const PreviewPanel = ({
       <PreviewActionBar file={selectedFile} />
 
       {/* Collapsible File Properties Section */}
-      <div className="border-xp-border bg-xp-surface border-t">
+      <div className="border-border bg-surface-dim border-t">
         {/* Properties Header - Always visible */}
         <button
           onClick={() => setShowProperties(!showProperties)}
-          className="hover:bg-xp-surface-light flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
+          className="hover:bg-hover flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
           aria-expanded={showProperties}
           aria-label={`${showProperties ? 'Hide' : 'Show'} file properties`}
         >
@@ -388,7 +388,7 @@ const PreviewPanel = ({
               <h3 className="truncate text-sm font-medium" title={selectedFile.name}>
                 {selectedFile.name}
               </h3>
-              <p className="text-xp-text-secondary text-xs">
+              <p className="text-muted-foreground text-xs">
                 {selectedFile.is_dir ? 'Folder' : formatFileSize(selectedFile.size)}
               </p>
             </div>
@@ -411,43 +411,43 @@ const PreviewPanel = ({
           <div className="px-3 pb-3">
             <div className="space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-xp-text-secondary">Type:</span>
+                <span className="text-muted-foreground">Type:</span>
                 <span>{selectedFile.is_dir ? 'Folder' : 'File'}</span>
               </div>
 
               {!selectedFile.is_dir && (
                 <div className="flex justify-between">
-                  <span className="text-xp-text-secondary">Size:</span>
+                  <span className="text-muted-foreground">Size:</span>
                   <span>{formatFileSize(selectedFile.size)}</span>
                 </div>
               )}
 
               <div className="flex justify-between">
-                <span className="text-xp-text-secondary">Modified:</span>
+                <span className="text-muted-foreground">Modified:</span>
                 <span>{formatDate(selectedFile.modified)}</span>
               </div>
 
               {selectedFile.mime_type && (
                 <div className="flex justify-between">
-                  <span className="text-xp-text-secondary">MIME Type:</span>
+                  <span className="text-muted-foreground">MIME Type:</span>
                   <span className="break-all">{selectedFile.mime_type}</span>
                 </div>
               )}
 
               <div className="flex justify-between">
-                <span className="text-xp-text-secondary">Category:</span>
+                <span className="text-muted-foreground">Category:</span>
                 <span className="capitalize">{category}</span>
               </div>
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xp-text-secondary">Path:</span>
+                  <span className="text-muted-foreground">Path:</span>
                   <button
                     onClick={handleCopyPath}
-                    className={`border-xp-border rounded border px-2 py-1 text-xs transition-colors ${
+                    className={`border-border rounded border px-2 py-1 text-xs transition-colors ${
                       copyFeedback
-                        ? 'bg-xp-green border-xp-border text-xp-green bg-opacity-20'
-                        : 'bg-xp-bg hover:bg-xp-surface-light'
+                        ? 'bg-muted-foreground border-border text-muted-foreground bg-opacity-20'
+                        : 'bg-surface hover:bg-hover'
                     }`}
                     title="Copy path to clipboard"
                     aria-label={
@@ -457,7 +457,7 @@ const PreviewPanel = ({
                     {copyFeedback ? 'Copied!' : 'Copy'}
                   </button>
                 </div>
-                <div className="bg-xp-bg border-xp-border rounded border p-2 font-mono text-xs break-all">
+                <div className="bg-surface border-border rounded border p-2 font-mono text-xs break-all">
                   {selectedFile.path}
                 </div>
               </div>

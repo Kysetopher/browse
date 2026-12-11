@@ -132,21 +132,21 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-xp-surface border-xp-border mx-4 flex max-h-[80vh] w-full max-w-lg flex-col overflow-hidden rounded-lg border shadow-2xl">
+      <div className="bg-surface-dim border-border mx-4 flex max-h-[80vh] w-full max-w-lg flex-col overflow-hidden rounded-lg border shadow-2xl">
         {/* Header */}
-        <div className="border-xp-border flex flex-shrink-0 items-center justify-between border-b px-4 py-3">
+        <div className="border-border flex flex-shrink-0 items-center justify-between border-b px-4 py-3">
           <div className="flex items-center space-x-2">
-            <StickyNote className="text-xp-text-muted h-4 w-4" />
+            <StickyNote className="text-text-dim h-4 w-4" />
             <div>
-              <h2 className="text-xp-text text-sm font-semibold">{t('dialogs.notes.title')}</h2>
-              <p className="text-xp-text-muted max-w-xs truncate text-xs" title={filePath}>
+              <h2 className="text-foreground text-sm font-semibold">{t('dialogs.notes.title')}</h2>
+              <p className="text-text-dim max-w-xs truncate text-xs" title={filePath}>
                 {fileName}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1 transition-colors"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1 transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -157,24 +157,24 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
           <div className="space-y-3 px-4 py-3">
             {/* eslint-disable-next-line no-nested-ternary */}
             {loading ? (
-              <p className="text-xp-text-muted text-sm">{t('common.loading')}</p>
+              <p className="text-text-dim text-sm">{t('common.loading')}</p>
             ) : notes.length === 0 && !showAddForm ? (
-              <p className="text-xp-text-muted text-sm italic">{t('dialogs.notes.empty')}</p>
+              <p className="text-text-dim text-sm italic">{t('dialogs.notes.empty')}</p>
             ) : (
               notes.map((note) => (
-                <div key={note.id} className="border-xp-border overflow-hidden rounded-md border">
+                <div key={note.id} className="border-border overflow-hidden rounded-md border">
                   {/* Note header */}
                   <button
-                    className="hover:bg-xp-surface-light flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
+                    className="hover:bg-hover flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
                     onClick={() => setExpandedNoteId(expandedNoteId === note.id ? null : note.id)}
                   >
                     <div className="flex min-w-0 items-center space-x-2">
                       {expandedNoteId === note.id ? (
-                        <ChevronDown className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                        <ChevronDown className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
                       ) : (
-                        <ChevronRight className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
+                        <ChevronRight className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
                       )}
-                      <span className="text-xp-text truncate text-sm font-medium">
+                      <span className="text-foreground truncate text-sm font-medium">
                         {note.title}
                       </span>
                     </div>
@@ -184,7 +184,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
                           e.stopPropagation();
                           startEditing(note);
                         }}
-                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-blue rounded p-1 transition-colors"
+                        className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1 transition-colors"
                         title={t('common.edit')}
                       >
                         <Pencil className="h-3 w-3" />
@@ -194,7 +194,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
                           e.stopPropagation();
                           handleDeleteNote(note.id);
                         }}
-                        className="hover:bg-xp-surface-light text-xp-text-muted hover:text-bad rounded p-1 transition-colors"
+                        className="hover:bg-hover text-text-dim hover:text-bad rounded p-1 transition-colors"
                         title={t('common.delete')}
                       >
                         <Trash2 className="h-3 w-3" />
@@ -204,34 +204,34 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
 
                   {/* Expanded content */}
                   {expandedNoteId === note.id && (
-                    <div className="border-xp-border border-t px-3 pb-3">
+                    <div className="border-border border-t px-3 pb-3">
                       {editingNoteId === note.id ? (
                         <div className="space-y-2 pt-2">
                           <input
                             type="text"
                             value={editTitle}
                             onChange={(e) => setEditTitle(e.target.value)}
-                            className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                            className="bg-surface border-border text-foreground focus:border-foreground w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                             placeholder={t('dialogs.notes.titlePlaceholder')}
                           />
                           <textarea
                             value={editContent}
                             onChange={(e) => setEditContent(e.target.value)}
                             rows={5}
-                            className="bg-xp-bg border-xp-border text-xp-text focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                            className="bg-surface border-border text-foreground focus:border-foreground w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                             placeholder={t('dialogs.notes.contentPlaceholder')}
                           />
                           <div className="flex items-center justify-end space-x-2">
                             <button
                               onClick={() => setEditingNoteId(null)}
-                              className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
+                              className="text-text-dim hover:text-foreground rounded px-2.5 py-1 text-xs transition-colors"
                             >
                               {t('common.cancel')}
                             </button>
                             <button
                               onClick={() => handleUpdateNote(note.id)}
                               disabled={saving || !editTitle.trim()}
-                              className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
+                              className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
                             >
                               <Check className="h-3 w-3" />
                               <span>{t('common.save')}</span>
@@ -240,14 +240,14 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
                         </div>
                       ) : (
                         <div className="pt-2">
-                          <p className="text-xp-text text-sm whitespace-pre-wrap">
+                          <p className="text-foreground text-sm whitespace-pre-wrap">
                             {note.content || (
-                              <span className="text-xp-text-muted italic">
+                              <span className="text-text-dim italic">
                                 {t('dialogs.notes.noContent')}
                               </span>
                             )}
                           </p>
-                          <p className="text-xp-text-muted mt-2 text-xs">
+                          <p className="text-text-dim mt-2 text-xs">
                             {t('dialogs.notes.updated', {
                               date: new Date(note.updated_at).toLocaleString(),
                             })}
@@ -262,7 +262,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
 
             {/* Add note form */}
             {showAddForm && (
-              <div className="border-xp-blue border-opacity-50 space-y-2 rounded-md border p-3">
+              <div className="border-foreground border-opacity-50 space-y-2 rounded-md border p-3">
                 <input
                   ref={titleInputRef}
                   type="text"
@@ -271,7 +271,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
                   onKeyDown={(e) => {
                     if (e.key === 'Escape') setShowAddForm(false);
                   }}
-                  className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                  className="bg-surface border-border text-foreground placeholder-text-dim focus:border-foreground w-full rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                   placeholder={t('dialogs.notes.titlePlaceholder')}
                   maxLength={100}
                 />
@@ -279,20 +279,20 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
                   value={newContent}
                   onChange={(e) => setNewContent(e.target.value)}
                   rows={4}
-                  className="bg-xp-bg border-xp-border text-xp-text placeholder-xp-text-muted focus:border-xp-blue w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
+                  className="bg-surface border-border text-foreground placeholder-text-dim focus:border-foreground w-full resize-y rounded border px-3 py-1.5 text-sm transition-colors focus:outline-none"
                   placeholder={t('dialogs.notes.contentPlaceholder')}
                 />
                 <div className="flex items-center justify-end space-x-2">
                   <button
                     onClick={() => setShowAddForm(false)}
-                    className="text-xp-text-muted hover:text-xp-text rounded px-2.5 py-1 text-xs transition-colors"
+                    className="text-text-dim hover:text-foreground rounded px-2.5 py-1 text-xs transition-colors"
                   >
                     {t('common.cancel')}
                   </button>
                   <button
                     onClick={handleAddNote}
                     disabled={saving || !newTitle.trim()}
-                    className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
+                    className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1 rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40"
                   >
                     {saving ? (
                       <span className="border-border h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
@@ -315,15 +315,15 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
         </ScrollArea>
 
         {/* Footer */}
-        <div className="border-xp-border flex flex-shrink-0 items-center justify-between border-t px-4 py-3">
-          <span className="text-xp-text-muted text-xs">
+        <div className="border-border flex flex-shrink-0 items-center justify-between border-t px-4 py-3">
+          <span className="text-text-dim text-xs">
             {t('dialogs.notes.noteCount', { count: notes.length })}
           </span>
           <div className="flex items-center space-x-2">
             {!showAddForm && (
               <button
                 onClick={() => setShowAddForm(true)}
-                className="bg-xp-blue text-primary-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors"
+                className="bg-selection text-foreground hover:bg-opacity-90 flex items-center space-x-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{t('dialogs.notes.addNote')}</span>
@@ -331,7 +331,7 @@ const FileNotesDialog = ({ isOpen, onClose, filePath, onSaved }: FileNotesDialog
             )}
             <button
               onClick={onClose}
-              className="text-xp-text-muted hover:text-xp-text hover:bg-xp-surface-light rounded px-3 py-1.5 text-sm transition-colors"
+              className="text-text-dim hover:text-foreground hover:bg-hover rounded px-3 py-1.5 text-sm transition-colors"
             >
               {t('common.close')}
             </button>

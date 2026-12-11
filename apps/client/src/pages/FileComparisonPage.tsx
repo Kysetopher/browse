@@ -172,7 +172,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'var(--xp-surface)',
+          backgroundColor: 'var(--color-surface-dim)',
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
@@ -180,11 +180,11 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
             style={{
               width: 24,
               height: 24,
-              color: 'var(--xp-blue)',
+              color: 'var(--color-foreground)',
               animation: 'spin 1s linear infinite',
             }}
           />
-          <div style={{ fontSize: 13, color: 'var(--xp-text)' }}>Comparing files...</div>
+          <div style={{ fontSize: 13, color: 'var(--color-foreground)' }}>Comparing files...</div>
         </div>
       </div>
     );
@@ -199,7 +199,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'var(--xp-surface)',
+          backgroundColor: 'var(--color-surface-dim)',
         }}
       >
         <div style={{ textAlign: 'center' }}>
@@ -208,10 +208,10 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
               width: 40,
               height: 40,
               margin: '0 auto 12px',
-              color: 'var(--xp-text-secondary)',
+              color: 'var(--color-muted-foreground)',
             }}
           />
-          <div style={{ fontSize: 13, color: 'var(--xp-text)', marginBottom: 12 }}>
+          <div style={{ fontSize: 13, color: 'var(--color-foreground)', marginBottom: 12 }}>
             Comparison failed
           </div>
           <button
@@ -220,7 +220,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
               padding: '6px 12px',
               fontSize: 12,
               borderRadius: 4,
-              backgroundColor: 'var(--xp-blue)',
+              backgroundColor: 'var(--color-foreground)',
               color: 'var(--color-primary-foreground)',
               border: 'none',
               cursor: 'pointer',
@@ -243,7 +243,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: 'var(--xp-surface)',
+          backgroundColor: 'var(--color-surface-dim)',
           overflow: 'hidden',
         }}
       >
@@ -276,7 +276,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
                 justifyContent: 'center',
                 padding: 16,
                 overflow: 'auto',
-                borderRight: i === 0 ? '1px solid var(--xp-border)' : undefined,
+                borderRight: i === 0 ? '1px solid var(--color-border)' : undefined,
               }}
             >
               <img
@@ -300,7 +300,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: 'var(--xp-surface)',
+          backgroundColor: 'var(--color-surface-dim)',
           overflow: 'hidden',
         }}
       >
@@ -333,7 +333,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
                 justifyContent: 'center',
                 padding: 16,
                 overflow: 'auto',
-                borderRight: i === 0 ? '1px solid var(--xp-border)' : undefined,
+                borderRight: i === 0 ? '1px solid var(--color-border)' : undefined,
               }}
             >
               <video
@@ -355,7 +355,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
-        backgroundColor: 'var(--xp-surface)',
+        backgroundColor: 'var(--color-surface-dim)',
         overflow: 'hidden',
       }}
     >
@@ -417,14 +417,14 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
           alignItems: 'center',
           gap: 16,
           padding: '5px 16px',
-          borderTop: '1px solid var(--xp-border)',
+          borderTop: '1px solid var(--color-border)',
           fontSize: 10,
-          color: 'var(--xp-text-secondary)',
+          color: 'var(--color-muted-foreground)',
           flexShrink: 0,
         }}
       >
-        <span style={{ color: 'var(--xp-green)' }}>+{metadata.linesAdded}</span>
-        <span style={{ color: 'var(--xp-red)' }}>-{metadata.linesRemoved}</span>
+        <span style={{ color: 'var(--color-muted-foreground)' }}>+{metadata.linesAdded}</span>
+        <span style={{ color: 'var(--color-bad)' }}>-{metadata.linesRemoved}</span>
         <span>
           {metadata.totalLines1} / {metadata.totalLines2} lines
         </span>

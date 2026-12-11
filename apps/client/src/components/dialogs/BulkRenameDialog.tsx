@@ -32,7 +32,7 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
     >
       <div
         style={{
-          backgroundColor: 'var(--xp-surface)',
+          backgroundColor: 'var(--color-surface-dim)',
           borderRadius: 12,
           boxShadow: '0 25px 50px rgba(0,0,0,0.5)',
           width: 820,
@@ -41,7 +41,7 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          border: '1px solid var(--xp-border)',
+          border: '1px solid var(--color-border)',
         }}
       >
         {/* Header */}
@@ -51,7 +51,7 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '16px 24px',
-            borderBottom: '1px solid var(--xp-border)',
+            borderBottom: '1px solid var(--color-border)',
             flexShrink: 0,
           }}
         >
@@ -59,26 +59,28 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path
                 d="M3 5h14M3 10h10M3 15h6"
-                stroke="var(--xp-blue)"
+                stroke="var(--color-foreground)"
                 strokeWidth="2"
                 strokeLinecap="round"
               />
               <path
                 d="M15 13l2 2-2 2"
-                stroke="var(--xp-blue)"
+                stroke="var(--color-foreground)"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-            <h2 style={{ fontSize: 18, fontWeight: 600, color: 'var(--xp-text)', margin: 0 }}>
+            <h2
+              style={{ fontSize: 18, fontWeight: 600, color: 'var(--color-foreground)', margin: 0 }}
+            >
               {t('dialogs.bulkRename.title')}
             </h2>
             <span
               style={{
                 fontSize: 12,
-                color: 'var(--xp-text-muted)',
-                backgroundColor: 'var(--xp-bg)',
+                color: 'var(--color-text-dim)',
+                backgroundColor: 'var(--color-surface)',
                 padding: '2px 8px',
                 borderRadius: 10,
               }}
@@ -94,7 +96,7 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
               borderRadius: 6,
               border: 'none',
               background: 'transparent',
-              color: 'var(--xp-text-muted)',
+              color: 'var(--color-text-dim)',
               cursor: state.renaming ? 'not-allowed' : 'pointer',
               opacity: state.renaming ? 0.5 : 1,
               display: 'flex',
@@ -102,7 +104,7 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
             }}
             onMouseEnter={(e) => {
               if (!state.renaming) {
-                (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--xp-surface-light)';
+                (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
               }
             }}
             onMouseLeave={(e) => {
@@ -211,17 +213,17 @@ const DialogFooter = ({
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: '14px 24px',
-        borderTop: '1px solid var(--xp-border)',
-        backgroundColor: 'var(--xp-bg)',
+        borderTop: '1px solid var(--color-border)',
+        backgroundColor: 'var(--color-surface)',
         flexShrink: 0,
       }}
     >
-      <div style={{ fontSize: 12, color: 'var(--xp-text-muted)' }}>
+      <div style={{ fontSize: 12, color: 'var(--color-text-dim)' }}>
         {displayDataLength > 0 && !results && hasChanges && (
           <span>
             {t('dialogs.bulkRename.willBeRenamed', { count: changedCount })}
             {hasConflicts && (
-              <span style={{ color: 'var(--xp-orange)', marginLeft: 8 }}>
+              <span style={{ color: 'var(--color-muted-foreground)', marginLeft: 8 }}>
                 {t('dialogs.bulkRename.conflictsDetected')}
               </span>
             )}
@@ -245,7 +247,7 @@ const DialogFooter = ({
             borderRadius: 6,
             border: 'none',
             backgroundColor: 'transparent',
-            color: 'var(--xp-text)',
+            color: 'var(--color-foreground)',
             cursor: renaming ? 'not-allowed' : 'pointer',
             opacity: renaming ? 0.5 : 1,
             fontSize: 13,
@@ -253,7 +255,7 @@ const DialogFooter = ({
           }}
           onMouseEnter={(e) => {
             if (!renaming) {
-              (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--xp-surface-light)';
+              (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
             }
           }}
           onMouseLeave={(e) => {
@@ -270,9 +272,9 @@ const DialogFooter = ({
               style={{
                 padding: '7px 16px',
                 borderRadius: 6,
-                border: '1px solid var(--xp-border)',
+                border: '1px solid var(--color-border)',
                 backgroundColor: 'transparent',
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
                 cursor: loading || renaming || !pattern.trim() ? 'not-allowed' : 'pointer',
                 opacity: loading || renaming || !pattern.trim() ? 0.5 : 1,
                 fontSize: 13,
@@ -283,8 +285,7 @@ const DialogFooter = ({
               }}
               onMouseEnter={(e) => {
                 if (!(loading || renaming || !pattern.trim())) {
-                  (e.currentTarget as HTMLElement).style.backgroundColor =
-                    'var(--xp-surface-light)';
+                  (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
                 }
               }}
               onMouseLeave={(e) => {
@@ -297,7 +298,7 @@ const DialogFooter = ({
                     width: 14,
                     height: 14,
                     border: '2px solid transparent',
-                    borderTopColor: 'var(--xp-text)',
+                    borderTopColor: 'var(--color-foreground)',
                     borderRadius: '50%',
                     animation: 'spin 0.8s linear infinite',
                   }}
@@ -312,7 +313,7 @@ const DialogFooter = ({
                 padding: '7px 20px',
                 borderRadius: 6,
                 border: 'none',
-                backgroundColor: 'var(--xp-blue)',
+                backgroundColor: 'var(--color-foreground)',
                 color: 'var(--color-primary-foreground)',
                 cursor: renameDisabled ? 'not-allowed' : 'pointer',
                 opacity: renameDisabled ? 0.5 : 1,

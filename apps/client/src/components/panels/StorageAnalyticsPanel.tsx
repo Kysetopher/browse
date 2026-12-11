@@ -11,24 +11,24 @@ interface StorageAnalyticsPanelProps {
 }
 
 const BAR_COLORS = [
-  'var(--xp-blue)', // blue
-  'var(--xp-green)', // green
-  'var(--xp-purple)', // purple
-  'var(--xp-orange)', // orange
-  'var(--xp-red)', // red
-  'var(--xp-cyan)', // cyan
-  'var(--xp-yellow)', // yellow
-  'var(--xp-green)', // teal
-  'var(--xp-cyan)', // mint
-  'var(--xp-text)', // lavender
+  'var(--color-foreground)', // blue
+  'var(--color-muted-foreground)', // green
+  'var(--color-muted-foreground)', // purple
+  'var(--color-muted-foreground)', // orange
+  'var(--color-bad)', // red
+  'var(--color-muted-foreground)', // cyan
+  'var(--color-muted-foreground)', // yellow
+  'var(--color-muted-foreground)', // teal
+  'var(--color-muted-foreground)', // mint
+  'var(--color-foreground)', // lavender
 ];
 
 const SIZE_CAT_COLORS = [
-  'var(--xp-cyan)', // Tiny - cyan
-  'var(--xp-green)', // Small - green
-  'var(--xp-blue)', // Medium - blue
-  'var(--xp-orange)', // Large - orange
-  'var(--xp-red)', // Huge - red
+  'var(--color-muted-foreground)', // Tiny - cyan
+  'var(--color-muted-foreground)', // Small - green
+  'var(--color-foreground)', // Medium - blue
+  'var(--color-muted-foreground)', // Large - orange
+  'var(--color-bad)', // Huge - red
 ];
 
 const formatNumber = (n: number): string => {
@@ -106,11 +106,11 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
       <div className="flex h-full flex-col items-center justify-center gap-3 p-4">
         <div
           className="loading-spinner h-8 w-8 rounded-full border-2 border-current border-t-transparent"
-          style={{ borderColor: 'var(--xp-blue)', borderTopColor: 'transparent' }}
+          style={{ borderColor: 'var(--color-foreground)', borderTopColor: 'transparent' }}
         />
-        <p className="text-xp-text-muted text-sm">Analyzing storage...</p>
+        <p className="text-text-dim text-sm">Analyzing storage...</p>
         {progress && (
-          <div className="text-xp-text-muted w-full space-y-1 text-xs">
+          <div className="text-text-dim w-full space-y-1 text-xs">
             <p>
               {formatNumber(progress.files_processed)} files /{' '}
               {formatNumber(progress.dirs_processed)} folders scanned
@@ -132,17 +132,17 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         <div
           className="rounded-lg border p-3"
           style={{
-            borderColor: 'color-mix(in srgb, var(--xp-red) 20%, transparent)',
-            backgroundColor: 'color-mix(in srgb, var(--xp-red) 7%, transparent)',
+            borderColor: 'color-mix(in srgb, var(--color-bad) 20%, transparent)',
+            backgroundColor: 'color-mix(in srgb, var(--color-bad) 7%, transparent)',
           }}
         >
-          <p className="text-sm" style={{ color: 'var(--xp-red)' }}>
+          <p className="text-sm" style={{ color: 'var(--color-bad)' }}>
             Analysis failed: {error}
           </p>
         </div>
         <button
           onClick={runAnalysis}
-          className="bg-xp-surface-light hover:bg-xp-blue text-xp-text w-full rounded-lg px-3 py-2 text-sm transition-colors"
+          className="bg-hover hover:bg-selection text-foreground w-full rounded-lg px-3 py-2 text-sm transition-colors"
         >
           Retry
         </button>
@@ -157,13 +157,13 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
         <div className="text-3xl">
           <BarChart3 size="1em" className="inline-block" />
         </div>
-        <p className="text-xp-text-muted text-sm">
+        <p className="text-text-dim text-sm">
           {currentPath ? 'Click Analyze to scan storage' : 'Navigate to a folder to analyze'}
         </p>
         {currentPath && (
           <button
             onClick={runAnalysis}
-            className="bg-xp-blue text-primary-foreground rounded-lg px-4 py-2 text-sm transition-colors hover:opacity-90"
+            className="bg-selection text-foreground rounded-lg px-4 py-2 text-sm transition-colors hover:opacity-90"
           >
             Analyze Storage
           </button>
@@ -196,14 +196,14 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="min-w-0 flex-1">
-          <h3 className="text-xp-text text-sm font-semibold">Storage Analytics</h3>
-          <p className="text-xp-text-muted truncate text-xs" title={analyzedPath}>
+          <h3 className="text-foreground text-sm font-semibold">Storage Analytics</h3>
+          <p className="text-text-dim truncate text-xs" title={analyzedPath}>
             {analyzedPath}
           </p>
         </div>
         <button
           onClick={runAnalysis}
-          className="bg-xp-surface-light hover:bg-xp-blue border-xp-border hover:text-primary-foreground ml-2 shrink-0 rounded border px-2 py-1 text-xs transition-colors"
+          className="bg-hover hover:bg-selection border-border hover:text-primary-foreground ml-2 shrink-0 rounded border px-2 py-1 text-xs transition-colors"
           title="Refresh analysis"
         >
           Refresh
@@ -214,7 +214,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
       <div className="grid grid-cols-3 gap-2">
         {/* Total Size */}
         <div
-          className="border-xp-border rounded-xl border p-2.5"
+          className="border-border rounded-xl border p-2.5"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
@@ -223,16 +223,16 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
           <div className="mb-0.5 text-base">
             <HardDrive size="1em" className="inline-block" />
           </div>
-          <div className="text-xp-text text-sm font-bold">
+          <div className="text-foreground text-sm font-bold">
             {formatFileSize(hasDiskInfo ? total_size : used_size)}
           </div>
-          <div className="text-xp-text-muted text-[10px]">
+          <div className="text-text-dim text-[10px]">
             {hasDiskInfo ? 'Disk Total' : 'Total Size'}
           </div>
         </div>
         {/* Files */}
         <div
-          className="border-xp-border rounded-xl border p-2.5"
+          className="border-border rounded-xl border p-2.5"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
@@ -241,12 +241,12 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
           <div className="mb-0.5 text-base">
             <FileText size="1em" className="inline-block" />
           </div>
-          <div className="text-xp-text text-sm font-bold">{formatNumber(file_count)}</div>
-          <div className="text-xp-text-muted text-[10px]">Files</div>
+          <div className="text-foreground text-sm font-bold">{formatNumber(file_count)}</div>
+          <div className="text-text-dim text-[10px]">Files</div>
         </div>
         {/* Folders */}
         <div
-          className="border-xp-border rounded-xl border p-2.5"
+          className="border-border rounded-xl border p-2.5"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
@@ -255,23 +255,23 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
           <div className="mb-0.5 text-base">
             <FolderClosed size="1em" className="inline-block" />
           </div>
-          <div className="text-xp-text text-sm font-bold">{formatNumber(dir_count)}</div>
-          <div className="text-xp-text-muted text-[10px]">Folders</div>
+          <div className="text-foreground text-sm font-bold">{formatNumber(dir_count)}</div>
+          <div className="text-text-dim text-[10px]">Folders</div>
         </div>
       </div>
 
       {/* Disk Usage Bar */}
       {hasDiskInfo && (
         <div
-          className="border-xp-border rounded-xl border p-3"
+          className="border-border rounded-xl border p-3"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xp-text text-xs font-medium">Disk Usage</span>
-            <span className="text-xp-text-muted text-xs">
+            <span className="text-foreground text-xs font-medium">Disk Usage</span>
+            <span className="text-text-dim text-xs">
               {formatFileSize(used_size)} / {formatFileSize(total_size)}
             </span>
           </div>
@@ -287,17 +287,17 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
                 width: `${usedPercent}%`,
                 background: (() => {
                   if (usedPercent > 90) {
-                    return 'linear-gradient(90deg, var(--xp-orange), var(--xp-red))';
+                    return 'linear-gradient(90deg, var(--color-muted-foreground), var(--color-bad))';
                   }
                   if (usedPercent > 70) {
-                    return 'linear-gradient(90deg, var(--xp-blue), var(--xp-orange))';
+                    return 'linear-gradient(90deg, var(--color-foreground), var(--color-muted-foreground))';
                   }
-                  return 'linear-gradient(90deg, var(--xp-blue), var(--xp-green))';
+                  return 'linear-gradient(90deg, var(--color-foreground), var(--color-muted-foreground))';
                 })(),
               }}
             />
           </div>
-          <div className="text-xp-text-muted mt-1.5 flex justify-between text-[10px]">
+          <div className="text-text-dim mt-1.5 flex justify-between text-[10px]">
             <span>Used: {usedPercent}%</span>
             <span>
               Free: {freePercent}% ({formatFileSize(free_size)})
@@ -309,13 +309,13 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
       {/* File Type Distribution */}
       {top10Types.length > 0 && (
         <div
-          className="border-xp-border rounded-xl border p-3"
+          className="border-border rounded-xl border p-3"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
-          <h4 className="text-xp-text mb-2 text-xs font-medium">File Types (Top 10 by Size)</h4>
+          <h4 className="text-foreground mb-2 text-xs font-medium">File Types (Top 10 by Size)</h4>
           <div className="space-y-1.5">
             {top10Types.map((t, i) => {
               const pct = totalFilesSize > 0 ? (t.total_size / totalFilesSize) * 100 : 0;
@@ -329,12 +329,12 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
                       style={{ backgroundColor: color }}
                     />
                     <span
-                      className="text-xp-text truncate font-mono text-[11px]"
+                      className="text-foreground truncate font-mono text-[11px]"
                       style={{ minWidth: 50 }}
                     >
                       .{t.extension}
                     </span>
-                    <span className="text-xp-text-muted ml-auto shrink-0 text-[10px]">
+                    <span className="text-text-dim ml-auto shrink-0 text-[10px]">
                       {formatFileSize(t.total_size)} ({pct.toFixed(1)}%)
                     </span>
                   </div>
@@ -350,7 +350,7 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
                       style={{ width: `${barWidth}%`, backgroundColor: color }}
                     />
                   </div>
-                  <div className="text-xp-text-muted mt-0.5 text-[10px]">
+                  <div className="text-text-dim mt-0.5 text-[10px]">
                     {formatNumber(t.count)} files
                   </div>
                 </div>
@@ -363,13 +363,13 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
       {/* Size Distribution */}
       {size_categories.length > 0 && (
         <div
-          className="border-xp-border rounded-xl border p-3"
+          className="border-border rounded-xl border p-3"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
-          <h4 className="text-xp-text mb-2 text-xs font-medium">Size Distribution</h4>
+          <h4 className="text-foreground mb-2 text-xs font-medium">Size Distribution</h4>
           <div className="space-y-1.5">
             {size_categories.map((cat, i) => {
               const barWidth = maxCatSize > 0 ? (cat.total_size / maxCatSize) * 100 : 0;
@@ -377,8 +377,8 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
               return (
                 <div key={cat.label}>
                   <div className="mb-0.5 flex items-center justify-between">
-                    <span className="text-xp-text text-[11px]">{cat.label}</span>
-                    <span className="text-xp-text-muted text-[10px]">
+                    <span className="text-foreground text-[11px]">{cat.label}</span>
+                    <span className="text-text-dim text-[10px]">
                       {formatNumber(cat.count)} files / {formatFileSize(cat.total_size)}
                     </span>
                   </div>
@@ -404,13 +404,13 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
       {/* Largest Files */}
       {largest_files.length > 0 && (
         <div
-          className="border-xp-border rounded-xl border p-3"
+          className="border-border rounded-xl border p-3"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--color-card) 50%, transparent)',
             backdropFilter: 'blur(16px)',
           }}
         >
-          <h4 className="text-xp-text mb-2 text-xs font-medium">
+          <h4 className="text-foreground mb-2 text-xs font-medium">
             Largest Files (Top {largest_files.length})
           </h4>
           <ScrollArea className="max-h-64">
@@ -418,22 +418,20 @@ const StorageAnalyticsPanel = ({ currentPath, navigateToPath }: StorageAnalytics
               {largest_files.map((file, i) => (
                 <div
                   key={file.path}
-                  className="hover:bg-xp-surface-light group flex cursor-pointer items-center gap-2 rounded-lg p-1.5 transition-colors"
+                  className="hover:bg-hover group flex cursor-pointer items-center gap-2 rounded-lg p-1.5 transition-colors"
                   onClick={() => handleFileClick(file.path)}
                   title={file.path}
                 >
-                  <span className="text-xp-text-muted w-4 shrink-0 text-right text-[10px]">
-                    {i + 1}
-                  </span>
+                  <span className="text-text-dim w-4 shrink-0 text-right text-[10px]">{i + 1}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xp-text truncate text-[11px]">{file.name}</p>
-                    <p className="text-xp-text-muted truncate text-[10px] opacity-60 group-hover:opacity-100">
+                    <p className="text-foreground truncate text-[11px]">{file.name}</p>
+                    <p className="text-text-dim truncate text-[10px] opacity-60 group-hover:opacity-100">
                       {truncatePath(file.path, 45)}
                     </p>
                   </div>
                   <span
                     className="shrink-0 font-mono text-[11px]"
-                    style={{ color: 'var(--xp-orange)' }}
+                    style={{ color: 'var(--color-muted-foreground)' }}
                   >
                     {formatFileSize(file.size)}
                   </span>

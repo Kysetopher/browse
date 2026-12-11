@@ -1,8 +1,9 @@
-@import "./styles/xp.css";
+@import "./styles/app.css";
 @import "./styles/system.css";
 
 @import "tailwindcss";
-@config "../../../tailwind.config.ts";
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
 /* Shared design tokens: colours, radii, fonts, type scale (github.com/Kysetopher/design-system).
    Every colour in browse comes from here; `ui-theme <name>` re-colours the whole app. */
 @import "@chris/tokens/theme.css";
@@ -56,35 +57,6 @@ html.font-xl {
     @apply bg-background text-foreground font-sans antialiased;
   }
 
-  /* Tokyo Night Custom Styles */
-  .xp-bg {
-    background-color: var(--xp-bg);
-  }
-
-  .xp-surface {
-    background-color: var(--xp-surface);
-  }
-
-  .xp-surface-light {
-    background-color: var(--xp-surface-light);
-  }
-
-  .xp-text {
-    color: var(--xp-text);
-  }
-
-  .xp-text-secondary {
-    color: var(--xp-text-secondary);
-  }
-
-  .xp-text-muted {
-    color: var(--xp-text-muted);
-  }
-
-  .xp-border {
-    border-color: var(--xp-border);
-  }
-
   /* Neon Glow Effects */
   .glow-blue {
     box-shadow: var(--glow-blue);
@@ -104,81 +76,81 @@ html.font-xl {
 
   /* File Icons */
   .file-icon-folder {
-    color: var(--xp-blue);
+    color: var(--color-foreground);
   }
 
   .file-icon-js {
-    color: var(--xp-orange);
+    color: var(--color-muted-foreground);
   }
 
   .file-icon-ts {
-    color: var(--xp-blue);
+    color: var(--color-foreground);
   }
 
   .file-icon-json {
-    color: var(--xp-green);
+    color: var(--color-muted-foreground);
   }
 
   .file-icon-html {
-    color: var(--xp-pink);
+    color: var(--color-muted-foreground);
   }
 
   .file-icon-css {
-    color: var(--xp-purple);
+    color: var(--color-muted-foreground);
   }
 
   .file-icon-md {
-    color: var(--xp-text);
+    color: var(--color-foreground);
   }
 
   .file-icon-image {
-    color: var(--xp-green);
+    color: var(--color-muted-foreground);
   }
 
   .file-icon-video {
-    color: var(--xp-pink);
+    color: var(--color-muted-foreground);
   }
 
   .file-icon-audio {
-    color: var(--xp-purple);
+    color: var(--color-muted-foreground);
   }
 
   .file-icon-archive {
-    color: var(--xp-orange);
+    color: var(--color-muted-foreground);
   }
 
   .file-icon-default {
-    color: var(--xp-text-secondary);
+    color: var(--color-muted-foreground);
   }
 
   /* Syntax Highlighting */
   .hljs {
-    background: var(--xp-surface-light) !important;
-    color: var(--xp-text) !important;
+    background: var(--color-hover) !important;
+    color: var(--color-foreground) !important;
   }
 
   .hljs-keyword {
-    color: var(--xp-purple) !important;
+    color: var(--color-muted-foreground) !important;
   }
 
   .hljs-string {
-    color: var(--xp-green) !important;
+    color: var(--color-muted-foreground) !important;
   }
 
   .hljs-number {
-    color: var(--xp-orange) !important;
+    color: var(--color-muted-foreground) !important;
   }
 
   .hljs-comment {
-    color: var(--xp-text-muted) !important;
+    color: var(--color-text-dim) !important;
   }
 
   .hljs-function {
-    color: var(--xp-blue) !important;
+    color: var(--color-foreground) !important;
   }
 
   .hljs-variable {
-    color: var(--xp-pink) !important;
+    color: var(--color-muted-foreground) !important;
   }
 
   /* Animations */
@@ -279,7 +251,7 @@ html.font-xl {
 }
 
 .file-item:hover {
-  background-color: var(--xp-surface-light);
+  background-color: var(--color-hover);
 }
 
 .file-item.selected {
@@ -293,7 +265,7 @@ html.font-xl {
 }
 
 .sidebar-item:hover {
-  background-color: var(--xp-surface-light);
+  background-color: var(--color-hover);
 }
 
 .sidebar-item.active {
@@ -306,12 +278,12 @@ html.font-xl {
 }
 
 .tab-item:hover {
-  background-color: var(--xp-surface-light);
+  background-color: var(--color-hover);
 }
 
 .tab-item.active {
-  background-color: var(--xp-bg);
-  border-bottom: 2px solid var(--xp-blue);
+  background-color: var(--color-surface);
+  border-bottom: 2px solid var(--color-foreground);
 }
 
 .chat-message {
@@ -420,7 +392,7 @@ html.font-xl {
 
 /* Folder highlight when dragging over a drop-target folder */
 .xp-drop-folder-highlight {
-  outline: 2px solid var(--xp-blue) !important;
+  outline: 2px solid var(--color-foreground) !important;
   outline-offset: -2px;
   background-color: var(--color-selection) !important;
   border-radius: 6px;
@@ -474,11 +446,12 @@ html.font-xl {
 
 /* Honour the system preference */
 @media (prefers-contrast: more) {
-  :root {
-    --xp-border: var(--color-handle);
-    --xp-border-light: var(--color-text-muted);
-    --xp-text-muted: var(--color-text-muted);
-    --xp-text-secondary: var(--color-foreground);
+  :root,
+  :root[data-theme] {
+    --color-border: var(--color-handle);
+    --color-focus: var(--color-text-muted);
+    --color-text-dim: var(--color-text-muted);
+    --color-muted-foreground: var(--color-foreground);
   }
 }
 

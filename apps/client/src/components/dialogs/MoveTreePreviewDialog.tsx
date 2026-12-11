@@ -57,8 +57,8 @@ const S = {
     zIndex: 50,
   },
   dialog: {
-    backgroundColor: 'var(--xp-surface)',
-    border: '1px solid var(--xp-border)',
+    backgroundColor: 'var(--color-surface-dim)',
+    border: '1px solid var(--color-border)',
     borderRadius: '10px',
     width: '820px',
     maxWidth: '92vw',
@@ -73,7 +73,7 @@ const S = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '16px 20px',
-    borderBottom: '1px solid var(--xp-border)',
+    borderBottom: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   headerLeft: {
@@ -84,12 +84,12 @@ const S = {
   title: {
     fontSize: '16px',
     fontWeight: 600,
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     margin: 0,
   },
   subtitle: {
     fontSize: '12px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     marginTop: '2px',
   },
   closeBtn: {
@@ -98,7 +98,7 @@ const S = {
     border: 'none',
     borderRadius: '6px',
     cursor: 'pointer',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -123,8 +123,8 @@ const S = {
     fontWeight: 600,
     textTransform: 'uppercase' as const,
     letterSpacing: '0.05em',
-    color: 'var(--xp-text-secondary)',
-    borderBottom: '1px solid var(--xp-border)',
+    color: 'var(--color-muted-foreground)',
+    borderBottom: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   panelContent: {
@@ -134,7 +134,7 @@ const S = {
   },
   divider: {
     width: '1px',
-    backgroundColor: 'var(--xp-border)',
+    backgroundColor: 'var(--color-border)',
     flexShrink: 0,
   },
   footer: {
@@ -142,7 +142,7 @@ const S = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '12px 20px',
-    borderTop: '1px solid var(--xp-border)',
+    borderTop: '1px solid var(--color-border)',
     flexShrink: 0,
   },
   footerInfo: {
@@ -150,7 +150,7 @@ const S = {
     alignItems: 'center',
     gap: '16px',
     fontSize: '12px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
   },
   footerActions: {
     display: 'flex',
@@ -161,9 +161,9 @@ const S = {
     padding: '7px 16px',
     fontSize: '13px',
     background: 'none',
-    border: '1px solid var(--xp-border)',
+    border: '1px solid var(--color-border)',
     borderRadius: '6px',
-    color: 'var(--xp-text)',
+    color: 'var(--color-foreground)',
     cursor: 'pointer',
     transition: 'background-color 0.15s',
   },
@@ -189,7 +189,7 @@ const S = {
     alignItems: 'center',
     justifyContent: 'center',
     padding: '48px 0',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     fontSize: '13px',
     gap: '8px',
   },
@@ -217,7 +217,7 @@ const S = {
     display: 'inline-block',
     width: '1px',
     height: '28px',
-    backgroundColor: 'var(--xp-border)',
+    backgroundColor: 'var(--color-border)',
     marginLeft: '9px',
     marginRight: '9px',
     flexShrink: 0,
@@ -229,7 +229,7 @@ const S = {
     width: '16px',
     height: '16px',
     flexShrink: 0,
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     cursor: 'pointer',
   },
   chevronPlaceholder: {
@@ -260,16 +260,16 @@ const S = {
   },
   sizeLabel: {
     fontSize: '11px',
-    color: 'var(--xp-text-secondary)',
+    color: 'var(--color-muted-foreground)',
     whiteSpace: 'nowrap' as const,
   },
   resolutionSelect: {
     fontSize: '11px',
     padding: '2px 6px',
     borderRadius: '4px',
-    border: '1px solid var(--xp-border)',
-    backgroundColor: 'var(--xp-bg)',
-    color: 'var(--xp-text)',
+    border: '1px solid var(--color-border)',
+    backgroundColor: 'var(--color-surface)',
+    color: 'var(--color-foreground)',
     cursor: 'pointer',
     outline: 'none',
   },
@@ -280,12 +280,12 @@ const S = {
 const getStatusColor = (status: TreeNode['status']): string => {
   switch (status) {
     case 'incoming':
-      return 'var(--xp-green)';
+      return 'var(--color-muted-foreground)';
     case 'conflict':
-      return 'var(--xp-red)';
+      return 'var(--color-bad)';
     case 'existing':
     default:
-      return 'var(--xp-text)';
+      return 'var(--color-foreground)';
   }
 };
 
@@ -318,12 +318,12 @@ const SourceTreeNode = React.memo(({ file }: SourceNodeProps) => {
     <div style={{ ...S.treeRow }}>
       <div style={S.iconWrap}>
         {file.is_dir ? (
-          <FolderClosed size={15} style={{ color: 'var(--xp-blue)' }} />
+          <FolderClosed size={15} style={{ color: 'var(--color-foreground)' }} />
         ) : (
-          <FileIcon size={15} style={{ color: 'var(--xp-text-secondary)' }} />
+          <FileIcon size={15} style={{ color: 'var(--color-muted-foreground)' }} />
         )}
       </div>
-      <div style={{ ...S.nodeName, color: 'var(--xp-text)' }} title={file.name}>
+      <div style={{ ...S.nodeName, color: 'var(--color-foreground)' }} title={file.name}>
         {file.name}
       </div>
       <div style={S.rightSlot}>
@@ -332,7 +332,7 @@ const SourceTreeNode = React.memo(({ file }: SourceNodeProps) => {
       <div
         style={{
           fontSize: '10px',
-          color: 'var(--xp-text-secondary)',
+          color: 'var(--color-muted-foreground)',
           marginLeft: '4px',
           maxWidth: '140px',
           overflow: 'hidden',
@@ -367,7 +367,7 @@ const DestTreeNode = React.memo(
 
     const rowStyle: React.CSSProperties = {
       ...S.treeRow,
-      backgroundColor: hovered ? 'var(--xp-surface-light)' : statusBg,
+      backgroundColor: hovered ? 'var(--color-hover)' : statusBg,
     };
 
     return (
@@ -396,9 +396,9 @@ const DestTreeNode = React.memo(
             {/* eslint-disable-next-line no-nested-ternary */}
             {node.isDir ? (
               isExpanded ? (
-                <FolderOpen size={15} style={{ color: 'var(--xp-blue)' }} />
+                <FolderOpen size={15} style={{ color: 'var(--color-foreground)' }} />
               ) : (
-                <FolderClosed size={15} style={{ color: 'var(--xp-blue)' }} />
+                <FolderClosed size={15} style={{ color: 'var(--color-foreground)' }} />
               )
             ) : (
               <FileIcon size={15} style={{ color: statusColor }} />
@@ -417,7 +417,7 @@ const DestTreeNode = React.memo(
               <span
                 style={{
                   ...S.conflictBadge,
-                  color: 'var(--xp-green)',
+                  color: 'var(--color-muted-foreground)',
                   backgroundColor: 'color-mix(in srgb, var(--color-good) 12%, transparent)',
                 }}
               >
@@ -429,7 +429,7 @@ const DestTreeNode = React.memo(
                 <span
                   style={{
                     ...S.conflictBadge,
-                    color: 'var(--xp-red)',
+                    color: 'var(--color-bad)',
                     backgroundColor: 'color-mix(in srgb, var(--color-bad) 12%, transparent)',
                   }}
                 >
@@ -613,7 +613,12 @@ const MoveTreePreviewDialog = ({
         {/* ── Header ─────────────────────────────────────────────────────── */}
         <div style={S.header}>
           <div style={S.headerLeft}>
-            <Icon size={20} style={{ color: isCopy ? 'var(--xp-blue)' : 'var(--xp-yellow)' }} />
+            <Icon
+              size={20}
+              style={{
+                color: isCopy ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
+              }}
+            />
             <div>
               <h2 id="move-tree-preview-title" style={S.title}>
                 {verb} {data.sourceFiles.length} file{data.sourceFiles.length > 1 ? 's' : ''} to{' '}
@@ -628,9 +633,7 @@ const MoveTreePreviewDialog = ({
             style={S.closeBtn}
             onClick={onCancel}
             aria-label="Close"
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)')
-            }
+            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-hover)')}
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
           >
             <X size={18} />
@@ -707,7 +710,8 @@ const MoveTreePreviewDialog = ({
                       display: 'flex',
                       alignItems: 'center',
                       gap: '4px',
-                      color: unresolvedCount > 0 ? 'var(--xp-red)' : 'var(--xp-green)',
+                      color:
+                        unresolvedCount > 0 ? 'var(--color-bad)' : 'var(--color-muted-foreground)',
                     }}
                   >
                     <AlertTriangle size={12} />
@@ -723,9 +727,7 @@ const MoveTreePreviewDialog = ({
             <button
               style={S.cancelBtn}
               onClick={onCancel}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)')
-              }
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-hover)')}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
               Cancel
@@ -733,7 +735,9 @@ const MoveTreePreviewDialog = ({
             <button
               style={{
                 ...S.confirmBtn,
-                backgroundColor: isCopy ? 'var(--xp-blue)' : 'var(--xp-yellow)',
+                backgroundColor: isCopy
+                  ? 'var(--color-foreground)'
+                  : 'var(--color-muted-foreground)',
                 ...(canConfirm ? {} : S.confirmBtnDisabled),
               }}
               onClick={canConfirm ? handleConfirm : undefined}

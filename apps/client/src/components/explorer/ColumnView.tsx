@@ -48,9 +48,9 @@ const ColumnFileRow = React.memo(
           padding: '4px 12px',
           cursor: 'pointer',
           fontSize: '13px',
-          color: 'var(--xp-text)',
+          color: 'var(--color-foreground)',
           backgroundColor: (() => {
-            if (isActive) return 'var(--xp-accent)';
+            if (isActive) return 'var(--color-foreground)';
             if (isSelected) return 'color-mix(in srgb, var(--color-primary) 20%, transparent)';
             return 'transparent';
           })(),
@@ -76,7 +76,8 @@ const ColumnFileRow = React.memo(
         }}
         onFocus={(e) => {
           if (!isActive) {
-            (e.currentTarget as HTMLElement).style.boxShadow = 'inset 0 0 0 1px var(--xp-accent)';
+            (e.currentTarget as HTMLElement).style.boxShadow =
+              'inset 0 0 0 1px var(--color-foreground)';
           }
         }}
         onBlur={(e) => {
@@ -108,7 +109,7 @@ const ColumnFileRow = React.memo(
         {file.is_dir && (
           <span
             style={{
-              color: 'var(--xp-text-secondary)',
+              color: 'var(--color-muted-foreground)',
               fontSize: '14px',
               lineHeight: 1,
               flexShrink: 0,
@@ -161,7 +162,7 @@ const VirtualizedColumnPane = ({
           maxWidth: '280px',
           width: '250px',
           height: '100%',
-          borderRight: '1px solid var(--xp-border)',
+          borderRight: '1px solid var(--color-border)',
           overflowY: 'auto',
           flexShrink: 0,
         }}
@@ -183,7 +184,7 @@ const VirtualizedColumnPane = ({
             style={{
               padding: '20px',
               textAlign: 'center',
-              color: 'var(--xp-text-secondary)',
+              color: 'var(--color-muted-foreground)',
               fontSize: '12px',
             }}
           >
@@ -202,7 +203,7 @@ const VirtualizedColumnPane = ({
         maxWidth: '280px',
         width: '250px',
         height: '100%',
-        borderRight: '1px solid var(--xp-border)',
+        borderRight: '1px solid var(--color-border)',
         overflowY: 'auto',
         flexShrink: 0,
       }}
@@ -361,7 +362,7 @@ const ColumnView = ({
             padding: '16px',
             overflowY: 'auto',
             flexShrink: 0,
-            borderRight: '1px solid var(--xp-border)',
+            borderRight: '1px solid var(--color-border)',
           }}
         >
           <div style={{ textAlign: 'center', marginBottom: '12px' }}>
@@ -379,7 +380,7 @@ const ColumnView = ({
               style={{
                 fontSize: '14px',
                 fontWeight: 600,
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
                 wordBreak: 'break-all',
               }}
             >
@@ -389,7 +390,7 @@ const ColumnView = ({
           <div
             style={{
               fontSize: '12px',
-              color: 'var(--xp-text-secondary)',
+              color: 'var(--color-muted-foreground)',
               display: 'flex',
               flexDirection: 'column',
               gap: '6px',

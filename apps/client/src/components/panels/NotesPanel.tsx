@@ -29,7 +29,7 @@ const NotesSearchResults = ({
 
   if (searchResults.length === 0) {
     return (
-      <div className="text-xp-text-secondary flex items-center justify-center py-8 text-sm">
+      <div className="text-muted-foreground flex items-center justify-center py-8 text-sm">
         {searching ? t('panels.notes.searching') : t('panels.notes.noMatchingNotes')}
       </div>
     );
@@ -40,17 +40,17 @@ const NotesSearchResults = ({
       {searchResults.map((result) => (
         <li
           key={`${result.path}:${result.note.id}`}
-          className="hover:bg-xp-surface-light cursor-pointer rounded px-2 py-2 transition-colors"
+          className="hover:bg-hover cursor-pointer rounded px-2 py-2 transition-colors"
           onClick={() => handleNavigate(result.path)}
         >
           <div className="mb-1 flex items-center space-x-2">
-            <FileText className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
-            <span className="text-xp-text-muted truncate text-xs">
+            <FileText className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
+            <span className="text-text-dim truncate text-xs">
               {result.path.split(/[\\/]/).pop()}
             </span>
           </div>
-          <p className="text-xp-text truncate text-sm font-medium">{result.note.title}</p>
-          <p className="text-xp-text-muted mt-0.5 truncate text-xs">
+          <p className="text-foreground truncate text-sm font-medium">{result.note.title}</p>
+          <p className="text-text-dim mt-0.5 truncate text-xs">
             {result.note.content.substring(0, 80)}
             {result.note.content.length > 80 ? '...' : ''}
           </p>
@@ -126,12 +126,12 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
   };
 
   return (
-    <div className="bg-xp-surface text-xp-text flex h-full flex-col">
+    <div className="bg-surface-dim text-foreground flex h-full flex-col">
       {/* Header */}
-      <div className="border-xp-border flex flex-shrink-0 items-center justify-between border-b px-3 py-2">
+      <div className="border-border flex flex-shrink-0 items-center justify-between border-b px-3 py-2">
         <div className="flex items-center space-x-2">
-          <StickyNote className="text-xp-text-muted h-4 w-4" />
-          <span className="text-xp-text text-xs font-semibold tracking-wider uppercase">
+          <StickyNote className="text-text-dim h-4 w-4" />
+          <span className="text-foreground text-xs font-semibold tracking-wider uppercase">
             {t('panels.notes.title')}
           </span>
         </div>
@@ -139,7 +139,7 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
           <button
             onClick={loadAllNotes}
             disabled={loading}
-            className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1 transition-colors"
+            className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1 transition-colors"
             title={t('panels.notes.refreshTitle')}
             aria-label={t('panels.notes.refreshAria')}
           >
@@ -148,7 +148,7 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
           {onClose && (
             <button
               onClick={onClose}
-              className="hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text rounded p-1 transition-colors"
+              className="hover:bg-hover text-text-dim hover:text-foreground rounded p-1 transition-colors"
               title={t('panels.notes.closePanelTitle')}
               aria-label={t('panels.notes.closePanelAria')}
             >
@@ -159,7 +159,7 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
       </div>
 
       {/* Search */}
-      <div className="border-xp-border flex-shrink-0 border-b px-3 py-2">
+      <div className="border-border flex-shrink-0 border-b px-3 py-2">
         <SearchField
           value={searchQuery}
           onChange={setSearchQuery}
@@ -172,7 +172,7 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
       <ScrollArea className="flex-1">
         <div className="p-2">
           {loading && grouped.length === 0 ? (
-            <div className="text-xp-text-secondary flex items-center justify-center py-8 text-sm">
+            <div className="text-muted-foreground flex items-center justify-center py-8 text-sm">
               {t('panels.notes.loading')}
             </div>
           ) : null}
@@ -184,7 +184,7 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
             />
           ) : null}
           {!(loading && grouped.length === 0) && searchResults === null && grouped.length === 0 ? (
-            <div className="text-xp-text-secondary flex flex-col items-center justify-center py-8">
+            <div className="text-muted-foreground flex flex-col items-center justify-center py-8">
               <StickyNote className="mb-2 h-8 w-8 opacity-40" />
               <p className="text-sm">{t('panels.notes.noNotesTitle')}</p>
               <p className="mt-1 text-xs opacity-60">{t('panels.notes.noNotesHint')}</p>
@@ -195,22 +195,22 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
               {grouped.map((group) => (
                 <li
                   key={group.path}
-                  className="hover:bg-xp-surface-light cursor-pointer rounded px-2 py-2 transition-colors"
+                  className="hover:bg-hover cursor-pointer rounded px-2 py-2 transition-colors"
                   onClick={() => handleNavigate(group.path)}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex min-w-0 items-center space-x-2">
-                      <FileText className="text-xp-text-muted h-3.5 w-3.5 flex-shrink-0" />
-                      <span className="text-xp-text truncate text-sm font-medium">
+                      <FileText className="text-text-dim h-3.5 w-3.5 flex-shrink-0" />
+                      <span className="text-foreground truncate text-sm font-medium">
                         {group.fileName}
                       </span>
                     </div>
-                    <span className="text-xp-text-muted ml-2 flex-shrink-0 text-xs">
+                    <span className="text-text-dim ml-2 flex-shrink-0 text-xs">
                       {t('panels.notes.noteCount', { count: group.notes.length })}
                     </span>
                   </div>
                   {group.notes.length > 0 && (
-                    <p className="text-xp-text-muted mt-1 truncate pl-5 text-xs">
+                    <p className="text-text-dim mt-1 truncate pl-5 text-xs">
                       {group.notes[group.notes.length - 1].title}
                     </p>
                   )}
@@ -223,8 +223,8 @@ const NotesPanel = ({ onClose, navigateToPath }: NotesPanelProps) => {
 
       {/* Footer */}
       {grouped.length > 0 && !searchResults && (
-        <div className="border-xp-border flex-shrink-0 border-t px-3 py-1.5">
-          <p className="text-xp-text-muted text-xs">
+        <div className="border-border flex-shrink-0 border-t px-3 py-1.5">
+          <p className="text-text-dim text-xs">
             {t('panels.notes.footerSummary', {
               notes: t('panels.notes.noteCount', {
                 count: grouped.reduce((sum, g) => sum + g.notes.length, 0),

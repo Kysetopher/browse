@@ -55,7 +55,7 @@ const GeneralSettings = ({ settings, updateSetting, setSettings }: GeneralSettin
       <div className="px-4 pt-4">
         <button
           onClick={() => setSettings(DEFAULT_SETTINGS)}
-          className="text-xp-red hover:bg-xp-red/10 flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors"
+          className="text-bad hover:bg-bad/10 flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors"
         >
           <RotateCcw size={14} />
           {t('settings.resetAll')}

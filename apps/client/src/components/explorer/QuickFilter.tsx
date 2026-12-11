@@ -47,8 +47,8 @@ const QuickFilter = ({
         onClick={() => setFilterDropdownOpen(!filterDropdownOpen)}
         className={`flex flex-shrink-0 items-center gap-1 rounded p-1 transition-colors ${
           activeCollectionFilter
-            ? 'text-xp-text'
-            : 'hover:bg-xp-surface-light text-xp-text-muted hover:text-xp-text'
+            ? 'text-foreground'
+            : 'hover:bg-hover text-text-dim hover:text-foreground'
         }`}
         style={
           activeCollectionFilter
@@ -100,10 +100,10 @@ const QuickFilter = ({
             maxHeight: '320px',
             overflowY: 'auto',
             borderRadius: '8px',
-            backgroundColor: 'var(--xp-surface)',
+            backgroundColor: 'var(--color-surface-dim)',
             backdropFilter: 'blur(12px)',
             WebkitBackdropFilter: 'blur(12px)',
-            border: '1px solid var(--xp-border)',
+            border: '1px solid var(--color-border)',
             boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
             padding: '4px',
             marginTop: '4px',
@@ -117,14 +117,13 @@ const QuickFilter = ({
                 key={col.id}
                 className="flex w-full items-center rounded px-3 py-1.5 text-xs transition-colors"
                 style={{
-                  color: 'var(--xp-text)',
+                  color: 'var(--color-foreground)',
                   backgroundColor: isActive ? `${col.color}15` : 'transparent',
                   borderLeft: isActive ? `3px solid ${col.color}` : '3px solid transparent',
                 }}
                 onMouseEnter={(e) => {
                   if (!isActive) {
-                    (e.currentTarget as HTMLElement).style.backgroundColor =
-                      'var(--xp-surface-light)';
+                    (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -169,16 +168,15 @@ const QuickFilter = ({
               <div
                 style={{
                   height: '1px',
-                  backgroundColor: 'var(--xp-border)',
+                  backgroundColor: 'var(--color-border)',
                   margin: '4px 0',
                 }}
               />
               <button
                 className="flex w-full items-center rounded px-3 py-1.5 text-xs transition-colors"
-                style={{ color: 'var(--xp-text-muted)' }}
+                style={{ color: 'var(--color-text-dim)' }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.backgroundColor =
-                    'var(--xp-surface-light)';
+                  (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';

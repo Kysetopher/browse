@@ -120,13 +120,13 @@ const CreateSymlinkDialog = ({
     >
       <div
         style={{
-          backgroundColor: 'var(--xp-surface)',
+          backgroundColor: 'var(--color-surface-dim)',
           borderRadius: '0.5rem',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
           width: '480px',
           maxWidth: '90vw',
           overflow: 'hidden',
-          border: '1px solid var(--xp-border)',
+          border: '1px solid var(--color-border)',
         }}
         onKeyDown={handleKeyDown}
       >
@@ -137,16 +137,16 @@ const CreateSymlinkDialog = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '1.5rem',
-            borderBottom: '1px solid var(--xp-border)',
+            borderBottom: '1px solid var(--color-border)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <Link2 size={20} style={{ color: 'var(--xp-blue)' }} />
+            <Link2 size={20} style={{ color: 'var(--color-foreground)' }} />
             <h2
               style={{
                 fontSize: '1.25rem',
                 fontWeight: 600,
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
                 margin: 0,
               }}
             >
@@ -161,13 +161,13 @@ const CreateSymlinkDialog = ({
               borderRadius: '0.375rem',
               border: 'none',
               background: 'transparent',
-              color: 'var(--xp-text-muted)',
+              color: 'var(--color-text-dim)',
               cursor: processing ? 'not-allowed' : 'pointer',
               opacity: processing ? 0.5 : 1,
               transition: 'background-color 0.15s',
             }}
             onMouseEnter={(e) => {
-              if (!processing) e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
+              if (!processing) e.currentTarget.style.backgroundColor = 'var(--color-hover)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'transparent';
@@ -195,7 +195,7 @@ const CreateSymlinkDialog = ({
           {/* Target file info */}
           <div
             style={{
-              backgroundColor: 'var(--xp-bg)',
+              backgroundColor: 'var(--color-surface)',
               borderRadius: '0.5rem',
               padding: '1rem',
             }}
@@ -203,7 +203,7 @@ const CreateSymlinkDialog = ({
             <div
               style={{
                 fontSize: '0.75rem',
-                color: 'var(--xp-text-muted)',
+                color: 'var(--color-text-dim)',
                 marginBottom: '0.25rem',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
@@ -214,7 +214,7 @@ const CreateSymlinkDialog = ({
             <div
               style={{
                 fontSize: '0.875rem',
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
                 fontWeight: 500,
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -227,7 +227,7 @@ const CreateSymlinkDialog = ({
             <div
               style={{
                 fontSize: '0.75rem',
-                color: 'var(--xp-text-muted)',
+                color: 'var(--color-text-dim)',
                 marginTop: '0.25rem',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -246,7 +246,7 @@ const CreateSymlinkDialog = ({
                 display: 'block',
                 fontSize: '0.875rem',
                 fontWeight: 500,
-                color: 'var(--xp-text)',
+                color: 'var(--color-foreground)',
                 marginBottom: '0.5rem',
               }}
             >
@@ -264,22 +264,22 @@ const CreateSymlinkDialog = ({
               style={{
                 width: '100%',
                 padding: '0.5rem 0.75rem',
-                border: '1px solid var(--xp-border)',
+                border: '1px solid var(--color-border)',
                 borderRadius: '0.375rem',
-                backgroundColor: 'var(--xp-bg)',
-                color: 'var(--xp-text)',
+                backgroundColor: 'var(--color-surface)',
+                color: 'var(--color-foreground)',
                 fontSize: '0.875rem',
                 outline: 'none',
                 boxSizing: 'border-box',
                 opacity: processing ? 0.5 : 1,
               }}
               onFocus={(e) => {
-                e.currentTarget.style.boxShadow = '0 0 0 2px var(--xp-blue)';
-                e.currentTarget.style.borderColor = 'var(--xp-blue)';
+                e.currentTarget.style.boxShadow = '0 0 0 2px var(--color-foreground)';
+                e.currentTarget.style.borderColor = 'var(--color-foreground)';
               }}
               onBlur={(e) => {
                 e.currentTarget.style.boxShadow = 'none';
-                e.currentTarget.style.borderColor = 'var(--xp-border)';
+                e.currentTarget.style.borderColor = 'var(--color-border)';
               }}
               placeholder={t('dialogs.symlink.linkLocationPlaceholder')}
             />
@@ -344,7 +344,7 @@ const CreateSymlinkDialog = ({
                   width: '1.25rem',
                   height: '1.25rem',
                   border: '2px solid transparent',
-                  borderBottomColor: 'var(--xp-blue)',
+                  borderBottomColor: 'var(--color-foreground)',
                   borderRadius: '50%',
                   animation: 'spin 1s linear infinite',
                 }}
@@ -353,7 +353,7 @@ const CreateSymlinkDialog = ({
                 style={{
                   marginLeft: '0.75rem',
                   fontSize: '0.875rem',
-                  color: 'var(--xp-text-muted)',
+                  color: 'var(--color-text-dim)',
                 }}
               >
                 {t('dialogs.symlink.creating')}
@@ -369,8 +369,8 @@ const CreateSymlinkDialog = ({
             justifyContent: 'flex-end',
             gap: '0.75rem',
             padding: '1.5rem',
-            borderTop: '1px solid var(--xp-border)',
-            backgroundColor: 'var(--xp-bg)',
+            borderTop: '1px solid var(--color-border)',
+            backgroundColor: 'var(--color-surface)',
           }}
         >
           <button
@@ -378,7 +378,7 @@ const CreateSymlinkDialog = ({
             disabled={processing}
             style={{
               padding: '0.5rem 1rem',
-              color: 'var(--xp-text)',
+              color: 'var(--color-foreground)',
               border: 'none',
               borderRadius: '0.25rem',
               background: 'transparent',
@@ -388,7 +388,7 @@ const CreateSymlinkDialog = ({
               transition: 'background-color 0.15s',
             }}
             onMouseEnter={(e) => {
-              if (!processing) e.currentTarget.style.backgroundColor = 'var(--xp-surface-light)';
+              if (!processing) e.currentTarget.style.backgroundColor = 'var(--color-hover)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'transparent';
@@ -402,7 +402,7 @@ const CreateSymlinkDialog = ({
             disabled={processing || !linkPath.trim()}
             style={{
               padding: '0.5rem 1rem',
-              backgroundColor: 'var(--xp-blue)',
+              backgroundColor: 'var(--color-foreground)',
               color: 'white',
               border: 'none',
               borderRadius: '0.25rem',

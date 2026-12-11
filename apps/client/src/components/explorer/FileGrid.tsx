@@ -516,7 +516,7 @@ const FileGrid = ({
         role="status"
         aria-label={t('fileGrid.emptyFolder')}
       >
-        <div className="text-xp-text-secondary text-center">
+        <div className="text-muted-foreground text-center">
           <svg
             className="mx-auto mb-4 h-12 w-12"
             fill="currentColor"
@@ -530,7 +530,7 @@ const FileGrid = ({
             />
           </svg>
           <p>{t('fileGrid.emptyFolder')}</p>
-          <p className="text-xp-text-muted mt-2 text-xs">{t('fileGrid.emptyFolderHint')}</p>
+          <p className="text-text-dim mt-2 text-xs">{t('fileGrid.emptyFolderHint')}</p>
         </div>
       </div>
     );
@@ -586,11 +586,11 @@ const FileGrid = ({
     position: 'absolute',
     inset: 0,
     borderRadius: 8,
-    border: '2px solid var(--xp-blue)',
+    border: '2px solid var(--color-foreground)',
     opacity: 0.6,
     pointerEvents: 'none',
     zIndex: 6,
-    boxShadow: '0 0 6px color-mix(in srgb, var(--xp-blue) 40%, transparent)',
+    boxShadow: '0 0 6px color-mix(in srgb, var(--color-foreground) 40%, transparent)',
   };
 
   const crossTabBadgeStyle: React.CSSProperties = {
@@ -600,10 +600,10 @@ const FileGrid = ({
     width: 8,
     height: 8,
     borderRadius: '50%',
-    background: 'var(--xp-blue)',
+    background: 'var(--color-foreground)',
     zIndex: 7,
     pointerEvents: 'none',
-    boxShadow: '0 0 4px var(--xp-blue)',
+    boxShadow: '0 0 4px var(--color-foreground)',
   };
 
   const renderFileItem = (file: FileEntry) => {
@@ -668,11 +668,11 @@ const FileGrid = ({
         >
           {fileGroups.map((group) => (
             <div key={group.group}>
-              <div className="bg-xp-surface/80 border-xp-border sticky top-0 z-10 border-b px-3 py-2 backdrop-blur-sm">
-                <span className="text-xp-text-muted text-xs font-semibold tracking-wide uppercase">
+              <div className="bg-surface-dim/80 border-border sticky top-0 z-10 border-b px-3 py-2 backdrop-blur-sm">
+                <span className="text-text-dim text-xs font-semibold tracking-wide uppercase">
                   {group.group}
                 </span>
-                <span className="text-xp-text-muted ml-2 text-xs">({group.files.length})</span>
+                <span className="text-text-dim ml-2 text-xs">({group.files.length})</span>
               </div>
               <div className={`${getGridLayout()} p-2`}>{group.files.map(renderFileItem)}</div>
             </div>

@@ -310,7 +310,7 @@ describe('SecureDeleteDialog', () => {
 
       // Find the dialog container by the heading
       const heading = screen.getByRole('heading', { name: 'Secure Delete' });
-      const dialog = heading.closest('div[class*="bg-xp-surface"]')!;
+      const dialog = heading.closest('div[class*="bg-surface-dim"]')!;
       fireEvent.keyDown(dialog, { key: 'Enter' });
 
       await waitFor(() => {
@@ -322,7 +322,7 @@ describe('SecureDeleteDialog', () => {
       render(<SecureDeleteDialog {...defaultProps} />);
 
       const heading = screen.getByRole('heading', { name: 'Secure Delete' });
-      const dialog = heading.closest('div[class*="bg-xp-surface"]')!;
+      const dialog = heading.closest('div[class*="bg-surface-dim"]')!;
       fireEvent.keyDown(dialog, { key: 'Escape' });
 
       expect(defaultProps.onClose).toHaveBeenCalled();

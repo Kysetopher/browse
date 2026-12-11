@@ -114,7 +114,7 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
 
   if (!filePath) {
     return (
-      <div className="text-xp-text-muted flex h-full items-center justify-center text-xs">
+      <div className="text-text-dim flex h-full items-center justify-center text-xs">
         {t('panels.properties.noFileSelected')}
       </div>
     );
@@ -122,8 +122,8 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
 
   if (loading) {
     return (
-      <div className="text-xp-text-muted flex h-full items-center justify-center text-xs">
-        <div className="border-xp-blue mr-2 h-4 w-4 animate-spin rounded-full border-b-2" />
+      <div className="text-text-dim flex h-full items-center justify-center text-xs">
+        <div className="border-foreground mr-2 h-4 w-4 animate-spin rounded-full border-b-2" />
         {t('panels.properties.loadingProperties')}
       </div>
     );
@@ -131,11 +131,11 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
 
   if (error) {
     return (
-      <div className="text-xp-text-muted flex h-full items-center justify-center gap-2 text-xs">
+      <div className="text-text-dim flex h-full items-center justify-center gap-2 text-xs">
         <span className="text-bad">{t('panels.properties.errorPrefix', { error })}</span>
         <button
           onClick={loadProperties}
-          className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-2 py-0.5 text-[10px]"
+          className="bg-selection text-foreground hover:bg-pressed rounded px-2 py-0.5 text-[10px]"
         >
           {t('panels.properties.retry')}
         </button>
@@ -148,15 +148,13 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
   return (
     <div className="flex h-full flex-col">
       {/* Sub-tab bar */}
-      <div className="border-xp-border bg-xp-surface-light/30 flex items-center gap-0.5 border-b px-3 py-1">
+      <div className="border-border bg-hover/30 flex items-center gap-0.5 border-b px-3 py-1">
         {(['general', 'permissions', 'details'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`rounded px-2 py-0.5 text-[10px] font-medium capitalize ${
-              activeTab === tab
-                ? 'bg-xp-blue/20 text-xp-blue'
-                : 'text-xp-text-muted hover:bg-xp-surface-light'
+              activeTab === tab ? 'bg-selection/20 text-foreground' : 'text-text-dim hover:bg-hover'
             }`}
           >
             {t(`panels.properties.tab${tab.charAt(0).toUpperCase()}${tab.slice(1)}`)}
@@ -165,7 +163,7 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
         <div className="flex-1" />
         <button
           onClick={loadProperties}
-          className="text-xp-text-muted hover:bg-xp-surface-light rounded px-2 py-0.5 text-[10px] font-medium"
+          className="text-text-dim hover:bg-hover rounded px-2 py-0.5 text-[10px] font-medium"
           title={t('panels.properties.refreshTitle')}
         >
           <svg
@@ -204,31 +202,31 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
                 </span>
                 <div className="min-w-0">
                   <div
-                    className="text-xp-text max-w-[200px] truncate text-xs font-medium"
+                    className="text-foreground max-w-[200px] truncate text-xs font-medium"
                     title={properties.name}
                   >
                     {properties.name}
                   </div>
-                  <div className="text-xp-text-muted text-[10px]">{properties.file_type}</div>
+                  <div className="text-text-dim text-[10px]">{properties.file_type}</div>
                   {/* Attribute badges */}
                   <div className="mt-1 flex flex-wrap gap-1">
                     {properties.is_hidden && (
-                      <span className="bg-xp-yellow/20 text-xp-yellow rounded px-1 py-0.5 text-[9px]">
+                      <span className="bg-muted-foreground/20 text-muted-foreground rounded px-1 py-0.5 text-[9px]">
                         {t('panels.properties.hiddenBadge')}
                       </span>
                     )}
                     {properties.is_readonly && (
-                      <span className="bg-xp-red/20 text-xp-red rounded px-1 py-0.5 text-[9px]">
+                      <span className="bg-bad/20 text-bad rounded px-1 py-0.5 text-[9px]">
                         {t('panels.properties.readonlyBadge')}
                       </span>
                     )}
                     {properties.is_directory && (
-                      <span className="bg-xp-blue/20 text-xp-blue rounded px-1 py-0.5 text-[9px]">
+                      <span className="bg-selection/20 text-foreground rounded px-1 py-0.5 text-[9px]">
                         {t('panels.properties.directoryBadge')}
                       </span>
                     )}
                     {properties.attributes.symlink_target && (
-                      <span className="bg-xp-purple/20 text-xp-purple rounded px-1 py-0.5 text-[9px]">
+                      <span className="bg-muted-foreground/20 text-muted-foreground rounded px-1 py-0.5 text-[9px]">
                         {t('panels.properties.symlinkBadge')}
                       </span>
                     )}
@@ -299,7 +297,7 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
                 />
               </div>
               <div className="mt-2 flex items-center gap-2">
-                <span className="text-xp-text-muted w-20 text-[10px] font-medium">
+                <span className="text-text-dim w-20 text-[10px] font-medium">
                   {t('panels.properties.labelPermissions')}
                 </span>
                 <input
@@ -311,14 +309,14 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
                   }
                   onChange={(e) => setPermissionString(e.target.value)}
                   disabled={!editingPermissions}
-                  className="border-xp-border bg-xp-bg text-xp-text focus:ring-xp-blue flex-1 rounded border px-2 py-1 text-[11px] focus:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="border-border bg-surface text-foreground focus:ring-foreground flex-1 rounded border px-2 py-1 text-[11px] focus:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder={t('panels.properties.permPlaceholder')}
                 />
                 {editingPermissions ? (
                   <>
                     <button
                       onClick={handleSavePermissions}
-                      className="bg-xp-blue hover:bg-xp-blue-dark text-primary-foreground rounded px-2 py-1 text-[10px]"
+                      className="bg-selection text-foreground hover:bg-pressed rounded px-2 py-1 text-[10px]"
                     >
                       {t('common.save')}
                     </button>
@@ -327,7 +325,7 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
                         setEditingPermissions(false);
                         setPermissionString(properties.permissions.permissions_string);
                       }}
-                      className="bg-xp-surface-light text-xp-text hover:bg-xp-border rounded px-2 py-1 text-[10px]"
+                      className="bg-hover text-foreground hover:bg-border rounded px-2 py-1 text-[10px]"
                     >
                       {t('common.cancel')}
                     </button>
@@ -335,13 +333,13 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
                 ) : (
                   <button
                     onClick={() => setEditingPermissions(true)}
-                    className="bg-xp-surface-light text-xp-text hover:bg-xp-border rounded px-2 py-1 text-[10px]"
+                    className="bg-hover text-foreground hover:bg-border rounded px-2 py-1 text-[10px]"
                   >
                     {t('common.edit')}
                   </button>
                 )}
               </div>
-              <p className="text-xp-text-muted text-[9px]">{t('panels.properties.permHint')}</p>
+              <p className="text-text-dim text-[9px]">{t('panels.properties.permHint')}</p>
             </div>
           )}
 
@@ -420,8 +418,8 @@ const PropertiesPanel = ({ filePath }: PropertiesPanelProps) => {
 const PropRow = ({ label, value }: { label: string; value: string }) => {
   return (
     <div className="flex min-w-0 items-baseline gap-1 py-0.5">
-      <span className="text-xp-text-muted flex-shrink-0 text-[10px] font-medium">{label}:</span>
-      <span className="text-xp-text truncate text-[11px]" title={value}>
+      <span className="text-text-dim flex-shrink-0 text-[10px] font-medium">{label}:</span>
+      <span className="text-foreground truncate text-[11px]" title={value}>
         {value}
       </span>
     </div>

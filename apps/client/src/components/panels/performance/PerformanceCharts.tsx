@@ -128,7 +128,7 @@ const OrganizerTabContent = React.memo(
             marginBottom: 12,
           }}
         >
-          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--xp-text)' }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-foreground)' }}>
             File Organizer
           </span>
           <button
@@ -137,7 +137,7 @@ const OrganizerTabContent = React.memo(
             style={{
               ...smallBtnStyle,
               opacity: loading ? 0.5 : 1,
-              background: 'var(--xp-blue, var(--color-primary))',
+              background: 'var(--color-foreground)',
               color: 'var(--color-primary-foreground)',
               border: 'none',
             }}
@@ -166,7 +166,7 @@ const OrganizerTabContent = React.memo(
               alignItems: 'center',
               justifyContent: 'center',
               padding: '32px 0',
-              color: 'var(--xp-text-secondary)',
+              color: 'var(--color-muted-foreground)',
               fontSize: 12,
             }}
           >
@@ -251,7 +251,7 @@ const OrganizerTabContent = React.memo(
             style={{
               textAlign: 'center',
               padding: '32px 0',
-              color: 'var(--xp-text-secondary)',
+              color: 'var(--color-muted-foreground)',
               fontSize: 12,
             }}
           >
@@ -308,13 +308,11 @@ const CategoriesSection = ({
                 textAlign: 'left',
                 cursor: 'pointer',
                 borderColor:
-                  expandedCategory === cat.name
-                    ? 'var(--xp-blue, var(--color-primary))'
-                    : 'var(--xp-border)',
+                  expandedCategory === cat.name ? 'var(--color-foreground)' : 'var(--color-border)',
                 background:
                   expandedCategory === cat.name
                     ? 'color-mix(in srgb, var(--color-primary) 8%, transparent)'
-                    : 'var(--xp-surface-light)',
+                    : 'var(--color-hover)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 4 }}>
@@ -325,7 +323,7 @@ const CategoriesSection = ({
                   style={{
                     fontWeight: 500,
                     fontSize: 12,
-                    color: CATEGORY_COLORS[cat.name] || 'var(--xp-text-secondary)',
+                    color: CATEGORY_COLORS[cat.name] || 'var(--color-muted-foreground)',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -334,7 +332,7 @@ const CategoriesSection = ({
                   {cat.name}
                 </span>
               </div>
-              <div style={{ fontSize: 11, color: 'var(--xp-text-secondary)' }}>
+              <div style={{ fontSize: 11, color: 'var(--color-muted-foreground)' }}>
                 {cat.file_count} file{cat.file_count !== 1 ? 's' : ''} &middot;{' '}
                 {formatFileSize(cat.total_size)}
               </div>
@@ -352,7 +350,7 @@ const CategoriesSection = ({
                 style={{
                   ...cardStyle,
                   marginBottom: 8,
-                  borderColor: 'var(--xp-blue, var(--color-primary))',
+                  borderColor: 'var(--color-foreground)',
                 }}
               >
                 <div
@@ -360,7 +358,7 @@ const CategoriesSection = ({
                     fontSize: 12,
                     fontWeight: 500,
                     marginBottom: 4,
-                    color: CATEGORY_COLORS[cat.name] || 'var(--xp-text-secondary)',
+                    color: CATEGORY_COLORS[cat.name] || 'var(--color-muted-foreground)',
                   }}
                 >
                   {cat.name} files ({cat.extensions.join(', ')})
@@ -372,7 +370,7 @@ const CategoriesSection = ({
                       key={i}
                       style={{
                         fontSize: 11,
-                        color: 'var(--xp-text-secondary)',
+                        color: 'var(--color-muted-foreground)',
                         padding: '2px 0',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -386,7 +384,7 @@ const CategoriesSection = ({
                     <div
                       style={{
                         fontSize: 11,
-                        color: 'var(--xp-text-secondary)',
+                        color: 'var(--color-muted-foreground)',
                         fontStyle: 'italic',
                         marginTop: 4,
                       }}
@@ -424,7 +422,7 @@ const ProjectNotice = ({ projectType }: { projectType?: string }) => (
         {projectType || 'Software'} Project
       </span>
     </div>
-    <p style={{ fontSize: 11, color: 'var(--xp-text-secondary)', lineHeight: 1.5 }}>
+    <p style={{ fontSize: 11, color: 'var(--color-muted-foreground)', lineHeight: 1.5 }}>
       This is a project directory. File organization is skipped to avoid breaking the project
       structure.
     </p>
@@ -469,7 +467,7 @@ const SuggestionsSection = ({
     {!collapsedSections.has('suggestions') && (
       <div style={{ marginBottom: 16 }}>
         {analysis.suggestions.length === 0 ? (
-          <div style={{ fontSize: 12, color: 'var(--xp-text-secondary)', padding: '8px 0' }}>
+          <div style={{ fontSize: 12, color: 'var(--color-muted-foreground)', padding: '8px 0' }}>
             {analysis.is_project
               ? 'Organization suggestions disabled for project directories.'
               : 'No organization suggestions - directory looks well-organized!'}
@@ -513,7 +511,7 @@ const SuggestionsSection = ({
                   ...smallBtnStyle,
                   flex: 1,
                   textAlign: 'center',
-                  background: 'var(--xp-blue, var(--color-primary))',
+                  background: 'var(--color-foreground)',
                   color: 'var(--color-primary-foreground)',
                   border: 'none',
                   opacity: selectedSuggestions.size === 0 || organizing ? 0.4 : 1,
@@ -547,7 +545,7 @@ const SuggestionsSection = ({
                   <div
                     style={{
                       fontSize: 11,
-                      color: 'var(--xp-text-secondary)',
+                      color: 'var(--color-muted-foreground)',
                       marginBottom: 4,
                     }}
                   >
@@ -564,7 +562,7 @@ const SuggestionsSection = ({
                         alignItems: 'center',
                         gap: 4,
                         fontSize: 11,
-                        color: 'var(--xp-text-secondary)',
+                        color: 'var(--color-muted-foreground)',
                         padding: '2px 0',
                       }}
                     >
@@ -648,7 +646,7 @@ const DuplicatesSection = ({
     {!collapsedSections.has('duplicates') && (
       <div style={{ marginBottom: 16 }}>
         {!analysis.duplicate_summary ? (
-          <div style={{ fontSize: 12, color: 'var(--xp-text-secondary)', padding: '8px 0' }}>
+          <div style={{ fontSize: 12, color: 'var(--color-muted-foreground)', padding: '8px 0' }}>
             No duplicates found in this directory.
           </div>
         ) : (
@@ -667,7 +665,7 @@ const DuplicatesSection = ({
                   {analysis.duplicate_summary.groups.length} group
                   {analysis.duplicate_summary.groups.length !== 1 ? 's' : ''}
                 </span>
-                <span style={{ color: 'var(--xp-text-secondary)' }}> &middot; </span>
+                <span style={{ color: 'var(--color-muted-foreground)' }}> &middot; </span>
                 <span style={{ color: 'var(--color-warn)', fontWeight: 500 }}>
                   {formatFileSize(analysis.duplicate_summary.total_wasted_space)} wasted
                 </span>
@@ -680,7 +678,7 @@ const DuplicatesSection = ({
                   style={{
                     fontSize: 12,
                     fontWeight: 500,
-                    color: 'var(--xp-text)',
+                    color: 'var(--color-foreground)',
                     marginBottom: 4,
                   }}
                 >
@@ -699,7 +697,7 @@ const DuplicatesSection = ({
                       title={file.path}
                       style={{
                         fontSize: 11,
-                        color: 'var(--xp-text-secondary)',
+                        color: 'var(--color-muted-foreground)',
                         padding: '2px 0',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -777,8 +775,10 @@ const InsightsSection = ({
                 padding: '8px 6px',
               }}
             >
-              <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--xp-text)' }}>{value}</div>
-              <div style={{ fontSize: 11, color: 'var(--xp-text-secondary)' }}>{label}</div>
+              <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-foreground)' }}>
+                {value}
+              </div>
+              <div style={{ fontSize: 11, color: 'var(--color-muted-foreground)' }}>{label}</div>
             </div>
           ))}
         </div>
@@ -786,7 +786,7 @@ const InsightsSection = ({
         {/* Type distribution bar */}
         {analysis.insights.type_distribution.length > 0 && (
           <div style={{ marginBottom: 12 }}>
-            <div style={{ fontSize: 11, color: 'var(--xp-text-secondary)', marginBottom: 4 }}>
+            <div style={{ fontSize: 11, color: 'var(--color-muted-foreground)', marginBottom: 4 }}>
               Type distribution
             </div>
             <div
@@ -795,7 +795,7 @@ const InsightsSection = ({
                 height: 16,
                 borderRadius: 4,
                 overflow: 'hidden',
-                background: 'var(--xp-surface-light)',
+                background: 'var(--color-hover)',
               }}
             >
               {analysis.insights.type_distribution.map((td) => {
@@ -826,7 +826,7 @@ const InsightsSection = ({
                     alignItems: 'center',
                     gap: 4,
                     fontSize: 11,
-                    color: 'var(--xp-text-secondary)',
+                    color: 'var(--color-muted-foreground)',
                   }}
                 >
                   <span
@@ -848,7 +848,7 @@ const InsightsSection = ({
         {/* Largest files */}
         {analysis.insights.largest_files.length > 0 && (
           <div style={{ marginBottom: 12 }}>
-            <div style={{ fontSize: 11, color: 'var(--xp-text-secondary)', marginBottom: 4 }}>
+            <div style={{ fontSize: 11, color: 'var(--color-muted-foreground)', marginBottom: 4 }}>
               Largest files
             </div>
             {analysis.insights.largest_files.map((file) => (
@@ -872,7 +872,7 @@ const InsightsSection = ({
                 <span
                   style={{
                     fontSize: 12,
-                    color: 'var(--xp-text)',
+                    color: 'var(--color-foreground)',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -882,7 +882,9 @@ const InsightsSection = ({
                 >
                   {file.name}
                 </span>
-                <span style={{ fontSize: 11, color: 'var(--xp-text-secondary)', flexShrink: 0 }}>
+                <span
+                  style={{ fontSize: 11, color: 'var(--color-muted-foreground)', flexShrink: 0 }}
+                >
                   {formatFileSize(file.size)}
                 </span>
               </div>
@@ -893,7 +895,7 @@ const InsightsSection = ({
         {/* Oldest files */}
         {analysis.insights.oldest_files.length > 0 && (
           <div style={{ marginBottom: 12 }}>
-            <div style={{ fontSize: 11, color: 'var(--xp-text-secondary)', marginBottom: 4 }}>
+            <div style={{ fontSize: 11, color: 'var(--color-muted-foreground)', marginBottom: 4 }}>
               Oldest files
             </div>
             {analysis.insights.oldest_files.map((file) => (
@@ -917,7 +919,7 @@ const InsightsSection = ({
                 <span
                   style={{
                     fontSize: 12,
-                    color: 'var(--xp-text)',
+                    color: 'var(--color-foreground)',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -927,7 +929,9 @@ const InsightsSection = ({
                 >
                   {file.name}
                 </span>
-                <span style={{ fontSize: 11, color: 'var(--xp-text-secondary)', flexShrink: 0 }}>
+                <span
+                  style={{ fontSize: 11, color: 'var(--color-muted-foreground)', flexShrink: 0 }}
+                >
                   {file.modified > 0
                     ? new Date(file.modified * 1000).toLocaleDateString()
                     : 'Unknown'}

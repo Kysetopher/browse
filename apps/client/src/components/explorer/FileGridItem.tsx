@@ -54,7 +54,7 @@ const SizeBadge = ({
         height: 12,
         borderRadius: '50%',
         backgroundColor: info.color,
-        border: '1.5px solid var(--xp-border)',
+        border: '1.5px solid var(--color-border)',
         zIndex: 5,
         cursor: 'default',
         boxShadow: '0 1px 3px rgba(0,0,0,0.3)',
@@ -85,8 +85,8 @@ const ValidationIcon = ({ valid, warning }: { valid: boolean; warning: boolean }
       >
         <path
           d="M12 2L1 21h22L12 2z"
-          fill="var(--xp-yellow, var(--color-warn))"
-          stroke="var(--xp-yellow, var(--color-warn))"
+          fill="var(--color-muted-foreground)"
+          stroke="var(--color-muted-foreground)"
           strokeWidth="1"
         />
         <path d="M12 10v4" stroke="var(--color-background)" strokeWidth="2" strokeLinecap="round" />
@@ -104,7 +104,7 @@ const ValidationIcon = ({ valid, warning }: { valid: boolean; warning: boolean }
         fill="none"
         style={{ flexShrink: 0, marginLeft: 4 }}
       >
-        <circle cx="12" cy="12" r="10" fill="var(--xp-red, var(--color-bad))" />
+        <circle cx="12" cy="12" r="10" fill="var(--color-bad)" />
         <path
           d="M8 8l8 8M16 8l-8 8"
           stroke="var(--color-primary-foreground)"
@@ -123,7 +123,7 @@ const ValidationIcon = ({ valid, warning }: { valid: boolean; warning: boolean }
       fill="none"
       style={{ flexShrink: 0, marginLeft: 4 }}
     >
-      <circle cx="12" cy="12" r="10" fill="var(--xp-green, var(--color-good))" />
+      <circle cx="12" cy="12" r="10" fill="var(--color-muted-foreground)" />
       <path
         d="M7 12l3 3 7-7"
         stroke="var(--color-primary-foreground)"
@@ -235,11 +235,11 @@ const InlineRenameInput = React.memo(
     }, [handleConfirm]);
 
     // Determine border color based on validation
-    let borderColor = 'var(--xp-green, var(--color-good))';
+    let borderColor = 'var(--color-muted-foreground)';
     if (!validation.valid && !validation.warning) {
-      borderColor = 'var(--xp-red, var(--color-bad))';
+      borderColor = 'var(--color-bad)';
     } else if (validation.warning) {
-      borderColor = 'var(--xp-yellow, var(--color-warn))';
+      borderColor = 'var(--color-muted-foreground)';
     }
 
     return (
@@ -265,9 +265,8 @@ const InlineRenameInput = React.memo(
             fontSize: isListView ? '0.75rem' : '0.875rem',
             fontWeight: 500,
             fontFamily: 'inherit',
-            color: 'var(--xp-text)',
-            background:
-              'var(--xp-surface, color-mix(in srgb, var(--color-primary) 90%, transparent))',
+            color: 'var(--color-foreground)',
+            background: 'var(--color-surface-dim)',
             border: `2px solid ${borderColor}`,
             borderRadius: 4,
             outline: 'none',
@@ -287,13 +286,12 @@ const InlineRenameInput = React.memo(
               fontSize: '0.65rem',
               lineHeight: 1.3,
               color: (() => {
-                if (validation.warning) return 'var(--xp-yellow, var(--color-warn))';
-                if (!validation.valid) return 'var(--xp-red, var(--color-bad))';
-                return 'var(--xp-text-muted)';
+                if (validation.warning) return 'var(--color-muted-foreground)';
+                if (!validation.valid) return 'var(--color-bad)';
+                return 'var(--color-text-dim)';
               })(),
-              background:
-                'var(--xp-surface, color-mix(in srgb, var(--color-primary) 95%, transparent))',
-              border: '1px solid var(--xp-border)',
+              background: 'var(--color-surface-dim)',
+              border: '1px solid var(--color-border)',
               borderRadius: 3,
               whiteSpace: 'nowrap',
               zIndex: 20,
@@ -421,8 +419,8 @@ const FileGridItem = React.memo(
         }
         className={`cursor-pointer rounded-lg transition-colors duration-150 ${
           isSelected
-            ? 'bg-xp-blue/20 ring-xp-blue/80 border-xp-blue border ring-2'
-            : 'hover:bg-xp-surface-light border border-transparent'
+            ? 'bg-selection/20 ring-foreground/80 border-foreground border ring-2'
+            : 'hover:bg-hover border border-transparent'
         } ${(() => {
           if (isGridView) return 'min-w-0 overflow-hidden p-3 text-center';
           if (isListView) {
@@ -467,19 +465,19 @@ const FileGridItem = React.memo(
         </div>
         <div className={`${isGridView ? 'w-full min-w-0' : 'min-w-0 flex-1'} select-none`}>
           <div
-            className={`text-xp-text font-medium ${isRenaming ? '' : 'overflow-hidden'} ${isListView ? 'text-xs' : 'text-sm'} ${isGridView ? 'justify-center' : ''} flex items-center`}
+            className={`text-foreground font-medium ${isRenaming ? '' : 'overflow-hidden'} ${isListView ? 'text-xs' : 'text-sm'} ${isGridView ? 'justify-center' : ''} flex items-center`}
             style={isRenaming ? { position: 'relative', overflow: 'visible' } : undefined}
           >
             {renderNameArea()}
           </div>
           {file.name.endsWith('.chat') && !isRenaming && (
-            <span className="bg-xp-purple/20 text-xp-purple mt-0.5 inline-block rounded-full px-1.5 py-0.5 text-[9px]">
+            <span className="bg-muted-foreground/20 text-muted-foreground mt-0.5 inline-block rounded-full px-1.5 py-0.5 text-[9px]">
               Chat
             </span>
           )}
           {isGridView && !isRenaming && <TagDots tags={tags} />}
           {!isGridView && !isListView && !isRenaming && (
-            <div className="text-xp-text-muted flex items-center space-x-4 text-xs">
+            <div className="text-text-dim flex items-center space-x-4 text-xs">
               <span>
                 {file.is_dir
                   ? formatFolderSize(getFolderSize(file.path), isCalculatingSize(file.path))
@@ -491,7 +489,7 @@ const FileGridItem = React.memo(
             </div>
           )}
           {viewMode === 'content' && !isRenaming && (
-            <div className="text-xp-text-muted mt-1 text-xs">
+            <div className="text-text-dim mt-1 text-xs">
               <div>
                 {file.is_dir
                   ? formatFolderSize(getFolderSize(file.path), isCalculatingSize(file.path))

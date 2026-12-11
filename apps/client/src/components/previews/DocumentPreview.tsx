@@ -60,19 +60,19 @@ const DocumentPreview = ({ file, onError, onLoad }: PreviewProps) => {
 
   return (
     <div className="mt-4">
-      <h4 className="text-xp-text-muted mb-2 text-xs font-medium">Document Preview</h4>
+      <h4 className="text-text-dim mb-2 text-xs font-medium">Document Preview</h4>
 
       {loading && (
-        <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
           <div className="animate-pulse">
-            <div className="bg-xp-bg mb-2 h-48 w-full rounded" />
+            <div className="bg-surface mb-2 h-48 w-full rounded" />
             <p className="text-xs">Loading document...</p>
           </div>
         </div>
       )}
 
       {error ? (
-        <div className="bg-xp-surface border-xp-border text-xp-text-muted rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
           <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -85,10 +85,10 @@ const DocumentPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </div>
       ) : null}
       {!error && htmlContent && (
-        <ScrollArea className="bg-xp-surface border-xp-border max-h-64 rounded border">
+        <ScrollArea className="bg-surface-dim border-border max-h-64 rounded border">
           <div className="p-4">
             <div
-              className="text-xp-text prose prose-sm max-w-none text-xs"
+              className="text-foreground prose prose-sm max-w-none text-xs"
               dangerouslySetInnerHTML={{ __html: htmlContent }}
               style={{
                 fontFamily: 'inherit',

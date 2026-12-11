@@ -334,7 +334,7 @@ describe('FileOperationProgressDialog', () => {
       // Find and click the dismiss button (the X icon button, last button in the header)
       const buttons = screen
         .getByText('Copy')
-        .closest('.bg-xp-surface')
+        .closest('.bg-surface-dim')
         ?.querySelectorAll('button');
       expect(buttons).toBeTruthy();
       const dismissButton = buttons![buttons!.length - 1];

@@ -219,16 +219,16 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
   const isAllSelected = selectedItems.size === trashItems.length && trashItems.length > 0;
 
   return (
-    <div className="bg-xp-bg text-xp-text flex h-full flex-col">
+    <div className="bg-surface text-foreground flex h-full flex-col">
       {/* Header */}
-      <div className="border-xp-border flex items-center justify-between border-b p-4">
-        <h2 className="text-xp-text flex items-center gap-2 text-xl font-semibold">
+      <div className="border-border flex items-center justify-between border-b p-4">
+        <h2 className="text-foreground flex items-center gap-2 text-xl font-semibold">
           <Trash2 size={20} /> {t('pages.trash.title')}
         </h2>
         <div className="flex items-center space-x-2">
           <button
             onClick={handleSelectAll}
-            className="bg-xp-surface hover:bg-xp-surface-light border-xp-border rounded border px-3 py-1 text-sm"
+            className="bg-surface-dim hover:bg-hover border-border rounded border px-3 py-1 text-sm"
             aria-label={
               isAllSelected ? t('pages.trash.ariaDeselectAll') : t('pages.trash.ariaSelectAll')
             }
@@ -238,7 +238,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           <button
             onClick={() => handleRestore()}
             disabled={selectedItems.size === 0}
-            className="bg-xp-blue text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-selection text-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaRestoreCount', { count: selectedItems.size })}
           >
             {t('pages.trash.restoreCount', { count: selectedItems.size })}
@@ -246,7 +246,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           <button
             onClick={() => handlePermanentDelete()}
             disabled={selectedItems.size === 0}
-            className="bg-xp-red text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-bad text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaDeleteCount', { count: selectedItems.size })}
           >
             {t('pages.trash.deletePermanentlyCount', { count: selectedItems.size })}
@@ -254,7 +254,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           <button
             onClick={handleEmptyTrash}
             disabled={trashItems.length === 0}
-            className="bg-xp-red text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-bad text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaEmptyBin')}
           >
             {t('pages.trash.emptyRecycleBin')}
@@ -262,7 +262,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           {onClose && (
             <button
               onClick={onClose}
-              className="bg-xp-surface hover:bg-xp-surface-light border-xp-border rounded border px-3 py-1 text-sm"
+              className="bg-surface-dim hover:bg-hover border-border rounded border px-3 py-1 text-sm"
               aria-label={t('pages.trash.ariaBackToHome')}
             >
               {t('pages.trash.backToHome')}
@@ -278,16 +278,16 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
             if (isLoading) {
               return (
                 <div className="flex h-full items-center justify-center">
-                  <div className="text-xp-text-muted">{t('pages.trash.loading')}</div>
+                  <div className="text-text-dim">{t('pages.trash.loading')}</div>
                 </div>
               );
             }
             if (trashItems.length === 0) {
               return (
                 <div className="flex h-full items-center justify-center">
-                  <div className="text-xp-text-muted text-center">
+                  <div className="text-text-dim text-center">
                     <div className="mb-4 text-4xl">
-                      <Trash2 size="1em" className="text-xp-text-muted inline-block" />
+                      <Trash2 size="1em" className="text-text-dim inline-block" />
                     </div>
                     <div className="text-lg">{t('pages.trash.empty')}</div>
                     <div className="mt-2 text-sm">{t('pages.trash.emptyHint')}</div>
@@ -301,8 +301,8 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                   <div
                     key={item.original_path}
                     onClick={(e) => handleSelectItem(item.original_path, e)}
-                    className={`hover:bg-xp-surface flex cursor-pointer items-center rounded p-3 ${
-                      selectedItems.has(item.original_path) ? 'bg-xp-accent bg-opacity-20' : ''
+                    className={`hover:bg-surface-dim flex cursor-pointer items-center rounded p-3 ${
+                      selectedItems.has(item.original_path) ? 'bg-foreground bg-opacity-20' : ''
                     }`}
                   >
                     <div className="flex min-w-0 flex-1 items-center">
@@ -318,15 +318,13 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                         })}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="text-xp-text truncate font-medium">{item.name}</div>
-                        <div className="text-xp-text-muted truncate text-sm">
-                          {item.original_path}
-                        </div>
+                        <div className="text-foreground truncate font-medium">{item.name}</div>
+                        <div className="text-text-dim truncate text-sm">{item.original_path}</div>
                       </div>
-                      <div className="text-xp-text-muted ml-4 text-sm">
+                      <div className="text-text-dim ml-4 text-sm">
                         {!item.is_dir && formatFileSize(item.size)}
                       </div>
-                      <div className="text-xp-text-muted ml-4 text-sm">
+                      <div className="text-text-dim ml-4 text-sm">
                         {formatDate(item.deletion_date * 1000)}
                       </div>
                       <div className="ml-4 flex space-x-2">
@@ -335,7 +333,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                             e.stopPropagation();
                             handleRestore(item.original_path);
                           }}
-                          className="bg-xp-blue text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
+                          className="bg-selection text-foreground rounded px-2 py-1 text-xs hover:opacity-80"
                           aria-label={t('pages.trash.ariaRestoreItem', { name: item.name })}
                         >
                           {t('pages.trash.restore')}
@@ -345,7 +343,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                             e.stopPropagation();
                             handlePermanentDelete(item.original_path);
                           }}
-                          className="bg-xp-red text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
+                          className="bg-bad text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
                           aria-label={t('pages.trash.ariaDeleteItem', { name: item.name })}
                         >
                           {t('common.delete')}
@@ -361,7 +359,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
       </ScrollArea>
 
       {/* Footer */}
-      <div className="border-xp-border text-xp-text-muted border-t p-4 text-sm">
+      <div className="border-border text-text-dim border-t p-4 text-sm">
         {t('pages.trash.footer', {
           count: trashItems.length,
           defaultValue: `${trashItems.length} item${trashItems.length !== 1 ? 's' : ''} in recycle bin`,
