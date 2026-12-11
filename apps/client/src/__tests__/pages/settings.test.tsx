@@ -64,10 +64,6 @@ vi.mock('@/components/KeyboardShortcutsSettings', () => ({
   default: () => <div data-testid="keyboard-shortcuts-settings">Keyboard Shortcuts Settings</div>,
 }));
 
-vi.mock('@/components/settings/AuditLogSettings', () => ({
-  default: () => <div data-testid="audit-log-settings">Audit Log Settings</div>,
-}));
-
 vi.mock('@/components/settings/VersioningSettings', () => ({
   default: () => <div data-testid="versioning-settings">Versioning Settings</div>,
 }));
@@ -138,7 +134,6 @@ describe('Settings Page', () => {
         expect(navSection.getByText('Context Menu')).toBeInTheDocument();
         expect(navSection.getByText('Indexing')).toBeInTheDocument();
         expect(navSection.getByText('Shortcuts')).toBeInTheDocument();
-        expect(navSection.getByText('Audit Log')).toBeInTheDocument();
         expect(navSection.getByText('Versioning')).toBeInTheDocument();
       });
     });
@@ -224,20 +219,6 @@ describe('Settings Page', () => {
 
       await waitFor(() => {
         expect(screen.getByTestId('context-menu-rules')).toBeInTheDocument();
-      });
-    });
-
-    it('switches to Audit Log tab and shows AuditLogSettings', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Audit Log');
-
-      await waitFor(() => {
-        expect(screen.getByTestId('audit-log-settings')).toBeInTheDocument();
       });
     });
 

@@ -1,10 +1,5 @@
 import { transport, listenToEvent as transportListen } from '../transport';
-import type {
-  ShortcutBinding,
-  FileVersion,
-  VersioningConfig,
-  AuditLogQuery,
-} from '../tauri-api-types';
+import type { ShortcutBinding, FileVersion, VersioningConfig } from '../tauri-api-types';
 
 // ── Terminal operations ─────────────────────────────────────────────────────
 
@@ -117,22 +112,6 @@ export const resetShortcuts = async (profileId?: string): Promise<void> =>
 
 export const resetSingleShortcut = async (shortcutId: string): Promise<ShortcutBinding> =>
   await transport('reset_single_shortcut', { shortcutId });
-
-// ── Audit log operations ────────────────────────────────────────────────────
-
-export const getAuditLog = async (
-  limit?: number,
-  offset?: number,
-  operationFilter?: string,
-  dateFrom?: string,
-  dateTo?: string,
-): Promise<AuditLogQuery> =>
-  await transport('get_audit_log', { limit, offset, operationFilter, dateFrom, dateTo });
-
-export const clearAuditLog = async (): Promise<void> => await transport('clear_audit_log');
-
-export const exportAuditLog = async (outputPath: string): Promise<void> =>
-  await transport('export_audit_log', { outputPath });
 
 // ── File versioning operations ──────────────────────────────────────────────
 

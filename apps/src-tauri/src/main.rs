@@ -14,7 +14,6 @@ use xplorer::shortcuts;
 use xplorer::storage;
 use xplorer::user_info;
 // git_integration is consolidated into git module
-use xplorer::audit_log;
 use xplorer::file_versions;
 
 use tracing::warn;
@@ -260,10 +259,6 @@ fn main() {
             file_watcher::unwatch_directory,
             // Git integration (consolidated into git module)
             git::status::get_git_status,
-            // Audit log operations
-            audit_log::get_audit_log,
-            audit_log::clear_audit_log,
-            audit_log::export_audit_log,
             // Shell integration operations (Windows registry)
             operations::set_default_folder_handler,
             operations::add_context_menu_entry,

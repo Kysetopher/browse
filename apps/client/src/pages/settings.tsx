@@ -12,9 +12,8 @@ import {
 } from '@chris/ui';
 import { useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
-import { Search, Keyboard, ClipboardList, History, Settings2, FileCode } from 'lucide-react';
+import { Search, Keyboard, History, Settings2, FileCode } from 'lucide-react';
 import TokenizerSettings from '@/components/TokenizerSettings';
-import AuditLogSettings from '@/components/settings/AuditLogSettings';
 import VersioningSettings from '@/components/settings/VersioningSettings';
 import ShortcutsSettingsPanel from '@/components/settings/ShortcutsSettings';
 import GeneralSettings from '@/components/settings/GeneralSettings';
@@ -23,13 +22,7 @@ import FileAssociationsSettings from '@/components/settings/FileAssociationsSett
 import { loadFontSize } from '@/lib/utils';
 import { AppSettings, DEFAULT_SETTINGS, SETTINGS_KEY } from '@/components/settings/shared';
 
-export type SettingsTab =
-  | 'general'
-  | 'file-associations'
-  | 'indexing'
-  | 'shortcuts'
-  | 'audit'
-  | 'versioning';
+export type SettingsTab = 'general' | 'file-associations' | 'indexing' | 'shortcuts' | 'versioning';
 
 /** The settings sections, for the left sidebar (Settings opens these below it, like the
  * Application Harness nav). Icons are @chris/ui IconNames. */
@@ -38,7 +31,6 @@ export const SETTINGS_SECTIONS: { id: SettingsTab; labelKey: string; icon: IconN
   { id: 'file-associations', labelKey: 'settings.tabs.fileAssociations', icon: 'file' },
   { id: 'indexing', labelKey: 'settings.tabs.indexing', icon: 'search' },
   { id: 'shortcuts', labelKey: 'settings.tabs.shortcuts', icon: 'code' },
-  { id: 'audit', labelKey: 'settings.tabs.audit', icon: 'clipboard-check' },
   { id: 'versioning', labelKey: 'settings.tabs.versioning', icon: 'history' },
 ];
 
@@ -80,12 +72,6 @@ const buildTabs = (t: (key: string) => string): TabDef[] => [
     description: t('settings.tabs.shortcutsDesc'),
   },
   {
-    id: 'audit',
-    label: t('settings.tabs.audit'),
-    icon: ClipboardList,
-    description: t('settings.tabs.auditDesc'),
-  },
-  {
     id: 'versioning',
     label: t('settings.tabs.versioning'),
     icon: History,
@@ -119,7 +105,6 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
   useEffect(() => {
     loadFontSize();
     // Mount-only: apply the persisted font size on init
-     
   }, []);
 
   const updateSetting = (key: string, value: string | boolean | number) => {
@@ -150,8 +135,6 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
         );
       case 'shortcuts':
         return <ShortcutsSettingsPanel />;
-      case 'audit':
-        return <AuditLogSettings />;
       case 'versioning':
         return <VersioningSettings />;
     }

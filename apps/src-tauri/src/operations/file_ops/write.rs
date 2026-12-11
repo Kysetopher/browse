@@ -114,8 +114,6 @@ pub async fn create_symlink(target: String, link_path: String) -> Result<(), Str
             }
         }
 
-        crate::audit_log::log_operation("create_symlink", vec![link_path, target], None, true);
-
         Ok(())
     })
     .await

@@ -1,4 +1,3 @@
-use crate::audit_log::log_operation;
 use crate::operations::progress::{generate_operation_id, ProgressManager};
 use crate::operations::undo_redo::{record_operation, FileOperation};
 use crate::operations::validate_file_path;
@@ -67,24 +66,14 @@ pub async fn copy_with_progress(
                     if dst.exists() {
                         let _ = fs::remove_dir_all(dst);
                     }
-                    log_operation(
-                        "copy",
-                        vec![
-                            src.to_string_lossy().to_string(),
-                            dst.to_string_lossy().to_string(),
-                        ],
-                        Some("Cancelled by user".to_string()),
-                        false,
-                    );
                     progress_manager.cancel_operation(&operation_id_clone);
                 } else {
                     let s = src.to_string_lossy().to_string();
                     let d = dst.to_string_lossy().to_string();
                     record_operation(FileOperation::Copy {
-                        src: s.clone(),
-                        dest: d.clone(),
+                        src: s,
+                        dest: d,
                     });
-                    log_operation("copy", vec![s, d], None, true);
                     progress_manager.complete_operation(&operation_id_clone);
                 }
             }
@@ -100,15 +89,6 @@ pub async fn copy_with_progress(
                     }
                     progress_manager.cancel_operation(&operation_id_clone);
                 } else {
-                    log_operation(
-                        "copy",
-                        vec![
-                            src.to_string_lossy().to_string(),
-                            dst.to_string_lossy().to_string(),
-                        ],
-                        Some(e.clone()),
-                        false,
-                    );
                     progress_manager.fail_operation(&operation_id_clone, e);
                 }
             }
@@ -167,24 +147,14 @@ pub async fn move_with_progress(
                             let _ = fs::remove_file(dst);
                         }
                     }
-                    log_operation(
-                        "move",
-                        vec![
-                            src.to_string_lossy().to_string(),
-                            dst.to_string_lossy().to_string(),
-                        ],
-                        Some("Cancelled by user".to_string()),
-                        false,
-                    );
                     progress_manager.cancel_operation(&operation_id_clone);
                 } else {
                     let s = src.to_string_lossy().to_string();
                     let d = dst.to_string_lossy().to_string();
                     record_operation(FileOperation::Move {
-                        src: s.clone(),
-                        dest: d.clone(),
+                        src: s,
+                        dest: d,
                     });
-                    log_operation("move", vec![s, d], None, true);
                     progress_manager.complete_operation(&operation_id_clone);
                 }
             }
@@ -199,15 +169,6 @@ pub async fn move_with_progress(
                     }
                     progress_manager.cancel_operation(&operation_id_clone);
                 } else {
-                    log_operation(
-                        "move",
-                        vec![
-                            src.to_string_lossy().to_string(),
-                            dst.to_string_lossy().to_string(),
-                        ],
-                        Some(e.clone()),
-                        false,
-                    );
                     progress_manager.fail_operation(&operation_id_clone, e);
                 }
             }
@@ -479,10 +440,9 @@ pub async fn copy(source: String, destination: String) -> Result<(), String> {
         }
 
         record_operation(FileOperation::Copy {
-            src: source.clone(),
-            dest: destination.clone(),
+            src: source,
+            dest: destination,
         });
-        log_operation("copy", vec![source, destination], None, true);
 
         Ok(())
     })
@@ -579,10 +539,9 @@ pub async fn move_file(source: String, destination: String) -> Result<(), String
         }
 
         record_operation(FileOperation::Move {
-            src: source.clone(),
-            dest: destination.clone(),
+            src: source,
+            dest: destination,
         });
-        log_operation("move", vec![source, destination], None, true);
 
         Ok(())
     })
@@ -610,10 +569,9 @@ pub async fn rename(old_path: String, new_path: String) -> Result<(), String> {
         fs::rename(old, new).map_err(|e| format!("Failed to rename: {}", e))?;
 
         record_operation(FileOperation::Rename {
-            old_path: old_path.clone(),
-            new_path: new_path.clone(),
+            old_path,
+            new_path,
         });
-        log_operation("rename", vec![old_path, new_path], None, true);
 
         Ok(())
     })

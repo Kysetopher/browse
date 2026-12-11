@@ -141,9 +141,6 @@ export class TauriAPI {
   static updateShortcut = system.updateShortcut;
   static resetShortcuts = system.resetShortcuts;
   static resetSingleShortcut = system.resetSingleShortcut;
-  static getAuditLog = system.getAuditLog;
-  static clearAuditLog = system.clearAuditLog;
-  static exportAuditLog = system.exportAuditLog;
   static enableVersioning = system.enableVersioning;
   static disableVersioning = system.disableVersioning;
   static createVersion = system.createVersion;

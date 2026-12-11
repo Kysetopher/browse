@@ -1,7 +1,6 @@
 pub mod error;
 pub mod utils;
 
-pub mod audit_log;
 pub mod document_extractor;
 pub mod file_lib;
 pub mod file_versions;

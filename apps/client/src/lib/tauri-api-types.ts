@@ -494,20 +494,3 @@ export interface CustomMetadataField {
   value: string;
   field_type: string;
 }
-
-// ── Audit types ──────────────────────────────────────────────────────────────
-
-export interface AuditEntry {
-  id: number;
-  timestamp: string;
-  operation: string;
-  paths: string[];
-  user: string;
-  details: string | null;
-  success: boolean;
-}
-
-export interface AuditLogQuery {
-  entries: AuditEntry[];
-  total: number;
-}
