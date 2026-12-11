@@ -262,6 +262,7 @@ const PathBookmarksDialog = React.memo(
                   id: 'clear',
                   label: 'Clear',
                   icon: 'trash-2',
+                  danger: true,
                   visible: bookmarkMap.has(contextMenu.slot),
                   onSelect: () => handleClearSlot(contextMenu.slot),
                 },

@@ -380,6 +380,8 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
                   <Label htmlFor="extract-password">{t('dialogs.extract.passwordLabel')}</Label>
                   <PasswordInput
                     id="extract-password"
+                    showLabel={t('dialogs.encryption.showPassword')}
+                    hideLabel={t('dialogs.encryption.hidePassword')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={t('dialogs.extract.passwordPlaceholder')}

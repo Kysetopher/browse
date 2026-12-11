@@ -156,8 +156,7 @@ describe('EncryptionDialog', () => {
       const confirmInput = screen.getByPlaceholderText('Confirm password...');
       expect(confirmInput).toHaveAttribute('type', 'password');
 
-      // PasswordInput labels its toggle "Show password"; the second one is the confirm field's.
-      const toggleBtn = screen.getAllByRole('button', { name: 'Show password' })[1];
+      const toggleBtn = screen.getByRole('button', { name: 'Show confirm password' });
       fireEvent.click(toggleBtn);
       expect(screen.getByPlaceholderText('Enter password...')).toHaveAttribute('type', 'password');
 

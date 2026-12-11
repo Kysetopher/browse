@@ -170,6 +170,8 @@ const EncryptionDialog = ({
             <Label htmlFor="encryption-password">{t('dialogs.encryption.passwordLabel')}</Label>
             <PasswordInput
               id="encryption-password"
+              showLabel={t('dialogs.encryption.showPassword')}
+              hideLabel={t('dialogs.encryption.hidePassword')}
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);
@@ -189,6 +191,8 @@ const EncryptionDialog = ({
               </Label>
               <PasswordInput
                 id="encryption-confirm-password"
+                showLabel={t('dialogs.encryption.showConfirmPassword')}
+                hideLabel={t('dialogs.encryption.hideConfirmPassword')}
                 value={confirmPassword}
                 onChange={(e) => {
                   setConfirmPassword(e.target.value);

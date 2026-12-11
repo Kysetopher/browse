@@ -347,6 +347,8 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
                 <Label htmlFor="compress-password">{t('dialogs.compress.passwordLabel')}</Label>
                 <PasswordInput
                   id="compress-password"
+                  showLabel={t('dialogs.encryption.showPassword')}
+                  hideLabel={t('dialogs.encryption.hidePassword')}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t('dialogs.compress.passwordPlaceholder')}
