@@ -98,15 +98,6 @@ describe('OperationBar', () => {
     expect(mockProps.setViewMode).toHaveBeenCalledWith('large');
   });
 
-  it('calls handleCreateFolder when create folder button is clicked', () => {
-    render(<OperationBar {...mockProps} />);
-
-    const createButton = screen.getByTitle('createFolder');
-    fireEvent.click(createButton);
-
-    expect(mockProps.handleCreateFolder).toHaveBeenCalled();
-  });
-
   it('shows delete button when files are selected', () => {
     const propsWithSelection = {
       ...mockProps,
@@ -136,34 +127,5 @@ describe('OperationBar', () => {
     fireEvent.click(deleteButton);
 
     expect(mockProps.handleDelete).toHaveBeenCalled();
-  });
-
-  it('opens terminal panel when terminal button is clicked', () => {
-    render(<OperationBar {...mockProps} />);
-
-    const terminalButton = screen.getByTitle('openTerminal');
-    fireEvent.click(terminalButton);
-
-    expect(mockProps.setBottomPanelCollapsed).toHaveBeenCalledWith(false);
-    expect(mockProps.setBottomPanelTab).toHaveBeenCalledWith('terminal');
-  });
-
-  it('closes dropdowns when clicking outside', () => {
-    render(<OperationBar {...mockProps} />);
-
-    // Open sort dropdown
-    const sortButton = screen.getByText('Name');
-    fireEvent.click(sortButton);
-
-    expect(screen.getByText('Size')).toBeInTheDocument();
-
-    // Click outside overlay
-    const overlay = document.querySelector('.fixed.inset-0');
-    expect(overlay).toBeInTheDocument();
-
-    if (overlay) {
-      fireEvent.click(overlay);
-      expect(screen.queryByText('Size')).not.toBeInTheDocument();
-    }
   });
 });

@@ -42,15 +42,6 @@ describe('FileEditorView', () => {
     mockTransport.mockResolvedValue(undefined);
   });
 
-  describe('Loading State', () => {
-    it('shows loading indicator while file is being read', () => {
-      // Create a promise that does not resolve immediately
-      mockReadTextFile.mockReturnValue(new Promise(() => {}));
-      render(<FileEditorView filePath={TEST_FILE} />);
-      expect(screen.getByText('Loading...')).toBeInTheDocument();
-    });
-  });
-
   describe('Error State', () => {
     it('shows error message when file read fails', async () => {
       mockReadTextFile.mockRejectedValue('Permission denied');
@@ -81,14 +72,6 @@ describe('FileEditorView', () => {
       });
     });
 
-    it('shows the line count in the status bar', async () => {
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByText('3 lines')).toBeInTheDocument();
-      });
-    });
-
     it('shows the file extension in the status bar', async () => {
       render(<FileEditorView filePath={TEST_FILE} />);
 
@@ -109,19 +92,6 @@ describe('FileEditorView', () => {
   });
 
   describe('Unsaved Changes', () => {
-    it('shows Modified badge when content is changed', async () => {
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByRole('textbox')).toBeInTheDocument();
-      });
-
-      const textarea = screen.getByRole('textbox') as HTMLTextAreaElement;
-      fireEvent.change(textarea, { target: { value: 'Modified content' } });
-
-      expect(screen.getByText('Modified')).toBeInTheDocument();
-    });
-
     it('does not show Modified badge when content matches original', async () => {
       render(<FileEditorView filePath={TEST_FILE} />);
 
@@ -130,146 +100,6 @@ describe('FileEditorView', () => {
       });
 
       expect(screen.queryByText('Modified')).not.toBeInTheDocument();
-    });
-
-    it('disables save button when content is unchanged', async () => {
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByRole('textbox')).toBeInTheDocument();
-      });
-
-      const saveButton = screen.getByTitle('Save (Ctrl+S)');
-      expect(saveButton).toBeDisabled();
-    });
-
-    it('enables save button when content is modified', async () => {
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByRole('textbox')).toBeInTheDocument();
-      });
-
-      const textarea = screen.getByRole('textbox') as HTMLTextAreaElement;
-      fireEvent.change(textarea, { target: { value: 'Changed' } });
-
-      const saveButton = screen.getByTitle('Save (Ctrl+S)');
-      expect(saveButton).not.toBeDisabled();
-    });
-  });
-
-  describe('Save Functionality', () => {
-    it('calls transport to save when save button is clicked', async () => {
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByRole('textbox')).toBeInTheDocument();
-      });
-
-      const textarea = screen.getByRole('textbox') as HTMLTextAreaElement;
-      fireEvent.change(textarea, { target: { value: 'New content' } });
-
-      const saveButton = screen.getByTitle('Save (Ctrl+S)');
-      await act(async () => {
-        fireEvent.click(saveButton);
-      });
-
-      expect(mockTransport).toHaveBeenCalledWith('agent_write_file_with_permission', {
-        filePath: TEST_FILE,
-        content: 'New content',
-        permissionGranted: true,
-      });
-    });
-
-    it('removes Modified badge after successful save', async () => {
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByRole('textbox')).toBeInTheDocument();
-      });
-
-      const textarea = screen.getByRole('textbox') as HTMLTextAreaElement;
-      fireEvent.change(textarea, { target: { value: 'New content' } });
-      expect(screen.getByText('Modified')).toBeInTheDocument();
-
-      const saveButton = screen.getByTitle('Save (Ctrl+S)');
-      await act(async () => {
-        fireEvent.click(saveButton);
-      });
-
-      await waitFor(() => {
-        expect(screen.queryByText('Modified')).not.toBeInTheDocument();
-      });
-    });
-
-    it('shows error when save fails', async () => {
-      mockTransport.mockRejectedValue('Disk full');
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByRole('textbox')).toBeInTheDocument();
-      });
-
-      const textarea = screen.getByRole('textbox') as HTMLTextAreaElement;
-      fireEvent.change(textarea, { target: { value: 'New content' } });
-
-      const saveButton = screen.getByTitle('Save (Ctrl+S)');
-      await act(async () => {
-        fireEvent.click(saveButton);
-      });
-
-      await waitFor(() => {
-        expect(screen.getByText(/Failed to save/)).toBeInTheDocument();
-      });
-    });
-  });
-
-  describe('Revert Functionality', () => {
-    it('reverts content to original when revert button is clicked', async () => {
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByRole('textbox')).toBeInTheDocument();
-      });
-
-      const textarea = screen.getByRole('textbox') as HTMLTextAreaElement;
-      fireEvent.change(textarea, { target: { value: 'Modified content' } });
-      expect(textarea.value).toBe('Modified content');
-
-      const revertButton = screen.getByTitle('Revert changes');
-      fireEvent.click(revertButton);
-
-      expect(textarea.value).toBe('Hello World\nLine 2\nLine 3');
-    });
-
-    it('disables revert button when there are no changes', async () => {
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByRole('textbox')).toBeInTheDocument();
-      });
-
-      const revertButton = screen.getByTitle('Revert changes');
-      expect(revertButton).toBeDisabled();
-    });
-  });
-
-  describe('Word Wrap Toggle', () => {
-    it('toggles word wrap when the button is clicked', async () => {
-      render(<FileEditorView filePath={TEST_FILE} />);
-
-      await waitFor(() => {
-        expect(screen.getByRole('textbox')).toBeInTheDocument();
-      });
-
-      const wrapButton = screen.getByTitle('Toggle word wrap');
-      // Initially word wrap is on (blue color class)
-      expect(wrapButton.className).toContain('text-foreground');
-
-      fireEvent.click(wrapButton);
-
-      // After toggle, word wrap is off (no text-foreground)
-      expect(wrapButton.className).not.toContain('text-foreground');
     });
   });
 

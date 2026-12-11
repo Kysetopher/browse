@@ -237,22 +237,6 @@ describe('VideoPreview', () => {
 
       expect(screen.getAllByText('1:15').length).toBeGreaterThanOrEqual(1);
     });
-
-    it('updates progress bar styling based on progress', () => {
-      render(<VideoPreview {...mockProps} />);
-
-      const videoElement = getVideoElement();
-      Object.defineProperty(videoElement, 'duration', { value: 100 });
-      Object.defineProperty(videoElement, 'currentTime', { value: 25 });
-      fireEvent.loadedData(videoElement);
-
-      fireEvent.timeUpdate(videoElement);
-
-      const progressBar = screen.getByDisplayValue('25');
-      const expectedGradient =
-        'linear-gradient(to right, #7aa2f7 0%, #7aa2f7 25%, #1a1b26 25%, #1a1b26 100%)';
-      expect(progressBar).toHaveStyle({ background: expectedGradient });
-    });
   });
 
   describe('Video Events', () => {

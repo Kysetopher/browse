@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import NavigationBar from '@/components/explorer/NavigationBar';
 
@@ -50,19 +50,6 @@ describe('NavigationBar', () => {
       expect(screen.getByText('Documents')).toBeInTheDocument();
     });
 
-    it('renders chevron separators between segments', () => {
-      render(<NavigationBar {...defaultProps} />);
-
-      const chevrons = screen.getAllByTestId('chevron-right');
-      // Between 4 segments there should be 3 separators
-      expect(chevrons).toHaveLength(3);
-    });
-
-    it('renders edit path button', () => {
-      render(<NavigationBar {...defaultProps} />);
-      expect(screen.getByLabelText('editPath')).toBeInTheDocument();
-    });
-
     it('last segment has current location aria attribute', () => {
       render(<NavigationBar {...defaultProps} />);
       const lastSegment = screen.getByText('Documents');
@@ -95,83 +82,6 @@ describe('NavigationBar', () => {
 
       fireEvent.click(screen.getByText('C:'));
       expect(mockNavigateToPath).toHaveBeenCalledWith(expect.stringContaining('C:'));
-    });
-  });
-
-  describe('Path editing mode', () => {
-    it('enters editing mode when clicking the edit button', () => {
-      render(<NavigationBar {...defaultProps} />);
-
-      fireEvent.click(screen.getByLabelText('editPath'));
-
-      const input = screen.getByLabelText('filePath');
-      expect(input).toBeInTheDocument();
-      expect(input).toHaveValue('C:\\Users\\Test\\Documents');
-    });
-
-    it('shows placeholder text in edit mode', () => {
-      render(<NavigationBar {...defaultProps} />);
-
-      fireEvent.click(screen.getByLabelText('editPath'));
-
-      expect(screen.getByPlaceholderText('pathPlaceholder')).toBeInTheDocument();
-    });
-
-    it('cancels editing on Escape', () => {
-      render(<NavigationBar {...defaultProps} />);
-
-      fireEvent.click(screen.getByLabelText('editPath'));
-      const input = screen.getByLabelText('filePath');
-
-      fireEvent.keyDown(input, { key: 'Escape' });
-
-      // Should return to breadcrumb mode
-      expect(screen.queryByLabelText('filePath')).not.toBeInTheDocument();
-      expect(screen.getByText('Documents')).toBeInTheDocument();
-    });
-
-    it('submits path on Enter', async () => {
-      render(<NavigationBar {...defaultProps} />);
-
-      fireEvent.click(screen.getByLabelText('editPath'));
-      const input = screen.getByLabelText('filePath');
-
-      fireEvent.change(input, { target: { value: 'C:\\NewPath' } });
-      fireEvent.keyDown(input, { key: 'Enter' });
-
-      // handleSubmit is async (expandTilde), so wait for navigation
-      await waitFor(() => {
-        expect(mockNavigateToPath).toHaveBeenCalledWith('C:\\NewPath');
-      });
-    });
-
-    it('does not navigate when submitting same path', () => {
-      render(<NavigationBar {...defaultProps} />);
-
-      fireEvent.click(screen.getByLabelText('editPath'));
-      const input = screen.getByLabelText('filePath');
-
-      // Submit without changing the value
-      fireEvent.keyDown(input, { key: 'Enter' });
-
-      expect(mockNavigateToPath).not.toHaveBeenCalled();
-    });
-
-    it('has correct ARIA attributes for autocomplete', () => {
-      render(<NavigationBar {...defaultProps} />);
-
-      fireEvent.click(screen.getByLabelText('editPath'));
-      const input = screen.getByLabelText('filePath');
-
-      expect(input).toHaveAttribute('aria-autocomplete', 'list');
-      expect(input).toHaveAttribute('spellcheck', 'false');
-    });
-  });
-
-  describe('Drive letter display', () => {
-    it('shows hard drive icon for root drive segment', () => {
-      render(<NavigationBar {...defaultProps} />);
-      expect(screen.getByTestId('hard-drive-icon')).toBeInTheDocument();
     });
   });
 

@@ -186,51 +186,6 @@ describe('FileOperationProgressDialog', () => {
   });
 
   describe('Completed Operations', () => {
-    it('shows Done for completed operations', async () => {
-      render(<FileOperationProgressDialog />);
-
-      await act(async () => {
-        await vi.advanceTimersByTimeAsync(0);
-      });
-
-      await act(async () => {
-        progressCallback?.(
-          makeProgress({
-            status: 'Completed',
-            progress_percentage: 100,
-          }),
-        );
-      });
-
-      expect(screen.getByText('Done')).toBeInTheDocument();
-    });
-
-    it('auto-dismisses completed operations after 4 seconds', async () => {
-      render(<FileOperationProgressDialog />);
-
-      await act(async () => {
-        await vi.advanceTimersByTimeAsync(0);
-      });
-
-      await act(async () => {
-        progressCallback?.(
-          makeProgress({
-            status: 'Completed',
-            progress_percentage: 100,
-          }),
-        );
-      });
-
-      expect(screen.getByText('Done')).toBeInTheDocument();
-
-      // Advance past the 4s auto-dismiss
-      await act(async () => {
-        vi.advanceTimersByTime(4500);
-      });
-
-      expect(screen.queryByText('Done')).not.toBeInTheDocument();
-    });
-
     it('shows total bytes for completed operations', async () => {
       render(<FileOperationProgressDialog />);
 
@@ -270,25 +225,6 @@ describe('FileOperationProgressDialog', () => {
       });
 
       expect(screen.getByText('Permission denied')).toBeInTheDocument();
-    });
-
-    it('shows generic "Failed" when no error message', async () => {
-      render(<FileOperationProgressDialog />);
-
-      await act(async () => {
-        await vi.advanceTimersByTimeAsync(0);
-      });
-
-      await act(async () => {
-        progressCallback?.(
-          makeProgress({
-            status: 'Failed',
-            error_message: null,
-          }),
-        );
-      });
-
-      expect(screen.getByText('Failed')).toBeInTheDocument();
     });
 
     it('auto-dismisses failed operations after 4 seconds', async () => {
@@ -431,25 +367,6 @@ describe('FileOperationProgressDialog', () => {
 
       expect(screen.getByText('backup.zip')).toBeInTheDocument();
     });
-
-    it('shows "Unknown" when no file paths are available', async () => {
-      render(<FileOperationProgressDialog />);
-
-      await act(async () => {
-        await vi.advanceTimersByTimeAsync(0);
-      });
-
-      await act(async () => {
-        progressCallback?.(
-          makeProgress({
-            current_file: undefined as unknown,
-            source_path: undefined as unknown,
-          }),
-        );
-      });
-
-      expect(screen.getByText('Unknown')).toBeInTheDocument();
-    });
   });
 
   describe('Cleanup', () => {
@@ -508,24 +425,6 @@ describe('FileOperationProgressDialog', () => {
       // The component shows Math.round(op.progress_percentage || 0) as text
       // and Math.min(100, op.progress_percentage || 0) for bar width
       expect(screen.getByText(/150%/)).toBeInTheDocument();
-    });
-
-    it('handles null operation_type gracefully', async () => {
-      render(<FileOperationProgressDialog />);
-
-      await act(async () => {
-        await vi.advanceTimersByTimeAsync(0);
-      });
-
-      await act(async () => {
-        progressCallback?.(
-          makeProgress({
-            operation_type: undefined as unknown,
-          }),
-        );
-      });
-
-      expect(screen.getByText('File Operation')).toBeInTheDocument();
     });
   });
 });

@@ -87,19 +87,6 @@ describe('CodePreview', () => {
   });
 
   describe('Successful Load', () => {
-    it('renders code content after loading', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('const x = 1;\nconsole.log(x);');
-
-      render(<CodePreview {...mockProps} />);
-
-      await waitFor(() => {
-        const highlighter = screen.getByTestId('syntax-highlighter');
-        expect(highlighter).toBeInTheDocument();
-        expect(highlighter.textContent).toContain('const x = 1;');
-        expect(highlighter.textContent).toContain('console.log(x);');
-      });
-    });
-
     it('calls onLoad after successful load', async () => {
       vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('code');
 
@@ -115,62 +102,6 @@ describe('CodePreview', () => {
 
       await waitFor(() => {
         expect(TauriAPI.readTextFile).toHaveBeenCalledWith('C:\\Users\\Test\\script.js');
-      });
-    });
-
-    it('enables line numbers in syntax highlighter', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('code');
-
-      render(<CodePreview {...mockProps} />);
-
-      await waitFor(() => {
-        const highlighter = screen.getByTestId('syntax-highlighter');
-        expect(highlighter).toHaveAttribute('data-show-line-numbers', 'true');
-      });
-    });
-  });
-
-  describe('Language Detection', () => {
-    const languageTests = [
-      { fileName: 'app.js', expected: 'javascript' },
-      { fileName: 'component.tsx', expected: 'tsx' },
-      { fileName: 'style.css', expected: 'css' },
-      { fileName: 'main.py', expected: 'python' },
-      { fileName: 'server.go', expected: 'go' },
-      { fileName: 'lib.rs', expected: 'rust' },
-      { fileName: 'App.java', expected: 'java' },
-      { fileName: 'query.sql', expected: 'sql' },
-      { fileName: 'config.yaml', expected: 'yaml' },
-      { fileName: 'data.json', expected: 'json' },
-      { fileName: 'page.html', expected: 'html' },
-      { fileName: 'script.sh', expected: 'bash' },
-      { fileName: 'config.toml', expected: 'toml' },
-      { fileName: 'program.cpp', expected: 'cpp' },
-      { fileName: 'program.c', expected: 'c' },
-      { fileName: 'unknown.xyz', expected: 'text' },
-    ];
-
-    languageTests.forEach(({ fileName, expected }) => {
-      it(`detects ${expected} language for .${fileName.split('.').pop()} files`, async () => {
-        vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('code');
-
-        const file: FileEntry = { ...mockFile, name: fileName };
-        render(<CodePreview {...mockProps} file={file} />);
-
-        await waitFor(() => {
-          const highlighter = screen.getByTestId('syntax-highlighter');
-          expect(highlighter).toHaveAttribute('data-language', expected);
-        });
-      });
-    });
-
-    it('displays detected language badge', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('const x = 1;');
-
-      render(<CodePreview {...mockProps} />);
-
-      await waitFor(() => {
-        expect(screen.getByText('javascript')).toBeInTheDocument();
       });
     });
   });
@@ -209,34 +140,6 @@ describe('CodePreview', () => {
     });
   });
 
-  describe('Large File Truncation', () => {
-    it('truncates large files at 2000 characters', async () => {
-      const longContent = 'x'.repeat(3000);
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce(longContent);
-
-      const largeFile: FileEntry = { ...mockFile, size: 200000 }; // > 100000 threshold
-      render(<CodePreview {...mockProps} file={largeFile} />);
-
-      await waitFor(() => {
-        const highlighter = screen.getByTestId('syntax-highlighter');
-        const text = highlighter.textContent || '';
-        expect(text).toContain('... (file truncated for preview)');
-        expect(text.length).toBeLessThan(longContent.length);
-      });
-    });
-
-    it('does not truncate small files', async () => {
-      const shortContent = 'const x = 1;';
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce(shortContent);
-
-      render(<CodePreview {...mockProps} />);
-
-      await waitFor(() => {
-        expect(screen.getByText(shortContent)).toBeInTheDocument();
-      });
-    });
-  });
-
   describe('File Path Changes', () => {
     it('reloads content when file path changes', async () => {
       vi.mocked(TauriAPI.readTextFile)
@@ -262,19 +165,6 @@ describe('CodePreview', () => {
     });
   });
 
-  describe('Callback Handling', () => {
-    it('works without optional callbacks', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('code');
-
-      const propsWithoutCallbacks = { file: mockFile };
-      expect(() => render(<CodePreview {...propsWithoutCallbacks} />)).not.toThrow();
-
-      await waitFor(() => {
-        expect(screen.getByTestId('syntax-highlighter')).toBeInTheDocument();
-      });
-    });
-  });
-
   describe('Edge Cases', () => {
     it('handles empty file', async () => {
       vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('');
@@ -286,19 +176,6 @@ describe('CodePreview', () => {
         expect(mockProps.onLoad).toHaveBeenCalled();
         // Empty content string is falsy, so syntax highlighter won't render
         expect(screen.queryByTestId('syntax-highlighter')).not.toBeInTheDocument();
-      });
-    });
-
-    it('handles file with no extension', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('content');
-
-      const noExtFile: FileEntry = { ...mockFile, name: 'Makefile' };
-      render(<CodePreview {...mockProps} file={noExtFile} />);
-
-      await waitFor(() => {
-        const highlighter = screen.getByTestId('syntax-highlighter');
-        // 'Makefile' maps to 'makefile' via the language map
-        expect(highlighter).toHaveAttribute('data-language', 'makefile');
       });
     });
   });

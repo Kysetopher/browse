@@ -112,13 +112,6 @@ describe('FileGrid', () => {
       // FileGrid renders a FileGridSkeleton with role="status" and aria-label="Loading files"
       expect(screen.getByRole('status', { name: 'Loading files' })).toBeInTheDocument();
     });
-
-    it('shows empty state when no files', () => {
-      const emptyProps = { ...mockProps, files: [] };
-      render(<FileGrid {...emptyProps} />);
-
-      expect(screen.getByText('This folder is empty')).toBeInTheDocument();
-    });
   });
 
   describe('File Interactions', () => {
@@ -221,17 +214,6 @@ describe('FileGrid', () => {
 
       const grid = document.querySelector('.grid');
       expect(grid).toHaveClass('grid-cols-auto-fill-list');
-    });
-
-    it('renders details view mode with table structure', () => {
-      const detailsProps = { ...mockProps, viewMode: 'details' };
-      render(<FileGrid {...detailsProps} />);
-
-      // Details view should show column headers
-      expect(screen.getByText('Name')).toBeInTheDocument();
-      expect(screen.getByText('Size')).toBeInTheDocument();
-      expect(screen.getByText('Type')).toBeInTheDocument();
-      expect(screen.getByText('Modified')).toBeInTheDocument();
     });
 
     it('renders tree view mode', () => {

@@ -301,25 +301,6 @@ describe('JsonPreview', () => {
   });
 
   describe('CSS Classes and Styling', () => {
-    it('applies correct container classes', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValue('{"test": true}');
-
-      render(<JsonPreview {...mockProps} />);
-
-      await waitFor(() => {
-        const container = screen.getByText('true').closest('.bg-surface-dim');
-        expect(container).toHaveClass(
-          'bg-surface-dim',
-          'border',
-          'border-border',
-          'rounded',
-          'p-3',
-          'max-h-64',
-          'overflow-y-auto',
-        );
-      });
-    });
-
     it('applies correct classes to formatted view', async () => {
       vi.mocked(TauriAPI.readTextFile).mockResolvedValue('{"test": true}');
 

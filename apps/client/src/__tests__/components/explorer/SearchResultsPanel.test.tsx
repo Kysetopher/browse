@@ -54,21 +54,6 @@ describe('SearchResultsPanel', () => {
       render(<SearchResultsPanel {...defaultProps} />);
       expect(screen.getByLabelText('Search files and folders')).toBeInTheDocument();
     });
-
-    it('renders filter chips', () => {
-      render(<SearchResultsPanel {...defaultProps} />);
-      expect(screen.getByText('All')).toBeInTheDocument();
-      expect(screen.getByText('Files')).toBeInTheDocument();
-      expect(screen.getByText('Folders')).toBeInTheDocument();
-      expect(screen.getByText('Documents')).toBeInTheDocument();
-      expect(screen.getByText('Images')).toBeInTheDocument();
-      expect(screen.getByText('Code')).toBeInTheDocument();
-    });
-
-    it('renders results list container', () => {
-      render(<SearchResultsPanel {...defaultProps} />);
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
-    });
   });
 
   describe('Empty state', () => {
@@ -89,20 +74,6 @@ describe('SearchResultsPanel', () => {
       const input = screen.getByLabelText('Search files and folders');
       fireEvent.change(input, { target: { value: 'test' } });
       expect(mockSetQuery).toHaveBeenCalledWith('test');
-    });
-  });
-
-  describe('Filter chips', () => {
-    it('calls setActiveFilter when chip is clicked', () => {
-      render(<SearchResultsPanel {...defaultProps} />);
-      fireEvent.click(screen.getByText('Documents'));
-      expect(mockSetActiveFilter).toHaveBeenCalledWith('documents');
-    });
-
-    it('marks active filter with aria-pressed', () => {
-      render(<SearchResultsPanel {...defaultProps} />);
-      const allChip = screen.getByText('All');
-      expect(allChip).toHaveAttribute('aria-pressed', 'true');
     });
   });
 

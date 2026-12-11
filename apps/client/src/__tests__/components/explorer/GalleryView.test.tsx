@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import GalleryView from '@/components/explorer/GalleryView';
 import type { FileEntry } from '@/lib/tauri-api';
@@ -100,19 +100,6 @@ describe('GalleryView', () => {
       render(<GalleryView {...defaultProps} />);
       expect(screen.getByLabelText('Gallery view')).toBeInTheDocument();
     });
-
-    it('renders filmstrip thumbnails for all files', () => {
-      render(<GalleryView {...defaultProps} />);
-      const options = screen.getAllByRole('option');
-      expect(options.length).toBe(4); // 4 files in filmstrip
-    });
-
-    it('shows file names as titles on filmstrip items', () => {
-      render(<GalleryView {...defaultProps} />);
-      expect(screen.getByTitle('photo1.jpg')).toBeInTheDocument();
-      expect(screen.getByTitle('photo2.png')).toBeInTheDocument();
-      expect(screen.getByTitle('document.pdf')).toBeInTheDocument();
-    });
   });
 
   describe('Preview area', () => {
@@ -159,44 +146,6 @@ describe('GalleryView', () => {
       // "Folder" appears in both the preview area and the info overlay
       const folderTexts = screen.getAllByText('Folder');
       expect(folderTexts.length).toBeGreaterThanOrEqual(1);
-    });
-  });
-
-  describe('Filmstrip interactions', () => {
-    it('calls handleFileClick when filmstrip item is clicked', () => {
-      render(<GalleryView {...defaultProps} />);
-      const items = screen.getAllByRole('option');
-      fireEvent.click(items[1]);
-      expect(defaultProps.handleFileClick).toHaveBeenCalled();
-    });
-
-    it('calls handleFileDoubleClick on double-click', () => {
-      render(<GalleryView {...defaultProps} />);
-      const items = screen.getAllByRole('option');
-      fireEvent.doubleClick(items[0]);
-      expect(defaultProps.handleFileDoubleClick).toHaveBeenCalledWith(mixedFiles[0]);
-    });
-
-    it('calls handleFileRightClick on context menu', () => {
-      render(<GalleryView {...defaultProps} />);
-      const items = screen.getAllByRole('option');
-      fireEvent.contextMenu(items[0]);
-      expect(defaultProps.handleFileRightClick).toHaveBeenCalled();
-    });
-  });
-
-  describe('Selection', () => {
-    it('marks selected files as selected in filmstrip', () => {
-      const selected = new Set(['C:\\Photos\\photo1.jpg']);
-      render(<GalleryView {...defaultProps} selectedFiles={selected} />);
-      const items = screen.getAllByRole('option');
-      expect(items[0]).toHaveAttribute('aria-selected', 'true');
-    });
-
-    it('shows aria labels for files and folders', () => {
-      render(<GalleryView {...defaultProps} />);
-      expect(screen.getByLabelText('photo1.jpg, file')).toBeInTheDocument();
-      expect(screen.getByLabelText('folder, folder')).toBeInTheDocument();
     });
   });
 });

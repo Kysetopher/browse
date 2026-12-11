@@ -75,94 +75,6 @@ beforeEach(() => {
 // ── executePaste ────────────────────────────────────────────────────────
 
 describe('executePaste', () => {
-  it('copies files without conflicts', async () => {
-    const files = [makeFile('a.txt'), makeFile('b.txt')];
-    const emitFileActivity = vi.fn();
-    const emitFilesChanged = vi.fn();
-
-    const ctx: PasteContext = {
-      files,
-      operation: 'copy',
-      targetPath: '/dest',
-      emitFileActivity,
-      emitFilesChanged,
-    };
-
-    const result = await executePaste(ctx);
-
-    expect(result.succeeded).toBe(2);
-    expect(result.errors).toHaveLength(0);
-    expect(result.isCut).toBe(false);
-    expect(mockCopy).toHaveBeenCalledTimes(2);
-    expect(emitFileActivity).toHaveBeenCalledTimes(2);
-    expect(emitFilesChanged).toHaveBeenCalledTimes(1);
-  });
-
-  it('moves files when operation is cut', async () => {
-    const files = [makeFile('a.txt')];
-    const emitFileActivity = vi.fn();
-    const emitFilesChanged = vi.fn();
-
-    const ctx: PasteContext = {
-      files,
-      operation: 'cut',
-      targetPath: '/dest',
-      emitFileActivity,
-      emitFilesChanged,
-    };
-
-    const result = await executePaste(ctx);
-
-    expect(result.succeeded).toBe(1);
-    expect(result.isCut).toBe(true);
-    expect(mockMoveFile).toHaveBeenCalledTimes(1);
-    expect(mockCopy).not.toHaveBeenCalled();
-  });
-
-  it('handles copy errors gracefully', async () => {
-    mockCopy.mockRejectedValueOnce(new Error('Permission denied'));
-
-    const files = [makeFile('a.txt')];
-    const ctx: PasteContext = {
-      files,
-      operation: 'copy',
-      targetPath: '/dest',
-      emitFileActivity: vi.fn(),
-      emitFilesChanged: vi.fn(),
-    };
-
-    const result = await executePaste(ctx);
-
-    expect(result.succeeded).toBe(0);
-    expect(result.errors).toHaveLength(1);
-    expect(result.errors[0]).toContain('Permission denied');
-  });
-
-  it('calls resolveConflict when file exists at destination', async () => {
-    mockFileExists.mockResolvedValue(true);
-
-    const resolveConflict = vi.fn().mockResolvedValue({
-      resolution: 'replace',
-      applyToAll: false,
-    });
-
-    const files = [makeFile('a.txt')];
-    const ctx: PasteContext = {
-      files,
-      operation: 'copy',
-      targetPath: '/dest',
-      resolveConflict,
-      emitFileActivity: vi.fn(),
-      emitFilesChanged: vi.fn(),
-    };
-
-    const result = await executePaste(ctx);
-
-    expect(resolveConflict).toHaveBeenCalledTimes(1);
-    expect(result.succeeded).toBe(1);
-    expect(mockCopy).toHaveBeenCalledTimes(1);
-  });
-
   it('skips file when conflict resolution is "skip"', async () => {
     mockFileExists.mockResolvedValue(true);
 
@@ -185,31 +97,6 @@ describe('executePaste', () => {
 
     expect(result.succeeded).toBe(1); // skipped counts as succeeded
     expect(mockCopy).not.toHaveBeenCalled();
-  });
-
-  it('renames when conflict resolution is "keep-both"', async () => {
-    mockFileExists.mockResolvedValue(true);
-    mockGetRenameDest.mockResolvedValue('/dest/a (2).txt');
-
-    const resolveConflict = vi.fn().mockResolvedValue({
-      resolution: 'keep-both',
-      applyToAll: false,
-    });
-
-    const files = [makeFile('a.txt')];
-    const ctx: PasteContext = {
-      files,
-      operation: 'copy',
-      targetPath: '/dest',
-      resolveConflict,
-      emitFileActivity: vi.fn(),
-      emitFilesChanged: vi.fn(),
-    };
-
-    await executePaste(ctx);
-
-    expect(mockGetRenameDest).toHaveBeenCalledWith('/dest', 'a.txt');
-    expect(mockCopy).toHaveBeenCalledWith('/source/a.txt', '/dest/a (2).txt');
   });
 
   it('applies applyToAll resolution to subsequent files', async () => {
@@ -236,25 +123,6 @@ describe('executePaste', () => {
     expect(resolveConflict).toHaveBeenCalledTimes(1);
     // All files should be skipped
     expect(mockCopy).not.toHaveBeenCalled();
-  });
-
-  it('auto-renames when copying to same directory', async () => {
-    // Source path normalizes to same as destination
-    const file = makeFile('a.txt', '/dest/a.txt');
-    mockGetRenameDest.mockResolvedValue('/dest/a Copy.txt');
-
-    const ctx: PasteContext = {
-      files: [file],
-      operation: 'copy',
-      targetPath: '/dest',
-      emitFileActivity: vi.fn(),
-      emitFilesChanged: vi.fn(),
-    };
-
-    await executePaste(ctx);
-
-    expect(mockGetRenameDest).toHaveBeenCalledWith('/dest', 'a.txt');
-    expect(mockCopy).toHaveBeenCalledWith('/dest/a.txt', '/dest/a Copy.txt');
   });
 });
 

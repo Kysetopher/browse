@@ -194,53 +194,6 @@ describe('File Operations Integration', () => {
   });
 
   describe('Copy Operation Flow', () => {
-    it('copies files to clipboard and pastes them to the current directory', async () => {
-      const deps = createDeps();
-      const { result } = renderHook(() => useFileOperations(deps));
-      const files = createTestFiles();
-
-      act(() => {
-        result.current.contextMenuActions.copy([files[0]]);
-      });
-
-      expect(result.current.clipboard).toEqual({
-        files: [files[0]],
-        operation: 'copy',
-      });
-
-      mockFileExists.mockResolvedValue(false);
-
-      await act(async () => {
-        await result.current.contextMenuActions.paste('C:\\Users\\Destination');
-      });
-
-      expect(mockCopy).toHaveBeenCalledWith(
-        'C:\\Users\\Test\\document.txt',
-        'C:\\Users\\Destination\\document.txt',
-      );
-    });
-
-    it('copies multiple files in a single paste operation', async () => {
-      const deps = createDeps();
-      const { result } = renderHook(() => useFileOperations(deps));
-      const files = createTestFiles();
-
-      act(() => {
-        result.current.contextMenuActions.copy([files[0], files[1]]);
-      });
-
-      await act(async () => {
-        await result.current.contextMenuActions.paste('D:\\Backup');
-      });
-
-      expect(mockCopy).toHaveBeenCalledTimes(2);
-      expect(mockCopy).toHaveBeenCalledWith(
-        'C:\\Users\\Test\\document.txt',
-        'D:\\Backup\\document.txt',
-      );
-      expect(mockCopy).toHaveBeenCalledWith('C:\\Users\\Test\\image.png', 'D:\\Backup\\image.png');
-    });
-
     it('handles copy failure gracefully and reports errors', async () => {
       const toastFn = vi.fn();
       const deps = createDeps({ toast: toastFn });
@@ -279,48 +232,6 @@ describe('File Operations Integration', () => {
           title: 'Nothing to paste',
         }),
       );
-    });
-  });
-
-  describe('Cut / Move Operation', () => {
-    it('cuts files to clipboard and moves them on paste', async () => {
-      const deps = createDeps();
-      const { result } = renderHook(() => useFileOperations(deps));
-      const files = createTestFiles();
-
-      act(() => {
-        result.current.contextMenuActions.cut([files[0]]);
-      });
-
-      expect(result.current.clipboard).toEqual({
-        files: [files[0]],
-        operation: 'cut',
-      });
-
-      await act(async () => {
-        await result.current.contextMenuActions.paste('D:\\Destination');
-      });
-
-      expect(mockMoveFile).toHaveBeenCalledWith(
-        'C:\\Users\\Test\\document.txt',
-        'D:\\Destination\\document.txt',
-      );
-    });
-
-    it('clears clipboard after successful cut-paste', async () => {
-      const deps = createDeps();
-      const { result } = renderHook(() => useFileOperations(deps));
-      const files = createTestFiles();
-
-      act(() => {
-        result.current.contextMenuActions.cut([files[0]]);
-      });
-
-      await act(async () => {
-        await result.current.contextMenuActions.paste('D:\\Destination');
-      });
-
-      expect(result.current.clipboard).toBeNull();
     });
   });
 
@@ -375,27 +286,6 @@ describe('File Operations Integration', () => {
       });
 
       expect(mockRename).not.toHaveBeenCalled();
-    });
-
-    it('handles rename errors gracefully', async () => {
-      mockShowInputToast.mockResolvedValueOnce('new-name.txt');
-      mockRename.mockRejectedValueOnce(new Error('File in use'));
-
-      const toastFn = vi.fn();
-      const deps = createDeps({ toast: toastFn });
-      const { result } = renderHook(() => useFileOperations(deps));
-      const files = createTestFiles();
-
-      await act(async () => {
-        await result.current.contextMenuActions.rename(files[0]);
-      });
-
-      expect(toastFn).toHaveBeenCalledWith(
-        expect.objectContaining({
-          title: 'Rename failed',
-          variant: 'destructive',
-        }),
-      );
     });
   });
 

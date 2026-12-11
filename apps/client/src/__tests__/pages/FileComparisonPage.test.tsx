@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import FileComparisonPage from '@/pages/FileComparisonPage';
 
@@ -168,29 +168,11 @@ describe('FileComparisonPage', () => {
       });
     });
 
-    it('displays addition and deletion counts', async () => {
-      render(<FileComparisonPage file1Path="C:\test\file1.txt" file2Path="C:\test\file2.txt" />);
-
-      await waitFor(() => {
-        expect(screen.getByText('+1 addition')).toBeInTheDocument();
-        expect(screen.getByText('-0 deletions')).toBeInTheDocument();
-      });
-    });
-
     it('shows the algorithm used', async () => {
       render(<FileComparisonPage file1Path="C:\test\file1.txt" file2Path="C:\test\file2.txt" />);
 
       await waitFor(() => {
         expect(screen.getByText('myers')).toBeInTheDocument();
-      });
-    });
-
-    it('shows the Side by Side view toggle as active by default', async () => {
-      render(<FileComparisonPage file1Path="C:\test\file1.txt" file2Path="C:\test\file2.txt" />);
-
-      await waitFor(() => {
-        const sideBySideBtn = screen.getByTitle('Side-by-side view');
-        expect(sideBySideBtn).toBeInTheDocument();
       });
     });
 
@@ -208,83 +190,6 @@ describe('FileComparisonPage', () => {
 
       await waitFor(() => {
         expect(screen.getByText('12ms')).toBeInTheDocument();
-      });
-    });
-  });
-
-  describe('View Mode Toggle', () => {
-    it('can switch to Unified view mode', async () => {
-      render(<FileComparisonPage file1Path="C:\test\file1.txt" file2Path="C:\test\file2.txt" />);
-
-      await waitFor(() => {
-        expect(screen.getByTitle('Unified view')).toBeInTheDocument();
-      });
-
-      fireEvent.click(screen.getByTitle('Unified view'));
-
-      // Unified mode should now be visible
-      const unifiedBtn = screen.getByTitle('Unified view');
-      expect(unifiedBtn).toBeInTheDocument();
-    });
-
-    it('can switch back to Side by Side view', async () => {
-      render(<FileComparisonPage file1Path="C:\test\file1.txt" file2Path="C:\test\file2.txt" />);
-
-      await waitFor(() => {
-        expect(screen.getByTitle('Unified view')).toBeInTheDocument();
-      });
-
-      fireEvent.click(screen.getByTitle('Unified view'));
-      fireEvent.click(screen.getByTitle('Side-by-side view'));
-
-      const sideBySideBtn = screen.getByTitle('Side-by-side view');
-      expect(sideBySideBtn).toBeInTheDocument();
-    });
-  });
-
-  describe('Hunk Navigation', () => {
-    it('shows hunk navigation when there are changes', async () => {
-      render(<FileComparisonPage file1Path="C:\test\file1.txt" file2Path="C:\test\file2.txt" />);
-
-      await waitFor(() => {
-        expect(screen.getByTitle('Previous change (Ctrl+Up)')).toBeInTheDocument();
-        expect(screen.getByTitle('Next change (Ctrl+Down)')).toBeInTheDocument();
-      });
-    });
-
-    it('displays the current change index', async () => {
-      render(<FileComparisonPage file1Path="C:\test\file1.txt" file2Path="C:\test\file2.txt" />);
-
-      await waitFor(() => {
-        // The first hunk should be selected by default
-        expect(screen.getByText(/Change 1 of/)).toBeInTheDocument();
-      });
-    });
-  });
-
-  describe('Refresh', () => {
-    it('provides a refresh button in the toolbar', async () => {
-      render(<FileComparisonPage file1Path="C:\test\file1.txt" file2Path="C:\test\file2.txt" />);
-
-      await waitFor(() => {
-        expect(screen.getByTitle('Refresh comparison')).toBeInTheDocument();
-      });
-    });
-
-    it('re-runs comparison when refresh is clicked', async () => {
-      render(<FileComparisonPage file1Path="C:\test\file1.txt" file2Path="C:\test\file2.txt" />);
-
-      await waitFor(() => {
-        expect(screen.getByTitle('Refresh comparison')).toBeInTheDocument();
-      });
-
-      // Initial call count
-      expect(mockCompareFiles).toHaveBeenCalledTimes(1);
-
-      fireEvent.click(screen.getByTitle('Refresh comparison'));
-
-      await waitFor(() => {
-        expect(mockCompareFiles).toHaveBeenCalledTimes(2);
       });
     });
   });

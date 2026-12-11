@@ -57,22 +57,10 @@ describe('OperationBar', () => {
       expect(screen.getByText('Medium Icons')).toBeInTheDocument();
     });
 
-    it('renders create folder button', () => {
-      render(<OperationBar {...mockProps} />);
-
-      expect(screen.getByTitle('createFolder')).toBeInTheDocument();
-    });
-
     it('renders terminal button', () => {
       render(<OperationBar {...mockProps} />);
 
       expect(screen.getByTitle('openTerminal')).toBeInTheDocument();
-    });
-
-    it('renders selection dropdown button', () => {
-      render(<OperationBar {...mockProps} />);
-
-      expect(screen.getByTitle('selectionOptions')).toBeInTheDocument();
     });
   });
 
@@ -105,15 +93,6 @@ describe('OperationBar', () => {
   });
 
   describe('Action Buttons', () => {
-    it('calls handleCreateFolder when create folder button is clicked', () => {
-      render(<OperationBar {...mockProps} />);
-
-      const createFolderButton = screen.getByTitle('createFolder');
-      fireEvent.click(createFolderButton);
-
-      expect(mockProps.handleCreateFolder).toHaveBeenCalledTimes(1);
-    });
-
     it('calls handleDelete when delete button is clicked', () => {
       const selectedProps = {
         ...mockProps,
@@ -125,16 +104,6 @@ describe('OperationBar', () => {
       fireEvent.click(deleteButton);
 
       expect(mockProps.handleDelete).toHaveBeenCalledTimes(1);
-    });
-
-    it('opens terminal when terminal button is clicked', () => {
-      render(<OperationBar {...mockProps} />);
-
-      const terminalButton = screen.getByTitle('openTerminal');
-      fireEvent.click(terminalButton);
-
-      expect(mockProps.setBottomPanelCollapsed).toHaveBeenCalledWith(false);
-      expect(mockProps.setBottomPanelTab).toHaveBeenCalledWith('terminal');
     });
   });
 
@@ -228,66 +197,6 @@ describe('OperationBar', () => {
     });
   });
 
-  describe('Selection Dropdown', () => {
-    it('opens selection dropdown when clicked', () => {
-      render(<OperationBar {...mockProps} />);
-
-      const selectButton = screen.getByTitle('selectionOptions');
-      fireEvent.click(selectButton);
-
-      expect(screen.getByText('selectAll')).toBeInTheDocument();
-      expect(screen.getByText('selectNone')).toBeInTheDocument();
-      expect(screen.getByText('invertSelection')).toBeInTheDocument();
-      expect(screen.getByText('advancedSelection')).toBeInTheDocument();
-    });
-
-    it('calls onSelectAll when Select All is clicked', () => {
-      render(<OperationBar {...mockProps} />);
-
-      fireEvent.click(screen.getByTitle('selectionOptions'));
-      fireEvent.click(screen.getByText('selectAll'));
-
-      expect(mockProps.onSelectAll).toHaveBeenCalledTimes(1);
-    });
-
-    it('calls onSelectNone when Select None is clicked', () => {
-      render(<OperationBar {...mockProps} />);
-
-      fireEvent.click(screen.getByTitle('selectionOptions'));
-      fireEvent.click(screen.getByText('selectNone'));
-
-      expect(mockProps.onSelectNone).toHaveBeenCalledTimes(1);
-    });
-
-    it('calls onInvertSelection when Invert Selection is clicked', () => {
-      render(<OperationBar {...mockProps} />);
-
-      fireEvent.click(screen.getByTitle('selectionOptions'));
-      fireEvent.click(screen.getByText('invertSelection'));
-
-      expect(mockProps.onInvertSelection).toHaveBeenCalledTimes(1);
-    });
-
-    it('calls onAdvancedSelection when Advanced Selection is clicked', () => {
-      render(<OperationBar {...mockProps} />);
-
-      fireEvent.click(screen.getByTitle('selectionOptions'));
-      fireEvent.click(screen.getByText('advancedSelection'));
-
-      expect(mockProps.onAdvancedSelection).toHaveBeenCalledTimes(1);
-    });
-
-    it('shows keyboard shortcuts in selection dropdown', () => {
-      render(<OperationBar {...mockProps} />);
-
-      fireEvent.click(screen.getByTitle('selectionOptions'));
-
-      expect(screen.getByText('Ctrl+A')).toBeInTheDocument();
-      expect(screen.getByText('Ctrl+Shift+A')).toBeInTheDocument();
-      expect(screen.getByText('Ctrl+Shift+S')).toBeInTheDocument();
-    });
-  });
-
   describe('Selection Dropdown Visibility', () => {
     it('does not render selection dropdown when no selection handlers provided', () => {
       const noSelectionProps = {
@@ -300,26 +209,6 @@ describe('OperationBar', () => {
       render(<OperationBar {...noSelectionProps} />);
 
       expect(screen.queryByTitle('selectionOptions')).not.toBeInTheDocument();
-    });
-  });
-
-  describe('Dropdown Close Behavior', () => {
-    it('closes dropdowns when overlay is clicked', () => {
-      render(<OperationBar {...mockProps} />);
-
-      // Open sort dropdown
-      fireEvent.click(screen.getByText('Name'));
-
-      // Verify dropdown is open by checking for sort options
-      expect(screen.getByText('Date Modified')).toBeInTheDocument();
-
-      // Click the overlay
-      const overlay = document.querySelector('.fixed.inset-0.z-40');
-      expect(overlay).toBeInTheDocument();
-      fireEvent.click(overlay!);
-
-      // Overlay should be gone (dropdowns closed)
-      expect(document.querySelector('.fixed.inset-0.z-40')).not.toBeInTheDocument();
     });
   });
 

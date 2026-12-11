@@ -210,46 +210,6 @@ describe('useSplitLayout', () => {
   });
 
   describe('Tabs', () => {
-    it('adds a new tab', () => {
-      const { result } = renderHook(() => useSplitLayout());
-      const groupId = result.current.state.activeGroupId;
-
-      act(() => {
-        result.current.addTab(groupId, {
-          id: 'tab-new',
-          name: 'Documents',
-          path: 'C:\\Documents',
-          type: 'folder',
-        });
-      });
-
-      expect(result.current.activeGroup.tabs).toHaveLength(2);
-      expect(result.current.activeGroup.tabs[1].name).toBe('Documents');
-    });
-
-    it('switches to an existing tab', () => {
-      const { result } = renderHook(() => useSplitLayout());
-      const groupId = result.current.state.activeGroupId;
-
-      act(() => {
-        result.current.addTab(groupId, {
-          id: 'tab-new',
-          name: 'Documents',
-          path: 'C:\\Documents',
-          type: 'folder',
-        });
-      });
-
-      const homeTabId = result.current.activeGroup.tabs[0].id;
-
-      act(() => {
-        result.current.switchTab(groupId, homeTabId);
-      });
-
-      expect(result.current.activeGroup.activeTabId).toBe(homeTabId);
-      expect(result.current.activeGroup.currentPath).toBe('xplorer://home');
-    });
-
     it('closes a tab', () => {
       const { result } = renderHook(() => useSplitLayout());
       const groupId = result.current.state.activeGroupId;

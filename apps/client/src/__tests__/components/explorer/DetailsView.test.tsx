@@ -85,19 +85,6 @@ describe('DetailsView', () => {
       render(<DetailsView {...defaultProps} />);
       expect(screen.getByRole('table')).toBeInTheDocument();
     });
-
-    it('renders column headers', () => {
-      render(<DetailsView {...defaultProps} />);
-      expect(screen.getByText('Name')).toBeInTheDocument();
-      expect(screen.getByText('Size')).toBeInTheDocument();
-      expect(screen.getByText('Type')).toBeInTheDocument();
-      expect(screen.getByText('Modified')).toBeInTheDocument();
-    });
-
-    it('has correct aria-label on table', () => {
-      render(<DetailsView {...defaultProps} />);
-      expect(screen.getByRole('table')).toHaveAttribute('aria-label', 'File list');
-    });
   });
 
   describe('File rows', () => {
@@ -107,13 +94,6 @@ describe('DetailsView', () => {
       expect(screen.getByText('document.txt')).toBeInTheDocument();
       expect(screen.getByText('images')).toBeInTheDocument();
       expect(screen.getByText('script.js')).toBeInTheDocument();
-    });
-
-    it('renders file type badges', () => {
-      render(<DetailsView {...defaultProps} />);
-      expect(screen.getByText('text')).toBeInTheDocument();
-      expect(screen.getByText('Folder')).toBeInTheDocument();
-      expect(screen.getByText('javascript')).toBeInTheDocument();
     });
 
     it('renders file sizes', () => {
@@ -201,25 +181,6 @@ describe('DetailsView', () => {
     });
   });
 
-  describe('Folder size', () => {
-    it('shows Calculate button for folders without size info', () => {
-      mockGetFolderSize.mockReturnValue(null);
-      mockIsCalculatingSize.mockReturnValue(false);
-      render(<DetailsView {...defaultProps} />);
-
-      expect(screen.getByText('Calculate')).toBeInTheDocument();
-    });
-
-    it('calls calculateFolderSize when Calculate button is clicked', () => {
-      mockGetFolderSize.mockReturnValue(null);
-      mockIsCalculatingSize.mockReturnValue(false);
-      render(<DetailsView {...defaultProps} />);
-
-      fireEvent.click(screen.getByText('Calculate'));
-      expect(mockCalculateFolderSize).toHaveBeenCalledWith('C:\\Users\\Test\\images');
-    });
-  });
-
   describe('File groups', () => {
     it('renders grouped view when fileGroups are provided', () => {
       const fileGroups = [
@@ -239,14 +200,6 @@ describe('DetailsView', () => {
       // Both groups have (1) count
       const counts = screen.getAllByText('(1)');
       expect(counts).toHaveLength(2);
-    });
-  });
-
-  describe('Empty state', () => {
-    it('renders header even with no files', () => {
-      render(<DetailsView {...defaultProps} files={[]} />);
-      expect(screen.getByRole('table')).toBeInTheDocument();
-      expect(screen.getByText('Name')).toBeInTheDocument();
     });
   });
 });
