@@ -59,7 +59,11 @@ static NEXT_ID: AtomicU64 = AtomicU64::new(0);
 
 /// A null-terminated byte path (`ay`) as a string.
 fn bytes_path(v: &Variant) -> Option<String> {
-    let bytes: Vec<u8> = v.get()?;
+    if v.type_().as_str() != "ay" {
+        return None;
+    }
+    // an `ay` is stored as its raw bytes (Vec<u8>::from_variant read garbage here)
+    let bytes = v.data();
     let end = bytes.iter().position(|&b| b == 0).unwrap_or(bytes.len());
     let s = String::from_utf8_lossy(&bytes[..end]).to_string();
     (!s.is_empty()).then_some(s)
@@ -114,11 +118,8 @@ fn build_request(method: &str, title: String, opts: &VariantDict, out: PathBuf) 
     }
     let files: Vec<String> = opts
         .lookup_value("files", None)
-        .and_then(|v| v.get::<Vec<Vec<u8>>>())
-        .unwrap_or_default()
-        .iter()
-        .filter_map(|b| bytes_path(&b.to_variant()))
-        .collect();
+        .map(|v| v.iter().filter_map(|b| bytes_path(&b)).collect())
+        .unwrap_or_default();
 
     PickRequest {
         mode,
