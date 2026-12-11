@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { PathBar, type PathBarStatus, type PathSuggestion } from '@chris/ui';
-import { ArrowLeft, ArrowRight, ArrowUp, Home, Trash2, Cloud, HardDrive } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, Home, Trash2, HardDrive } from 'lucide-react';
 import { PATH_SEPARATOR, isWindows } from '@/lib/constants';
 import { TauriAPI } from '@/lib/tauri-api';
 import { useTranslation } from 'react-i18next';
@@ -26,7 +26,6 @@ const SPECIAL_PATHS_CONFIG: Record<
 > = {
   'xplorer://home': { labelKey: 'navigation.home', icon: <Home size={14} /> },
   'xplorer://trash': { labelKey: 'navigation.trash', icon: <Trash2 size={14} /> },
-  'xplorer://gdrive-manager': { labelKey: 'navigation.googleDrive', icon: <Cloud size={14} /> },
 };
 
 const AUTOCOMPLETE_DEBOUNCE_MS = 200;
@@ -80,11 +79,7 @@ const splitParentAndPrefix = (inputPath: string): { parentDir: string; prefix: s
 
 const parseBreadcrumbSegments = (path: string): PathSegment[] => {
   if (!path) return [];
-  if (
-    path.startsWith('xplorer://') ||
-    path.startsWith('gdrive://') ||
-    path.startsWith('comparison://')
-  ) {
+  if (path.startsWith('xplorer://') || path.startsWith('comparison://')) {
     return [];
   }
 

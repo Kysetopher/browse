@@ -291,17 +291,4 @@ export class TauriAPI {
   static addContextMenuEntry = system.addContextMenuEntry;
   static removeContextMenuEntry = system.removeContextMenuEntry;
   static getShellIntegrationStatus = system.getShellIntegrationStatus;
-  static gdriveAuthenticate = system.gdriveAuthenticate;
-  static gdriveDisconnect = system.gdriveDisconnect;
-  static gdriveListAccounts = system.gdriveListAccounts;
-  static gdriveListFiles = system.gdriveListFiles;
-  static gdriveDownloadFile = system.gdriveDownloadFile;
-  static gdriveUploadFile = system.gdriveUploadFile;
-  static gdriveDeleteFile = system.gdriveDeleteFile;
-  static gdriveRenameFile = system.gdriveRenameFile;
-  static gdriveMoveFile = system.gdriveMoveFile;
-  static gdriveCreateFolder = system.gdriveCreateFolder;
-  static gdriveGetFileContent = system.gdriveGetFileContent;
-  static getGdriveSettings = system.getGdriveSettings;
-  static updateGdriveSettings = system.updateGdriveSettings;
 }

@@ -9,7 +9,6 @@ use xplorer::duplicate_finder;
 use xplorer::file_organizer;
 use xplorer::file_watcher;
 use xplorer::git;
-use xplorer::google_drive;
 use xplorer::mcp_host;
 use xplorer::mcp_server;
 use xplorer::operations;
@@ -380,20 +379,6 @@ fn main() {
             operations::adjust_brightness,
             operations::adjust_contrast,
             operations::grayscale_image,
-            // Google Drive operations
-            google_drive::gdrive_authenticate,
-            google_drive::gdrive_disconnect,
-            google_drive::gdrive_list_accounts,
-            google_drive::gdrive_list_files,
-            google_drive::gdrive_download_file,
-            google_drive::gdrive_upload_file,
-            google_drive::gdrive_delete_file,
-            google_drive::gdrive_rename_file,
-            google_drive::gdrive_move_file,
-            google_drive::gdrive_create_folder,
-            google_drive::gdrive_get_file_content,
-            google_drive::get_gdrive_settings,
-            google_drive::update_gdrive_settings,
             // File watcher operations (primary + multi-watcher)
             file_watcher::start_watching,
             file_watcher::stop_watching,

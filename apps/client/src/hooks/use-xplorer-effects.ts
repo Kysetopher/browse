@@ -116,10 +116,6 @@ export interface XplorerEffectsDeps {
   // File changes
   fileChanges: FileChangeSet | null;
 
-  // Google Drive
-  openGDriveTab: (accountId: string, accountName: string) => void;
-  openGDriveManager: () => void;
-
   // Vim actions
   vimActions: VimModeActions;
 }
@@ -176,8 +172,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     setShowChangeSummaryToast,
     fileOps,
     fileChanges,
-    openGDriveTab,
-    openGDriveManager,
     vimActions,
   } = deps;
 
@@ -541,7 +535,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
       currentPath &&
       activeTabObj?.type !== 'editor' &&
       !currentPath.startsWith('xplorer://') &&
-      !currentPath.startsWith('gdrive://') &&
       !currentPath.startsWith('comparison://');
     if (!isRealPath) return;
     let watcherId: string | null = null;
@@ -602,20 +595,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     actions: vimActions,
   });
 
-  // ── GDrive event listeners ────────────────────────────────────────────────
-  useWindowEvent(
-    'open-gdrive-tab',
-    (e: Event) => {
-      const detail = (e as CustomEvent).detail;
-      if (detail?.accountId) {
-        openGDriveTab(detail.accountId, detail.accountName || detail.accountId);
-      }
-    },
-    [openGDriveTab],
-  );
-  useWindowEvent('open-gdrive-setup', () => openGDriveManager(), [openGDriveManager]);
-  useWindowEvent('open-gdrive-management', () => openGDriveManager(), [openGDriveManager]);
-
   // ── Listen for folder-opened event (from shell integration / "Open with Xplorer") ──
   useEffect(() => {
     let unlisten: (() => void) | undefined;
@@ -656,7 +635,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
       if (
         currentPath &&
         !currentPath.startsWith('xplorer://') &&
-        !currentPath.startsWith('gdrive://') &&
         !currentPath.startsWith('comparison://')
       ) {
         patch.lastRealPath = currentPath;

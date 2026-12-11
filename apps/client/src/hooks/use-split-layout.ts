@@ -17,18 +17,20 @@ import { STORAGE_KEYS } from '@/lib/storage-keys';
 const STORAGE_KEY = STORAGE_KEYS.SPLIT_LAYOUT;
 const MAX_PATH_HISTORY = 200;
 
-// Paths of the removed Collections feature (`collection://<id>`) may still be in a saved
-// layout: show Home in their place.
-const LEGACY_COLLECTION_PREFIX = 'collection://';
+// Paths of removed features may still be in a saved layout: Collections (`collection://<id>`)
+// and Google Drive (`gdrive://<account>/<folder>`, `xplorer://gdrive-manager`). Show Home in
+// their place.
+const LEGACY_PATH_PREFIXES = ['collection://', 'gdrive://', 'xplorer://gdrive-manager'];
 const HOME_PATH = 'xplorer://home';
 const isLegacyPath = (path: unknown): boolean =>
-  typeof path === 'string' && path.startsWith(LEGACY_COLLECTION_PREFIX);
+  typeof path === 'string' && LEGACY_PATH_PREFIXES.some((prefix) => path.startsWith(prefix));
 const dropLegacyPath = (path: string): string => (isLegacyPath(path) ? HOME_PATH : path);
 const dropLegacyTabPaths = (tab: TabItem): void => {
   if (isLegacyPath(tab.path)) {
     tab.path = HOME_PATH;
     tab.name = 'Home';
     tab.type = 'folder';
+    delete (tab as TabItem & { gdriveData?: unknown }).gdriveData;
   }
   if (Array.isArray(tab.pathHistory)) tab.pathHistory = tab.pathHistory.map(dropLegacyPath);
   if (tab.previousTab) dropLegacyTabPaths(tab.previousTab);

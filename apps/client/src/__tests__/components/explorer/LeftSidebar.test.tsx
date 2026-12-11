@@ -341,9 +341,6 @@ describe('LeftSidebar', () => {
     });
   });
 
-  // Google Drive section was extracted to an extension and is no longer
-  // part of the core LeftSidebar component.
-
   describe('File Tree Section', () => {
     it('renders file tree header', async () => {
       render(<LeftSidebar {...mockProps} />);

@@ -44,15 +44,6 @@ export interface SharedPaneActions {
   // Navigation from home
   onNavigateFromHome: (path: string, groupId: string) => void;
 
-  // GDrive
-  onGDriveNavigate?: (
-    accountId: string,
-    folderId: string,
-    folderName: string,
-    groupId: string,
-  ) => void;
-  onGDriveFileSelect?: (file: FileEntry) => void;
-
   // Toast
   onError: (title: string, description: string) => void;
 
@@ -182,8 +173,6 @@ const EditorGroupPane = ({
     handleBackgroundRightClick,
     handleDelete,
     handleCreateFolder,
-    onGDriveNavigate: _onGDriveNavigate,
-    onGDriveFileSelect: _onGDriveFileSelect,
     onError,
     onAdvancedSelection,
     onQuickLook,
@@ -214,17 +203,7 @@ const EditorGroupPane = ({
     refetch,
   } = useQuery<FileEntry[]>({
     queryKey: ['files', group.id, currentPath],
-    queryFn: async () => {
-      if (currentPath.startsWith('gdrive://')) {
-        const match = currentPath.match(/^gdrive:\/\/([^/]+)\/(.*)$/);
-        if (match) {
-          const [, accountId, folderId] = match;
-          return await TauriAPI.gdriveListFiles(accountId, folderId || 'root');
-        }
-        return [];
-      }
-      return await TauriAPI.readDirectory(currentPath);
-    },
+    queryFn: async () => await TauriAPI.readDirectory(currentPath),
     staleTime: 0,
     enabled:
       activeTab?.type !== 'editor' &&
@@ -232,7 +211,6 @@ const EditorGroupPane = ({
       currentPath !== 'xplorer://trash' &&
       !currentPath.startsWith('xplorer://drive/') &&
       !currentPath.startsWith('xplorer://settings') &&
-      currentPath !== 'xplorer://gdrive-manager' &&
       !currentPath.startsWith('comparison://'),
   });
   const files = queryFilesRaw ?? EMPTY_FILES;
@@ -480,19 +458,6 @@ const EditorGroupPane = ({
       );
     }
 
-    if (
-      activeTab?.type === 'gdrive-manager' ||
-      (activeTab?.type === 'gdrive' && activeTab.gdriveData)
-    ) {
-      return (
-        <ScrollArea className="text-text-dim flex-1 text-sm">
-          <div className="flex min-h-full items-center justify-center">
-            Google Drive is not available
-          </div>
-        </ScrollArea>
-      );
-    }
-
     if (activeTab?.type === 'comparison' && activeTab.comparisonData) {
       return (
         <FileComparisonPage
@@ -559,8 +524,7 @@ const EditorGroupPane = ({
   // (cross-pane drag, or dropping on empty space). Folder-level data-drop-target
   // attributes inside FileGrid take priority via closest().
   const isEditorTab = activeTab?.type === 'editor';
-  const isDroppablePath =
-    !isEditorTab && !currentPath.startsWith('xplorer://') && !currentPath.startsWith('gdrive://');
+  const isDroppablePath = !isEditorTab && !currentPath.startsWith('xplorer://');
 
   // browse has no tabs; the bar only appears to hold the pane controls when the window is split
   const showTabBar = totalGroups > 1;

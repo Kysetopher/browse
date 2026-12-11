@@ -114,7 +114,6 @@ export const ROUTES = {
   HOME: 'xplorer://home',
   TRASH: 'xplorer://trash',
   SETTINGS: 'xplorer://settings',
-  GDRIVE_MANAGER: 'xplorer://gdrive-manager',
 } as const;
 
 // ── Byte-size multipliers ───────────────────────────────────────────────────

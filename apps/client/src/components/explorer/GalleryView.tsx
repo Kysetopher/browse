@@ -138,10 +138,7 @@ const GalleryView = ({
     const imagePaths = files.filter(isImageFile).map((f) => f.path);
     if (imagePaths.length > 0) preloadThumbnails(imagePaths);
   }, [files, preloadThumbnails]);
-  const bgDropRef = useDroppable(
-    currentPath,
-    currentPath.startsWith('xplorer://') || currentPath.startsWith('gdrive://'),
-  );
+  const bgDropRef = useDroppable(currentPath, currentPath.startsWith('xplorer://'));
 
   // Reset focused file when files change (navigated to a new folder)
   useEffect(() => {

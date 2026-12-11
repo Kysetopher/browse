@@ -10,7 +10,6 @@ vi.mock('lucide-react', () => ({
   HardDrive: () => <span data-testid="hard-drive-icon" />,
   Home: () => <span data-testid="home-icon" />,
   Trash2: () => <span data-testid="trash-icon" />,
-  Cloud: () => <span data-testid="cloud-icon" />,
   Folder: () => <span data-testid="folder-icon" />,
 }));
 
@@ -80,11 +79,6 @@ describe('NavigationBar', () => {
     it('displays "Trash" label for xplorer://trash', () => {
       render(<NavigationBar {...defaultProps} currentPath="xplorer://trash" />);
       expect(screen.getByText('trash')).toBeInTheDocument();
-    });
-
-    it('displays "Google Drive" label for xplorer://gdrive-manager', () => {
-      render(<NavigationBar {...defaultProps} currentPath="xplorer://gdrive-manager" />);
-      expect(screen.getByText('googleDrive')).toBeInTheDocument();
     });
   });
 

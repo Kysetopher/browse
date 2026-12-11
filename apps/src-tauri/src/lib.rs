@@ -9,7 +9,6 @@ pub mod file_organizer;
 pub mod file_versions;
 pub mod file_watcher;
 pub mod git;
-pub mod google_drive;
 pub mod mcp_host;
 pub mod mcp_server;
 pub mod operations;
