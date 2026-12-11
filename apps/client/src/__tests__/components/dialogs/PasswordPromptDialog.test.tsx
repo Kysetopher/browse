@@ -92,16 +92,17 @@ describe('PasswordPromptDialog', () => {
   test('handles remember option when shown', async () => {
     render(<PasswordPromptDialog {...mockProps} showRememberOption={true} />);
 
-    const rememberCheckbox = screen.getByLabelText(/remember password/i) as HTMLInputElement;
+    // A Radix checkbox (role="checkbox" + aria-checked), not a native input: assert via toBeChecked.
+    const rememberCheckbox = screen.getByLabelText(/remember password/i);
 
     expect(rememberCheckbox).toBeInTheDocument();
-    expect(rememberCheckbox.checked).toBe(false);
+    expect(rememberCheckbox).not.toBeChecked();
 
     await act(async () => {
       fireEvent.click(rememberCheckbox);
     });
 
-    expect(rememberCheckbox.checked).toBe(true);
+    expect(rememberCheckbox).toBeChecked();
   });
 
   test('does not show remember option by default', () => {
@@ -117,9 +118,12 @@ describe('PasswordPromptDialog', () => {
     const rememberCheckbox = screen.getByLabelText(/remember password/i);
     const submitButton = screen.getByRole('button', { name: /continue/i });
 
+    // Radix Checkbox reports its change from an effect, so let it flush before submitting.
     await act(async () => {
       fireEvent.change(passwordInput, { target: { value: 'testpassword' } });
       fireEvent.click(rememberCheckbox);
+    });
+    await act(async () => {
       fireEvent.click(submitButton);
     });
 
@@ -243,6 +247,24 @@ describe('PasswordPromptDialog', () => {
       fireEvent.click(closeButton);
     });
 
+    expect(mockProps.onClose).not.toHaveBeenCalled();
+  });
+
+  test('Escape cancels, but not while loading', async () => {
+    const { rerender } = render(<PasswordPromptDialog {...mockProps} isLoading={true} />);
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(mockProps.onClose).not.toHaveBeenCalled();
+
+    rerender(<PasswordPromptDialog {...mockProps} isLoading={false} />);
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(mockProps.onClose).toHaveBeenCalledTimes(1);
+  });
+
+  test('ignores a click outside the dialog', async () => {
+    render(<PasswordPromptDialog {...mockProps} />);
+    // Radix registers its outside-pointerdown listener one tick after opening.
+    await act(() => new Promise((r) => setTimeout(r, 0)));
+    fireEvent.pointerDown(document.body);
     expect(mockProps.onClose).not.toHaveBeenCalled();
   });
 

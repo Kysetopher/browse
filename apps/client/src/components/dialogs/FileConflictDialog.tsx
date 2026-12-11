@@ -1,5 +1,15 @@
-import { useEffect, useRef } from 'react';
-import { AlertTriangle, FileIcon, FolderClosed, Replace, Copy, X, ArrowRight } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Replace } from 'lucide-react';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+} from '@chris/ui';
 import type { ConflictFileInfo } from '@/lib/tauri-api';
 
 export type ConflictResolution = 'replace' | 'keep-both' | 'skip';
@@ -55,7 +65,7 @@ const MetadataRow = ({
       >
         {sourceVal}
       </span>
-      <ArrowRight className="text-text-dim mx-auto h-3 w-3" />
+      <Icon name="arrow-right" size="sm" className="text-text-dim mx-auto" />
       <span
         className={`truncate ${highlight === 'dest' ? 'text-muted-foreground font-medium' : 'text-foreground'}`}
       >
@@ -64,6 +74,34 @@ const MetadataRow = ({
     </div>
   );
 };
+
+/** One of the three big choices: icon, title, one-line explanation. */
+const ResolutionOption = ({
+  icon,
+  title,
+  detail,
+  className,
+  ...props
+}: {
+  icon: ReactNode;
+  title: string;
+  detail: ReactNode;
+  className: string;
+  onClick: () => void;
+  'aria-label': string;
+}) => (
+  <button
+    type="button"
+    className={`bg-hover border-border focus-visible:ring-ring flex w-full items-center gap-3 border px-4 py-2.5 text-left text-sm transition-colors focus-visible:ring-1 focus-visible:outline-none ${className}`}
+    {...props}
+  >
+    {icon}
+    <div>
+      <div className="text-foreground font-medium">{title}</div>
+      <div className="text-text-dim text-xs">{detail}</div>
+    </div>
+  </button>
+);
 
 export const FileConflictDialog = ({
   isOpen,
@@ -75,16 +113,6 @@ export const FileConflictDialog = ({
   destInfo,
   onResolve,
 }: FileConflictDialogProps) => {
-  const dialogRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isOpen && dialogRef.current) {
-      dialogRef.current.focus();
-    }
-  }, [isOpen]);
-
-  if (!isOpen) return null;
-
   const hasMetadata = sourceInfo && destInfo;
   let sizeHighlight: 'source' | 'dest' | null = null;
   let dateHighlight: 'source' | 'dest' | null = null;
@@ -97,48 +125,37 @@ export const FileConflictDialog = ({
     else if (destInfo.modified > sourceInfo.modified) dateHighlight = 'dest';
   }
 
+  const kind = isDir ? 'folder' : 'file';
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-      role="presentation"
+    // Escape and the close button skip this file; an outside click does nothing (it would silently skip).
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onResolve('skip', false);
+      }}
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-labelledby="conflict-title"
-        aria-modal="true"
-        tabIndex={-1}
-        className="bg-surface-dim border-border w-[480px] max-w-[90vw] rounded-lg border p-6 outline-none"
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') onResolve('skip', false);
-        }}
-      >
-        {/* Header */}
-        <div className="mb-4 flex items-start gap-3">
-          <AlertTriangle className="text-muted-foreground mt-0.5 h-6 w-6 flex-shrink-0" />
-          <div>
-            <h3 id="conflict-title" className="text-foreground text-base font-semibold">
-              File Conflict
-            </h3>
-            <p className="text-text-dim mt-1 text-sm">
-              The destination already has a {isDir ? 'folder' : 'file'} named:
-            </p>
+      <DialogContent onInteractOutside={(e) => e.preventDefault()}>
+        <DialogHeader className="flex-row items-start gap-3">
+          <Icon name="triangle-alert" className="text-muted-foreground mt-0.5" />
+          <div className="flex flex-col gap-1">
+            <DialogTitle className="text-base">File Conflict</DialogTitle>
+            <DialogDescription>The destination already has a {kind} named:</DialogDescription>
           </div>
-        </div>
+        </DialogHeader>
 
         {/* File name */}
-        <div className="bg-hover border-border mb-3 flex items-center gap-2 rounded-md border px-3 py-2.5">
-          {isDir ? (
-            <FolderClosed className="text-foreground h-5 w-5 flex-shrink-0" />
-          ) : (
-            <FileIcon className="text-text-dim h-5 w-5 flex-shrink-0" />
-          )}
+        <div className="bg-hover border-border flex items-center gap-2 border px-3 py-2.5">
+          <Icon
+            name={isDir ? 'folder' : 'file'}
+            className={isDir ? 'text-foreground' : 'text-text-dim'}
+          />
           <span className="text-foreground truncate text-sm font-medium">{fileName}</span>
         </div>
 
         {/* Metadata comparison */}
         {hasMetadata && (
-          <div className="bg-hover border-border mb-4 space-y-1.5 rounded-md border px-3 py-2.5">
+          <div className="bg-hover border-border space-y-1.5 border px-3 py-2.5">
             <div className="text-text-dim mb-1 grid grid-cols-[80px_1fr_20px_1fr] items-center gap-1 text-xs font-medium">
               <span />
               <span>Source</span>
@@ -162,79 +179,54 @@ export const FileConflictDialog = ({
 
         {/* Actions */}
         <div className="flex flex-col gap-2">
-          <button
+          <ResolutionOption
             onClick={() => onResolve('replace', false)}
-            className="bg-hover hover:bg-bad/15 border-border hover:border-bad/40 flex w-full items-center gap-3 rounded-md border px-4 py-2.5 text-left text-sm transition-colors"
+            className="hover:bg-bad/15 hover:border-bad/40"
             aria-label="Replace existing file"
-          >
-            <Replace className="text-bad h-4 w-4 flex-shrink-0" />
-            <div>
-              <div className="text-foreground font-medium">Replace</div>
-              <div className="text-text-dim text-xs">
-                Overwrite the existing {isDir ? 'folder' : 'file'}
-              </div>
-            </div>
-          </button>
-
-          <button
+            // "replace" is not in @chris/ui's icon set; size-icon keeps it at the token size.
+            icon={<Replace className="text-bad size-icon shrink-0" aria-hidden />}
+            title="Replace"
+            detail={`Overwrite the existing ${kind}`}
+          />
+          <ResolutionOption
             onClick={() => onResolve('keep-both', false)}
-            className="bg-hover hover:bg-selection/15 border-border hover:border-foreground/40 flex w-full items-center gap-3 rounded-md border px-4 py-2.5 text-left text-sm transition-colors"
+            className="hover:bg-selection/15 hover:border-foreground/40"
             aria-label="Keep both files"
-          >
-            <Copy className="text-foreground h-4 w-4 flex-shrink-0" />
-            <div>
-              <div className="text-foreground font-medium">Keep Both</div>
-              <div className="text-text-dim text-xs">
-                Save with a renamed copy (e.g. &quot;{getKeepBothName(fileName)}&quot;)
-              </div>
-            </div>
-          </button>
-
-          <button
+            icon={<Icon name="copy" className="text-foreground" />}
+            title="Keep Both"
+            detail={<>Save with a renamed copy (e.g. &quot;{getKeepBothName(fileName)}&quot;)</>}
+          />
+          <ResolutionOption
             onClick={() => onResolve('skip', false)}
-            className="bg-hover hover:bg-surface-dim border-border flex w-full items-center gap-3 rounded-md border px-4 py-2.5 text-left text-sm transition-colors"
+            className="hover:bg-surface-dim"
             aria-label="Skip this file"
-          >
-            <X className="text-text-dim h-4 w-4 flex-shrink-0" />
-            <div>
-              <div className="text-foreground font-medium">Skip</div>
-              <div className="text-text-dim text-xs">
-                Don&apos;t paste this {isDir ? 'folder' : 'file'}
-              </div>
-            </div>
-          </button>
+            icon={<Icon name="x" className="text-text-dim" />}
+            title="Skip"
+            detail={`Don't paste this ${kind}`}
+          />
         </div>
 
         {/* Apply to all -- only show when there are more conflicts */}
         {remaining > 0 && (
-          <div className="border-border mt-4 border-t pt-3">
-            <p className="text-text-dim mb-2 text-xs">
+          <DialogFooter className="flex-col items-stretch gap-2">
+            <p className="text-text-dim text-xs">
               {remaining} more conflict{remaining > 1 ? 's' : ''} remaining
             </p>
             <div className="flex gap-2">
-              <button
-                onClick={() => onResolve('replace', true)}
-                className="border-border hover:bg-bad/15 hover:border-bad/40 text-foreground flex-1 rounded border px-3 py-1.5 text-xs transition-colors"
-              >
+              <Button className="flex-1" onClick={() => onResolve('replace', true)}>
                 Replace All
-              </button>
-              <button
-                onClick={() => onResolve('keep-both', true)}
-                className="border-border hover:bg-selection/15 hover:border-foreground/40 text-foreground flex-1 rounded border px-3 py-1.5 text-xs transition-colors"
-              >
+              </Button>
+              <Button className="flex-1" onClick={() => onResolve('keep-both', true)}>
                 Rename All
-              </button>
-              <button
-                onClick={() => onResolve('skip', true)}
-                className="border-border hover:bg-surface-dim text-foreground flex-1 rounded border px-3 py-1.5 text-xs transition-colors"
-              >
+              </Button>
+              <Button className="flex-1" onClick={() => onResolve('skip', true)}>
                 Skip All
-              </button>
+              </Button>
             </div>
-          </div>
+          </DialogFooter>
         )}
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 

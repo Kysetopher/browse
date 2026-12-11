@@ -1,6 +1,19 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileCode, Monitor, ExternalLink, X } from 'lucide-react';
+import { FileCode } from 'lucide-react';
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Icon,
+  RadioCard,
+  RadioGroup,
+} from '@chris/ui';
 import {
   type OpenHandler,
   getFileExtension,
@@ -19,7 +32,7 @@ interface HandlerOption {
   id: OpenHandler;
   labelKey: string;
   descriptionKey: string;
-  Icon: React.ElementType;
+  icon: ReactNode;
 }
 
 const HANDLER_OPTIONS: HandlerOption[] = [
@@ -27,19 +40,20 @@ const HANDLER_OPTIONS: HandlerOption[] = [
     id: 'xplorer-editor',
     labelKey: 'openWith.xplorerEditor',
     descriptionKey: 'openWith.xplorerEditorDesc',
-    Icon: FileCode,
+    // "file-code" is not in @chris/ui's icon set; size-icon keeps it at the token size.
+    icon: <FileCode className="size-icon" aria-hidden />,
   },
   {
     id: 'vscode',
     labelKey: 'openWith.vscode',
     descriptionKey: 'openWith.vscodeDesc',
-    Icon: ExternalLink,
+    icon: <Icon name="external-link" />,
   },
   {
     id: 'system',
     labelKey: 'openWith.systemDefault',
     descriptionKey: 'openWith.systemDefaultDesc',
-    Icon: Monitor,
+    icon: <Icon name="monitor" />,
   },
 ];
 
@@ -66,19 +80,6 @@ const OpenWithDialog = ({ isOpen, onClose, filePath, onChoose }: OpenWithDialogP
     onClose();
   }, [onClose]);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        handleClose();
-      } else if (e.key === 'Enter') {
-        handleOpen();
-      }
-    },
-    [handleClose, handleOpen],
-  );
-
-  if (!isOpen) return null;
-
   // For non-code files, fall through — this dialog is code-file specific.
   // The caller should not open this for non-code files, but guard just in case.
   const options = isCode
@@ -86,104 +87,60 @@ const OpenWithDialog = ({ isOpen, onClose, filePath, onChoose }: OpenWithDialogP
     : HANDLER_OPTIONS.filter((o) => o.id !== 'xplorer-editor');
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={t('openWith.title')}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
-      onKeyDown={handleKeyDown}
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
     >
-      <div className="bg-surface-dim border-border w-[420px] max-w-[90vw] overflow-hidden rounded-xl border shadow-2xl">
-        {/* Header */}
-        <div className="border-border flex items-center justify-between border-b px-5 py-4">
-          <div>
-            <h2 className="text-foreground text-base font-semibold">{t('openWith.title')}</h2>
-            <p className="text-muted-foreground mt-0.5 max-w-[300px] truncate text-xs">
-              {fileName}
-            </p>
-          </div>
-          <button
-            onClick={handleClose}
-            className="text-muted-foreground hover:bg-hover hover:text-foreground rounded-md p-1.5 transition-colors"
-            aria-label={t('openWith.cancel')}
-          >
-            <X size={16} />
-          </button>
-        </div>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle className="text-base">{t('openWith.title')}</DialogTitle>
+          <DialogDescription className="truncate text-xs">{fileName}</DialogDescription>
+        </DialogHeader>
 
-        {/* Options */}
-        <div className="space-y-1.5 p-4">
-          {options.map(({ id, labelKey, descriptionKey, Icon }) => {
-            const isSelected = selected === id;
-            return (
-              <button
-                key={id}
-                onClick={() => setSelected(id)}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left transition-all ${
-                  isSelected ? 'bg-foreground/15 ring-foreground/40 ring-1' : 'hover:bg-hover'
-                }`}
-              >
-                <div
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                    isSelected
-                      ? 'bg-foreground/20 text-foreground'
-                      : 'bg-surface text-muted-foreground'
-                  }`}
-                >
-                  <Icon size={18} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div
-                    className={`text-sm font-medium ${isSelected ? 'text-foreground' : 'text-foreground'}`}
-                  >
-                    {t(labelKey)}
-                  </div>
-                  <div className="text-muted-foreground text-xs">{t(descriptionKey)}</div>
-                </div>
-                <div
-                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                    isSelected ? 'border-foreground bg-foreground' : 'border-border'
-                  }`}
-                >
-                  {isSelected && <div className="bg-foreground h-1.5 w-1.5 rounded-full" />}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+        {/* Enter on an option opens with it (Radix radios ignore Enter themselves). */}
+        <RadioGroup
+          value={selected}
+          onValueChange={(v) => setSelected(v as OpenHandler)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') handleOpen();
+          }}
+          aria-label={t('openWith.title')}
+        >
+          {options.map(({ id, labelKey, descriptionKey, icon }) => (
+            <RadioCard
+              key={id}
+              value={id}
+              label={
+                <span className="flex items-center gap-2 font-medium">
+                  {icon}
+                  {t(labelKey)}
+                </span>
+              }
+              description={t(descriptionKey)}
+            />
+          ))}
+        </RadioGroup>
 
-        {/* Remember checkbox */}
         {ext && (
-          <div className="border-border border-t px-5 py-3">
-            <label className="flex cursor-pointer items-center gap-2">
-              <input
-                type="checkbox"
-                checked={rememberChoice}
-                onChange={(e) => setRememberChoice(e.target.checked)}
-                className="text-foreground bg-surface border-border focus:ring-foreground h-4 w-4 rounded focus:ring-2"
-              />
-              <span className="text-foreground text-sm">{t('openWith.alwaysUse', { ext })}</span>
-            </label>
-          </div>
+          <label className="flex cursor-pointer items-center gap-2 text-sm">
+            <Checkbox
+              checked={rememberChoice}
+              onCheckedChange={(v) => setRememberChoice(v === true)}
+            />
+            {t('openWith.alwaysUse', { ext })}
+          </label>
         )}
 
-        {/* Footer */}
-        <div className="border-border flex justify-end gap-2 border-t px-5 py-3">
-          <button
-            onClick={handleClose}
-            className="text-foreground hover:bg-hover rounded-md px-4 py-2 text-sm transition-colors"
-          >
-            {t('openWith.cancel')}
-          </button>
-          <button
-            onClick={handleOpen}
-            className="bg-foreground hover:bg-foreground/80 text-primary-foreground rounded-md px-4 py-2 text-sm font-medium transition-colors"
-          >
+        <DialogFooter>
+          <Button onClick={handleClose}>{t('openWith.cancel')}</Button>
+          <Button variant="primary" onClick={handleOpen}>
             {t('openWith.open')}
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

@@ -1,28 +1,18 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { FileConflictDialog } from '@/components/dialogs/FileConflictDialog';
 
 vi.mock('lucide-react', () => ({
-  AlertTriangle: ({ className }: { className?: string }) => (
-    <span data-testid="alert-icon" className={className} />
-  ),
-  FileIcon: ({ className }: { className?: string }) => (
-    <span data-testid="file-icon" className={className} />
-  ),
-  FolderClosed: ({ className }: { className?: string }) => (
-    <span data-testid="folder-icon" className={className} />
-  ),
   Replace: ({ className }: { className?: string }) => (
     <span data-testid="replace-icon" className={className} />
   ),
-  Copy: ({ className }: { className?: string }) => (
-    <span data-testid="copy-icon" className={className} />
-  ),
-  X: ({ className }: { className?: string }) => <span data-testid="x-icon" className={className} />,
-  ArrowRight: ({ className }: { className?: string }) => (
-    <span data-testid="arrow-right" className={className} />
-  ),
+}));
+
+// Icons come from @chris/ui's <Icon name>; stub it so tests can see which one rendered.
+vi.mock('@chris/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@chris/ui')>()),
+  Icon: ({ name }: { name: string }) => <span data-testid={`icon-${name}`} />,
 }));
 
 describe('FileConflictDialog', () => {
@@ -63,12 +53,12 @@ describe('FileConflictDialog', () => {
 
     it('shows file icon for file conflicts', () => {
       render(<FileConflictDialog {...defaultProps} />);
-      expect(screen.getByTestId('file-icon')).toBeInTheDocument();
+      expect(screen.getByTestId('icon-file')).toBeInTheDocument();
     });
 
     it('shows folder icon for directory conflicts', () => {
       render(<FileConflictDialog {...defaultProps} isDir={true} />);
-      expect(screen.getByTestId('folder-icon')).toBeInTheDocument();
+      expect(screen.getByTestId('icon-folder')).toBeInTheDocument();
     });
 
     it('describes the conflict correctly for files', () => {
@@ -203,6 +193,20 @@ describe('FileConflictDialog', () => {
       const dialog = screen.getByRole('dialog');
       fireEvent.keyDown(dialog, { key: 'Escape' });
       expect(mockOnResolve).toHaveBeenCalledWith('skip', false);
+    });
+
+    it('resolves skip from the close button', () => {
+      render(<FileConflictDialog {...defaultProps} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+      expect(mockOnResolve).toHaveBeenCalledWith('skip', false);
+    });
+
+    it('ignores a click outside the dialog', async () => {
+      render(<FileConflictDialog {...defaultProps} />);
+      // Radix registers its outside-pointerdown listener one tick after opening.
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.pointerDown(document.body);
+      expect(mockOnResolve).not.toHaveBeenCalled();
     });
   });
 });
