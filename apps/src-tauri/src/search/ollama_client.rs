@@ -24,7 +24,6 @@ const VISION_MODELS: &[&str] = &[
 const EMBEDDING_MODELS: &[&str] = &["nomic-embed-text", "all-minilm", "mxbai-embed-large"];
 
 const VISION_TIMEOUT_SECS: u64 = 120;
-const EMBEDDING_TIMEOUT_SECS: u64 = 30;
 const LIST_TIMEOUT_SECS: u64 = 5;
 
 /// How long (in seconds) an availability check result is cached before re-probing.
@@ -49,17 +48,6 @@ struct OllamaGenerateResponse {
     response: String,
     #[allow(dead_code)]
     done: bool,
-}
-
-#[derive(Debug, Serialize)]
-struct OllamaEmbeddingRequest {
-    model: String,
-    prompt: String,
-}
-
-#[derive(Debug, Deserialize)]
-struct OllamaEmbeddingResponse {
-    embedding: Vec<f32>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -155,38 +143,6 @@ impl OllamaClient {
         Ok(parsed.response)
     }
 
-    /// POST `/api/embeddings` and return the embedding vector.
-    pub async fn get_embedding(&self, model: &str, text: &str) -> Result<Vec<f32>, String> {
-        let url = format!("{}/api/embeddings", OLLAMA_BASE_URL);
-
-        let body = OllamaEmbeddingRequest {
-            model: model.to_string(),
-            prompt: text.to_string(),
-        };
-
-        let response = self
-            .client
-            .post(&url)
-            .timeout(Duration::from_secs(EMBEDDING_TIMEOUT_SECS))
-            .json(&body)
-            .send()
-            .await
-            .map_err(|e| format!("Embedding request failed: {}", e))?;
-
-        if !response.status().is_success() {
-            let status = response.status();
-            let text = response.text().await.unwrap_or_default();
-            return Err(format!("Embedding error ({}): {}", status, text));
-        }
-
-        let parsed: OllamaEmbeddingResponse = response
-            .json()
-            .await
-            .map_err(|e| format!("Failed to parse embedding response: {}", e))?;
-
-        Ok(parsed.embedding)
-    }
-
     /// GET `/api/tags` and return a list of installed model names.
     pub async fn list_models(&self) -> Result<Vec<String>, String> {
         let url = format!("{}/api/tags", OLLAMA_BASE_URL);
@@ -229,17 +185,6 @@ impl OllamaClient {
         let models = self.list_models().await.ok()?;
         for model_name in &models {
             if !is_vision_model(model_name) && !is_embedding_model(model_name) {
-                return Some(model_name.clone());
-            }
-        }
-        None
-    }
-
-    /// Find the first available embedding model from the installed list.
-    pub async fn detect_embedding_model(&self) -> Option<String> {
-        let models = self.list_models().await.ok()?;
-        for model_name in &models {
-            if is_embedding_model(model_name) {
                 return Some(model_name.clone());
             }
         }

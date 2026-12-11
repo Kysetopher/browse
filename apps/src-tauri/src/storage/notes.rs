@@ -33,12 +33,6 @@ pub struct FileNote {
     pub updated_at: String,
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct NoteSearchResult {
-    pub path: String,
-    pub note: FileNote,
-}
-
 fn file_notes_path(app_handle: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
     let dir = app_handle
         .path()
@@ -167,42 +161,6 @@ pub async fn delete_file_note(
     }
     flush_file_notes_to_disk(&app_handle, &guard)?;
     Ok(())
-}
-
-#[tauri::command]
-pub async fn get_all_notes(app_handle: tauri::AppHandle) -> HashMap<String, Vec<FileNote>> {
-    let guard = match ensure_file_notes_cache(&app_handle) {
-        Ok(g) => g,
-        Err(_) => return HashMap::new(),
-    };
-    guard.as_ref().cloned().unwrap_or_default()
-}
-
-#[tauri::command]
-pub async fn search_notes(query: String, app_handle: tauri::AppHandle) -> Vec<NoteSearchResult> {
-    let guard = match ensure_file_notes_cache(&app_handle) {
-        Ok(g) => g,
-        Err(_) => return Vec::new(),
-    };
-    let cached_map = match guard.as_ref() {
-        Some(m) => m,
-        None => return Vec::new(),
-    };
-    let query_lower = query.to_lowercase();
-    let mut results = Vec::new();
-    for (path, notes) in cached_map {
-        for note in notes {
-            if note.title.to_lowercase().contains(&query_lower)
-                || note.content.to_lowercase().contains(&query_lower)
-            {
-                results.push(NoteSearchResult {
-                    path: path.clone(),
-                    note: note.clone(),
-                });
-            }
-        }
-    }
-    results
 }
 
 // ─── Batch Notes Operations ───────────────────────────────────────────────────
@@ -417,15 +375,4 @@ pub async fn delete_file_annotation(
     }
     flush_file_annotations_to_disk(&app_handle, &guard)?;
     Ok(())
-}
-
-#[tauri::command]
-pub async fn get_all_annotations(
-    app_handle: tauri::AppHandle,
-) -> HashMap<String, Vec<FileAnnotation>> {
-    let guard = match ensure_file_annotations_cache(&app_handle) {
-        Ok(g) => g,
-        Err(_) => return HashMap::new(),
-    };
-    guard.as_ref().cloned().unwrap_or_default()
 }

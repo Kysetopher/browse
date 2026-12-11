@@ -70,8 +70,3 @@ pub async fn get_file_properties(path: String) -> Result<FileProperties, String>
     .await
     .map_err(|e| e.to_string())?
 }
-
-#[command]
-pub async fn get_file_meta_data(path: String) -> Result<FileProperties, String> {
-    get_file_properties(path).await
-}

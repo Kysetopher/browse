@@ -1,13 +1,7 @@
 mod parsing;
 pub(crate) mod service;
 pub mod types;
-pub(crate) mod validation;
 
-pub mod branch_ops;
-pub mod history;
-pub mod remote_ops;
-pub mod staging;
-pub mod stash_ops;
 pub mod status;
 
 // Re-export all types

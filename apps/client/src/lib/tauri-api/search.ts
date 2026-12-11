@@ -2,11 +2,8 @@ import { transport } from '../transport';
 import type {
   SearchResult,
   EnhancedSearchResult,
-  AIIndexStatus,
   AIIndexEntry,
   TokenIndex,
-  FileToken,
-  StructuredQuery,
   TokenizerSettings,
   GrepSearchMatch,
 } from '../tauri-api-types';
@@ -15,17 +12,6 @@ import type {
 
 export const findFiles = async (pattern: string, searchPath: string): Promise<string[]> =>
   await transport('find_files', { pattern, searchPath });
-
-export const searchInFiles = async (
-  pattern: string,
-  searchPath: string,
-): Promise<
-  {
-    file: string;
-    line: number;
-    content: string;
-  }[]
-> => await transport('search_in_files', { pattern, searchPath });
 
 export const grepSearch = async (
   query: string,
@@ -47,29 +33,11 @@ export const rebuildTokenIndex = async (): Promise<void> => await transport('reb
 export const searchTokens = async (query: string, limit?: number): Promise<SearchResult[]> =>
   await transport('search_tokens', { query, limit: limit || null });
 
-export const naturalLanguageSearch = async (
-  query: string,
-  language?: string,
-  limit?: number,
-): Promise<SearchResult[]> =>
-  await transport('natural_language_search', { query, language, limit });
-
 export const getTokenizerStats = async (): Promise<TokenIndex | null> =>
   await transport('get_tokenizer_stats');
 
 export const isTokenizerIndexing = async (): Promise<boolean> =>
   await transport('is_tokenizer_indexing');
-
-export const getFileTokens = async (filePath: string): Promise<FileToken | null> =>
-  await transport('get_file_tokens', { filePath });
-
-export const addPathToTokenizer = async (path: string): Promise<void> =>
-  await transport('add_path_to_tokenizer', { path });
-
-export const getFileRecommendations = async (
-  filePath: string,
-  limit?: number,
-): Promise<SearchResult[]> => await transport('get_file_recommendations', { filePath, limit });
 
 // ── Auto-index a directory (called on navigation) ───────────────────────────
 
@@ -86,12 +54,6 @@ export const addWhitelistedPath = async (path: string): Promise<void> =>
 
 // ── Structured / enhanced search ────────────────────────────────────────────
 
-export const parseSearchQuery = async (
-  query: string,
-  language?: string,
-): Promise<StructuredQuery> =>
-  await transport('parse_search_query', { query, language: language || null });
-
 export const enhancedSearch = async (
   query: string,
   language?: string,
@@ -104,9 +66,6 @@ export const enhancedSearch = async (
   });
 
 // ── AI Index ────────────────────────────────────────────────────────────────
-
-export const getAIIndexStatus = async (): Promise<AIIndexStatus> =>
-  await transport('get_ai_index_status');
 
 export const triggerAIIndexing = async (
   paths: string[],
@@ -123,11 +82,3 @@ export const triggerAIIndexing = async (
 
 export const getAIIndexEntry = async (path: string): Promise<AIIndexEntry | null> =>
   await transport('get_ai_index_entry', { path });
-
-// ── Semantic search ─────────────────────────────────────────────────────────
-
-export const semanticSearch = async (query: string, limit?: number): Promise<SearchResult[]> =>
-  await transport('semantic_search', { query, limit: limit || null });
-
-export const findSimilarFiles = async (filePath: string, limit?: number): Promise<SearchResult[]> =>
-  await transport('find_similar_files', { filePath, limit: limit || null });

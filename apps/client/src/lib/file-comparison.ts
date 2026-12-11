@@ -607,32 +607,4 @@ export class FileComparison {
       },
     };
   }
-
-  /**
-   * Compare multiple files and find duplicates
-   */
-  static async findDuplicates(filePaths: string[]): Promise<Map<string, string[]>> {
-    const hashGroups = new Map<string, string[]>();
-
-    for (const filePath of filePaths) {
-      try {
-        const hash = await TauriAPI.computeFileHash(filePath);
-        const existing = hashGroups.get(hash) || [];
-        existing.push(filePath);
-        hashGroups.set(hash, existing);
-      } catch (error) {
-        console.warn(`Failed to hash file ${filePath}:`, error);
-      }
-    }
-
-    // Filter to only groups with duplicates
-    const duplicates = new Map<string, string[]>();
-    for (const [hash, paths] of hashGroups.entries()) {
-      if (paths.length > 1) {
-        duplicates.set(hash, paths);
-      }
-    }
-
-    return duplicates;
-  }
 }

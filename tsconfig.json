@@ -18,8 +18,7 @@
     "baseUrl": ".",
     "types": ["node", "vite/client"],
     "paths": {
-      "@/*": ["./apps/client/src/*"],
-      "@xplorer/sdk": ["./packages/sdk/src/index.ts"]
+      "@/*": ["./apps/client/src/*"]
     }
   }
 }

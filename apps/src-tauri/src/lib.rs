@@ -3,9 +3,7 @@ pub mod utils;
 
 pub mod audit_log;
 pub mod document_extractor;
-pub mod duplicate_finder;
 pub mod file_lib;
-pub mod file_organizer;
 pub mod file_versions;
 pub mod file_watcher;
 pub mod git;
@@ -16,7 +14,6 @@ pub mod search;
 pub mod secure_credentials;
 pub mod shortcuts;
 pub mod storage;
-pub mod sync;
 pub mod user_info;
 
 #[cfg(windows)]

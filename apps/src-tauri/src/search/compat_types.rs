@@ -18,15 +18,6 @@ pub(crate) const DEFAULT_UPDATE_INTERVAL_SECS: u64 = 300;
 /// Default result limit for search and enhanced search commands.
 pub(crate) const DEFAULT_SEARCH_LIMIT: usize = 50;
 
-/// Default result limit for file recommendation commands.
-pub(crate) const DEFAULT_RECOMMENDATION_LIMIT: usize = 10;
-
-/// Default result limit for semantic search commands.
-pub(crate) const DEFAULT_SEMANTIC_SEARCH_LIMIT: usize = 20;
-
-/// Minimum cosine similarity threshold for semantic search results.
-pub(crate) const SEMANTIC_SIMILARITY_THRESHOLD: f64 = 0.3;
-
 // ===== Frontend-compatible types ============================================
 
 /// Settings exposed to the frontend via `get_tokenizer_settings` /
@@ -78,19 +69,6 @@ pub struct TokenizerStats {
     pub total_tokens: usize,
     pub last_updated: u64,
     pub avg_doc_length: f64,
-}
-
-/// Per-file token data returned by `get_file_tokens`.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct FileToken {
-    pub path: String,
-    pub filename: String,
-    pub extension: String,
-    pub content_tokens: Vec<String>,
-    pub file_size: u64,
-    pub last_modified: u64,
-    pub indexed_at: u64,
-    pub content_source: String,
 }
 
 /// AI search result type.

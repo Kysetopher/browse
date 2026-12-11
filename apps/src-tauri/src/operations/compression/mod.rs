@@ -557,20 +557,6 @@ pub async fn extract_selected_entries(
     result
 }
 
-#[command]
-pub async fn is_archive(file_path: String) -> Result<bool, String> {
-    let path = Path::new(&file_path);
-
-    if !path.exists() || !path.is_file() {
-        return Ok(false);
-    }
-
-    match detect_archive_format(path) {
-        Ok(_) => Ok(true),
-        Err(_) => Ok(false),
-    }
-}
-
 // ─── Shared helpers ─────────────────────────────────────────────────────────
 
 fn detect_archive_format(path: &Path) -> Result<CompressionFormat, String> {
@@ -645,24 +631,7 @@ fn estimate_compressed_size(original_size: u64) -> u64 {
 mod tests {
     use super::*;
     use std::fs;
-    use std::io::Write;
     use tempfile::tempdir;
-
-    fn create_test_zip(zip_path: &Path, files: &[(&str, &[u8])]) {
-        use zip::write::{FileOptions, ZipWriter};
-        use zip::CompressionMethod;
-
-        let file = std::fs::File::create(zip_path).expect("Failed to create ZIP file");
-        let mut zip = ZipWriter::new(file);
-        let options = FileOptions::default().compression_method(CompressionMethod::Deflated);
-
-        for (name, content) in files {
-            zip.start_file(*name, options)
-                .expect("Failed to start ZIP entry");
-            zip.write_all(content).expect("Failed to write ZIP content");
-        }
-        zip.finish().expect("Failed to finalize ZIP");
-    }
 
     #[tokio::test]
     async fn test_get_archive_info_nonexistent_fails() {
@@ -718,38 +687,6 @@ mod tests {
         assert_eq!(files, 2, "should count 2 files");
         assert_eq!(dirs, 1, "should count 1 subdirectory");
         assert!(total_size > 0, "total size should be > 0");
-    }
-
-    #[tokio::test]
-    async fn test_is_archive_for_zip() {
-        let temp = tempdir().expect("Failed to create temp dir");
-        let zip_path = temp.path().join("test.zip");
-        create_test_zip(&zip_path, &[("file.txt", b"data")]);
-
-        let result = is_archive(zip_path.to_string_lossy().to_string()).await;
-        assert!(result.is_ok());
-        assert!(result.unwrap(), "zip file should be recognized as archive");
-    }
-
-    #[tokio::test]
-    async fn test_is_archive_for_non_archive() {
-        let temp = tempdir().expect("Failed to create temp dir");
-        let txt_path = temp.path().join("test.txt");
-        fs::write(&txt_path, "not an archive").unwrap();
-
-        let result = is_archive(txt_path.to_string_lossy().to_string()).await;
-        assert!(result.is_ok());
-        assert!(
-            !result.unwrap(),
-            "txt file should not be recognized as archive"
-        );
-    }
-
-    #[tokio::test]
-    async fn test_is_archive_nonexistent() {
-        let result = is_archive("/nonexistent/file.zip".to_string()).await;
-        assert!(result.is_ok());
-        assert!(!result.unwrap(), "nonexistent file should return false");
     }
 
     #[tokio::test]

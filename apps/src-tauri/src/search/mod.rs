@@ -11,10 +11,8 @@ pub mod compat_engine;
 pub mod compat_persistence;
 pub mod compat_types;
 pub mod compat_watcher;
-pub mod context_ranker;
 pub mod fst_index;
 pub mod fuzzy;
-pub mod hybrid;
 pub mod index;
 pub mod index_io;
 pub mod index_types;
@@ -104,33 +102,6 @@ pub const DOCUMENT_EXTENSIONS: &[&str] = &[
 ];
 
 // ===== Shared math utilities =====
-
-/// Compute cosine similarity between two `f32` vectors.  Returns 0.0 when
-/// either vector has zero magnitude or the lengths differ.
-pub fn cosine_similarity(a: &[f32], b: &[f32]) -> f64 {
-    if a.len() != b.len() || a.is_empty() {
-        return 0.0;
-    }
-
-    let mut dot: f32 = 0.0;
-    let mut mag_a: f32 = 0.0;
-    let mut mag_b: f32 = 0.0;
-
-    for i in 0..a.len() {
-        let x = a[i];
-        let y = b[i];
-        dot += x * y;
-        mag_a += x * x;
-        mag_b += y * y;
-    }
-
-    let denom = (mag_a.sqrt() * mag_b.sqrt()) as f64;
-    if denom == 0.0 {
-        0.0
-    } else {
-        (dot as f64) / denom
-    }
-}
 
 /// O(1) extension classification using pre-built HashSets instead of linear scans.
 pub fn classify_extension(ext: &str) -> Option<FileTypeCategory> {

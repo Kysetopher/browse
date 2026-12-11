@@ -2,7 +2,7 @@ use std::path::Path;
 use tauri::command;
 
 use super::service::GitService;
-use super::types::{GitFileStatus, GitIntegrationFileStatus, GitRepoInfo, GitRepositoryInfo};
+use super::types::{GitIntegrationFileStatus, GitRepositoryInfo};
 
 /// Map git2::Status bitflags to a simplified human-readable string.
 fn status_to_string(status: git2::Status) -> &'static str {
@@ -45,36 +45,6 @@ fn status_to_string(status: git2::Status) -> &'static str {
     }
 
     "modified"
-}
-
-/// Compute how many commits the local branch is ahead/behind its upstream.
-fn compute_ahead_behind(repo: &git2::Repository) -> (u32, u32) {
-    let head = match repo.head() {
-        Ok(h) => h,
-        Err(_) => return (0, 0),
-    };
-
-    let local_oid = match head.target() {
-        Some(oid) => oid,
-        None => return (0, 0),
-    };
-
-    // Resolve the upstream reference
-    let branch_name = match head.shorthand() {
-        Some(name) => name.to_string(),
-        None => return (0, 0),
-    };
-
-    let upstream_ref = format!("refs/remotes/origin/{}", branch_name);
-    let upstream_oid = match repo.refname_to_id(&upstream_ref) {
-        Ok(oid) => oid,
-        Err(_) => return (0, 0),
-    };
-
-    match repo.graph_ahead_behind(local_oid, upstream_oid) {
-        Ok((ahead, behind)) => (ahead as u32, behind as u32),
-        Err(_) => (0, 0),
-    }
 }
 
 #[command]
@@ -130,52 +100,6 @@ pub async fn get_git_status(directory: String) -> Result<Vec<GitIntegrationFileS
 }
 
 #[command]
-pub async fn get_git_repo_info(directory: String) -> Result<GitRepoInfo, String> {
-    tokio::task::spawn_blocking(move || {
-        let repo = match git2::Repository::discover(&directory) {
-            Ok(r) => r,
-            Err(_) => {
-                return Ok(GitRepoInfo {
-                    is_repo: false,
-                    branch: None,
-                    ahead: 0,
-                    behind: 0,
-                    has_changes: false,
-                });
-            }
-        };
-
-        // Get current branch name
-        let branch = match repo.head() {
-            Ok(head) => head.shorthand().map(|s| s.to_string()),
-            Err(_) => None,
-        };
-
-        // Check for uncommitted changes (dirty working tree)
-        let has_changes = match repo.statuses(None) {
-            Ok(statuses) => statuses.iter().any(|entry| {
-                let s = entry.status();
-                !s.is_empty() && !s.is_ignored()
-            }),
-            Err(_) => false,
-        };
-
-        // Count ahead/behind relative to upstream
-        let (ahead, behind) = compute_ahead_behind(&repo);
-
-        Ok(GitRepoInfo {
-            is_repo: true,
-            branch,
-            ahead,
-            behind,
-            has_changes,
-        })
-    })
-    .await
-    .map_err(|e| e.to_string())?
-}
-
-#[command]
 pub async fn find_git_repository(path: String) -> Result<Option<String>, String> {
     tokio::task::spawn_blocking(move || {
         let service = GitService::new();
@@ -195,17 +119,6 @@ pub async fn get_repository_info(repo_path: String) -> Result<GitRepositoryInfo,
         let service = GitService::new();
         let path = Path::new(&repo_path);
         service.get_repository_info(path)
-    })
-    .await
-    .map_err(|e| e.to_string())?
-}
-
-#[command]
-pub async fn get_file_status(repo_path: String) -> Result<Vec<GitFileStatus>, String> {
-    tokio::task::spawn_blocking(move || {
-        let service = GitService::new();
-        let path = Path::new(&repo_path);
-        service.get_detailed_file_status(path)
     })
     .await
     .map_err(|e| e.to_string())?

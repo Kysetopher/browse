@@ -83,29 +83,6 @@ pub async fn is_dir(path: String) -> Result<bool, String> {
 }
 
 #[command]
-pub async fn get_files_in_directory(path: String) -> Result<Vec<FileEntry>, String> {
-    read_directory(path).await
-}
-
-#[command]
-pub async fn remove_dir(path: String) -> Result<(), String> {
-    validate_file_path(&path)?;
-    let path = Path::new(&path);
-
-    if !path.exists() {
-        return Err("Directory does not exist".to_string());
-    }
-
-    if !path.is_dir() {
-        return Err("Path is not a directory".to_string());
-    }
-
-    fs::remove_dir_all(path).map_err(|e| format!("Failed to remove directory: {}", e))?;
-
-    Ok(())
-}
-
-#[command]
 pub async fn create_dir_recursive(path: String) -> Result<(), String> {
     validate_file_path(&path)?;
     let path = Path::new(&path);
@@ -113,54 +90,4 @@ pub async fn create_dir_recursive(path: String) -> Result<(), String> {
     fs::create_dir_all(path).map_err(|e| format!("Failed to create directory: {}", e))?;
 
     Ok(())
-}
-
-#[command]
-pub async fn get_dir_size(path: String) -> Result<DirectorySize, String> {
-    let _permit = FILE_IO_SEMAPHORE
-        .acquire()
-        .await
-        .map_err(|e| e.to_string())?;
-    tokio::task::spawn_blocking(move || {
-        let path = Path::new(&path);
-
-        if !path.exists() {
-            return Err("Directory does not exist".to_string());
-        }
-
-        if !path.is_dir() {
-            return Err("Path is not a directory".to_string());
-        }
-
-        // Use jwalk for parallel directory walking
-        let mut total_size: u64 = 0;
-        let mut file_count: usize = 0;
-        let mut dir_count: usize = 0;
-
-        for entry in jwalk::WalkDir::new(path)
-            .skip_hidden(false)
-            .into_iter()
-            .filter_map(|e| e.ok())
-        {
-            if entry.file_type().is_file() {
-                file_count += 1;
-                if let Ok(meta) = entry.metadata() {
-                    total_size += meta.len();
-                }
-            } else if entry.file_type().is_dir() {
-                // Don't count the root directory itself
-                if entry.depth() > 0 {
-                    dir_count += 1;
-                }
-            }
-        }
-
-        Ok(DirectorySize {
-            total_size,
-            file_count,
-            dir_count,
-        })
-    })
-    .await
-    .map_err(|e| e.to_string())?
 }

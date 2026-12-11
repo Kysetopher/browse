@@ -140,9 +140,6 @@ xplorer/
 ├── apps/
 │   ├── client/           # React 18 + TypeScript + Vite frontend
 │   └── src-tauri/        # Rust backend (Tauri 2, Tokio, Rayon)
-├── packages/
-│   └── sdk/              # @xplorer/sdk — internal service layer
-└── e2e/                  # Playwright end-to-end tests
 ```
 
 | Layer | Technology |

@@ -82,20 +82,14 @@ async fn test_create_and_remove_file() {
 }
 
 #[tokio::test]
-async fn test_create_and_remove_directory() {
+async fn test_create_directory() {
     let temp_dir = tempdir().expect("Failed to create temp directory");
     let test_dir = temp_dir.path().join("new_dir");
     let dir_path = test_dir.to_string_lossy().to_string();
 
-    // Create directory
-    let create_result = create_dir_recursive(dir_path.clone()).await;
+    let create_result = create_dir_recursive(dir_path).await;
     assert!(create_result.is_ok());
     assert!(test_dir.exists() && test_dir.is_dir());
-
-    // Remove directory
-    let remove_result = remove_dir(dir_path).await;
-    assert!(remove_result.is_ok());
-    assert!(!test_dir.exists());
 }
 
 #[tokio::test]

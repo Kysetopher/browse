@@ -7,8 +7,6 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use sha2::{Digest, Sha256};
 use tracing::warn;
 
-use crate::search::hybrid::EmbeddingEntry;
-
 use super::{
     base64_encode, extract_tags, guess_media_type, is_indexable_file, AIIndexEntry, AIPipeline,
     VisionProvider, VisionProviderConfig, HASH_READ_LIMIT, MAX_IMAGE_SIZE,
@@ -286,46 +284,6 @@ pub(super) fn load_ai_index() -> HashMap<String, AIIndexEntry> {
     match std::fs::read_to_string(&path) {
         Ok(json) => serde_json::from_str(&json).unwrap_or_default(),
         Err(_) => HashMap::new(),
-    }
-}
-
-// ---------------------------------------------------------------------------
-// Disk persistence — embeddings
-// ---------------------------------------------------------------------------
-
-/// Path to the on-disk embeddings file.
-fn embeddings_path() -> PathBuf {
-    let base = dirs::data_local_dir().unwrap_or_else(|| PathBuf::from("."));
-    base.join("xplorer").join("vector_embeddings.json")
-}
-
-/// Atomically write embeddings to disk.
-pub fn save_embeddings(entries: &[EmbeddingEntry]) {
-    let path = embeddings_path();
-    if let Some(parent) = path.parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-
-    let tmp_path = path.with_extension("json.tmp");
-    match serde_json::to_string(entries) {
-        Ok(json) => {
-            if std::fs::write(&tmp_path, &json).is_ok() {
-                let _ = std::fs::rename(&tmp_path, &path);
-            }
-        }
-        Err(e) => {
-            warn!("[ai_pipeline] failed to serialize embeddings: {e}");
-        }
-    }
-}
-
-/// Load previously-persisted embeddings from disk.  Returns an empty vec if
-/// the file does not exist or cannot be parsed.
-pub fn load_embeddings() -> Vec<EmbeddingEntry> {
-    let path = embeddings_path();
-    match std::fs::read_to_string(&path) {
-        Ok(json) => serde_json::from_str(&json).unwrap_or_default(),
-        Err(_) => Vec::new(),
     }
 }
 

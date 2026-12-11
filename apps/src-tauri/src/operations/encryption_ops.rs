@@ -308,11 +308,6 @@ pub async fn decrypt_file(
     result
 }
 
-#[command]
-pub fn is_encrypted_file(path: String) -> bool {
-    path.ends_with(".enc")
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -349,19 +344,6 @@ mod tests {
         let key1 = derive_key("same_password", &salt1).unwrap();
         let key2 = derive_key("same_password", &salt2).unwrap();
         assert_ne!(key1, key2);
-    }
-
-    #[test]
-    fn test_is_encrypted_file_positive() {
-        assert!(is_encrypted_file("document.pdf.enc".to_string()));
-        assert!(is_encrypted_file("/path/to/file.txt.enc".to_string()));
-    }
-
-    #[test]
-    fn test_is_encrypted_file_negative() {
-        assert!(!is_encrypted_file("document.pdf".to_string()));
-        assert!(!is_encrypted_file("file.encrypted".to_string()));
-        assert!(!is_encrypted_file("file.enc.bak".to_string()));
     }
 
     #[test]

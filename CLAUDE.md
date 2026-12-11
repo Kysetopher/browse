@@ -6,13 +6,10 @@ Tauri 2.x desktop file manager. React 18 + TypeScript frontend, Rust backend, pn
 
 - `apps/client/` -- React frontend (Vite + TypeScript + Tailwind CSS)
 - `apps/src-tauri/` -- Rust backend (Tauri 2.x commands + operations)
-- `packages/sdk/` -- Internal service layer (`@xplorer/sdk`), wraps Tauri invoke()
-- `e2e/` -- Playwright end-to-end tests
 
 ## Path aliases
 
 - `@/` -> `apps/client/src/`
-- `@xplorer/sdk` -> `packages/sdk/src/index.ts`
 
 ## Commands
 
@@ -40,7 +37,7 @@ Do NOT run the full test suite unless asked. Prefer running single test files fo
 
 ## Architecture rules
 
-- **TauriAPI facade**: `apps/client/src/lib/tauri-api.ts` delegates to `@xplorer/sdk`. Add new Tauri commands through SDK services, NEVER call `invoke()` directly from components.
+- **TauriAPI facade**: `apps/client/src/lib/tauri-api.ts` (domain modules in `lib/tauri-api/`, built on `lib/transport.ts`). Add new Tauri commands there, NEVER call `invoke()` directly from components.
 - **Rust commands**: Register in `apps/src-tauri/src/main.rs`. Logic goes in `apps/src-tauri/src/operations/` modules.
 - **Context menus**: Define in `apps/client/src/lib/context-menu-factory.ts` using `i18n.t()` for labels.
 - **State**: React hooks + localStorage (`xplorer:settings` key). No Redux/Zustand.

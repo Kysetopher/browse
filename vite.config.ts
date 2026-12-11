@@ -15,7 +15,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, 'apps', 'client', 'src'),
-      '@xplorer/sdk': path.resolve(import.meta.dirname, 'packages', 'sdk', 'src', 'index.ts'),
     },
   },
   root: path.resolve(import.meta.dirname, 'apps', 'client'),

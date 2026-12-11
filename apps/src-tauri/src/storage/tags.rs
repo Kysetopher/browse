@@ -10,16 +10,11 @@ use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex, MutexGuard};
 use tauri::Manager;
 
-use super::generate_id;
-
 // ─── In-memory caches ────────────────────────────────────────────────────────
 
 type FileTagsMap = HashMap<String, Vec<FileTag>>;
 
 static FILE_TAGS_CACHE: LazyLock<Mutex<Option<FileTagsMap>>> = LazyLock::new(|| Mutex::new(None));
-
-static TAG_CATEGORIES_CACHE: LazyLock<Mutex<Option<Vec<TagCategory>>>> =
-    LazyLock::new(|| Mutex::new(None));
 
 // ─── File Tags ───────────────────────────────────────────────────────────────
 
@@ -165,40 +160,6 @@ pub async fn get_all_file_tags(app_handle: tauri::AppHandle) -> Vec<FileTag> {
     result
 }
 
-/// Remove all tags from a specific file.
-#[tauri::command]
-pub async fn remove_all_tags_from_file(
-    path: String,
-    app_handle: tauri::AppHandle,
-) -> Result<(), String> {
-    let mut guard = ensure_file_tags_cache(&app_handle)?;
-    let map = guard
-        .as_mut()
-        .ok_or_else(|| "Storage cache not initialized".to_string())?;
-    map.remove(&path);
-    flush_file_tags_to_disk(&app_handle, &guard)?;
-    Ok(())
-}
-
-/// Remove a specific tag (by name) from every file that has it.
-#[tauri::command]
-pub async fn remove_tag_globally(
-    tag_name: String,
-    app_handle: tauri::AppHandle,
-) -> Result<(), String> {
-    let mut guard = ensure_file_tags_cache(&app_handle)?;
-    let map = guard
-        .as_mut()
-        .ok_or_else(|| "Storage cache not initialized".to_string())?;
-    for tags in map.values_mut() {
-        tags.retain(|t| t.name != tag_name);
-    }
-    // Remove entries that became empty
-    map.retain(|_, v| !v.is_empty());
-    flush_file_tags_to_disk(&app_handle, &guard)?;
-    Ok(())
-}
-
 // ─── Batch Tag Operations ─────────────────────────────────────────────────────
 
 /// Add tags to multiple file paths at once. Existing tags on each file are preserved;
@@ -249,140 +210,3 @@ pub async fn batch_remove_tags(
 }
 
 // ─── Tag Categories (Hierarchical Tags) ──────────────────────────────────────
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct TagCategory {
-    pub id: String,
-    pub name: String,
-    pub color: String,
-    pub parent_id: Option<String>,
-}
-
-fn tag_categories_path(app_handle: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
-    let dir = app_handle
-        .path()
-        .app_data_dir()
-        .map_err(|e| format!("Failed to get app data dir: {}", e))?;
-    std::fs::create_dir_all(&dir).map_err(|e| format!("Failed to create app data dir: {}", e))?;
-    Ok(dir.join("tag_categories.json"))
-}
-
-/// Load tag categories from disk (no cache).
-fn load_tag_categories_from_disk(
-    app_handle: &tauri::AppHandle,
-) -> Result<Vec<TagCategory>, String> {
-    let path = tag_categories_path(app_handle)?;
-    if !path.exists() {
-        return Ok(Vec::new());
-    }
-    let data = std::fs::read_to_string(&path)
-        .map_err(|e| format!("Failed to read tag categories: {}", e))?;
-    let categories: Vec<TagCategory> = serde_json::from_str(&data)
-        .map_err(|e| format!("Failed to parse tag categories: {}", e))?;
-    Ok(categories)
-}
-
-/// Acquire the cache lock and ensure the tag-categories cache is populated.
-fn ensure_tag_categories_cache(
-    app_handle: &tauri::AppHandle,
-) -> Result<MutexGuard<'static, Option<Vec<TagCategory>>>, String> {
-    let mut guard = TAG_CATEGORIES_CACHE
-        .lock()
-        .unwrap_or_else(|e| e.into_inner());
-    if guard.is_none() {
-        let data = load_tag_categories_from_disk(app_handle)?;
-        *guard = Some(data);
-    }
-    Ok(guard)
-}
-
-/// Persist tag categories to disk from the live cache guard.
-fn flush_tag_categories_to_disk(
-    app_handle: &tauri::AppHandle,
-    guard: &MutexGuard<'static, Option<Vec<TagCategory>>>,
-) -> Result<(), String> {
-    let categories = guard
-        .as_ref()
-        .ok_or_else(|| "Storage cache not initialized".to_string())?;
-    let path = tag_categories_path(app_handle)?;
-    let data = serde_json::to_string_pretty(categories)
-        .map_err(|e| format!("Failed to serialize: {}", e))?;
-    std::fs::write(&path, data).map_err(|e| format!("Failed to write tag categories: {}", e))?;
-    Ok(())
-}
-
-#[tauri::command]
-pub async fn get_tag_categories(app_handle: tauri::AppHandle) -> Vec<TagCategory> {
-    let guard = match ensure_tag_categories_cache(&app_handle) {
-        Ok(g) => g,
-        Err(_) => return Vec::new(),
-    };
-    guard.as_ref().cloned().unwrap_or_default()
-}
-
-#[tauri::command]
-pub async fn add_tag_category(
-    name: String,
-    color: String,
-    parent_id: Option<String>,
-    app_handle: tauri::AppHandle,
-) -> Result<TagCategory, String> {
-    let category = TagCategory {
-        id: generate_id(),
-        name,
-        color,
-        parent_id,
-    };
-    let mut guard = ensure_tag_categories_cache(&app_handle)?;
-    let categories = guard
-        .as_mut()
-        .ok_or_else(|| "Storage cache not initialized".to_string())?;
-    categories.push(category.clone());
-    flush_tag_categories_to_disk(&app_handle, &guard)?;
-    Ok(category)
-}
-
-#[tauri::command]
-pub async fn update_tag_category(
-    id: String,
-    name: Option<String>,
-    color: Option<String>,
-    parent_id: Option<String>,
-    app_handle: tauri::AppHandle,
-) -> Result<(), String> {
-    let mut guard = ensure_tag_categories_cache(&app_handle)?;
-    let categories = guard
-        .as_mut()
-        .ok_or_else(|| "Storage cache not initialized".to_string())?;
-    let cat = categories
-        .iter_mut()
-        .find(|c| c.id == id)
-        .ok_or("Tag category not found")?;
-    if let Some(n) = name {
-        cat.name = n;
-    }
-    if let Some(c) = color {
-        cat.color = c;
-    }
-    // Allow setting parent_id (pass Some("id") or None to make it a root)
-    cat.parent_id = parent_id;
-    flush_tag_categories_to_disk(&app_handle, &guard)?;
-    Ok(())
-}
-
-#[tauri::command]
-pub async fn delete_tag_category(id: String, app_handle: tauri::AppHandle) -> Result<(), String> {
-    let mut guard = ensure_tag_categories_cache(&app_handle)?;
-    let categories = guard
-        .as_mut()
-        .ok_or_else(|| "Storage cache not initialized".to_string())?;
-    // Also orphan children by setting their parent_id to None
-    for cat in categories.iter_mut() {
-        if cat.parent_id.as_deref() == Some(&id) {
-            cat.parent_id = None;
-        }
-    }
-    categories.retain(|c| c.id != id);
-    flush_tag_categories_to_disk(&app_handle, &guard)?;
-    Ok(())
-}

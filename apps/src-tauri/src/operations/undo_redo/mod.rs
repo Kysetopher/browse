@@ -128,62 +128,6 @@ impl FileOperation {
             }
         }
     }
-
-    /// A forward (original-action) description, used in the history panel.
-    pub fn describe_forward(&self) -> String {
-        match self {
-            FileOperation::Copy { src, dest } => {
-                let src_name = Path::new(src)
-                    .file_name()
-                    .map(|n| n.to_string_lossy().to_string())
-                    .unwrap_or_else(|| src.clone());
-                let dest_dir = Path::new(dest)
-                    .parent()
-                    .map(|p| p.to_string_lossy().to_string())
-                    .unwrap_or_else(|| dest.clone());
-                format!("Copied {} to {}", src_name, dest_dir)
-            }
-            FileOperation::Move { src, dest } => {
-                let name = Path::new(src)
-                    .file_name()
-                    .map(|n| n.to_string_lossy().to_string())
-                    .unwrap_or_else(|| src.clone());
-                let dest_dir = Path::new(dest)
-                    .parent()
-                    .map(|p| p.to_string_lossy().to_string())
-                    .unwrap_or_else(|| dest.clone());
-                format!("Moved {} to {}", name, dest_dir)
-            }
-            FileOperation::Delete { original_path, .. } => {
-                let name = Path::new(original_path)
-                    .file_name()
-                    .map(|n| n.to_string_lossy().to_string())
-                    .unwrap_or_else(|| original_path.clone());
-                format!("Deleted {}", name)
-            }
-            FileOperation::Rename { old_path, new_path } => {
-                let old_name = Path::new(old_path)
-                    .file_name()
-                    .map(|n| n.to_string_lossy().to_string())
-                    .unwrap_or_else(|| old_path.clone());
-                let new_name = Path::new(new_path)
-                    .file_name()
-                    .map(|n| n.to_string_lossy().to_string())
-                    .unwrap_or_else(|| new_path.clone());
-                format!("Renamed {} to {}", old_name, new_name)
-            }
-        }
-    }
-
-    /// Short operation type label.
-    pub fn type_label(&self) -> &'static str {
-        match self {
-            FileOperation::Copy { .. } => "Copy",
-            FileOperation::Move { .. } => "Move",
-            FileOperation::Delete { .. } => "Delete",
-            FileOperation::Rename { .. } => "Rename",
-        }
-    }
 }
 
 /// A timestamped file operation for the undo/redo stacks.
@@ -325,52 +269,6 @@ pub struct UndoRedoResult {
     pub success: bool,
     pub message: String,
     pub operation_type: String,
-}
-
-/// A single entry in the undo history, suitable for the frontend panel.
-#[derive(Serialize, Deserialize, Clone)]
-pub struct UndoHistoryEntry {
-    /// Index in the combined timeline (0 = oldest)
-    pub index: usize,
-    /// "Copy", "Move", "Delete", "Rename"
-    pub operation_type: String,
-    /// Human-readable description of the operation
-    pub description: String,
-    /// Whether this entry is on the undo side (true) or redo side (false)
-    pub undoable: bool,
-    /// Unix timestamp in milliseconds when the operation was originally recorded
-    pub timestamp_ms: i64,
-    /// Source path (for copy/move/rename) or original path (for delete)
-    pub source_path: Option<String>,
-    /// Destination path (for copy/move/rename) or staging path (for delete)
-    pub dest_path: Option<String>,
-}
-
-/// Snapshot of the undo/redo stacks returned to the frontend.
-#[derive(Serialize, Deserialize, Clone)]
-pub struct UndoHistorySnapshot {
-    /// All entries, ordered oldest-first.  The `undo_count` field tells the frontend
-    /// where to draw the "current position" divider.
-    pub entries: Vec<UndoHistoryEntry>,
-    /// Number of entries on the undo stack (everything at index < undo_count is undoable,
-    /// everything at index >= undo_count is redoable).
-    pub undo_count: usize,
-}
-
-/// Extract source and destination paths from a FileOperation.
-pub(crate) fn extract_paths(op: &FileOperation) -> (Option<String>, Option<String>) {
-    match op {
-        FileOperation::Copy { src, dest } => (Some(src.clone()), Some(dest.clone())),
-        FileOperation::Move { src, dest } => (Some(src.clone()), Some(dest.clone())),
-        FileOperation::Delete {
-            original_path,
-            staging_path,
-            ..
-        } => (Some(original_path.clone()), Some(staging_path.clone())),
-        FileOperation::Rename { old_path, new_path } => {
-            (Some(old_path.clone()), Some(new_path.clone()))
-        }
-    }
 }
 
 #[cfg(test)]

@@ -30,41 +30,12 @@ pub struct FileProperties {
 }
 
 #[derive(Serialize, Deserialize, Debug)]
-pub struct DirectorySize {
-    pub total_size: u64,
-    pub file_count: usize,
-    pub dir_count: usize,
-}
-
-#[derive(Serialize, Deserialize, Debug)]
 pub struct TrashItem {
     pub name: String,
     pub original_path: String,
     pub deletion_date: u64,
     pub size: u64,
     pub is_dir: bool,
-}
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct FileSystemNode {
-    pub path: String,
-    pub name: String,
-    pub is_dir: bool,
-    pub size: u64,
-    pub modified: u64,
-    pub content: Option<String>,
-    pub children: Option<Vec<FileSystemNode>>,
-    pub error: Option<String>,
-}
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct AgentProgress {
-    pub current_path: String,
-    pub processed_files: u32,
-    pub processed_dirs: u32,
-    pub total_size: u64,
-    pub recursion_depth: u32,
-    pub status: String,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -261,22 +232,6 @@ mod tests {
         assert_eq!(deserialized.accessed, 1_700_001_000);
     }
 
-    // ─── DirectorySize tests ─────────────────────────────────────────────
-
-    #[test]
-    fn test_directory_size_serialization() {
-        let ds = DirectorySize {
-            total_size: 1_000_000,
-            file_count: 42,
-            dir_count: 5,
-        };
-        let json = serde_json::to_string(&ds).unwrap();
-        let deserialized: DirectorySize = serde_json::from_str(&json).unwrap();
-        assert_eq!(deserialized.total_size, 1_000_000);
-        assert_eq!(deserialized.file_count, 42);
-        assert_eq!(deserialized.dir_count, 5);
-    }
-
     // ─── OperationStatus tests ───────────────────────────────────────────
 
     #[test]
@@ -316,72 +271,6 @@ mod tests {
         assert_eq!(deserialized.deletion_date, 1_700_000_000);
         assert_eq!(deserialized.size, 512);
         assert!(!deserialized.is_dir);
-    }
-
-    // ─── FileSystemNode tests ────────────────────────────────────────────
-
-    #[test]
-    fn test_filesystem_node_leaf() {
-        let node = FileSystemNode {
-            path: "/file.txt".to_string(),
-            name: "file.txt".to_string(),
-            is_dir: false,
-            size: 100,
-            modified: 1_700_000_000,
-            content: Some("hello".to_string()),
-            children: None,
-            error: None,
-        };
-        let json = serde_json::to_string(&node).unwrap();
-        let deserialized: FileSystemNode = serde_json::from_str(&json).unwrap();
-        assert_eq!(deserialized.content, Some("hello".to_string()));
-        assert!(deserialized.children.is_none());
-        assert!(deserialized.error.is_none());
-    }
-
-    #[test]
-    fn test_filesystem_node_with_children() {
-        let child = FileSystemNode {
-            path: "/dir/child.txt".to_string(),
-            name: "child.txt".to_string(),
-            is_dir: false,
-            size: 50,
-            modified: 0,
-            content: None,
-            children: None,
-            error: None,
-        };
-        let parent = FileSystemNode {
-            path: "/dir".to_string(),
-            name: "dir".to_string(),
-            is_dir: true,
-            size: 0,
-            modified: 0,
-            content: None,
-            children: Some(vec![child]),
-            error: None,
-        };
-        let json = serde_json::to_string(&parent).unwrap();
-        let deserialized: FileSystemNode = serde_json::from_str(&json).unwrap();
-        assert!(deserialized.is_dir);
-        let children = deserialized.children.unwrap();
-        assert_eq!(children.len(), 1);
-        assert_eq!(children[0].name, "child.txt");
-    }
-
-    #[test]
-    fn test_filesystem_node_with_error() {
-        let node = FileSystemNode {
-            path: "/inaccessible".to_string(),
-            name: "inaccessible".to_string(),
-            is_dir: true,
-            size: 0,
-            modified: 0,
-            content: None,
-            children: None,
-            error: Some("Permission denied".to_string()),
-        };
-        assert_eq!(node.error, Some("Permission denied".to_string()));
     }
 
     // ─── OperationProgress tests ─────────────────────────────────────────

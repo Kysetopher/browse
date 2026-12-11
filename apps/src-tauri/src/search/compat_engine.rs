@@ -24,8 +24,7 @@ use super::SearchResult;
 
 use super::compat_persistence::{file_meta, load_settings, save_settings};
 use super::compat_types::{
-    parsed_to_compat, CompatStructuredQuery, EnhancedSearchResult, FileToken, TokenizerSettings,
-    TokenizerStats,
+    parsed_to_compat, EnhancedSearchResult, TokenizerSettings, TokenizerStats,
 };
 
 /// Timestamp helper.
@@ -205,41 +204,6 @@ impl SearchEngine {
         drop(idx);
         self.apply_context_boost(&mut results);
         results
-    }
-
-    // -- 5. natural_language_search() ----------------------------------------
-
-    /// Natural-language search with optional language hint and synonym
-    /// expansion.
-    pub fn natural_language_search(
-        &self,
-        query: &str,
-        _language: Option<&str>,
-        limit: usize,
-    ) -> Vec<SearchResult> {
-        let parsed = super::query_parser::parse(query);
-
-        // Expand keywords with synonyms (FxHashSet for O(1) dedup).
-        let mut seen: FxHashSet<String> = parsed.keywords.iter().cloned().collect();
-        let mut expanded: Vec<String> = parsed.keywords.clone();
-        for kw in &parsed.keywords {
-            let related = super::synonyms::get_all_related(kw);
-            for syn in related {
-                let s = syn.to_string();
-                if seen.insert(s.clone()) {
-                    expanded.push(s);
-                }
-            }
-        }
-
-        // Build the expanded query string for the index search.
-        let expanded_query = if expanded.is_empty() {
-            query.to_string()
-        } else {
-            expanded.join(" ")
-        };
-
-        self.search(&expanded_query, limit)
     }
 
     // -- 6. enhanced_search() ------------------------------------------------
@@ -691,20 +655,6 @@ impl SearchEngine {
         self.is_indexing.load(Ordering::SeqCst)
     }
 
-    // -- 10. add_path() ------------------------------------------------------
-
-    /// Add a path to the whitelist and trigger a background re-index.
-    pub fn add_path(&self, path: String) {
-        {
-            let mut settings = self.settings.lock().unwrap_or_else(|e| e.into_inner());
-            if !settings.whitelisted_paths.contains(&path) {
-                settings.whitelisted_paths.push(path);
-                save_settings(&settings);
-            }
-        }
-        self.rebuild_full_index();
-    }
-
     // -- 11. set_settings() / get_settings() ---------------------------------
 
     /// Replace settings, persist, and restart the watcher if paths changed.
@@ -727,116 +677,6 @@ impl SearchEngine {
             .lock()
             .unwrap_or_else(|e| e.into_inner())
             .clone()
-    }
-
-    // -- 12. get_file_tokens() -----------------------------------------------
-
-    /// Return per-file token data for a specific file.
-    pub fn get_file_tokens(&self, file_path: &str) -> Option<FileToken> {
-        let idx = match self.index.read() {
-            Ok(g) => g,
-            Err(e) => e.into_inner(),
-        };
-
-        let doc_info = idx.get_document(file_path)?;
-        let path = Path::new(file_path);
-
-        let filename = path
-            .file_name()
-            .and_then(|n| n.to_str())
-            .unwrap_or("")
-            .to_string();
-
-        let extension = path
-            .extension()
-            .and_then(|e| e.to_str())
-            .unwrap_or("")
-            .to_string();
-
-        Some(FileToken {
-            path: file_path.to_string(),
-            filename,
-            extension,
-            content_tokens: vec![],
-            file_size: doc_info.file_size,
-            last_modified: doc_info.modified,
-            indexed_at: now_secs(),
-            content_source: doc_info.content_source.clone(),
-        })
-    }
-
-    // -- 13. get_file_recommendations() --------------------------------------
-
-    /// Find files similar to the given file by keyword overlap.
-    pub fn get_file_recommendations(&self, file_path: &str, limit: usize) -> Vec<SearchResult> {
-        let idx = match self.index.read() {
-            Ok(g) => g,
-            Err(e) => e.into_inner(),
-        };
-
-        let current_doc = match idx.get_document(file_path) {
-            Some(d) => d,
-            None => return Vec::new(),
-        };
-
-        let current_doc_id = current_doc.doc_id;
-        let current_tokens: HashSet<String> = idx.terms_for_doc(current_doc_id);
-        if current_tokens.is_empty() {
-            return Vec::new();
-        }
-
-        let mut scored: Vec<(String, f64)> = Vec::new();
-
-        for (path, doc) in idx.all_documents() {
-            if path == file_path {
-                continue;
-            }
-            let other_tokens: HashSet<String> = idx.terms_for_doc(doc.doc_id);
-            let intersection = current_tokens.intersection(&other_tokens).count();
-            let union_size = current_tokens.len() + other_tokens.len() - intersection;
-            let similarity = if union_size > 0 {
-                intersection as f64 / union_size as f64
-            } else {
-                0.0
-            };
-            if similarity > 0.0 {
-                scored.push((path.to_string(), similarity));
-            }
-        }
-
-        scored.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
-        scored.truncate(limit);
-
-        scored
-            .into_iter()
-            .map(|(path, score)| {
-                let filename = Path::new(&path)
-                    .file_name()
-                    .and_then(|n| n.to_str())
-                    .unwrap_or("")
-                    .to_string();
-                SearchResult {
-                    path,
-                    filename,
-                    matches: Vec::new(),
-                    score,
-                    relevance_type: "recommendation".to_string(),
-                    snippet: None,
-                }
-            })
-            .collect()
-    }
-
-    // -- 14. parse_search_query() --------------------------------------------
-
-    /// Parse a query string into a `CompatStructuredQuery`.
-    pub fn parse_search_query(
-        &self,
-        query: &str,
-        _language: Option<&str>,
-    ) -> CompatStructuredQuery {
-        let parsed = super::query_parser::parse(query);
-        parsed_to_compat(&parsed)
     }
 
     // -- 15. inject_ai_tokens() ----------------------------------------------

@@ -976,17 +976,6 @@ impl SearchIndex {
             .unwrap_or(0)
     }
 
-    /// Collect all terms that appear in postings for a given doc_id.
-    pub fn terms_for_doc(&self, doc_id: DocId) -> std::collections::HashSet<String> {
-        let mut terms = std::collections::HashSet::new();
-        for r in self.postings.iter() {
-            if r.value().iter().any(|e| e.doc_id == doc_id) {
-                terms.insert(r.key().clone());
-            }
-        }
-        terms
-    }
-
     // -- 12. PRF helpers -------------------------------------------------------
 
     /// Public document frequency: number of unique docs containing `term`.

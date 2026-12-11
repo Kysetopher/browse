@@ -7,82 +7,8 @@ use std::fs;
 use std::path::Path;
 use std::sync::OnceLock;
 use tauri::command;
-use walkdir::WalkDir;
 
 use super::{file_info_from_path, generate_rename_destination, ConflictInfo};
-
-// ─── Directory Sizes (Disk Treemap) ──────────────────────────────────────────
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct DirectorySizeEntry {
-    pub name: String,
-    pub path: String,
-    pub size: u64,
-    pub is_dir: bool,
-    pub children_count: u64,
-}
-
-#[command]
-pub async fn get_directory_sizes(dir_path: String) -> Result<Vec<DirectorySizeEntry>, String> {
-    let root = Path::new(&dir_path);
-    if !root.exists() {
-        return Err(format!("Directory does not exist: {}", dir_path));
-    }
-    if !root.is_dir() {
-        return Err(format!("Path is not a directory: {}", dir_path));
-    }
-
-    let entries =
-        fs::read_dir(root).map_err(|e| format!("Failed to read directory {}: {}", dir_path, e))?;
-
-    let mut results: Vec<DirectorySizeEntry> = Vec::new();
-
-    for entry in entries {
-        let entry = match entry {
-            Ok(e) => e,
-            Err(_) => continue,
-        };
-        let path = entry.path();
-        let name = entry.file_name().to_string_lossy().to_string();
-        let is_dir = path.is_dir();
-
-        if is_dir {
-            let mut total_size: u64 = 0;
-            let mut children_count: u64 = 0;
-            for walk_entry in WalkDir::new(&path)
-                .min_depth(1)
-                .into_iter()
-                .filter_map(|e| e.ok())
-            {
-                if walk_entry.file_type().is_file() {
-                    if let Ok(meta) = walk_entry.metadata() {
-                        total_size += meta.len();
-                    }
-                }
-                children_count += 1;
-            }
-            results.push(DirectorySizeEntry {
-                name,
-                path: path.to_string_lossy().to_string(),
-                size: total_size,
-                is_dir: true,
-                children_count,
-            });
-        } else {
-            let size = entry.metadata().map(|m| m.len()).unwrap_or(0);
-            results.push(DirectorySizeEntry {
-                name,
-                path: path.to_string_lossy().to_string(),
-                size,
-                is_dir: false,
-                children_count: 0,
-            });
-        }
-    }
-
-    results.sort_by(|a, b| b.size.cmp(&a.size));
-    Ok(results)
-}
 
 // ─── Bulk Rename ─────────────────────────────────────────────────────────────
 
@@ -311,48 +237,8 @@ pub async fn get_rename_destination(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::fs::{self, File};
+    use std::fs::File;
     use tempfile::tempdir;
-
-    #[tokio::test]
-    async fn test_get_directory_sizes() {
-        let temp = tempdir().expect("Failed to create temp dir");
-
-        // Create a subdirectory with files
-        let sub = temp.path().join("subdir");
-        fs::create_dir(&sub).unwrap();
-        fs::write(sub.join("a.txt"), "hello").unwrap();
-        fs::write(sub.join("b.txt"), "world!").unwrap();
-
-        // Create a file at root
-        fs::write(temp.path().join("root.txt"), "root content").unwrap();
-
-        let result = get_directory_sizes(temp.path().to_string_lossy().to_string()).await;
-
-        assert!(result.is_ok(), "get_directory_sizes should succeed");
-        let entries = result.unwrap();
-        assert!(!entries.is_empty(), "should return entries");
-
-        // Verify we have both the subdirectory and the root file
-        let names: Vec<&str> = entries.iter().map(|e| e.name.as_str()).collect();
-        assert!(names.contains(&"subdir"), "should contain subdir");
-        assert!(names.contains(&"root.txt"), "should contain root.txt");
-
-        // Verify the subdir entry is marked as a directory
-        let subdir_entry = entries.iter().find(|e| e.name == "subdir").unwrap();
-        assert!(subdir_entry.is_dir);
-        assert!(subdir_entry.size > 0, "subdir should have non-zero size");
-        assert_eq!(
-            subdir_entry.children_count, 2,
-            "subdir should have 2 children"
-        );
-    }
-
-    #[tokio::test]
-    async fn test_get_directory_sizes_nonexistent_returns_error() {
-        let result = get_directory_sizes("/nonexistent/directory/path".to_string()).await;
-        assert!(result.is_err());
-    }
 
     #[tokio::test]
     async fn test_bulk_rename_preview() {

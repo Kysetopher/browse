@@ -453,47 +453,6 @@ pub fn get_shortcuts() -> Result<Vec<ShortcutBinding>, String> {
 }
 
 #[command]
-pub fn get_shortcuts_by_category(_category: String) -> Result<Vec<ShortcutBinding>, String> {
-    get_shortcuts()
-}
-
-#[command]
-pub fn add_shortcut(shortcut: ShortcutBinding) -> Result<(), String> {
-    let mut manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_mut() {
-        for profile in &manager.settings.profiles {
-            if profile.id == shortcut.profile {
-                for existing in &profile.shortcuts {
-                    if existing.keys == shortcut.keys && existing.context == shortcut.context {
-                        return Err(format!(
-                            "Shortcut conflict with existing binding: {}",
-                            existing.id
-                        ));
-                    }
-                }
-            }
-        }
-
-        let target_profile = shortcut.profile.clone();
-        if let Some(profile) = manager
-            .settings
-            .profiles
-            .iter_mut()
-            .find(|p| p.id == target_profile)
-        {
-            profile.shortcuts.push(shortcut);
-        } else {
-            return Err(format!("Profile '{}' not found", target_profile));
-        }
-
-        manager.save_settings()?;
-        Ok(())
-    } else {
-        Err("Shortcuts manager not initialized".to_string())
-    }
-}
-
-#[command]
 pub fn update_shortcut(binding: ShortcutBinding) -> Result<(), String> {
     let mut manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(manager) = manager_guard.as_mut() {
@@ -511,100 +470,6 @@ pub fn update_shortcut(binding: ShortcutBinding) -> Result<(), String> {
             return Err("Shortcut not found".to_string());
         }
         return Err("Profile not found".to_string());
-    }
-    Err("Shortcuts manager not initialized".to_string())
-}
-
-#[command]
-pub fn remove_shortcut(shortcut_id: String) -> Result<(), String> {
-    let mut manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_mut() {
-        for profile in &mut manager.settings.profiles {
-            let before = profile.shortcuts.len();
-            profile.shortcuts.retain(|s| s.id != shortcut_id);
-            if profile.shortcuts.len() != before {
-                manager.save_settings()?;
-                return Ok(());
-            }
-        }
-        return Err("Shortcut not found".to_string());
-    }
-    Err("Shortcuts manager not initialized".to_string())
-}
-
-#[command]
-pub fn get_shortcut_profiles() -> Result<Vec<String>, String> {
-    let manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_ref() {
-        let profiles = manager
-            .settings
-            .profiles
-            .iter()
-            .map(|p| p.id.clone())
-            .collect();
-        Ok(profiles)
-    } else {
-        Err("Shortcuts manager not initialized".to_string())
-    }
-}
-
-#[command]
-pub fn switch_shortcut_profile(profile_id: String) -> Result<(), String> {
-    let mut manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_mut() {
-        if manager.settings.profiles.iter().any(|p| p.id == profile_id) {
-            manager.current_profile_id = profile_id.clone();
-            manager.settings.current_profile = profile_id;
-            manager.save_settings()?;
-            return Ok(());
-        }
-        return Err("Profile not found".to_string());
-    }
-    Err("Shortcuts manager not initialized".to_string())
-}
-
-#[command]
-pub fn get_shortcut_settings() -> Result<ShortcutSettings, String> {
-    let manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_ref() {
-        return Ok(manager.settings.clone());
-    }
-    Err("Shortcuts manager not initialized".to_string())
-}
-
-#[command]
-pub fn update_shortcut_settings(settings: ShortcutSettings) -> Result<(), String> {
-    let mut manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_mut() {
-        manager.current_profile_id = settings.current_profile.clone();
-        manager.settings = settings;
-        manager.save_settings()?;
-        return Ok(());
-    }
-    Err("Shortcuts manager not initialized".to_string())
-}
-
-#[command]
-pub fn execute_shortcut_action(
-    key_combination: String,
-    context: String,
-) -> Result<Option<ShortcutAction>, String> {
-    let manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_ref() {
-        let action = manager
-            .settings
-            .profiles
-            .iter()
-            .find(|p| p.id == manager.current_profile_id)
-            .and_then(|p| {
-                p.shortcuts.iter().find(|s| {
-                    s.enabled
-                        && s.key_combination == key_combination
-                        && (s.context.is_none() || s.context.as_ref() == Some(&context))
-                })
-            })
-            .map(|s| s.action.clone());
-        return Ok(action);
     }
     Err("Shortcuts manager not initialized".to_string())
 }
@@ -666,27 +531,6 @@ fn default_profile_shortcuts(settings: &ShortcutSettings) -> Vec<ShortcutBinding
         .first()
         .map(|p| p.shortcuts.clone())
         .unwrap_or_default()
-}
-
-#[command]
-pub fn register_global_shortcuts() -> Result<(), String> {
-    Ok(())
-}
-
-#[command]
-pub fn unregister_global_shortcuts() -> Result<(), String> {
-    Ok(())
-}
-
-#[command]
-pub fn toggle_global_shortcuts(enabled: bool) -> Result<(), String> {
-    let mut manager_guard = SHORTCUTS_MANAGER.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(manager) = manager_guard.as_mut() {
-        manager.settings.global_shortcuts_enabled = enabled;
-        manager.save_settings()?;
-        return Ok(());
-    }
-    Err("Shortcuts manager not initialized".to_string())
 }
 
 pub fn init_shortcuts_manager(data_dir: &str) {

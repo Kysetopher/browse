@@ -115,18 +115,6 @@ fn flush_config_to_disk(
     Ok(())
 }
 
-fn is_directory_versioned(app_handle: &tauri::AppHandle, directory: &str) -> Result<bool, String> {
-    let guard = ensure_config_cache(app_handle)?;
-    let config = guard
-        .as_ref()
-        .ok_or_else(|| "Config cache not initialized".to_string())?;
-    let normalized = directory.replace('\\', "/");
-    Ok(config.enabled_dirs.iter().any(|d| {
-        let d_norm = d.replace('\\', "/");
-        normalized.starts_with(&d_norm) || d_norm == normalized
-    }))
-}
-
 fn get_next_version_number(version_dir: &Path, original_name: &str) -> u32 {
     let prefix = format!("{}.v", original_name);
     let mut max_version: u32 = 0;
@@ -421,35 +409,6 @@ pub async fn update_versioning_config(
     *guard = Some(config);
     flush_config_to_disk(&app_handle, &guard)?;
     Ok(())
-}
-
-#[tauri::command]
-pub async fn is_versioning_enabled(
-    file_path: String,
-    app_handle: tauri::AppHandle,
-) -> Result<bool, String> {
-    let src = Path::new(&file_path);
-    let parent = src
-        .parent()
-        .ok_or_else(|| "Cannot determine parent directory".to_string())?;
-    is_directory_versioned(&app_handle, &parent.to_string_lossy())
-}
-
-#[tauri::command]
-pub async fn get_version_count(
-    file_path: String,
-    app_handle: tauri::AppHandle,
-) -> Result<u32, String> {
-    let src = Path::new(&file_path);
-    let original_name = src
-        .file_name()
-        .ok_or_else(|| "Cannot determine file name".to_string())?
-        .to_string_lossy()
-        .to_string();
-
-    let version_dir = get_version_dir_for_file(&app_handle, &file_path)?;
-    let versions = collect_versions(&version_dir, &original_name)?;
-    Ok(versions.len() as u32)
 }
 
 #[tauri::command]

@@ -1,15 +1,9 @@
 import { transport, listenToEvent as transportListen } from '../transport';
 import type {
-  ShortcutAction,
   ShortcutBinding,
-  ShortcutSettings,
   FileVersion,
   VersioningConfig,
   AuditLogQuery,
-  DockerContainerInfo,
-  DockerImageInfo,
-  BookmarkEntry,
-  SyncResult,
 } from '../tauri-api-types';
 
 // ── Terminal operations ─────────────────────────────────────────────────────
@@ -23,21 +17,10 @@ export const executeCommand = async (
   exit_code: number;
 }> => await transport('execute_command', { command, workingDir });
 
-export const executeCommandStream = async (command: string, workingDir: string): Promise<void> =>
-  await transport('execute_command_stream', { command, workingDir });
-
-export const getCurrentShell = async (): Promise<string> => await transport('get_current_shell');
-
-export const openUrl = async (url: string): Promise<void> => await transport('open_url', { url });
-
 export const openInTerminal = async (path: string): Promise<void> =>
   await transport('open_in_terminal', { path });
 
 // ── Event listener operations ───────────────────────────────────────────────
-
-export const listenToTerminalOutput = async (
-  callback: (message: string) => void,
-): Promise<() => void> => transportListen<string>('terminal-output', callback);
 
 export const listenToEvent = async <T>(
   eventName: string,
@@ -51,8 +34,6 @@ export const openNewWindow = async (path?: string): Promise<void> =>
 export const readSystemTheme = async (): Promise<string> => await transport('read_system_theme');
 export const readThemeOverrides = async (): Promise<Record<string, string>> =>
   JSON.parse(await transport<string>('read_theme_overrides'));
-
-export const getAppVersion = async (): Promise<string> => await transport('get_app_version');
 
 export const getSystemInfo = async (): Promise<{
   os: string;
@@ -128,46 +109,8 @@ export const ejectVolume = async (path: string): Promise<void> =>
 export const getShortcuts = async (): Promise<ShortcutBinding[]> =>
   await transport('get_shortcuts');
 
-export const getShortcutsByCategory = async (category: string): Promise<ShortcutBinding[]> =>
-  await transport('get_shortcuts_by_category', { category });
-
-export const addShortcut = async (binding: ShortcutBinding): Promise<void> =>
-  await transport('add_shortcut', { shortcut: binding });
-
 export const updateShortcut = async (binding: ShortcutBinding): Promise<void> =>
   await transport('update_shortcut', { binding });
-
-export const removeShortcut = async (shortcutId: string): Promise<void> =>
-  await transport('remove_shortcut', { shortcutId });
-
-export const getShortcutProfiles = async (): Promise<string[]> =>
-  await transport('get_shortcut_profiles');
-
-export const switchShortcutProfile = async (profileId: string): Promise<void> =>
-  await transport('switch_shortcut_profile', { profileId });
-
-export const getShortcutSettings = async (): Promise<ShortcutSettings> =>
-  await transport('get_shortcut_settings');
-
-export const updateShortcutSettings = async (settings: ShortcutSettings): Promise<void> =>
-  await transport('update_shortcut_settings', { settings });
-
-export const executeShortcutAction = async (
-  keyCombination: string,
-  context: string,
-): Promise<ShortcutAction | null> => {
-  if (!keyCombination) return null;
-  return await transport('execute_shortcut_action', { keyCombination, context });
-};
-
-export const registerGlobalShortcuts = async (): Promise<void> =>
-  await transport('register_global_shortcuts');
-
-export const unregisterGlobalShortcuts = async (): Promise<void> =>
-  await transport('unregister_global_shortcuts');
-
-export const toggleGlobalShortcuts = async (enabled: boolean): Promise<void> =>
-  await transport('toggle_global_shortcuts', { enabled });
 
 export const resetShortcuts = async (profileId?: string): Promise<void> =>
   await transport('reset_shortcuts', { profileId: profileId ?? null });
@@ -190,32 +133,6 @@ export const clearAuditLog = async (): Promise<void> => await transport('clear_a
 
 export const exportAuditLog = async (outputPath: string): Promise<void> =>
   await transport('export_audit_log', { outputPath });
-
-// ── Docker operations ───────────────────────────────────────────────────────
-
-export const dockerIsAvailable = async (): Promise<boolean> =>
-  await transport('docker_is_available');
-
-export const dockerListContainers = async (all: boolean): Promise<DockerContainerInfo[]> =>
-  await transport('docker_list_containers', { all });
-
-export const dockerListImages = async (): Promise<DockerImageInfo[]> =>
-  await transport('docker_list_images');
-
-export const dockerStartContainer = async (id: string): Promise<void> =>
-  await transport('docker_start_container', { id });
-
-export const dockerStopContainer = async (id: string): Promise<void> =>
-  await transport('docker_stop_container', { id });
-
-export const dockerRemoveContainer = async (id: string, force: boolean): Promise<void> =>
-  await transport('docker_remove_container', { id, force });
-
-export const dockerRemoveImage = async (id: string, force: boolean): Promise<void> =>
-  await transport('docker_remove_image', { id, force });
-
-export const dockerContainerLogs = async (id: string, lines: number): Promise<string> =>
-  await transport('docker_container_logs', { id, lines });
 
 // ── File versioning operations ──────────────────────────────────────────────
 
@@ -243,12 +160,6 @@ export const getVersioningConfig = async (): Promise<VersioningConfig> =>
 export const updateVersioningConfig = async (config: VersioningConfig): Promise<void> =>
   await transport('update_versioning_config', { config });
 
-export const isVersioningEnabled = async (filePath: string): Promise<boolean> =>
-  await transport('is_versioning_enabled', { filePath });
-
-export const getVersionCount = async (filePath: string): Promise<number> =>
-  await transport('get_version_count', { filePath });
-
 export const deleteAllVersions = async (filePath: string): Promise<number> =>
   await transport('delete_all_versions', { filePath });
 
@@ -256,39 +167,6 @@ export const readVersionContent = async (
   filePath: string,
   versionNumber: number,
 ): Promise<string> => await transport('read_version_content', { filePath, versionNumber });
-
-// ── Cloud Sync operations ───────────────────────────────────────────────────
-
-export const syncBookmarksToCloud = async (
-  bookmarks: BookmarkEntry[],
-  apiUrl: string,
-  token: string,
-): Promise<SyncResult> => await transport('sync_bookmarks_to_cloud', { bookmarks, apiUrl, token });
-
-export const fetchCloudBookmarks = async (
-  apiUrl: string,
-  token: string,
-): Promise<BookmarkEntry[]> => await transport('fetch_cloud_bookmarks', { apiUrl, token });
-
-export const setLastSyncTime = async (timestamp: string): Promise<void> =>
-  await transport('set_last_sync_time', { timestamp });
-
-export const getLastSyncTime = async (): Promise<string | null> =>
-  await transport('get_last_sync_time');
-
-export const syncAll = async (apiUrl: string, token: string): Promise<SyncResult> =>
-  await transport('sync_all', { apiUrl, token });
-
-export const startAutoSync = async (
-  apiUrl: string,
-  token: string,
-  intervalSecs?: number,
-): Promise<SyncResult> => await transport('start_auto_sync', { apiUrl, token, intervalSecs });
-
-export const stopAutoSync = async (): Promise<SyncResult> => await transport('stop_auto_sync');
-
-export const getAutoSyncStatus = async (): Promise<boolean> =>
-  await transport('get_auto_sync_status');
 
 // ── Shell integration (Windows) ─────────────────────────────────────────────
 

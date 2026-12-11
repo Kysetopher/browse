@@ -34,56 +34,6 @@ fn test_git_commit_serialization() {
 }
 
 #[test]
-fn test_git_file_history_serialization() {
-    let history = GitFileHistory {
-        file_path: "src/main.rs".to_string(),
-        commits: vec![],
-        total_commits: 0,
-        first_commit: None,
-        last_commit: None,
-        total_lines_added: 0,
-        total_lines_deleted: 0,
-    };
-
-    let json = serde_json::to_string(&history).unwrap();
-    let deserialized: GitFileHistory = serde_json::from_str(&json).unwrap();
-
-    assert_eq!(deserialized.file_path, "src/main.rs");
-    assert_eq!(deserialized.total_commits, 0);
-    assert!(deserialized.first_commit.is_none());
-    assert!(deserialized.last_commit.is_none());
-}
-
-#[test]
-fn test_git_file_blame_serialization() {
-    let blame = GitFileBlame {
-        file_path: "src/main.rs".to_string(),
-        lines: vec![GitBlameLine {
-            line_number: 1,
-            content: "fn main() {}".to_string(),
-            commit_hash: "abc123".to_string(),
-            short_hash: "abc12".to_string(),
-            author_name: "Dev".to_string(),
-            author_email: "dev@test.com".to_string(),
-            date: "2024-01-01".to_string(),
-            timestamp: 1704067200,
-            summary: "Initial commit".to_string(),
-        }],
-        unique_authors: vec!["Dev".to_string()],
-        total_lines: 1,
-    };
-
-    let json = serde_json::to_string(&blame).unwrap();
-    let deserialized: GitFileBlame = serde_json::from_str(&json).unwrap();
-
-    assert_eq!(deserialized.file_path, "src/main.rs");
-    assert_eq!(deserialized.lines.len(), 1);
-    assert_eq!(deserialized.lines[0].content, "fn main() {}");
-    assert_eq!(deserialized.unique_authors, vec!["Dev"]);
-    assert_eq!(deserialized.total_lines, 1);
-}
-
-#[test]
 fn test_git_commit_empty_body() {
     let commit = GitCommit {
         hash: "abc".to_string(),

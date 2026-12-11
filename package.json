@@ -24,10 +24,8 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:tauri": "cd apps/src-tauri && cargo test",
-    "test:e2e": "playwright test",
     "test:all": "pnpm test:run && pnpm test:tauri",
     "ci:local": "npx tsc --noEmit && pnpm lint && pnpm test:run && pnpm test:tauri",
-    "test:e2e:update": "playwright test --update-snapshots",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "format": "prettier --write .",
@@ -38,14 +36,10 @@
     "@chris/tokens": "https://github.com/Kysetopher/design-system/archive/a60b118492c33f5fed75018b5e4ff1c78a215d60.tar.gz",
     "@chris/ui": "https://github.com/Kysetopher/ui/archive/b2d0449.tar.gz",
     "@crabnebula/tauri-plugin-drag": "^2.1.0",
-    "@radix-ui/react-checkbox": "^1.1.5",
-    "@radix-ui/react-select": "^2.1.7",
     "@tanstack/react-query": "^5.60.5",
     "@tanstack/react-virtual": "^3.13.19",
     "@tauri-apps/api": "^2.10.1",
     "@tauri-apps/plugin-dialog": "^2.6.0",
-    "@tauri-apps/plugin-process": "^2.3.1",
-    "@tauri-apps/plugin-updater": "^2.10.0",
     "clsx": "^2.1.1",
     "diff": "^8.0.3",
     "dompurify": "^3.3.3",
@@ -60,10 +54,8 @@
     "react-compiler-runtime": "^1.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "^16.5.8",
-    "react-markdown": "^10.1.0",
     "react-pdf": "^10.0.1",
     "react-syntax-highlighter": "^15.6.1",
-    "remark-gfm": "^4.0.1",
     "tailwind-merge": "^2.6.0",
     "wouter": "^3.3.5"
   },
@@ -75,20 +67,12 @@
     "apps/client/src/**/*.css": [
       "prettier --write"
     ],
-    "packages/sdk/src/**/*.ts": [
-      "prettier --write"
-    ],
-    "e2e/**/*.ts": [
-      "prettier --write"
-    ],
     "*.{json,md,yml,yaml}": [
       "prettier --write"
     ]
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.11.1",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.58.2",
     "@tailwindcss/typography": "^0.5.15",
     "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/cli": "^2.10.0",
@@ -119,7 +103,6 @@
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7",
-    "tsx": "^4.19.1",
     "typescript": "5.6.3",
     "vite": "^5.4.20",
     "vitest": "^2.0.0"

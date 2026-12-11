@@ -5,7 +5,6 @@ import React from 'react';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
 import {
   FolderClosed,
-  FolderOpen,
   FileText,
   FileCode,
   Globe,
@@ -34,55 +33,6 @@ import {
   GalleryHorizontal,
   Columns,
   MessageSquare,
-  Star,
-  Wrench,
-  Clapperboard,
-  BarChart3,
-  PenLine,
-  Laptop,
-  Clock,
-  Disc,
-  SlidersHorizontal,
-  Headphones,
-  Volume2,
-  Mic,
-  BookOpenText,
-  Search,
-  SearchCheck,
-  Monitor,
-  Pencil,
-  Trash2,
-  ArrowRight,
-  ClipboardList,
-  Play,
-  Save,
-  MessageCircle,
-  Link,
-  Lock,
-  MailOpen,
-  ArchiveX,
-  CalendarDays,
-  Tags,
-  ClipboardCopy,
-  // Additional icons
-  AlertTriangle,
-  Archive,
-  Box,
-  Braces,
-  Cloud,
-  Code,
-  Database,
-  Fingerprint,
-  GitBranch,
-  Hash,
-  Layout,
-  Palette,
-  Target,
-  Terminal,
-  Shield,
-  Eye,
-  Cpu,
-  Plug,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -185,142 +135,6 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
       return icon(FileIcon, 'text-text-dim');
   }
 };
-
-// ── Icon Name Registry ────────────────────────────────────────────────────────
-// Maps string icon names to lucide-react components. Used by filter presets,
-// tool call icons, and anywhere an icon is stored as a string.
-
-const ICON_REGISTRY: Record<string, LucideIcon> = {
-  // File types
-  Folder: FolderClosed,
-  FolderOpen,
-  File: FileIcon,
-  FileText,
-  FileCode,
-  FileJson,
-  FileSpreadsheet,
-  Image: ImageIcon,
-  Film,
-  Music,
-  Headphones,
-  Volume2,
-  Mic,
-  BookOpen,
-  Presentation,
-  Package,
-  Disc,
-  Globe,
-  Archive,
-  Code,
-
-  // Actions / tools
-  Search,
-  SearchCheck,
-  Pencil,
-  PenLine,
-  Trash2,
-  ArrowRight,
-  ClipboardList,
-  ClipboardCopy,
-  Play,
-  Save,
-  MessageCircle,
-  MessageSquare,
-  Monitor,
-  Laptop,
-  Zap,
-  Settings,
-  Terminal,
-  Eye,
-  Cpu,
-  Plug,
-
-  // Categories / metadata
-  Star,
-  Tag,
-  Tags,
-  Lock,
-  Link,
-  Calendar,
-  CalendarDays,
-  Clock,
-  BarChart3,
-  Clapperboard,
-  Wrench,
-  SlidersHorizontal,
-  MailOpen,
-  ArchiveX,
-  AlertTriangle,
-  Shield,
-  Fingerprint,
-  Hash,
-  Target,
-  Database,
-  Box,
-  Braces,
-  Cloud,
-  Palette,
-  GitBranch,
-
-  // Layout
-  LayoutGrid,
-  Layout,
-  Grid3X3,
-  Grid2X2,
-  LayoutPanelTop,
-  List,
-  Table,
-  FolderTree,
-  GalleryHorizontal,
-  Columns,
-  HardDrive,
-  ArrowDownAZ,
-  BookOpenText,
-};
-
-/**
- * Render a lucide-react icon by its string name.
- * Falls back to FileIcon when the name is not found in the registry.
- *
- * @param name  The icon name string (e.g. "Folder", "Music", "Star")
- * @param size  Icon size in pixels or CSS units (default: "1em")
- * @param className  Additional CSS classes
- */
-/**
- * Convert a kebab-case icon name to PascalCase for registry lookup.
- * e.g. "file-text" → "FileText", "git-branch" → "GitBranch", "alert-triangle" → "AlertTriangle"
- */
-const normalizeIconName = (name: string): string => {
-  if (name.includes('-')) {
-    return name
-      .split('-')
-      .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
-      .join('');
-  }
-  return name;
-};
-
-export const renderIcon = (
-  name: string,
-  size: number | string = '1em',
-  className?: string,
-): React.ReactNode => {
-  // Try exact match first, then kebab-case → PascalCase conversion
-  const Icon = ICON_REGISTRY[name] ?? ICON_REGISTRY[normalizeIconName(name)] ?? FileIcon;
-  return React.createElement(Icon, { size, className: className ?? 'inline-block' });
-};
-
-/**
- * Check whether a string is a valid icon name in the registry.
- */
-export const isValidIconName = (name: string): boolean => {
-  return name in ICON_REGISTRY || normalizeIconName(name) in ICON_REGISTRY;
-};
-
-/**
- * All available icon names for use in icon-picker UIs.
- */
-export const ICON_NAMES = Object.keys(ICON_REGISTRY);
 
 // Video file extension check
 const VIDEO_EXTENSIONS = ['mp4', 'webm', 'mkv', 'avi', 'mov', 'm4v', 'ogv'];

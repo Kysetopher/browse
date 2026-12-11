@@ -1,8 +1,7 @@
 use tauri::command;
 
 use super::{
-    execute_redo, execute_undo, extract_paths, FileOperation, UndoHistoryEntry,
-    UndoHistorySnapshot, UndoRedoResult, MAX_HISTORY, OPERATION_HISTORY,
+    execute_redo, execute_undo, FileOperation, UndoRedoResult, MAX_HISTORY, OPERATION_HISTORY,
 };
 
 #[command]
@@ -96,58 +95,4 @@ pub async fn redo_operation() -> Result<UndoRedoResult, String> {
             }
         }
     }
-}
-
-#[command]
-pub async fn get_undo_history() -> Result<UndoHistorySnapshot, String> {
-    let history = OPERATION_HISTORY.lock().unwrap_or_else(|e| e.into_inner());
-
-    let mut entries = Vec::new();
-    let mut idx = 0usize;
-
-    // Undo stack entries (oldest first — index 0 is the first operation performed)
-    for ts_op in history.undo_stack.iter() {
-        let (source_path, dest_path) = extract_paths(&ts_op.op);
-        entries.push(UndoHistoryEntry {
-            index: idx,
-            operation_type: ts_op.op.type_label().to_string(),
-            description: ts_op.op.describe_forward(),
-            undoable: true,
-            timestamp_ms: ts_op.timestamp_ms,
-            source_path,
-            dest_path,
-        });
-        idx += 1;
-    }
-
-    let undo_count = idx;
-
-    // Redo stack entries (the most-recently-undone operation is at the top of the redo stack,
-    // so iterate in reverse to present them in chronological order)
-    for ts_op in history.redo_stack.iter().rev() {
-        let (source_path, dest_path) = extract_paths(&ts_op.op);
-        entries.push(UndoHistoryEntry {
-            index: idx,
-            operation_type: ts_op.op.type_label().to_string(),
-            description: ts_op.op.describe_forward(),
-            undoable: false,
-            timestamp_ms: ts_op.timestamp_ms,
-            source_path,
-            dest_path,
-        });
-        idx += 1;
-    }
-
-    Ok(UndoHistorySnapshot {
-        entries,
-        undo_count,
-    })
-}
-
-#[command]
-pub async fn clear_undo_history() -> Result<(), String> {
-    let mut history = OPERATION_HISTORY.lock().unwrap_or_else(|e| e.into_inner());
-    history.undo_stack.clear();
-    history.redo_stack.clear();
-    Ok(())
 }

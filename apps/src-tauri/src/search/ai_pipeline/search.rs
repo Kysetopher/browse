@@ -1,7 +1,4 @@
-use crate::search::cosine_similarity;
-use crate::search::hybrid::EmbeddingEntry;
-
-use super::{is_image_path, ExpandedQuery};
+use super::ExpandedQuery;
 
 // ---------------------------------------------------------------------------
 // Sentence-aware chunking (Tier 3b)
@@ -160,39 +157,6 @@ pub fn parse_expansion_response(response: &str) -> ExpandedQuery {
 }
 
 // ---------------------------------------------------------------------------
-// Image similarity (Tier 4c)
-// ---------------------------------------------------------------------------
-
-/// Find the most similar images to a reference embedding by cosine similarity.
-///
-/// Only entries whose path ends with a recognised image extension are
-/// considered.  Returns up to `limit` results as `(path, similarity)` pairs,
-/// sorted descending by similarity.
-pub fn find_similar_images(
-    reference_embedding: &[f32],
-    entries: &[EmbeddingEntry],
-    limit: usize,
-) -> Vec<(String, f64)> {
-    if reference_embedding.is_empty() || entries.is_empty() {
-        return Vec::new();
-    }
-
-    let mut scored: Vec<(String, f64)> = entries
-        .iter()
-        .filter(|e| is_image_path(&e.path))
-        .filter(|e| !e.embedding.is_empty())
-        .map(|e| {
-            let sim = cosine_similarity(reference_embedding, &e.embedding);
-            (e.path.clone(), sim)
-        })
-        .collect();
-
-    scored.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
-    scored.truncate(limit);
-    scored
-}
-
-// ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
 
@@ -276,60 +240,5 @@ mod tests {
         let eq = parse_expansion_response("not json at all");
         assert!(eq.keywords.is_empty());
         assert!(eq.file_type.is_none());
-    }
-
-    // -- find_similar_images ------------------------------------------------
-
-    #[test]
-    fn test_find_similar_images_empty() {
-        let result = find_similar_images(&[1.0, 0.0], &[], 5);
-        assert!(result.is_empty());
-    }
-
-    #[test]
-    fn test_find_similar_images_filters_non_images() {
-        let entries = vec![
-            EmbeddingEntry {
-                path: "doc.pdf".to_string(),
-                chunk_id: 0,
-                chunk_text: "a document".to_string(),
-                embedding: vec![1.0, 0.0],
-                model: "test".to_string(),
-            },
-            EmbeddingEntry {
-                path: "photo.jpg".to_string(),
-                chunk_id: 0,
-                chunk_text: "a photo".to_string(),
-                embedding: vec![1.0, 0.0],
-                model: "test".to_string(),
-            },
-        ];
-        let result = find_similar_images(&[1.0, 0.0], &entries, 5);
-        assert_eq!(result.len(), 1);
-        assert_eq!(result[0].0, "photo.jpg");
-    }
-
-    #[test]
-    fn test_find_similar_images_ordering() {
-        let entries = vec![
-            EmbeddingEntry {
-                path: "a.png".to_string(),
-                chunk_id: 0,
-                chunk_text: String::new(),
-                embedding: vec![1.0, 0.0],
-                model: "test".to_string(),
-            },
-            EmbeddingEntry {
-                path: "b.jpg".to_string(),
-                chunk_id: 0,
-                chunk_text: String::new(),
-                embedding: vec![0.0, 1.0],
-                model: "test".to_string(),
-            },
-        ];
-        let result = find_similar_images(&[1.0, 0.0], &entries, 5);
-        // a.png should be most similar (identical direction).
-        assert_eq!(result[0].0, "a.png");
-        assert!(result[0].1 > result[1].1);
     }
 }

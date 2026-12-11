@@ -1,6 +1,5 @@
 packages:
   - 'apps/client'
-  - 'packages/sdk'
 
 onlyBuiltDependencies:
   - '@tailwindcss/oxide'

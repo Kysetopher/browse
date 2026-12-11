@@ -4,20 +4,14 @@
 // They delegate to the global SearchEngine singleton.
 // Signatures match the old commands (async fn, Result<T, String>).
 
-use std::path::Path;
-
-use super::context_ranker::ContextualRanker;
-use super::hybrid::{HybridSearchConfig, HybridSearcher};
 use super::SearchResult;
 
 use super::compat_engine::{get_ai_pipeline, get_search_engine};
 use super::compat_types::{
-    CompatStructuredQuery, EnhancedSearchResult, FileToken, TokenizerSettings,
-    TokenizerStats, DEFAULT_RECOMMENDATION_LIMIT, DEFAULT_SEARCH_LIMIT,
-    DEFAULT_SEMANTIC_SEARCH_LIMIT, SEMANTIC_SIMILARITY_THRESHOLD,
+    EnhancedSearchResult, TokenizerSettings, TokenizerStats, DEFAULT_SEARCH_LIMIT,
 };
 
-use super::ai_pipeline::{AIIndexEntry, AIIndexStatus};
+use super::ai_pipeline::AIIndexEntry;
 
 #[tauri::command]
 pub async fn set_tokenizer_settings(settings: TokenizerSettings) -> Result<(), String> {
@@ -53,23 +47,6 @@ pub async fn search_tokens(
 }
 
 #[tauri::command]
-pub async fn natural_language_search(
-    query: String,
-    language: Option<String>,
-    limit: Option<usize>,
-) -> Result<Vec<SearchResult>, String> {
-    tokio::task::spawn_blocking(move || {
-        Ok(get_search_engine().natural_language_search(
-            &query,
-            language.as_deref(),
-            limit.unwrap_or(DEFAULT_SEARCH_LIMIT),
-        ))
-    })
-    .await
-    .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
 pub async fn get_tokenizer_stats() -> Result<Option<TokenizerStats>, String> {
     tokio::task::spawn_blocking(move || Ok(get_search_engine().get_stats()))
         .await
@@ -81,48 +58,6 @@ pub async fn is_tokenizer_indexing() -> Result<bool, String> {
     tokio::task::spawn_blocking(move || Ok(get_search_engine().is_indexing()))
         .await
         .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
-pub async fn get_file_tokens(file_path: String) -> Result<Option<FileToken>, String> {
-    tokio::task::spawn_blocking(move || Ok(get_search_engine().get_file_tokens(&file_path)))
-        .await
-        .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
-pub async fn add_path_to_tokenizer(path: String) -> Result<(), String> {
-    tokio::task::spawn_blocking(move || {
-        get_search_engine().add_path(path);
-        Ok(())
-    })
-    .await
-    .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
-pub async fn get_file_recommendations(
-    file_path: String,
-    limit: Option<usize>,
-) -> Result<Vec<SearchResult>, String> {
-    tokio::task::spawn_blocking(move || {
-        Ok(get_search_engine()
-            .get_file_recommendations(&file_path, limit.unwrap_or(DEFAULT_RECOMMENDATION_LIMIT)))
-    })
-    .await
-    .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
-pub async fn parse_search_query(
-    query: String,
-    _language: Option<String>,
-) -> Result<CompatStructuredQuery, String> {
-    tokio::task::spawn_blocking(move || {
-        Ok(get_search_engine().parse_search_query(&query, _language.as_deref()))
-    })
-    .await
-    .map_err(|e| e.to_string())?
 }
 
 #[tauri::command]
@@ -192,13 +127,6 @@ pub async fn add_whitelisted_path(path: String) -> Result<(), String> {
 // ===== AI Tauri commands =====================================================
 
 #[tauri::command]
-pub async fn get_ai_index_status() -> Result<AIIndexStatus, String> {
-    tokio::task::spawn_blocking(move || Ok(get_ai_pipeline().get_status()))
-        .await
-        .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
 pub async fn trigger_ai_indexing(
     paths: Vec<String>,
     provider: Option<String>,
@@ -235,127 +163,4 @@ pub async fn get_ai_index_entry(path: String) -> Result<Option<AIIndexEntry>, St
     tokio::task::spawn_blocking(move || Ok(get_ai_pipeline().get_entry(&path)))
         .await
         .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
-pub async fn semantic_search(
-    query: String,
-    limit: Option<usize>,
-) -> Result<Vec<SearchResult>, String> {
-    let lim = limit.unwrap_or(DEFAULT_SEMANTIC_SEARCH_LIMIT);
-    // Load embeddings from disk and search
-    let embeddings = super::hybrid::load_embeddings_from_disk();
-    if embeddings.is_empty() {
-        return Ok(Vec::new());
-    }
-
-    // Get embedding for the query via Ollama
-    let client = super::ollama_client::get_client();
-    let model = match client.detect_embedding_model().await {
-        Some(m) => m,
-        None => return Ok(Vec::new()), // No embedding model available
-    };
-
-    let query_embedding = client
-        .get_embedding(&model, &query)
-        .await
-        .map_err(|e| format!("Embedding error: {}", e))?;
-
-    let results = super::hybrid::search_embeddings(
-        &query_embedding,
-        &embeddings,
-        lim,
-        SEMANTIC_SIMILARITY_THRESHOLD,
-    );
-    Ok(results)
-}
-
-#[tauri::command]
-pub async fn find_similar_files(
-    file_path: String,
-    limit: Option<usize>,
-) -> Result<Vec<SearchResult>, String> {
-    tokio::task::spawn_blocking(move || {
-        let lim = limit.unwrap_or(DEFAULT_RECOMMENDATION_LIMIT);
-        let embeddings = super::hybrid::load_embeddings_from_disk();
-        if embeddings.is_empty() {
-            return Ok(Vec::new());
-        }
-
-        // Find the embedding for the given file
-        let reference = embeddings
-            .iter()
-            .find(|e| e.path == file_path)
-            .map(|e| e.embedding.clone());
-
-        let ref_embedding = match reference {
-            Some(e) => e,
-            None => return Ok(Vec::new()), // File not indexed
-        };
-
-        // Search using cosine similarity and convert to SearchResult
-        let similar = super::ai_pipeline::find_similar_images(&ref_embedding, &embeddings, lim);
-        let results: Vec<SearchResult> = similar
-            .into_iter()
-            .filter(|(p, _)| *p != file_path)
-            .map(|(path, sim)| {
-                let filename = Path::new(&path)
-                    .file_name()
-                    .and_then(|n| n.to_str())
-                    .unwrap_or("")
-                    .to_string();
-                SearchResult {
-                    path,
-                    filename,
-                    matches: vec![],
-                    score: sim,
-                    relevance_type: "similar".to_string(),
-                    snippet: None,
-                }
-            })
-            .collect();
-        Ok(results)
-    })
-    .await
-    .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
-pub async fn hybrid_search(
-    query: String,
-    current_directory: Option<String>,
-    recent_files: Option<Vec<String>>,
-    limit: Option<usize>,
-) -> Result<Vec<SearchResult>, String> {
-    let lim = limit.unwrap_or(DEFAULT_SEARCH_LIMIT);
-    let engine = get_search_engine();
-
-    // Parse the query for intent classification
-    let parsed = super::query_parser::parse(&query);
-    let intent = HybridSearcher::classify_intent(&parsed);
-
-    // Text search via BM25F
-    let text_results = engine.search(&query, lim * 2);
-
-    // Semantic search (best effort — returns empty if no embeddings/model)
-    let semantic_results = semantic_search(query.clone(), Some(lim * 2))
-        .await
-        .unwrap_or_default();
-
-    // Hybrid fusion
-    let searcher = HybridSearcher::new();
-    let config = HybridSearchConfig::default();
-    let mut fused = searcher.fuse_results(&text_results, &semantic_results, &config, &intent, lim);
-
-    // Apply contextual re-ranking if context is available
-    if current_directory.is_some() || recent_files.is_some() {
-        let recents = recent_files.unwrap_or_default();
-        let ctx =
-            ContextualRanker::build_context_from_recents(&recents, current_directory.as_deref());
-        let ranker = ContextualRanker::new();
-        ranker.apply_context_ranking(&mut fused, &ctx);
-    }
-
-    fused.truncate(lim);
-    Ok(fused)
 }

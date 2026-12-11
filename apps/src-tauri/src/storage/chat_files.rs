@@ -45,14 +45,6 @@ pub struct ChatFileContext {
     pub name: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ChatFileSummary {
-    pub message_count: usize,
-    pub last_message_preview: String,
-    pub model: String,
-    pub last_updated: u64,
-}
-
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
 /// Sanitise a title string for use as a filename component.
@@ -107,23 +99,6 @@ fn unique_file_path(directory: &Path, stem: &str) -> PathBuf {
 
 // ─── Commands ───────────────────────────────────────────────────────────────
 
-/// Returns the default chats directory (`~/Documents/Xplorer Chats/`),
-/// creating it if it does not already exist.
-#[tauri::command]
-pub async fn get_chats_directory() -> Result<String, String> {
-    let docs_dir = dirs::document_dir()
-        .ok_or_else(|| "Could not determine Documents directory".to_string())?;
-    let chats_dir = docs_dir.join("Xplorer Chats");
-
-    std::fs::create_dir_all(&chats_dir)
-        .map_err(|e| format!("Failed to create chats directory: {}", e))?;
-
-    Ok(chats_dir
-        .to_str()
-        .ok_or_else(|| "Chats directory path contains invalid UTF-8".to_string())?
-        .to_string())
-}
-
 /// Creates a new `.chat` file with an empty message list.
 ///
 /// The file is named `YYYY-MM-DD_<sanitized-title>.chat`. If no title is
@@ -167,78 +142,4 @@ pub async fn create_chat_file(directory: String, title: Option<String>) -> Resul
         .to_str()
         .map(|s| s.to_string())
         .ok_or_else(|| "File path contains invalid UTF-8".to_string())
-}
-
-/// Reads and parses a `.chat` JSON file from disk.
-#[tauri::command]
-pub async fn read_chat_file(path: String) -> Result<ChatFileData, String> {
-    let file_path = Path::new(&path);
-    if !file_path.exists() {
-        return Err(format!("Chat file does not exist: {}", path));
-    }
-
-    let data = std::fs::read_to_string(file_path)
-        .map_err(|e| format!("Failed to read chat file: {}", e))?;
-    serde_json::from_str(&data).map_err(|e| format!("Failed to parse chat file: {}", e))
-}
-
-/// Writes `ChatFileData` as pretty-printed JSON to disk.
-#[tauri::command]
-pub async fn save_chat_file(path: String, data: ChatFileData) -> Result<(), String> {
-    let json = serde_json::to_string_pretty(&data)
-        .map_err(|e| format!("Failed to serialize chat data: {}", e))?;
-    std::fs::write(&path, json).map_err(|e| format!("Failed to write chat file: {}", e))?;
-    Ok(())
-}
-
-/// Reads a `.chat` file and returns a lightweight summary.
-#[tauri::command]
-pub async fn get_chat_file_summary(path: String) -> Result<ChatFileSummary, String> {
-    let file_path = Path::new(&path);
-    if !file_path.exists() {
-        return Err(format!("Chat file does not exist: {}", path));
-    }
-
-    let raw = std::fs::read_to_string(file_path)
-        .map_err(|e| format!("Failed to read chat file: {}", e))?;
-    let data: ChatFileData =
-        serde_json::from_str(&raw).map_err(|e| format!("Failed to parse chat file: {}", e))?;
-
-    let message_count = data.messages.len();
-
-    let last_message_preview = data
-        .messages
-        .last()
-        .map(|m| {
-            if m.content.len() > 100 {
-                let mut truncated = m.content.chars().take(100).collect::<String>();
-                truncated.push_str("...");
-                truncated
-            } else {
-                m.content.clone()
-            }
-        })
-        .unwrap_or_default();
-
-    let last_updated = data
-        .messages
-        .last()
-        .map(|m| m.timestamp)
-        .filter(|&t| t > 0)
-        .unwrap_or_else(|| {
-            // Fall back to file modification time
-            std::fs::metadata(file_path)
-                .and_then(|meta| meta.modified())
-                .ok()
-                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-                .map(|d| d.as_secs())
-                .unwrap_or(0)
-        });
-
-    Ok(ChatFileSummary {
-        message_count,
-        last_message_preview,
-        model: data.model,
-        last_updated,
-    })
 }

@@ -74,16 +74,6 @@ fn flush_bookmarks_to_disk(
     Ok(())
 }
 
-/// Return all bookmarks.
-#[tauri::command]
-pub async fn get_bookmarks(app_handle: tauri::AppHandle) -> Vec<BookmarkEntry> {
-    let guard = match ensure_bookmarks_cache(&app_handle) {
-        Ok(g) => g,
-        Err(_) => return Vec::new(),
-    };
-    guard.as_ref().cloned().unwrap_or_default()
-}
-
 /// Add a path to bookmarks. Deduplicates by path.
 #[tauri::command]
 pub async fn add_bookmark(
@@ -111,37 +101,4 @@ pub async fn add_bookmark(
     bookmarks.push(entry.clone());
     flush_bookmarks_to_disk(&app_handle, &guard)?;
     Ok(entry)
-}
-
-/// Remove a bookmark by path.
-#[tauri::command]
-pub async fn remove_bookmark(path: String, app_handle: tauri::AppHandle) -> Result<(), String> {
-    let mut guard = ensure_bookmarks_cache(&app_handle)?;
-    let bookmarks = guard
-        .as_mut()
-        .ok_or_else(|| "Storage cache not initialized".to_string())?;
-    bookmarks.retain(|b| b.path != path);
-    flush_bookmarks_to_disk(&app_handle, &guard)?;
-    Ok(())
-}
-
-/// Update the display name of a bookmark.
-#[tauri::command]
-pub async fn update_bookmark_name(
-    path: String,
-    name: String,
-    app_handle: tauri::AppHandle,
-) -> Result<(), String> {
-    let mut guard = ensure_bookmarks_cache(&app_handle)?;
-    let bookmarks = guard
-        .as_mut()
-        .ok_or_else(|| "Storage cache not initialized".to_string())?;
-    let found = bookmarks.iter_mut().find(|b| b.path == path);
-    if let Some(bookmark) = found {
-        bookmark.name = name;
-    } else {
-        return Err(format!("Bookmark not found: {}", path));
-    }
-    flush_bookmarks_to_disk(&app_handle, &guard)?;
-    Ok(())
 }

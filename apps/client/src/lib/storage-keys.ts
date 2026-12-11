@@ -13,7 +13,6 @@ export const STORAGE_KEYS = {
 
   // Search
   SEARCH_SCOPE: 'xplorer:search-scope',
-  SEARCH_HISTORY: 'xplorer-search-history',
   COMMAND_HISTORY: 'xplorer:command-history',
   COMMAND_FAVORITES: 'xplorer:command-favorites',
 
@@ -37,76 +36,16 @@ export const STORAGE_KEYS = {
   VIM_MODE: 'xplorer-vim-mode',
   VIM_LEARNING_MODE: 'xplorer-vim-learning-mode',
 
-  // AI / tokenizer
-  OPENAI_KEY: 'xplorer_openai_key',
-  OLLAMA_URL: 'xplorer_ollama_url',
-
   // Misc
   CUSTOM_THEMES: 'xplorer:custom-themes',
   CUSTOM_TEMPLATES: 'xplorer:custom-templates',
   CONTEXT_MENU_RULES: 'xplorer:context-menu-rules',
-  SAVED_SEARCHES: 'xplorer:saved-searches',
   WORKSPACE_LAYOUTS: 'xplorer:workspace-layouts',
   CLIPBOARD_HISTORY: 'xplorer:clipboard-history',
   NOTIFICATION_HISTORY: 'xplorer-notification-history',
-  LAST_EXPORT_DATE: 'xplorer:last-export-date',
-
-  // Sync
-  SYNC_API_URL: 'xplorer-sync-api-url',
-  SYNC_TOKEN: 'xplorer-sync-token',
-  AUTO_SYNC_ENABLED: 'xplorer-auto-sync-enabled',
 
   // File open preferences (Open With)
   FILE_OPEN_PREFS: 'xplorer:file-open-prefs',
-
-  // AI Chat file access
-  AI_FILE_ACCESS_GRANTED: 'xplorer:ai-file-access-granted',
-
-  // AI Chat history
-  AI_CHAT_HISTORY: 'xplorer:ai-chat-history',
-
-  // AI Chat action templates
-  AI_ACTION_TEMPLATES: 'xplorer:ai-action-templates',
-
-  // AI Proactive agent
-  PROACTIVE_AGENT_ENABLED: 'xplorer:proactive-agent-enabled',
-
-  // AI Agent memory
-  AI_AGENT_MEMORY: 'xplorer:ai-agent-memory',
-
-  // AI Chat pinned messages
-  AI_CHAT_PINNED: 'xplorer:ai-chat-pinned',
-
-  // AI Chat feedback (thumbs up/down)
-  AI_CHAT_FEEDBACK: 'xplorer:ai-chat-feedback',
-
-  // AI Agent audit log
-  AI_AUDIT_LOG: 'xplorer:ai-audit-log',
-
-  // AI Agent security rules
-  AI_SECURITY_RULES: 'xplorer:ai-security-rules',
-
-  // AI Workflow templates
-  AI_WORKFLOW_TEMPLATES: 'xplorer:ai-workflow-templates',
-
-  // AI Chat onboarding
-  AI_ONBOARDING_DONE: 'xplorer:ai-onboarding-done',
-
-  // Agent launcher recent prompts
-  AGENT_LAUNCHER_RECENT: 'xplorer:agent-launcher-recent',
-
-  // Agent cost tracking (daily token/cost history)
-  AGENT_COST_HISTORY: 'xplorer:agent-cost-history',
-
-  // Agent session history (completed sessions)
-  AGENT_SESSION_HISTORY: 'xplorer:agent-session-history',
-
-  // Agent notification preferences (per-type enable/disable)
-  AGENT_NOTIFICATION_PREFS: 'xplorer:agent-notification-prefs',
-
-  // Agent scheduled tasks
-  AGENT_SCHEDULES: 'xplorer:agent-schedules',
-  AGENT_SCHEDULE_RUNS: 'xplorer:agent-schedule-runs',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

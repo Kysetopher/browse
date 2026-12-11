@@ -14,42 +14,6 @@ vi.mock('wouter', async () => {
   };
 });
 
-// Shared mock prop types for Radix UI
-type MockProps = Record<string, unknown> & { children?: React.ReactNode };
-type MockRef = React.Ref<HTMLElement>;
-
-// Mock the radix-ui select so we can test theme/font-size interactions
-vi.mock('@radix-ui/react-select', async () => {
-  const React = await import('react');
-  return {
-    Root: ({ children, value }: MockProps) =>
-      React.createElement('div', { 'data-testid': `select-root-${value}` }, children),
-    Trigger: React.forwardRef(({ children, className, ...props }: MockProps, ref: MockRef) =>
-      React.createElement('button', { ...props, ref, className }, children),
-    ),
-    Value: ({ children, placeholder }: MockProps) =>
-      React.createElement('span', {}, children || (placeholder as string)),
-    Content: ({ children }: MockProps) => React.createElement('div', {}, children),
-    Item: React.forwardRef(({ children, value, ...props }: MockProps, ref: MockRef) =>
-      React.createElement('option', { ...props, ref, value: value as string }, children),
-    ),
-    Icon: ({ children }: MockProps) => React.createElement('span', {}, children),
-    Viewport: ({ children }: MockProps) => React.createElement('div', {}, children),
-    ItemIndicator: ({ children }: MockProps) => React.createElement('span', {}, children),
-    ItemText: ({ children }: MockProps) => React.createElement('span', {}, children),
-    ScrollUpButton: React.forwardRef((props: MockProps, ref: MockRef) =>
-      React.createElement('button', { ...props, ref }),
-    ),
-    ScrollDownButton: React.forwardRef((props: MockProps, ref: MockRef) =>
-      React.createElement('button', { ...props, ref }),
-    ),
-    Portal: ({ children }: MockProps) => children,
-    Group: ({ children }: MockProps) => React.createElement('div', {}, children),
-    Label: ({ children }: MockProps) => React.createElement('span', {}, children),
-    Separator: () => React.createElement('hr'),
-  };
-});
-
 // Mock theme-registry
 vi.mock('@/lib/theme-registry', () => ({
   useAllThemes: vi.fn(() => ({
@@ -106,10 +70,6 @@ vi.mock('@/components/settings/AuditLogSettings', () => ({
 
 vi.mock('@/components/settings/VersioningSettings', () => ({
   default: () => <div data-testid="versioning-settings">Versioning Settings</div>,
-}));
-
-vi.mock('@/components/settings/ContextMenuRulesCard', () => ({
-  default: () => <div data-testid="context-menu-rules">Context Menu Rules</div>,
 }));
 
 import Settings from '@/pages/settings';

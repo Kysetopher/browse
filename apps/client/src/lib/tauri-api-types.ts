@@ -47,57 +47,11 @@ export interface FileProperties {
   mime_type?: string;
 }
 
-export interface DetailedFileProperties {
-  path: string;
-  name: string;
-  file_type: string;
-  size: number;
-  size_formatted: string;
-  created: number;
-  modified: number;
-  accessed: number;
-  created_formatted: string;
-  modified_formatted: string;
-  accessed_formatted: string;
-  permissions: FilePermissions;
-  is_directory: boolean;
-  is_hidden: boolean;
-  is_readonly: boolean;
-  extension?: string;
-  mime_type?: string;
-  attributes: FileAttributes;
-}
-
-export interface FilePermissions {
-  readable: boolean;
-  writable: boolean;
-  executable: boolean;
-  permissions_string: string;
-  mode?: number;
-  attributes?: number;
-}
-
-export interface FileAttributes {
-  item_count?: number;
-  total_size?: number;
-  symlink_target?: string;
-  device_id?: number;
-  inode?: number;
-  hard_links?: number;
-}
-
 export interface Application {
   name: string;
   path: string;
   icon?: string;
   is_default: boolean;
-}
-
-export interface FileAssociation {
-  extension: string;
-  mime_type?: string;
-  default_app?: Application;
-  available_apps: Application[];
 }
 
 // ── Compression / Archive types ──────────────────────────────────────────────
@@ -148,23 +102,7 @@ export interface ArchiveFileEntry {
   modified: number;
 }
 
-export interface CompressionProgress {
-  current_file: string;
-  processed_files: number;
-  total_files: number;
-  processed_bytes: number;
-  total_bytes: number;
-  progress_percentage: number;
-  status: string;
-}
-
 // ── Directory / Trash types ──────────────────────────────────────────────────
-
-export interface DirectorySize {
-  total_size: number;
-  file_count: number;
-  dir_count: number;
-}
 
 export interface TrashItem {
   name: string;
@@ -172,144 +110,6 @@ export interface TrashItem {
   deletion_date: number;
   size: number;
   is_dir: boolean;
-}
-
-export interface FileSystemNode {
-  path: string;
-  name: string;
-  is_dir: boolean;
-  size: number;
-  modified: number;
-  content?: string; // Only for files
-  children?: FileSystemNode[]; // Only for directories
-  error?: string; // If there was an error reading
-}
-
-// ── Agent types ──────────────────────────────────────────────────────────────
-
-export interface AgentProgress {
-  current_path: string;
-  processed_files: number;
-  processed_dirs: number;
-  total_size: number;
-  recursion_depth: number;
-  status: string;
-}
-
-// Claude Agent types — redacted settings (no plaintext keys)
-export interface SafeAgentSettings {
-  enabled: boolean;
-  has_api_key: boolean;
-  has_openai_api_key: boolean;
-  model: string;
-  max_turns: number;
-  auto_approve: boolean;
-  thinking_enabled: boolean;
-  thinking_budget: number;
-}
-
-export interface UpdateAgentSettingsPayload {
-  enabled: boolean;
-  model: string;
-  max_turns: number;
-  auto_approve: boolean;
-  thinking_enabled: boolean;
-  thinking_budget: number;
-}
-
-export interface UpdateAgentApiKeysPayload {
-  api_key?: string;
-  openai_api_key?: string;
-}
-
-export interface AgentPermissions {
-  disabled_tools: string[];
-  auto_approve_tools: string[];
-  allowed_paths: string[];
-  blocked_paths: string[];
-  custom_blocked_commands: string[];
-  block_internet: boolean;
-}
-
-export interface MemoryEntry {
-  key: string;
-  value: string;
-  category: 'preference' | 'knowledge' | 'context';
-  created_at: number;
-  updated_at: number;
-  access_count: number;
-}
-
-export interface PlanStep {
-  action: string;
-  description: string;
-  params: Record<string, unknown>;
-  status: 'pending' | 'running' | 'completed' | 'failed' | 'skipped';
-  result?: string;
-  error?: string;
-}
-
-export interface OperationPlan {
-  id: string;
-  title: string;
-  description?: string;
-  steps: PlanStep[];
-  status: 'pending_approval' | 'approved' | 'executing' | 'completed' | 'failed' | 'cancelled';
-  created_at: number;
-  completed_at?: number;
-  completed_steps: number;
-  total_steps: number;
-}
-
-// ── Agent Session types ──────────────────────────────────────────────────────
-
-export type AgentSessionStatus =
-  | 'idle'
-  | 'thinking'
-  | 'executing'
-  | 'waiting_approval'
-  | 'done'
-  | 'error'
-  | 'cancelled';
-
-export interface AgentScopeConfig {
-  /** "all" | "selected" | "glob" */
-  file_scope: string;
-  /** Glob pattern when file_scope === "glob" */
-  glob_pattern?: string;
-  /** "folder" | "subfolders" | "project" */
-  depth: string;
-  /** "all" | "modified" | "staged" */
-  git_filter: string;
-}
-
-export interface AgentSessionSummary {
-  id: string;
-  name: string;
-  prompt: string;
-  model: string;
-  provider: string;
-  status: AgentSessionStatus;
-  working_directory: string;
-  selected_files: string[];
-  project_context: string | null;
-  scope: AgentScopeConfig | null;
-  created_at: number;
-  updated_at: number;
-  file_changes_count: number;
-  tool_calls_count: number;
-  turns_completed: number;
-  error_message: string | null;
-}
-
-export interface CreateSessionParams {
-  name: string;
-  prompt: string;
-  model: string;
-  working_directory: string;
-  selected_files?: string[];
-  project_context?: string;
-  scope?: AgentScopeConfig;
 }
 
 // ── Bulk rename types ────────────────────────────────────────────────────────
@@ -344,61 +144,6 @@ export interface GitCommit {
   deletions: number;
 }
 
-export interface GitFileHistory {
-  file_path: string;
-  commits: GitCommit[];
-  total_commits: number;
-  first_commit?: GitCommit;
-  last_commit?: GitCommit;
-  total_lines_added: number;
-  total_lines_deleted: number;
-}
-
-export interface GitFileBlame {
-  file_path: string;
-  lines: GitBlameLine[];
-  unique_authors: string[];
-  total_lines: number;
-}
-
-export interface GitBlameLine {
-  line_number: number;
-  content: string;
-  commit_hash: string;
-  short_hash: string;
-  author_name: string;
-  author_email: string;
-  date: string;
-  timestamp: number;
-  summary: string;
-}
-
-export interface GitDiff {
-  file_path: string;
-  old_path?: string;
-  change_type: string;
-  hunks: GitDiffHunk[];
-  lines_added: number;
-  lines_deleted: number;
-  binary: boolean;
-}
-
-export interface GitDiffHunk {
-  old_start: number;
-  old_lines: number;
-  new_start: number;
-  new_lines: number;
-  header: string;
-  lines: GitDiffLine[];
-}
-
-export interface GitDiffLine {
-  line_type: string;
-  content: string;
-  old_line_number?: number;
-  new_line_number?: number;
-}
-
 export interface GitRepositoryInfo {
   root_path: string;
   current_branch: string;
@@ -415,36 +160,6 @@ export interface GitRepositoryInfo {
 export interface GitFileStatus {
   path: string;
   status: string;
-}
-
-export interface GitRepoInfo {
-  is_repo: boolean;
-  branch: string | null;
-  ahead: number;
-  behind: number;
-  has_changes: boolean;
-}
-
-// ── Duplicate finder types ───────────────────────────────────────────────────
-
-// Duplicate finder result type (mirrors Rust struct in duplicate_finder.rs)
-export interface DuplicateFinderResult {
-  duplicate_groups: Array<{
-    hash: string;
-    size: number;
-    files: Array<{
-      path: string;
-      name: string;
-      size: number;
-      hash: string;
-      modified: number;
-    }>;
-    total_wasted_space: number;
-  }>;
-  total_duplicates: number;
-  total_wasted_space: number;
-  scan_time_ms: number;
-  files_scanned: number;
 }
 
 // ── File comparison types ────────────────────────────────────────────────────
@@ -493,86 +208,6 @@ export interface FileComparisonResult {
     bytesDifferent: number;
     algorithm: string;
   };
-}
-
-// ── Chat types ───────────────────────────────────────────────────────────────
-
-export interface ChatFileData {
-  version: number;
-  model: string;
-  thinking_enabled: boolean;
-  context: ChatFileContext[];
-  messages: ChatFileMessage[];
-}
-
-export interface ChatFileMessage {
-  role: string;
-  content: string;
-  timestamp: number;
-  model?: string;
-  thinking?: string;
-}
-
-export interface ChatFileContext {
-  path: string;
-  name: string;
-}
-
-export interface ChatFileSummary {
-  message_count: number;
-  last_message_preview: string;
-  model: string;
-  last_updated: number;
-}
-
-// Chat history types
-export interface ChatHistoryMessage {
-  role: string;
-  content: string;
-  timestamp: number;
-}
-
-export interface ChatSession {
-  id: string;
-  title: string;
-  messages: ChatHistoryMessage[];
-  created_at: string;
-  updated_at: string;
-}
-
-export interface ChatSessionSummary {
-  id: string;
-  title: string;
-  message_count: number;
-  created_at: string;
-  updated_at: string;
-}
-
-// ── Sync types ───────────────────────────────────────────────────────────────
-
-export interface SyncResult {
-  success: boolean;
-  synced_at: string | null;
-  message: string;
-}
-
-// ── Docker types ─────────────────────────────────────────────────────────────
-
-export interface DockerContainerInfo {
-  id: string;
-  name: string;
-  image: string;
-  status: string;
-  ports: string;
-  created: string;
-}
-
-export interface DockerImageInfo {
-  id: string;
-  repository: string;
-  tag: string;
-  size: string;
-  created: string;
 }
 
 // ── File versioning types ────────────────────────────────────────────────────
@@ -703,34 +338,7 @@ export interface EnhancedSearchResult {
   total_scanned: number;
 }
 
-// AI Search re-ranking result
-export interface AISearchResult {
-  results: SearchResult[];
-  provider: string;
-  model: string;
-}
-
-// LLM-powered smart search result
-export interface SmartSearchResult {
-  results: SearchResult[];
-  matched_items: string[];
-  explanation: string | null;
-  provider: string;
-  search_terms_used: string[];
-}
-
 // ── AI Index types ───────────────────────────────────────────────────────────
-
-// Phase 3: AI Index types
-export interface AIIndexStatus {
-  enabled: boolean;
-  total_indexed: number;
-  queue_length: number;
-  is_processing: boolean;
-  current_file?: string;
-  vision_model?: string;
-  embedding_model?: string;
-}
 
 export interface AIIndexEntry {
   path: string;
@@ -773,14 +381,6 @@ export interface FileOperationProgress {
 }
 
 // ── Shortcut types ───────────────────────────────────────────────────────────
-
-export interface ShortcutKey {
-  key: string;
-  ctrl: boolean;
-  alt: boolean;
-  shift: boolean;
-  meta: boolean;
-}
 
 export type ShortcutAction =
   // File operations
@@ -860,169 +460,6 @@ export interface ShortcutBinding {
   key_combination: string;
 }
 
-export interface ShortcutProfile {
-  id: string;
-  name: string;
-  description?: string;
-  shortcuts: ShortcutBinding[];
-}
-
-export interface ShortcutSettings {
-  current_profile: string;
-  global_shortcuts_enabled: boolean;
-  context_aware: boolean;
-  profiles: ShortcutProfile[];
-}
-
-// ── File Organizer types ─────────────────────────────────────────────────────
-
-export interface FileCategory {
-  name: string;
-  file_count: number;
-  total_size: number;
-  extensions: string[];
-  example_files: string[];
-}
-
-export interface FolderSuggestion {
-  suggested_name: string;
-  target_path: string;
-  files_to_move: string[];
-  reason: string;
-  category: string;
-}
-
-export interface DuplicateCleanupRec {
-  groups: DuplicateGroupInfo[];
-  total_wasted_space: number;
-  recommendations: CleanupAction[];
-}
-
-export interface DuplicateGroupInfo {
-  hash: string;
-  size: number;
-  files: DuplicateFileInfo[];
-  total_wasted_space: number;
-}
-
-export interface DuplicateFileInfo {
-  path: string;
-  name: string;
-  size: number;
-  hash: string;
-  modified: number;
-}
-
-export interface CleanupAction {
-  action_type: string;
-  files: string[];
-  reason: string;
-}
-
-export interface OrganizerFileInfo {
-  path: string;
-  name: string;
-  size: number;
-  modified: number;
-}
-
-export interface CategoryDistribution {
-  category: string;
-  count: number;
-  total_size: number;
-}
-
-export interface MonthCount {
-  month: string;
-  count: number;
-}
-
-export interface DirectoryInsights {
-  total_files: number;
-  total_size: number;
-  largest_files: OrganizerFileInfo[];
-  oldest_files: OrganizerFileInfo[];
-  newest_files: OrganizerFileInfo[];
-  type_distribution: CategoryDistribution[];
-  avg_file_size: number;
-  files_by_month: MonthCount[];
-}
-
-export interface OrganizationAnalysis {
-  categories: FileCategory[];
-  suggestions: FolderSuggestion[];
-  duplicate_summary: DuplicateCleanupRec | null;
-  insights: DirectoryInsights;
-  is_project: boolean;
-  project_type: string | null;
-}
-
-export interface OrganizationPlan {
-  moves: PlannedMove[];
-  creates: string[];
-}
-
-export interface PlannedMove {
-  from: string;
-  to: string;
-  reason: string;
-}
-
-// ── Storage Analytics types ──────────────────────────────────────────────────
-
-export interface TypeDistribution {
-  extension: string;
-  count: number;
-  total_size: number;
-}
-
-export interface LargeFile {
-  path: string;
-  name: string;
-  size: number;
-}
-
-export interface SizeCategory {
-  label: string;
-  count: number;
-  total_size: number;
-}
-
-export interface StorageAnalytics {
-  total_size: number;
-  used_size: number;
-  free_size: number;
-  file_count: number;
-  dir_count: number;
-  file_type_distribution: TypeDistribution[];
-  largest_files: LargeFile[];
-  size_categories: SizeCategory[];
-}
-
-export interface StorageAnalysisProgress {
-  files_processed: number;
-  dirs_processed: number;
-  current_path: string;
-  bytes_processed: number;
-}
-
-// ── Directory Diagnostics types ──────────────────────────────────────────────
-
-export interface DirectoryProblem {
-  path: string;
-  name: string;
-  severity: 'error' | 'warning' | 'info';
-  category: string;
-  message: string;
-  size?: number;
-}
-
-export interface DiagnosisResult {
-  problems: DirectoryProblem[];
-  scanned_files: number;
-  scanned_dirs: number;
-}
-
 // ── File Tags types ──────────────────────────────────────────────────────────
 
 export interface FileTag {
@@ -1040,11 +477,6 @@ export interface FileNote {
   updated_at: string;
 }
 
-export interface NoteSearchResult {
-  path: string;
-  note: FileNote;
-}
-
 // ── File Annotations types ───────────────────────────────────────────────────
 
 export interface FileAnnotation {
@@ -1055,86 +487,12 @@ export interface FileAnnotation {
   resolved: boolean;
 }
 
-// ── Tag Categories types ─────────────────────────────────────────────────────
-
-export interface TagCategory {
-  id: string;
-  name: string;
-  color: string;
-  parent_id: string | null;
-}
-
 // ── Custom Metadata types ────────────────────────────────────────────────────
 
 export interface CustomMetadataField {
   key: string;
   value: string;
   field_type: string;
-}
-
-// ── SQLite database types ────────────────────────────────────────────────────
-
-export interface SqliteTableInfo {
-  name: string;
-  row_count: number;
-  column_count: number;
-}
-
-export interface SqliteColumnInfo {
-  name: string;
-  data_type: string;
-  is_nullable: boolean;
-  is_primary_key: boolean;
-  default_value: string | null;
-}
-
-export interface SqliteQueryResult {
-  columns: string[];
-  rows: string[][];
-  total_rows: number;
-}
-
-// ── Image processing types ───────────────────────────────────────────────────
-
-export interface ResizeOp {
-  width: number;
-  height: number;
-  maintain_aspect: boolean;
-}
-
-export interface ConvertOp {
-  format: string;
-}
-
-export interface ImageOperations {
-  resize: ResizeOp | null;
-  convert: ConvertOp | null;
-  quality: number | null;
-}
-
-export interface ImageInfo {
-  width: number;
-  height: number;
-  format: string;
-  file_size: number;
-  color_type: string;
-}
-
-export interface BatchImageProgress {
-  current_file: string;
-  processed: number;
-  total: number;
-  progress_percentage: number;
-  status: string;
-}
-
-export interface BatchImageResult {
-  path: string;
-  output_path: string;
-  success: boolean;
-  error: string | null;
-  original_size: number;
-  new_size: number;
 }
 
 // ── Audit types ──────────────────────────────────────────────────────────────

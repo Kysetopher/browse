@@ -50,7 +50,6 @@ This starts the Vite dev server and the Tauri desktop app together. The app will
 
 - `apps/client/` — React frontend (components, hooks, pages)
 - `apps/src-tauri/` — Rust backend (file operations, Git, search, AI)
-- `packages/sdk/` — Internal TypeScript service layer wrapping Tauri IPC
 
 ### Running Tests
 

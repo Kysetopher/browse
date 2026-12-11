@@ -148,11 +148,6 @@ vi.mock('@/lib/utils', () => ({
   getFileIcon: vi.fn((file: { is_dir: boolean }) =>
     React.createElement('svg', { 'data-testid': file.is_dir ? 'FolderClosed' : 'File' }),
   ),
-  renderIcon: vi.fn((name: string, size?: number | string) =>
-    React.createElement('svg', { 'data-testid': name, width: size, height: size }),
-  ),
-  isValidIconName: vi.fn(() => true),
-  ICON_NAMES: ['Folder', 'FileText', 'Image', 'Music', 'Star'],
   formatFileSize: vi.fn((bytes: number) => `${bytes} B`),
   formatDate: vi.fn((timestamp: number) => new Date(timestamp).toLocaleDateString()),
   sortFiles: vi.fn((files: unknown[]) => files),
