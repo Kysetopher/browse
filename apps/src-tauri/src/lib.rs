@@ -3,7 +3,6 @@ pub mod utils;
 
 pub mod document_extractor;
 pub mod file_lib;
-pub mod file_versions;
 pub mod file_watcher;
 pub mod git;
 pub mod mcp_host;

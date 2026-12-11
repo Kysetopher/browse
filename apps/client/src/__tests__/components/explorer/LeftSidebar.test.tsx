@@ -378,13 +378,6 @@ describe('LeftSidebar', () => {
       const sidebar = container.firstChild as HTMLElement;
       expect(sidebar.style.width).toBe('300px');
     });
-
-    it('forwards data-tour attribute', () => {
-      const { container } = render(<LeftSidebar {...mockProps} data-tour="sidebar-tour" />);
-
-      const sidebar = container.firstChild as HTMLElement;
-      expect(sidebar.getAttribute('data-tour')).toBe('sidebar-tour');
-    });
   });
 
   describe('Edge Cases', () => {

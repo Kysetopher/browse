@@ -156,7 +156,6 @@
     "tags": "タグ...",
     "copyPath": "パスをコピー",
     "copyName": "名前をコピー",
-    "versionHistory": "バージョン履歴",
     "addToBookmarks": "ブックマークに追加",
     "editMetadata": "メタデータを編集...",
     "setFolderColor": "フォルダの色を設定",
@@ -217,8 +216,6 @@
       "accessibilityDesc": "モーションとフォーカス",
       "backup": "バックアップと復元",
       "backupDesc": "設定のインポートとエクスポート",
-      "versioning": "バージョニング",
-      "versioningDesc": "ファイルバージョン履歴",
       "about": "バージョン情報",
       "aboutDesc": "バージョン、リンク、サポート",
       "fileAssociations": "ファイルの関連付け",
@@ -265,9 +262,6 @@
       "contextMenuToggle": "コンテキストメニュー",
       "explorerWarning": "フォルダは Xplorer で開きます。Windows エクスプローラーに戻すには無効にしてください。",
       "help": "ヘルプ",
-      "onboardingTour": "ガイドツアー",
-      "onboardingTourDesc": "アプリのインタラクティブガイドツアーを再生",
-      "replayTour": "ツアーを再生",
       "betaWarning": "ベータ警告",
       "betaWarningDesc": "早期ベータ警告ダイアログを再表示",
       "showWarning": "警告を表示"
@@ -560,24 +554,6 @@
       "addRule": "Add Rule",
       "resetDefaults": "Reset to Defaults"
     },
-    "versioning": {
-      "loadingSettings": "Loading versioning settings...",
-      "fileVersioningSection": "File Versioning",
-      "fileVersioningSectionDesc": "Automatically keep previous versions of files in tracked directories",
-      "autoVersionLabel": "Auto-version on save",
-      "autoVersionDesc": "Automatically create a version snapshot when files in tracked directories are modified",
-      "maxVersionsLabel": "Max versions per file",
-      "maxVersionsDesc": "Oldest versions are automatically deleted when this limit is exceeded",
-      "saving": "Saving...",
-      "saveChanges": "Save Changes",
-      "trackedDirsSection": "Tracked Directories",
-      "trackedDirsSectionDesc": "Only files inside these directories will have versioning enabled",
-      "dirPlaceholder": "Enter directory path...",
-      "addDir": "Add",
-      "noDirsTracked": "No directories tracked",
-      "noDirsTrackedHint": "Add a directory path above to start tracking file versions",
-      "stopTracking": "Stop tracking this directory"
-    },
     "about": {
       "description": "モダンなAI搭載ファイルエクスプローラー。ご利用は自己責任で。",
       "links": "リンク",
@@ -586,51 +562,6 @@
       "sponsorButton": "GitHub でスポンサーになる",
       "license": "AGPL-3.0 ライセンス。愛を込めて制作。"
     }
-  },
-  "tour": {
-    "welcome": {
-      "title": "Xplorer へようこそ！",
-      "description": "アプリを紹介します。このクイックツアーではアプリの主要な機能を紹介します。いつでも終了でき、設定から後で再生できます。"
-    },
-    "fullDiskAccess": {
-      "title": "フルディスクアクセスを許可",
-      "description": "すべてのファイルをアクセス許可なしで閲覧するには、Xplorer にフルディスクアクセスを許可してください：\n\n1. システム設定 → プライバシーとセキュリティ → フルディスクアクセスを開く\n2. Xplorer をオンにする\n3. Xplorer を再起動する\n\nこれを許可しないと、写真、書類、iCloud Drive などの保護されたフォルダを開くたびに macOS がアクセス許可を求めます。"
-    },
-    "sidebar": {
-      "title": "サイドバーナビゲーション",
-      "description": "ファイルツリーの閲覧、クイックアクセスフォルダへのジャンプ、ブックマークの管理がここからできます。"
-    },
-    "fileBrowser": {
-      "title": "ファイルブラウザ",
-      "description": "ファイルとフォルダがここに表示されます。上のツールバーでグリッド、リスト、詳細ビューを切り替えられます。右クリックで他の操作が表示されます。"
-    },
-    "topBar": {
-      "title": "タブ、パンくず、検索",
-      "description": "タブで複数のフォルダを開き、パンくずでナビゲートし、スマート検索バーでファイルを検索（Ctrl+F）。"
-    },
-    "terminal": {
-      "title": "ターミナルと出力",
-      "description": "Xplorer 内で統合ターミナルを開き、出力ログを確認し、Git 操作を管理できます。このボタンをクリックするか Ctrl+` を押してください。"
-    },
-    "shortcuts": {
-      "title": "キーボードショートカット",
-      "description": "Xplorer はキーボード中心のワークフロー向けに設計されています。設定 > ショートカットですべてのキーバインドを表示・カスタマイズできます。"
-    },
-    "commandPalette": {
-      "title": "コマンドパレット",
-      "description": "Ctrl+Shift+P でコマンドパレットを開きます。すべてのアクション、拡張機能コマンド、ファイルに即座にアクセス。> でコマンド検索、または入力してファイルを検索。"
-    },
-    "allSet": {
-      "title": "準備完了！",
-      "description": "ファイルを探索し、AI アシスタントを試し、設定ですべてをカスタマイズしましょう。このツアーは設定 > 一般からいつでも再生できます。"
-    },
-    "closeTour": "Close tour",
-    "skip": "Skip",
-    "back": "Back",
-    "next": "Next",
-    "getStarted": "Get Started",
-    "stepOf": "{{current}} of {{total}}",
-    "goToStep": "Go to step {{step}}"
   },
   "commandPalette": {
     "placeholder": "ファイルを検索、または > でコマンドを検索...",
@@ -818,35 +749,6 @@
       "toastSuccessDesc": "{{fileCount}} file(s) securely wiped with {{passes}} passes",
       "toastFailedTitle": "Secure Delete Failed",
       "toastErrorCount": "{{count}} error(s)"
-    },
-    "versionHistory": {
-      "title": "Version History",
-      "createSnapshot": "Create Snapshot",
-      "deleteAll": "Delete All",
-      "versionCount": "{{count}} version(s)",
-      "loading": "Loading versions...",
-      "tryAgain": "Try again",
-      "noVersions": "No versions saved yet",
-      "noVersionsHint": "Click \"Create Snapshot\" to save the current state of this file",
-      "versionLabel": "Version {{n}}",
-      "previewTitle": "Preview",
-      "restoreTitle": "Restore this version",
-      "deleteTitle": "Delete this version",
-      "previewLabel": "Preview - v{{n}}",
-      "truncated": "... (truncated)",
-      "toastCreatedTitle": "Version created",
-      "toastCreatedDesc": "Snapshot of \"{{fileName}}\" saved",
-      "toastCreateFailedTitle": "Failed to create version",
-      "toastRestoredTitle": "Version restored",
-      "toastRestoredDesc": "Restored version {{versionNumber}} of \"{{fileName}}\"",
-      "toastRestoreFailedTitle": "Failed to restore version",
-      "toastDeletedTitle": "Version deleted",
-      "toastDeletedDesc": "Deleted version {{versionNumber}}",
-      "toastDeleteFailedTitle": "Failed to delete version",
-      "toastDeleteAllTitle": "All versions deleted",
-      "toastDeleteAllDesc": "Removed {{count}} version(s)",
-      "toastDeleteAllFailedTitle": "Failed to delete versions",
-      "toastPreviewFailedTitle": "Failed to read version"
     },
     "keyboardShortcuts": "キーボードショートカット",
     "workspaceLayout": "ワークスペースレイアウト",

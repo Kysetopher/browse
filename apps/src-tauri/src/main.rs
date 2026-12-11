@@ -14,7 +14,6 @@ use xplorer::shortcuts;
 use xplorer::storage;
 use xplorer::user_info;
 // git_integration is consolidated into git module
-use xplorer::file_versions;
 
 use tracing::warn;
 
@@ -264,17 +263,6 @@ fn main() {
             operations::add_context_menu_entry,
             operations::remove_context_menu_entry,
             operations::get_shell_integration_status,
-            // File versioning operations
-            file_versions::enable_versioning,
-            file_versions::disable_versioning,
-            file_versions::create_version,
-            file_versions::list_versions,
-            file_versions::restore_version,
-            file_versions::delete_version,
-            file_versions::get_versioning_config,
-            file_versions::update_versioning_config,
-            file_versions::delete_all_versions,
-            file_versions::read_version_content,
         ])
         .on_window_event(|_window, event| {
             if let WindowEvent::CloseRequested { .. } = event {

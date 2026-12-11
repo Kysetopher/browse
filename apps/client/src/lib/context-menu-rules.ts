@@ -57,7 +57,6 @@ const KNOWN_MENU_ITEMS: { id: string; label: string }[] = [
   { id: 'manage-tags', label: 'Tags...' },
   { id: 'copy-path', label: 'Copy Path' },
   { id: 'copy-name', label: 'Copy Name' },
-  { id: 'version-history', label: 'Version History' },
   { id: 'pin-to-sidebar', label: 'Pin to Sidebar' },
   { id: 'add-bookmark', label: 'Add to Bookmarks' },
   { id: 'properties', label: 'Properties' },

@@ -11,7 +11,6 @@ import {
   setPathBookmark as assignPathBookmark,
   getFolderName,
 } from '@/lib/path-bookmarks';
-import { startTour, isTourCompleted } from '@/hooks/use-tour';
 import { useShortcuts } from '@/hooks/use-shortcuts';
 import { useVimMode, isVimModeEnabled, type VimModeActions } from '@/hooks/use-vim-mode';
 import { useCommandPaletteCommands } from '@/hooks/use-command-palette-commands';
@@ -516,18 +515,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     document.addEventListener('keydown', handleBookmarkKeys, true);
     return () => document.removeEventListener('keydown', handleBookmarkKeys, true);
   }, [currentPath, toast, navigateWithHistory, setPathBookmarksDialogOpen]);
-
-  // Auto-start onboarding tour only on truly first launch (never seen the app before)
-  useEffect(() => {
-    // If any setting exists in localStorage, user has used the app before — skip tour
-    const hasUsedApp =
-      localStorage.getItem('xplorer:settings') !== null ||
-      localStorage.getItem('xplorer:tour-completed') === 'true';
-    if (!hasUsedApp && !isTourCompleted()) {
-      const timer = setTimeout(() => startTour(), 800);
-      return () => clearTimeout(timer);
-    }
-  }, []);
 
   // ── File watcher ──────────────────────────────────────────────────────────
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { transport, listenToEvent as transportListen } from '../transport';
-import type { ShortcutBinding, FileVersion, VersioningConfig } from '../tauri-api-types';
+import type { ShortcutBinding } from '../tauri-api-types';
 
 // ── Terminal operations ─────────────────────────────────────────────────────
 
@@ -112,40 +112,6 @@ export const resetShortcuts = async (profileId?: string): Promise<void> =>
 
 export const resetSingleShortcut = async (shortcutId: string): Promise<ShortcutBinding> =>
   await transport('reset_single_shortcut', { shortcutId });
-
-// ── File versioning operations ──────────────────────────────────────────────
-
-export const enableVersioning = async (directory: string): Promise<void> =>
-  await transport('enable_versioning', { directory });
-
-export const disableVersioning = async (directory: string): Promise<void> =>
-  await transport('disable_versioning', { directory });
-
-export const createVersion = async (filePath: string): Promise<FileVersion> =>
-  await transport('create_version', { filePath });
-
-export const listVersions = async (filePath: string): Promise<FileVersion[]> =>
-  await transport('list_versions', { filePath });
-
-export const restoreVersion = async (filePath: string, versionNumber: number): Promise<void> =>
-  await transport('restore_version', { filePath, versionNumber });
-
-export const deleteVersion = async (filePath: string, versionNumber: number): Promise<void> =>
-  await transport('delete_version', { filePath, versionNumber });
-
-export const getVersioningConfig = async (): Promise<VersioningConfig> =>
-  await transport('get_versioning_config');
-
-export const updateVersioningConfig = async (config: VersioningConfig): Promise<void> =>
-  await transport('update_versioning_config', { config });
-
-export const deleteAllVersions = async (filePath: string): Promise<number> =>
-  await transport('delete_all_versions', { filePath });
-
-export const readVersionContent = async (
-  filePath: string,
-  versionNumber: number,
-): Promise<string> => await transport('read_version_content', { filePath, versionNumber });
 
 // ── Shell integration (Windows) ─────────────────────────────────────────────
 

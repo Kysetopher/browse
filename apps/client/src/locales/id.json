@@ -156,7 +156,6 @@
     "tags": "Tag...",
     "copyPath": "Salin Path",
     "copyName": "Salin Nama",
-    "versionHistory": "Riwayat Versi",
     "addToBookmarks": "Tambah ke Bookmark",
     "editMetadata": "Edit Metadata...",
     "setFolderColor": "Atur Warna Folder",
@@ -217,8 +216,6 @@
       "accessibilityDesc": "Gerakan & fokus",
       "backup": "Cadangan & Pemulihan",
       "backupDesc": "Impor & ekspor pengaturan",
-      "versioning": "Versi",
-      "versioningDesc": "Riwayat versi file",
       "about": "Tentang",
       "aboutDesc": "Versi, tautan, dan dukungan",
       "fileAssociations": "Asosiasi File",
@@ -265,9 +262,6 @@
       "contextMenuToggle": "Menu Konteks",
       "explorerWarning": "Folder akan dibuka di Xplorer. Nonaktifkan untuk mengembalikan Windows Explorer.",
       "help": "Bantuan",
-      "onboardingTour": "Tur Pengenalan",
-      "onboardingTourDesc": "Putar ulang tur panduan interaktif aplikasi",
-      "replayTour": "Putar Ulang Tur",
       "betaWarning": "Peringatan Beta",
       "betaWarningDesc": "Tampilkan dialog peringatan beta awal lagi",
       "showWarning": "Tampilkan Peringatan"
@@ -560,24 +554,6 @@
       "addRule": "Add Rule",
       "resetDefaults": "Reset to Defaults"
     },
-    "versioning": {
-      "loadingSettings": "Loading versioning settings...",
-      "fileVersioningSection": "File Versioning",
-      "fileVersioningSectionDesc": "Automatically keep previous versions of files in tracked directories",
-      "autoVersionLabel": "Auto-version on save",
-      "autoVersionDesc": "Automatically create a version snapshot when files in tracked directories are modified",
-      "maxVersionsLabel": "Max versions per file",
-      "maxVersionsDesc": "Oldest versions are automatically deleted when this limit is exceeded",
-      "saving": "Saving...",
-      "saveChanges": "Save Changes",
-      "trackedDirsSection": "Tracked Directories",
-      "trackedDirsSectionDesc": "Only files inside these directories will have versioning enabled",
-      "dirPlaceholder": "Enter directory path...",
-      "addDir": "Add",
-      "noDirsTracked": "No directories tracked",
-      "noDirsTrackedHint": "Add a directory path above to start tracking file versions",
-      "stopTracking": "Stop tracking this directory"
-    },
     "about": {
       "description": "Penjelajah file modern bertenaga AI. Gunakan dengan risiko sendiri.",
       "links": "Tautan",
@@ -586,51 +562,6 @@
       "sponsorButton": "Sponsor di GitHub",
       "license": "Berlisensi AGPL-3.0. Dibuat dengan cinta."
     }
-  },
-  "tour": {
-    "welcome": {
-      "title": "Selamat Datang di Xplorer!",
-      "description": "Mari kami tunjukkan. Tur singkat ini menyoroti area utama aplikasi. Anda bisa keluar kapan saja atau memutar ulang dari Pengaturan."
-    },
-    "fullDiskAccess": {
-      "title": "Berikan Akses Disk Penuh",
-      "description": "Untuk menjelajahi semua file tanpa permintaan akses, berikan Xplorer Akses Disk Penuh:\n\n1. Buka Pengaturan Sistem → Privasi & Keamanan → Akses Disk Penuh\n2. Aktifkan Xplorer\n3. Mulai ulang Xplorer\n\nTanpa ini, macOS akan meminta izin setiap kali Anda membuka folder yang dilindungi seperti Foto, Dokumen, atau iCloud Drive."
-    },
-    "sidebar": {
-      "title": "Navigasi Sidebar",
-      "description": "Jelajahi pohon file, akses cepat folder, dan kelola bookmark — semua dari sini."
-    },
-    "fileBrowser": {
-      "title": "Browser File",
-      "description": "File dan folder Anda muncul di sini. Beralih antara tampilan grid, daftar, dan detail menggunakan toolbar di atas. Klik kanan untuk aksi lainnya."
-    },
-    "topBar": {
-      "title": "Tab, Breadcrumb & Pencarian",
-      "description": "Buka banyak folder di tab, navigasi dengan breadcrumb, dan cari file menggunakan bilah pencarian cerdas (Ctrl+F)."
-    },
-    "terminal": {
-      "title": "Terminal & Output",
-      "description": "Buka terminal terintegrasi, lihat log output, dan kelola operasi Git langsung di dalam Xplorer. Klik tombol ini atau tekan Ctrl+`."
-    },
-    "shortcuts": {
-      "title": "Pintasan Keyboard",
-      "description": "Xplorer dibangun untuk alur kerja berbasis keyboard. Buka Pengaturan > Pintasan untuk melihat dan menyesuaikan semua pengikatan tombol."
-    },
-    "commandPalette": {
-      "title": "Palet Perintah",
-      "description": "Tekan Ctrl+Shift+P untuk membuka Palet Perintah — akses instan ke setiap tindakan, perintah ekstensi, dan file. Ketik > untuk perintah atau mulai mengetik untuk mencari file."
-    },
-    "allSet": {
-      "title": "Anda Siap!",
-      "description": "Jelajahi file, coba asisten AI, atau buka Pengaturan untuk menyesuaikan segalanya. Anda bisa memutar ulang tur ini kapan saja dari Pengaturan > Umum."
-    },
-    "closeTour": "Close tour",
-    "skip": "Skip",
-    "back": "Back",
-    "next": "Next",
-    "getStarted": "Get Started",
-    "stepOf": "{{current}} of {{total}}",
-    "goToStep": "Go to step {{step}}"
   },
   "commandPalette": {
     "placeholder": "Ketik untuk mencari file, atau > untuk perintah...",
@@ -818,35 +749,6 @@
       "toastSuccessDesc": "{{fileCount}} file(s) securely wiped with {{passes}} passes",
       "toastFailedTitle": "Secure Delete Failed",
       "toastErrorCount": "{{count}} error(s)"
-    },
-    "versionHistory": {
-      "title": "Version History",
-      "createSnapshot": "Create Snapshot",
-      "deleteAll": "Delete All",
-      "versionCount": "{{count}} version(s)",
-      "loading": "Loading versions...",
-      "tryAgain": "Try again",
-      "noVersions": "No versions saved yet",
-      "noVersionsHint": "Click \"Create Snapshot\" to save the current state of this file",
-      "versionLabel": "Version {{n}}",
-      "previewTitle": "Preview",
-      "restoreTitle": "Restore this version",
-      "deleteTitle": "Delete this version",
-      "previewLabel": "Preview - v{{n}}",
-      "truncated": "... (truncated)",
-      "toastCreatedTitle": "Version created",
-      "toastCreatedDesc": "Snapshot of \"{{fileName}}\" saved",
-      "toastCreateFailedTitle": "Failed to create version",
-      "toastRestoredTitle": "Version restored",
-      "toastRestoredDesc": "Restored version {{versionNumber}} of \"{{fileName}}\"",
-      "toastRestoreFailedTitle": "Failed to restore version",
-      "toastDeletedTitle": "Version deleted",
-      "toastDeletedDesc": "Deleted version {{versionNumber}}",
-      "toastDeleteFailedTitle": "Failed to delete version",
-      "toastDeleteAllTitle": "All versions deleted",
-      "toastDeleteAllDesc": "Removed {{count}} version(s)",
-      "toastDeleteAllFailedTitle": "Failed to delete versions",
-      "toastPreviewFailedTitle": "Failed to read version"
     },
     "keyboardShortcuts": "Pintasan Keyboard",
     "workspaceLayout": "Tata Letak Ruang Kerja",

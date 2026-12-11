@@ -364,7 +364,6 @@ const MainLayout = (props: MainLayoutProps) => {
           <div style={{ flex: '1 1 0%', display: 'flex', overflow: 'hidden', minHeight: 0 }}>
             <LeftSidebar
               ref={leftSidebarRef}
-              data-tour="sidebar"
               width={leftSidebarWidth}
               onWidthChange={(w) => handleLeftResize(w - leftSidebarWidth)}
               collapsed={leftSidebarCollapsed}
@@ -380,7 +379,6 @@ const MainLayout = (props: MainLayoutProps) => {
             <div className="flex min-w-0 flex-1 flex-col" style={{ minHeight: 0 }}>
               {/* Top Bar */}
               <TopBar
-                data-tour="top-bar"
                 ref={topBarRef}
                 leftSidebarCollapsed={leftSidebarCollapsed}
                 setLeftSidebarCollapsed={setLeftSidebarCollapsed}
@@ -399,7 +397,6 @@ const MainLayout = (props: MainLayoutProps) => {
               <div
                 className="flex flex-1 flex-col overflow-hidden"
                 style={{ minHeight: 0, position: 'relative' }}
-                data-tour="file-grid"
               >
                 <ErrorBoundary>
                   <ExplorerProvider value={explorerContextValue}>

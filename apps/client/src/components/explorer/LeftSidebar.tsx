@@ -25,7 +25,6 @@ interface LeftSidebarProps {
   onWidthChange: (width: number) => void;
   collapsed: boolean;
   onCollapsedChange: (collapsed: boolean) => void;
-  'data-tour'?: string;
 }
 
 const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function LeftSidebar(
@@ -40,7 +39,6 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
     onWidthChange,
     collapsed,
     onCollapsedChange,
-    'data-tour': dataTour,
   },
   ref,
 ) {
@@ -67,7 +65,6 @@ const LeftSidebar = forwardRef<LeftSidebarHandle, LeftSidebarProps>(function Lef
         {
           role: 'navigation',
           'aria-label': 'File explorer sidebar',
-          'data-tour': dataTour,
         } as never
       }
     >

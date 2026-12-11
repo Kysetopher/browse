@@ -156,7 +156,6 @@
     "tags": "Tags...",
     "copyPath": "Copy Path",
     "copyName": "Copy Name",
-    "versionHistory": "Version History",
     "addToBookmarks": "Add to Bookmarks",
     "editMetadata": "Edit Metadata...",
     "setFolderColor": "Set Folder Color",
@@ -217,8 +216,6 @@
       "accessibilityDesc": "Motion & focus",
       "backup": "Backup & Restore",
       "backupDesc": "Import & export settings",
-      "versioning": "Versioning",
-      "versioningDesc": "File version history",
       "about": "About",
       "aboutDesc": "Version, links, and support",
       "fileAssociations": "File Associations",
@@ -265,9 +262,6 @@
       "contextMenuToggle": "Context Menu",
       "explorerWarning": "Folders will open in Xplorer. Disable to restore Windows Explorer.",
       "help": "Help",
-      "onboardingTour": "Onboarding Tour",
-      "onboardingTourDesc": "Replay the interactive guided tour of the app",
-      "replayTour": "Replay Tour",
       "betaWarning": "Beta Warning",
       "betaWarningDesc": "Show the early beta warning dialog again",
       "showWarning": "Show Warning"
@@ -560,24 +554,6 @@
       "addRule": "Add Rule",
       "resetDefaults": "Reset to Defaults"
     },
-    "versioning": {
-      "loadingSettings": "Loading versioning settings...",
-      "fileVersioningSection": "File Versioning",
-      "fileVersioningSectionDesc": "Automatically keep previous versions of files in tracked directories",
-      "autoVersionLabel": "Auto-version on save",
-      "autoVersionDesc": "Automatically create a version snapshot when files in tracked directories are modified",
-      "maxVersionsLabel": "Max versions per file",
-      "maxVersionsDesc": "Oldest versions are automatically deleted when this limit is exceeded",
-      "saving": "Saving...",
-      "saveChanges": "Save Changes",
-      "trackedDirsSection": "Tracked Directories",
-      "trackedDirsSectionDesc": "Only files inside these directories will have versioning enabled",
-      "dirPlaceholder": "Enter directory path...",
-      "addDir": "Add",
-      "noDirsTracked": "No directories tracked",
-      "noDirsTrackedHint": "Add a directory path above to start tracking file versions",
-      "stopTracking": "Stop tracking this directory"
-    },
     "about": {
       "description": "A modern, AI-powered file explorer. Use at your own risk.",
       "links": "Links",
@@ -586,51 +562,6 @@
       "sponsorButton": "Sponsor on GitHub",
       "license": "Licensed under AGPL-3.0. Made with love."
     }
-  },
-  "tour": {
-    "welcome": {
-      "title": "Welcome to Xplorer!",
-      "description": "Let us show you around. This quick tour highlights the key areas of the app. You can exit anytime or replay later from Settings."
-    },
-    "fullDiskAccess": {
-      "title": "Grant Full Disk Access",
-      "description": "To browse all your files without access prompts, grant Xplorer Full Disk Access:\n\n1. Open System Settings → Privacy & Security → Full Disk Access\n2. Toggle Xplorer ON\n3. Restart Xplorer\n\nWithout this, macOS will prompt you each time you open protected folders like Photos, Documents, or iCloud Drive."
-    },
-    "sidebar": {
-      "title": "Sidebar Navigation",
-      "description": "Browse your file tree, jump to quick-access folders, and manage bookmarks — all from here."
-    },
-    "fileBrowser": {
-      "title": "File Browser",
-      "description": "Your files and folders appear here. Switch between grid, list, and detail views using the toolbar above. Right-click for more actions."
-    },
-    "topBar": {
-      "title": "Tabs, Breadcrumbs & Search",
-      "description": "Open multiple folders in tabs, navigate with breadcrumbs, and search across files using the smart search bar (Ctrl+F)."
-    },
-    "terminal": {
-      "title": "Terminal & Output",
-      "description": "Open the integrated terminal, view output logs, and manage Git operations right inside Xplorer. Click this button or press Ctrl+`."
-    },
-    "shortcuts": {
-      "title": "Keyboard Shortcuts",
-      "description": "Xplorer is built for keyboard-driven workflows. Head to Settings > Shortcuts to view and customize all key bindings."
-    },
-    "commandPalette": {
-      "title": "Command Palette",
-      "description": "Press Ctrl+Shift+P to open the Command Palette — instant access to every action, extension command, and file. Type > for commands or just start typing to search files."
-    },
-    "allSet": {
-      "title": "You're All Set!",
-      "description": "Explore your files, try the AI assistant, or head to Settings to customize everything. You can replay this tour anytime from Settings > General."
-    },
-    "closeTour": "Close tour",
-    "skip": "Skip",
-    "back": "Back",
-    "next": "Next",
-    "getStarted": "Get Started",
-    "stepOf": "{{current}} of {{total}}",
-    "goToStep": "Go to step {{step}}"
   },
   "commandPalette": {
     "placeholder": "Type to search files, or > for commands...",
@@ -854,35 +785,6 @@
       "toastSuccessDesc": "{{fileCount}} file(s) securely wiped with {{passes}} passes",
       "toastFailedTitle": "Secure Delete Failed",
       "toastErrorCount": "{{count}} error(s)"
-    },
-    "versionHistory": {
-      "title": "Version History",
-      "createSnapshot": "Create Snapshot",
-      "deleteAll": "Delete All",
-      "versionCount": "{{count}} version(s)",
-      "loading": "Loading versions...",
-      "tryAgain": "Try again",
-      "noVersions": "No versions saved yet",
-      "noVersionsHint": "Click \"Create Snapshot\" to save the current state of this file",
-      "versionLabel": "Version {{n}}",
-      "previewTitle": "Preview",
-      "restoreTitle": "Restore this version",
-      "deleteTitle": "Delete this version",
-      "previewLabel": "Preview - v{{n}}",
-      "truncated": "... (truncated)",
-      "toastCreatedTitle": "Version created",
-      "toastCreatedDesc": "Snapshot of \"{{fileName}}\" saved",
-      "toastCreateFailedTitle": "Failed to create version",
-      "toastRestoredTitle": "Version restored",
-      "toastRestoredDesc": "Restored version {{versionNumber}} of \"{{fileName}}\"",
-      "toastRestoreFailedTitle": "Failed to restore version",
-      "toastDeletedTitle": "Version deleted",
-      "toastDeletedDesc": "Deleted version {{versionNumber}}",
-      "toastDeleteFailedTitle": "Failed to delete version",
-      "toastDeleteAllTitle": "All versions deleted",
-      "toastDeleteAllDesc": "Removed {{count}} version(s)",
-      "toastDeleteAllFailedTitle": "Failed to delete versions",
-      "toastPreviewFailedTitle": "Failed to read version"
     },
     "notes": {
       "title": "Notes",

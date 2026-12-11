@@ -61,7 +61,6 @@ interface UseFileOperationsDeps {
     openFileDetailsDialog: (path: string, tab?: 'notes' | 'annotations' | 'metadata') => void;
     openEncryptionDialog: (filePath: string, mode: 'encrypt' | 'decrypt') => void;
     openSecureDeleteDialog: (files: FileEntry[]) => void;
-    openVersionHistoryDialog: (path: string) => void;
     openSymlinkDialog: (targetPath: string) => void;
     /** Opens a file in the preview sheet (browse has no editor view). */
     openPreview: (file: FileEntry) => void;
@@ -536,9 +535,6 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
       },
       secureDelete: (filesToDelete: FileEntry[]) => {
         dialogsRef.current.openSecureDeleteDialog(filesToDelete);
-      },
-      versionHistory: (file: FileEntry) => {
-        dialogsRef.current.openVersionHistoryDialog(file.path);
       },
       duplicateFiles: async (filesToDuplicate: FileEntry[]) => {
         let duplicated = 0;

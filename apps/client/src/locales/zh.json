@@ -156,7 +156,6 @@
     "tags": "标签...",
     "copyPath": "复制路径",
     "copyName": "复制名称",
-    "versionHistory": "版本历史",
     "addToBookmarks": "添加到书签",
     "editMetadata": "编辑元数据...",
     "setFolderColor": "设置文件夹颜色",
@@ -217,8 +216,6 @@
       "accessibilityDesc": "动画与焦点",
       "backup": "备份与恢复",
       "backupDesc": "导入与导出设置",
-      "versioning": "版本管理",
-      "versioningDesc": "文件版本历史",
       "about": "关于",
       "aboutDesc": "版本、链接和支持",
       "fileAssociations": "文件关联",
@@ -265,9 +262,6 @@
       "contextMenuToggle": "右键菜单",
       "explorerWarning": "文件夹将在 Xplorer 中打开。禁用以恢复 Windows 资源管理器。",
       "help": "帮助",
-      "onboardingTour": "引导教程",
-      "onboardingTourDesc": "重新播放应用交互式引导教程",
-      "replayTour": "重新播放",
       "betaWarning": "Beta 警告",
       "betaWarningDesc": "再次显示早期 Beta 警告对话框",
       "showWarning": "显示警告"
@@ -560,24 +554,6 @@
       "addRule": "Add Rule",
       "resetDefaults": "Reset to Defaults"
     },
-    "versioning": {
-      "loadingSettings": "Loading versioning settings...",
-      "fileVersioningSection": "File Versioning",
-      "fileVersioningSectionDesc": "Automatically keep previous versions of files in tracked directories",
-      "autoVersionLabel": "Auto-version on save",
-      "autoVersionDesc": "Automatically create a version snapshot when files in tracked directories are modified",
-      "maxVersionsLabel": "Max versions per file",
-      "maxVersionsDesc": "Oldest versions are automatically deleted when this limit is exceeded",
-      "saving": "Saving...",
-      "saveChanges": "Save Changes",
-      "trackedDirsSection": "Tracked Directories",
-      "trackedDirsSectionDesc": "Only files inside these directories will have versioning enabled",
-      "dirPlaceholder": "Enter directory path...",
-      "addDir": "Add",
-      "noDirsTracked": "No directories tracked",
-      "noDirsTrackedHint": "Add a directory path above to start tracking file versions",
-      "stopTracking": "Stop tracking this directory"
-    },
     "about": {
       "description": "一款现代化的 AI 驱动文件管理器。使用风险自负。",
       "links": "链接",
@@ -586,51 +562,6 @@
       "sponsorButton": "在 GitHub 上赞助",
       "license": "基于 AGPL-3.0 许可证。用心制作。"
     }
-  },
-  "tour": {
-    "welcome": {
-      "title": "欢迎使用 Xplorer！",
-      "description": "让我们带您了解一下。这个快速导览将介绍应用的主要功能区域。您可以随时退出或稍后从设置中重新播放。"
-    },
-    "fullDiskAccess": {
-      "title": "授予完全磁盘访问权限",
-      "description": "要无提示地浏览所有文件，请授予 Xplorer 完全磁盘访问权限：\n\n1. 打开系统设置 → 隐私与安全性 → 完全磁盘访问权限\n2. 开启 Xplorer\n3. 重新启动 Xplorer\n\n如果不授权，macOS 每次打开照片、文稿或 iCloud 云盘等受保护文件夹时都会弹出提示。"
-    },
-    "sidebar": {
-      "title": "侧边栏导航",
-      "description": "在这里浏览文件树、快速访问文件夹和管理书签。"
-    },
-    "fileBrowser": {
-      "title": "文件浏览器",
-      "description": "您的文件和文件夹显示在这里。使用上方工具栏切换网格、列表和详细视图。右键点击可查看更多操作。"
-    },
-    "topBar": {
-      "title": "标签页、面包屑和搜索",
-      "description": "在标签页中打开多个文件夹，使用面包屑导航，通过智能搜索栏搜索文件（Ctrl+F）。"
-    },
-    "terminal": {
-      "title": "终端和输出",
-      "description": "在 Xplorer 内打开集成终端、查看输出日志和管理 Git 操作。点击此按钮或按 Ctrl+`。"
-    },
-    "shortcuts": {
-      "title": "键盘快捷键",
-      "description": "Xplorer 专为键盘驱动的工作流而设计。前往设置 > 快捷键查看和自定义所有键位绑定。"
-    },
-    "commandPalette": {
-      "title": "命令面板",
-      "description": "按 Ctrl+Shift+P 打开命令面板——即时访问所有操作、扩展命令和文件。输入 > 搜索命令，或直接输入搜索文件。"
-    },
-    "allSet": {
-      "title": "一切就绪！",
-      "description": "探索您的文件，试用 AI 助手，或前往设置自定义一切。您可以随时从设置 > 通用中重新播放此导览。"
-    },
-    "closeTour": "Close tour",
-    "skip": "Skip",
-    "back": "Back",
-    "next": "Next",
-    "getStarted": "Get Started",
-    "stepOf": "{{current}} of {{total}}",
-    "goToStep": "Go to step {{step}}"
   },
   "commandPalette": {
     "placeholder": "输入以搜索文件，或输入 > 搜索命令...",
@@ -818,35 +749,6 @@
       "toastSuccessDesc": "{{fileCount}} file(s) securely wiped with {{passes}} passes",
       "toastFailedTitle": "Secure Delete Failed",
       "toastErrorCount": "{{count}} error(s)"
-    },
-    "versionHistory": {
-      "title": "Version History",
-      "createSnapshot": "Create Snapshot",
-      "deleteAll": "Delete All",
-      "versionCount": "{{count}} version(s)",
-      "loading": "Loading versions...",
-      "tryAgain": "Try again",
-      "noVersions": "No versions saved yet",
-      "noVersionsHint": "Click \"Create Snapshot\" to save the current state of this file",
-      "versionLabel": "Version {{n}}",
-      "previewTitle": "Preview",
-      "restoreTitle": "Restore this version",
-      "deleteTitle": "Delete this version",
-      "previewLabel": "Preview - v{{n}}",
-      "truncated": "... (truncated)",
-      "toastCreatedTitle": "Version created",
-      "toastCreatedDesc": "Snapshot of \"{{fileName}}\" saved",
-      "toastCreateFailedTitle": "Failed to create version",
-      "toastRestoredTitle": "Version restored",
-      "toastRestoredDesc": "Restored version {{versionNumber}} of \"{{fileName}}\"",
-      "toastRestoreFailedTitle": "Failed to restore version",
-      "toastDeletedTitle": "Version deleted",
-      "toastDeletedDesc": "Deleted version {{versionNumber}}",
-      "toastDeleteFailedTitle": "Failed to delete version",
-      "toastDeleteAllTitle": "All versions deleted",
-      "toastDeleteAllDesc": "Removed {{count}} version(s)",
-      "toastDeleteAllFailedTitle": "Failed to delete versions",
-      "toastPreviewFailedTitle": "Failed to read version"
     },
     "keyboardShortcuts": "键盘快捷键",
     "workspaceLayout": "工作区布局",

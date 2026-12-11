@@ -301,38 +301,6 @@ html.font-xl {
   }
 }
 
-/* Tour overlay animations */
-@keyframes tour-tooltip-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.tour-tooltip-enter {
-  animation: tour-tooltip-enter 0.3s ease-out;
-}
-
-@keyframes tour-spotlight-pulse {
-  0%,
-  100% {
-    stroke-opacity: 1;
-    filter: drop-shadow(0 0 8px var(--color-foreground));
-  }
-  50% {
-    stroke-opacity: 0.6;
-    filter: drop-shadow(0 0 14px var(--color-foreground));
-  }
-}
-
-.tour-spotlight-glow {
-  animation: tour-spotlight-pulse 2s ease-in-out infinite;
-}
-
 .backdrop-blur-custom {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);

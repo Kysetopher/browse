@@ -24,8 +24,7 @@ export const STORAGE_KEYS = {
   PATH_BOOKMARKS: 'xplorer:path-bookmarks',
   FOLDER_COLORS: 'xplorer:folder-colors',
 
-  // Onboarding / tour
-  TOUR_COMPLETED: 'xplorer:tour-completed',
+  // Indexing
   AUTO_WHITELIST_VISITED: 'xplorer:auto-whitelist-visited',
 
   // Pane sync

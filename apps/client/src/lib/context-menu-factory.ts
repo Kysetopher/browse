@@ -49,7 +49,6 @@ import {
   Lock,
   Unlock,
   ShieldAlert,
-  History,
   CopyPlus,
   ClipboardCopy,
   Pin,
@@ -106,7 +105,6 @@ export interface ContextMenuAction {
   encryptFile: (file: FileEntry) => void;
   decryptFile: (file: FileEntry) => void;
   secureDelete: (files: FileEntry[]) => void;
-  versionHistory: (file: FileEntry) => void;
   duplicateFiles: (files: FileEntry[]) => void;
   copyName: (file: FileEntry) => void;
   pinToSidebar: (file: FileEntry) => void;
@@ -738,15 +736,6 @@ export class ContextMenuFactory {
               console.error('Hash failed:', err);
             }
           },
-        });
-      }
-
-      if (!file.is_dir) {
-        moreItems.push({
-          id: 'version-history',
-          label: i18n.t('contextMenu.versionHistory'),
-          icon: mi(History),
-          action: () => this.actions.versionHistory(file),
         });
       }
 

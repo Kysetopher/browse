@@ -210,22 +210,6 @@ export interface FileComparisonResult {
   };
 }
 
-// ── File versioning types ────────────────────────────────────────────────────
-
-export interface FileVersion {
-  version_number: number;
-  timestamp: string;
-  size: number;
-  path: string;
-  original_name: string;
-}
-
-export interface VersioningConfig {
-  enabled_dirs: string[];
-  max_versions_per_file: number;
-  auto_version_on_save: boolean;
-}
-
 // ── Recent file types ────────────────────────────────────────────────────────
 
 export interface RecentFile {

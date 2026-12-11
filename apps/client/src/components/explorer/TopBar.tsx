@@ -14,7 +14,6 @@ interface TopBarProps {
   activeTabId?: string;
   onSwitchTab?: (tabId: string) => void;
   onCloseTab?: (tabId: string) => void;
-  'data-tour'?: string;
   // Cross-tab selection
   crossTabTotalCount?: number;
   crossTabTabCount?: number;
@@ -27,7 +26,6 @@ const TopBar = React.memo(
   forwardRef<TopBarHandle, TopBarProps>(
     (
       {
-        'data-tour': dataTour,
         crossTabTotalCount = 0,
         crossTabTabCount = 0,
         hasMultiTabSelection = false,
@@ -39,7 +37,7 @@ const TopBar = React.memo(
       const { t } = useTranslation();
       if (!hasMultiTabSelection || crossTabTotalCount <= 0) return null;
       return (
-        <div data-tour={dataTour} className="bg-surface-dim border-border flex-none border-b">
+        <div className="bg-surface-dim border-border flex-none border-b">
           {/* browse: no title bar (Hyprland's tabs hold the window; no window buttons) */}
           {/* Cross-tab selection floating action bar */}
           {hasMultiTabSelection && crossTabTotalCount > 0 && (

@@ -58,9 +58,6 @@ export const DROPDOWN_BLUR_DELAY_MS = 200;
 /** Debounce delay for window resize events (ms) */
 export const RESIZE_DEBOUNCE_MS = 150;
 
-/** Delay before auto-starting onboarding tour (ms) */
-export const TOUR_START_DELAY_MS = 800;
-
 // ── Layout constants ─────────────────────────────────────────────────────────
 
 /** Minimum left sidebar width (px) */

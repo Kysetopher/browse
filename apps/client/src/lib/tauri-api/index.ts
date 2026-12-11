@@ -141,16 +141,6 @@ export class TauriAPI {
   static updateShortcut = system.updateShortcut;
   static resetShortcuts = system.resetShortcuts;
   static resetSingleShortcut = system.resetSingleShortcut;
-  static enableVersioning = system.enableVersioning;
-  static disableVersioning = system.disableVersioning;
-  static createVersion = system.createVersion;
-  static listVersions = system.listVersions;
-  static restoreVersion = system.restoreVersion;
-  static deleteVersion = system.deleteVersion;
-  static getVersioningConfig = system.getVersioningConfig;
-  static updateVersioningConfig = system.updateVersioningConfig;
-  static deleteAllVersions = system.deleteAllVersions;
-  static readVersionContent = system.readVersionContent;
   static setDefaultFolderHandler = system.setDefaultFolderHandler;
   static addContextMenuEntry = system.addContextMenuEntry;
   static removeContextMenuEntry = system.removeContextMenuEntry;

@@ -12,9 +12,8 @@ import {
 } from '@chris/ui';
 import { useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
-import { Search, Keyboard, History, Settings2, FileCode } from 'lucide-react';
+import { Search, Keyboard, Settings2, FileCode } from 'lucide-react';
 import TokenizerSettings from '@/components/TokenizerSettings';
-import VersioningSettings from '@/components/settings/VersioningSettings';
 import ShortcutsSettingsPanel from '@/components/settings/ShortcutsSettings';
 import GeneralSettings from '@/components/settings/GeneralSettings';
 import ExplorerSettings from '@/components/settings/ExplorerSettings';
@@ -22,7 +21,7 @@ import FileAssociationsSettings from '@/components/settings/FileAssociationsSett
 import { loadFontSize } from '@/lib/utils';
 import { AppSettings, DEFAULT_SETTINGS, SETTINGS_KEY } from '@/components/settings/shared';
 
-export type SettingsTab = 'general' | 'file-associations' | 'indexing' | 'shortcuts' | 'versioning';
+export type SettingsTab = 'general' | 'file-associations' | 'indexing' | 'shortcuts';
 
 /** The settings sections, for the left sidebar (Settings opens these below it, like the
  * Application Harness nav). Icons are @chris/ui IconNames. */
@@ -31,7 +30,6 @@ export const SETTINGS_SECTIONS: { id: SettingsTab; labelKey: string; icon: IconN
   { id: 'file-associations', labelKey: 'settings.tabs.fileAssociations', icon: 'file' },
   { id: 'indexing', labelKey: 'settings.tabs.indexing', icon: 'search' },
   { id: 'shortcuts', labelKey: 'settings.tabs.shortcuts', icon: 'code' },
-  { id: 'versioning', labelKey: 'settings.tabs.versioning', icon: 'history' },
 ];
 
 /** `xplorer://settings` (General) or `xplorer://settings/<section>` */
@@ -70,12 +68,6 @@ const buildTabs = (t: (key: string) => string): TabDef[] => [
     label: t('settings.tabs.shortcuts'),
     icon: Keyboard,
     description: t('settings.tabs.shortcutsDesc'),
-  },
-  {
-    id: 'versioning',
-    label: t('settings.tabs.versioning'),
-    icon: History,
-    description: t('settings.tabs.versioningDesc'),
   },
 ];
 
@@ -135,8 +127,6 @@ const Settings = ({ section }: { section?: SettingsTab } = {}) => {
         );
       case 'shortcuts':
         return <ShortcutsSettingsPanel />;
-      case 'versioning':
-        return <VersioningSettings />;
     }
   };
 

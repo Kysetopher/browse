@@ -49,12 +49,6 @@ vi.mock('@/hooks/use-vim-mode', () => ({
   setVimLearningModeSetting: vi.fn(),
 }));
 
-// Mock tour hooks
-vi.mock('@/hooks/use-tour', () => ({
-  startTour: vi.fn(),
-  resetTourCompleted: vi.fn(),
-}));
-
 // Mock heavy sub-components that are not the focus of this test
 vi.mock('@/components/TokenizerSettings', () => ({
   default: () => <div data-testid="tokenizer-settings">Tokenizer Settings</div>,
@@ -62,10 +56,6 @@ vi.mock('@/components/TokenizerSettings', () => ({
 
 vi.mock('@/components/KeyboardShortcutsSettings', () => ({
   default: () => <div data-testid="keyboard-shortcuts-settings">Keyboard Shortcuts Settings</div>,
-}));
-
-vi.mock('@/components/settings/VersioningSettings', () => ({
-  default: () => <div data-testid="versioning-settings">Versioning Settings</div>,
 }));
 
 import Settings from '@/pages/settings';
@@ -134,7 +124,6 @@ describe('Settings Page', () => {
         expect(navSection.getByText('Context Menu')).toBeInTheDocument();
         expect(navSection.getByText('Indexing')).toBeInTheDocument();
         expect(navSection.getByText('Shortcuts')).toBeInTheDocument();
-        expect(navSection.getByText('Versioning')).toBeInTheDocument();
       });
     });
 
@@ -219,20 +208,6 @@ describe('Settings Page', () => {
 
       await waitFor(() => {
         expect(screen.getByTestId('context-menu-rules')).toBeInTheDocument();
-      });
-    });
-
-    it('switches to Versioning tab and shows VersioningSettings', async () => {
-      render(<Settings />);
-
-      await waitFor(() => {
-        expect(document.querySelector('nav')).toBeInTheDocument();
-      });
-
-      clickSidebarTab('Versioning');
-
-      await waitFor(() => {
-        expect(screen.getByTestId('versioning-settings')).toBeInTheDocument();
       });
     });
   });
