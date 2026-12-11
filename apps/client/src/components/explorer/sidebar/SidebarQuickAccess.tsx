@@ -15,7 +15,7 @@ interface UserDirectories {
   music: string;
 }
 
-/** The nav buttons right under the search bar: Home, GitHub, System (~/system), Downloads, Settings (+ its sections). */
+/** The nav buttons right under the search bar: Home, GitHub, System (~/system), src (~/src), Downloads, Settings (+ its sections). */
 interface SidebarQuickAccessProps {
   currentPath: string;
   navigateToPath: (path: string) => void;
@@ -65,6 +65,11 @@ const SidebarQuickAccess = ({ currentPath, navigateToPath }: SidebarQuickAccessP
           path: `${userDirectories.home + PATH_SEPARATOR}system`,
           icon: 'monitor',
           label: 'System',
+        },
+        {
+          path: `${userDirectories.home + PATH_SEPARATOR}src`,
+          icon: 'code',
+          label: 'src',
         },
         { path: userDirectories.downloads, icon: 'download', label: t('sidebar.downloads') },
       ] as const)

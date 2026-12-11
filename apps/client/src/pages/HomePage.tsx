@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type RecentFile } from '@/lib/tauri-api';
 import { formatFileSize, applyTheme } from '@/lib/utils';
-import { Github as GitHubIcon, Monitor as MonitorIcon } from 'lucide-react';
+import { Github as GitHubIcon, Monitor as MonitorIcon, Code as CodeIcon } from 'lucide-react';
 import { isWindows, PATH_SEPARATOR } from '@/lib/constants';
 import { useAllThemes } from '@/lib/theme-registry';
 import { useToast } from '@/hooks/use-toast';
@@ -334,7 +334,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
     });
   };
 
-  // Chris's quick access: GitHub, System (~/system), Downloads
+  // Chris's quick access: GitHub, System (~/system), src (~/src), Downloads
   const quickAccessFolders = userDirectories
     ? [
         {
@@ -347,6 +347,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
           path: `${userDirectories.home + PATH_SEPARATOR}system`,
           icon: MonitorIcon,
         },
+        { name: 'src', path: `${userDirectories.home + PATH_SEPARATOR}src`, icon: CodeIcon },
         { name: t('sidebar.downloads'), path: userDirectories.downloads, icon: DownloadIcon },
       ]
     : [];
