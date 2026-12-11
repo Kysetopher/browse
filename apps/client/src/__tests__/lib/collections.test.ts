@@ -72,11 +72,10 @@ describe('collections CRUD', () => {
     expect(all[0].id).toBe(col.id);
   });
 
-  it('creates collection with default icon, basePath, and color', () => {
+  it('creates collection with default icon and basePath', () => {
     const col = createCollection('Empty', []);
     expect(col.icon).toBe('Folder');
     expect(col.basePath).toBe('');
-    expect(col.color).toBe('#3b82f6');
   });
 
   it('retrieves a collection by id', () => {
@@ -221,7 +220,6 @@ describe('matchesCollection', () => {
       id: 'test',
       name: 'Test',
       icon: '',
-      color: '#3b82f6',
       basePath: '',
       createdAt: 0,
       updatedAt: 0,
@@ -239,7 +237,6 @@ describe('matchesCollection', () => {
       id: 'test',
       name: 'Test',
       icon: '',
-      color: '#3b82f6',
       basePath: '',
       createdAt: 0,
       updatedAt: 0,
@@ -257,7 +254,6 @@ describe('matchesCollection', () => {
       id: 'test',
       name: 'Test',
       icon: '',
-      color: '#3b82f6',
       basePath: '',
       createdAt: 0,
       updatedAt: 0,

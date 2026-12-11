@@ -33,8 +33,6 @@ export interface FileCollection {
   filters: CollectionFilter[];
   /** Base path to scan when the collection is opened. Empty string = current directory filter. */
   basePath: string;
-  /** Hex color for visual coding (used when applied as a filter). */
-  color: string;
   createdAt: number;
   updatedAt: number;
   /** Built-in collections cannot be deleted. */
@@ -79,7 +77,6 @@ export const createCollection = (
   filters: CollectionFilter[],
   icon: string = 'Folder',
   basePath: string = '',
-  color: string = '#3b82f6',
 ): FileCollection => {
   const collections = readAll();
   const now = Date.now();
@@ -89,7 +86,6 @@ export const createCollection = (
     icon,
     filters,
     basePath,
-    color,
     createdAt: now,
     updatedAt: now,
   };
@@ -267,17 +263,6 @@ export const COLLECTION_ICONS = [
   'Clock',
 ];
 
-export const COLLECTION_COLORS = [
-  '#ef4444', // red
-  '#f59e0b', // amber
-  '#10b981', // emerald
-  '#3b82f6', // blue
-  '#a855f7', // purple
-  '#ec4899', // pink
-  '#06b6d4', // cyan
-  '#64748b', // slate
-];
-
 // ── Built-in Collections (replaces former "Filter Presets") ─────────────────
 
 export const BUILTIN_COLLECTIONS: FileCollection[] = [
@@ -285,7 +270,6 @@ export const BUILTIN_COLLECTIONS: FileCollection[] = [
     id: 'builtin-large-files',
     name: 'Large Files',
     icon: 'Disc',
-    color: '#ef4444',
     filters: [{ type: 'size_gt', value: String(100 * 1024 * 1024) }],
     basePath: '',
     createdAt: 0,
@@ -296,7 +280,6 @@ export const BUILTIN_COLLECTIONS: FileCollection[] = [
     id: 'builtin-recent-files',
     name: 'Recent Files',
     icon: 'Clock',
-    color: '#3b82f6',
     filters: [{ type: 'modified_after', value: '__DYNAMIC_7_DAYS__' }],
     basePath: '',
     createdAt: 0,
@@ -307,7 +290,6 @@ export const BUILTIN_COLLECTIONS: FileCollection[] = [
     id: 'builtin-images',
     name: 'Images',
     icon: 'Image',
-    color: '#a855f7',
     filters: [{ type: 'extension', value: '.png,.jpg,.jpeg,.gif,.webp,.svg,.bmp' }],
     basePath: '',
     createdAt: 0,
@@ -318,7 +300,6 @@ export const BUILTIN_COLLECTIONS: FileCollection[] = [
     id: 'builtin-documents',
     name: 'Documents',
     icon: 'FileText',
-    color: '#f59e0b',
     filters: [{ type: 'extension', value: '.pdf,.doc,.docx,.txt,.md,.xlsx,.pptx' }],
     basePath: '',
     createdAt: 0,
@@ -329,7 +310,6 @@ export const BUILTIN_COLLECTIONS: FileCollection[] = [
     id: 'builtin-code-files',
     name: 'Code Files',
     icon: 'Laptop',
-    color: '#10b981',
     filters: [{ type: 'extension', value: '.js,.ts,.tsx,.jsx,.py,.rs,.go,.java,.cpp,.c,.h' }],
     basePath: '',
     createdAt: 0,

@@ -6,7 +6,6 @@ import {
   type CollectionFilter,
   FILTER_TYPES,
   COLLECTION_ICONS,
-  COLLECTION_COLORS,
   filterTypeLabel,
   filterValuePlaceholder,
   matchesFilter,
@@ -112,17 +111,6 @@ const S = {
       : 'var(--color-surface-dim)',
     cursor: 'pointer',
     transition: 'all 120ms ease',
-  }),
-  colorBtn: (hexColor: string, selected: boolean) => ({
-    width: '32px',
-    height: '32px',
-    borderRadius: '8px',
-    border: selected ? '2px solid var(--color-foreground)' : '2px solid transparent',
-    backgroundColor: hexColor,
-    cursor: 'pointer',
-    transition: 'all 120ms ease',
-    outline: selected ? `2px solid ${hexColor}` : 'none',
-    outlineOffset: '2px',
   }),
   section: {
     marginBottom: '16px',
@@ -247,7 +235,6 @@ const CollectionEditorDialogInner = ({
 
   const [name, setName] = useState(collection?.name ?? '');
   const [icon, setIcon] = useState(collection?.icon ?? COLLECTION_ICONS[0]);
-  const [color, setColor] = useState(collection?.color ?? COLLECTION_COLORS[3]);
   const [filters, setFilters] = useState<CollectionFilter[]>(
     collection?.filters ?? [{ type: 'extension', value: '' }],
   );
@@ -258,7 +245,6 @@ const CollectionEditorDialogInner = ({
     if (collection) {
       setName(collection.builtin ? '' : collection.name);
       setIcon(collection.icon);
-      setColor(collection.color ?? COLLECTION_COLORS[3]);
       setFilters(
         collection.filters.length > 0
           ? [...collection.filters]
@@ -268,7 +254,6 @@ const CollectionEditorDialogInner = ({
     } else {
       setName('');
       setIcon(COLLECTION_ICONS[0]);
-      setColor(COLLECTION_COLORS[3]);
       setFilters([{ type: 'extension', value: '' }]);
       setBasePath(currentPath);
     }
@@ -315,12 +300,11 @@ const CollectionEditorDialogInner = ({
       updateCollection(collection.id, {
         name: name.trim(),
         icon,
-        color,
         filters: cleanFilters,
         basePath,
       });
     } else {
-      createCollection(name.trim(), cleanFilters, icon, basePath, color);
+      createCollection(name.trim(), cleanFilters, icon, basePath);
     }
     onClose();
   };
@@ -407,22 +391,6 @@ const CollectionEditorDialogInner = ({
                 >
                   {renderIcon(ic, 16)}
                 </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Color */}
-          <div style={S.section}>
-            <label style={S.label}>{t('dialogs.collection.colorLabel')}</label>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              {COLLECTION_COLORS.map((c) => (
-                <button
-                  key={c}
-                  style={S.colorBtn(c, color === c)}
-                  onClick={() => setColor(c)}
-                  aria-label={t('dialogs.collection.selectColor', { color: c })}
-                  type="button"
-                />
               ))}
             </div>
           </div>

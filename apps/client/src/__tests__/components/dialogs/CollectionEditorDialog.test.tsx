@@ -22,17 +22,6 @@ vi.mock('@/lib/collections', () => {
     'Clock',
   ];
 
-  const COLLECTION_COLORS = [
-    '#ef4444',
-    '#f59e0b',
-    '#10b981',
-    '#3b82f6',
-    '#a855f7',
-    '#ec4899',
-    '#06b6d4',
-    '#64748b',
-  ];
-
   const FILTER_TYPES: CollectionFilter['type'][] = [
     'extension',
     'size_gt',
@@ -48,7 +37,6 @@ vi.mock('@/lib/collections', () => {
 
   return {
     COLLECTION_ICONS,
-    COLLECTION_COLORS,
     FILTER_TYPES,
     filterTypeLabel: vi.fn((type: string) => {
       const map: Record<string, string> = {
@@ -118,7 +106,6 @@ describe('CollectionEditorDialog', () => {
     id: 'col-123',
     name: 'My PDFs',
     icon: 'FileText',
-    color: '#3b82f6',
     filters: [{ type: 'extension', value: '.pdf' }],
     basePath: '/home/user/docs',
     createdAt: Date.now() - 10000,
@@ -354,7 +341,6 @@ describe('CollectionEditorDialog', () => {
         [{ type: 'extension', value: '.pdf' }],
         expect.any(String), // icon
         expect.any(String), // basePath
-        expect.any(String), // color
       );
       expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
     });

@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, ChevronDown, ChevronRight, GripHorizontal } from 'lucide-react';
+import { Icon, NavItem, PointMenu, SidebarSection, iconNames, type IconName } from '@chris/ui';
+import ResizeGrip from './ResizeGrip';
 import {
   getAllCollections,
   deleteCollection,
   isSmartFolder,
   type FileCollection,
 } from '@/lib/collections';
-import { renderIcon } from '@/lib/utils';
 import { useWindowEvent } from '@/hooks/use-window-event';
 import { useTranslation } from 'react-i18next';
 
@@ -23,6 +23,15 @@ interface SidebarCollectionsProps {
   onResizeStart: (sectionId: string, e: React.MouseEvent) => void;
 }
 
+const ICONS = new Set<string>(iconNames);
+
+/** A collection's icon is stored as a Lucide component name ("FileText"); the shared Icon wants "file-text". */
+const collectionIcon = (name: string): IconName => {
+  const kebab = name.replace(/(?<!^)(?=[A-Z0-9])/g, '-').toLowerCase();
+  return (ICONS.has(kebab) ? kebab : 'folder') as IconName;
+};
+
+/** Saved filters in the sidebar: a quick filter narrows the current folder, a smart folder opens its own view. */
 const SidebarCollections = ({
   currentPath,
   navigateToPath,
@@ -37,11 +46,9 @@ const SidebarCollections = ({
 }: SidebarCollectionsProps) => {
   const { t } = useTranslation();
   const [collections, setCollections] = useState<FileCollection[]>([]);
-  const [collectionContextMenu, setCollectionContextMenu] = useState<{
-    x: number;
-    y: number;
-    collection: FileCollection;
-  } | null>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number; collection: FileCollection } | null>(
+    null,
+  );
 
   useEffect(() => {
     setCollections(getAllCollections());
@@ -49,178 +56,88 @@ const SidebarCollections = ({
 
   useWindowEvent('collections-changed', () => setCollections(getAllCollections()));
 
-  useEffect(() => {
-    if (!collectionContextMenu) return;
-    const close = () => setCollectionContextMenu(null);
-    document.addEventListener('click', close, { once: true });
-    return () => document.removeEventListener('click', close);
-  }, [collectionContextMenu]);
-
   return (
     <>
-      <div
-        className="border-border border-b"
+      <SidebarSection
+        divider
+        title={t('sidebar.collections')}
+        collapsible
+        open={!collapsed}
+        onOpenChange={onToggleCollapsed}
         role="region"
         aria-label="Collections"
         data-sidebar-section="collections"
-      >
-        <div className="flex items-center justify-between">
-          <button
-            className="text-text-dim hover:bg-hover/50 flex flex-1 items-center px-3 py-1.5 text-[10px] font-semibold tracking-widest uppercase transition-colors"
-            onClick={onToggleCollapsed}
-            aria-expanded={!collapsed}
-            aria-label="Toggle collections"
-          >
-            {collapsed ? (
-              <ChevronRight className="mr-1 h-3 w-3 flex-shrink-0" />
-            ) : (
-              <ChevronDown className="mr-1 h-3 w-3 flex-shrink-0" />
-            )}
-            {t('sidebar.collections')}
-          </button>
-          {onCreateCollection && !collapsed && (
+        action={
+          onCreateCollection ? (
             <button
+              type="button"
               onClick={onCreateCollection}
-              className="text-text-dim hover:text-foreground mr-2 transition-colors"
+              className="text-text-dim hover:text-foreground p-0.5 transition-colors"
               title="Create new collection"
               aria-label="Create new collection"
-              style={{ padding: '2px' }}
             >
-              <Plus size={13} />
+              <Icon name="plus" size="sm" />
             </button>
-          )}
-        </div>
-        {!collapsed && (
-          <div
-            className="space-y-0.5 overflow-y-auto px-3 pb-2"
-            style={sectionHeight ? { maxHeight: sectionHeight } : undefined}
-          >
-            {collections.length === 0 ? (
-              <p className="text-muted-foreground py-1 text-xs">{t('sidebar.noCollections')}</p>
-            ) : (
-              collections.map((col) => {
-                const smartFolder = isSmartFolder(col);
-                const isActive = smartFolder
-                  ? currentPath === `collection://${col.id}`
-                  : activeCollectionFilter?.id === col.id;
-                return (
-                  <div
-                    key={col.id}
-                    className={`group flex w-full cursor-pointer items-center rounded px-2 py-1 text-xs transition-colors ${
-                      isActive ? 'text-foreground' : 'hover:bg-hover text-foreground'
-                    }`}
-                    style={{
-                      borderLeft: (() => {
-                        if (isActive && !smartFolder) return `3px solid ${col.color}`;
-                        if (isActive && smartFolder) return '3px solid var(--color-foreground)';
-                        return '3px solid transparent';
-                      })(),
-                      backgroundColor: (() => {
-                        if (!isActive) return undefined;
-                        return smartFolder
-                          ? 'color-mix(in srgb, var(--color-primary) 15%, transparent)'
-                          : `${col.color}15`;
-                      })(),
-                    }}
-                    onClick={() => {
-                      if (smartFolder) {
-                        navigateToPath(`collection://${col.id}`);
-                      } else {
-                        onToggleCollectionFilter?.(col);
-                      }
-                    }}
-                    onContextMenu={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      if (!col.builtin) {
-                        setCollectionContextMenu({
-                          x: e.clientX,
-                          y: e.clientY,
-                          collection: col,
-                        });
-                      }
-                    }}
-                    title={`${col.name} - ${col.filters.length} filter${col.filters.length !== 1 ? 's' : ''}${smartFolder ? ' (smart folder)' : ' (quick filter)'}`}
-                  >
-                    <span className="mr-2 flex-shrink-0 text-sm" aria-hidden="true">
-                      {renderIcon(col.icon, 14)}
-                    </span>
-                    <span className="flex-1 truncate">{col.name}</span>
-                    {isActive && !smartFolder && (
-                      <span
-                        className="ml-auto flex-shrink-0"
-                        style={{
-                          width: '6px',
-                          height: '6px',
-                          borderRadius: '50%',
-                          backgroundColor: col.color,
-                        }}
-                      />
-                    )}
-                    {smartFolder && (
-                      <span
-                        className="text-text-dim bg-surface-dim ml-auto flex-shrink-0 rounded-full px-1.5 py-0 text-[10px]"
-                        style={{ minWidth: '18px', textAlign: 'center' }}
-                      >
-                        {col.filters.length}
-                      </span>
-                    )}
-                  </div>
-                );
-              })
-            )}
-          </div>
+          ) : undefined
+        }
+        bodyClassName="overflow-y-auto pb-1"
+        bodyStyle={sectionHeight ? { maxHeight: sectionHeight } : undefined}
+        footer={<ResizeGrip onMouseDown={(e) => onResizeStart('collections', e)} />}
+      >
+        {collections.length === 0 ? (
+          <p className="text-muted-foreground px-2 py-1 text-xs">{t('sidebar.noCollections')}</p>
+        ) : (
+          collections.map((col) => {
+            const smartFolder = isSmartFolder(col);
+            const isActive = smartFolder
+              ? currentPath === `collection://${col.id}`
+              : activeCollectionFilter?.id === col.id;
+            const filters = `${col.filters.length} filter${col.filters.length !== 1 ? 's' : ''}`;
+            return (
+              <NavItem
+                key={col.id}
+                icon={collectionIcon(col.icon)}
+                active={isActive}
+                count={smartFolder ? col.filters.length : undefined}
+                aria-pressed={smartFolder ? undefined : isActive}
+                title={`${col.name} - ${filters}${smartFolder ? ' (smart folder)' : ' (quick filter)'}`}
+                onClick={() => {
+                  if (smartFolder) navigateToPath(`collection://${col.id}`);
+                  else onToggleCollectionFilter?.(col);
+                }}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (!col.builtin) setMenu({ x: e.clientX, y: e.clientY, collection: col });
+                }}
+              >
+                {col.name}
+              </NavItem>
+            );
+          })
         )}
-        {/* Resize handle */}
-        {!collapsed && (
-          <div
-            className="hover:bg-selection/30 group flex h-2 cursor-row-resize items-center justify-center transition-colors"
-            onMouseDown={(e) => onResizeStart('collections', e)}
-          >
-            <GripHorizontal className="text-text-dim/20 group-hover:text-text-dim/60 h-3 w-4 transition-colors" />
-          </div>
-        )}
-      </div>
+      </SidebarSection>
 
-      {/* Collection context menu (inline) */}
-      {collectionContextMenu && (
-        <div
-          style={{
-            position: 'fixed',
-            left: collectionContextMenu.x,
-            top: collectionContextMenu.y,
-            zIndex: 9999,
-            minWidth: '120px',
-            borderRadius: '8px',
-            backgroundColor: 'var(--color-surface-dim)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-            border: '1px solid var(--color-border)',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
-            padding: '4px',
-            animation: 'fadeIn 100ms ease-out',
-          }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button
-            className="text-foreground hover:bg-hover flex w-full items-center rounded px-3 py-1.5 text-xs transition-colors"
-            onClick={() => {
-              if (onEditCollection) onEditCollection(collectionContextMenu.collection);
-              setCollectionContextMenu(null);
-            }}
-          >
-            Edit
-          </button>
-          <button
-            className="text-bad hover:bg-hover flex w-full items-center rounded px-3 py-1.5 text-xs transition-colors"
-            onClick={() => {
-              deleteCollection(collectionContextMenu.collection.id);
-              setCollectionContextMenu(null);
-            }}
-          >
-            Delete
-          </button>
-        </div>
+      {menu && (
+        <PointMenu
+          at={{ x: menu.x, y: menu.y }}
+          onClose={() => setMenu(null)}
+          items={[
+            {
+              id: 'edit',
+              label: 'Edit',
+              icon: 'pencil',
+              visible: !!onEditCollection,
+              onSelect: () => onEditCollection?.(menu.collection),
+            },
+            {
+              id: 'delete',
+              label: 'Delete',
+              icon: 'trash-2',
+              onSelect: () => deleteCollection(menu.collection.id),
+            },
+          ]}
+        />
       )}
     </>
   );

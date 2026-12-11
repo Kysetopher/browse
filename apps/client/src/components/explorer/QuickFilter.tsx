@@ -53,8 +53,8 @@ const QuickFilter = ({
         style={
           activeCollectionFilter
             ? {
-                backgroundColor: `${activeCollectionFilter.color}20`,
-                border: `1px solid ${activeCollectionFilter.color}40`,
+                backgroundColor: 'var(--color-selection)',
+                border: '1px solid var(--color-border)',
               }
             : undefined
         }
@@ -118,8 +118,10 @@ const QuickFilter = ({
                 className="flex w-full items-center rounded px-3 py-1.5 text-xs transition-colors"
                 style={{
                   color: 'var(--color-foreground)',
-                  backgroundColor: isActive ? `${col.color}15` : 'transparent',
-                  borderLeft: isActive ? `3px solid ${col.color}` : '3px solid transparent',
+                  backgroundColor: isActive ? 'var(--color-selection)' : 'transparent',
+                  borderLeft: isActive
+                    ? '3px solid var(--color-foreground)'
+                    : '3px solid transparent',
                 }}
                 onMouseEnter={(e) => {
                   if (!isActive) {
@@ -153,7 +155,7 @@ const QuickFilter = ({
                       width: '6px',
                       height: '6px',
                       borderRadius: '50%',
-                      backgroundColor: col.color,
+                      backgroundColor: 'var(--color-foreground)',
                       marginLeft: '8px',
                       flexShrink: 0,
                     }}
