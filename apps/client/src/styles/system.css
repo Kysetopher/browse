@@ -35,6 +35,15 @@ body {
   -webkit-backdrop-filter: none !important;
 }
 
+/* …except switches and radio dots, which stay round like in the other apps (@chris/ui) */
+[role="switch"],
+[role="switch"] > *,
+[role="radio"],
+[role="radio"] > *,
+input[type="radio"] {
+  border-radius: 9999px !important;
+}
+
 ::selection {
   background: var(--color-selection);
   color: var(--color-foreground);
