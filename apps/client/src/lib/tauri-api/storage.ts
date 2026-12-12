@@ -89,6 +89,3 @@ export const getAllMetadataKeys = async (): Promise<string[]> =>
   await transport('get_all_metadata_keys');
 
 // ── Chat-as-Files operations ────────────────────────────────────────────────
-
-export const createChatFile = async (directory: string, title?: string): Promise<string> =>
-  await transport('create_chat_file', { directory, title: title || null });

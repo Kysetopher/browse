@@ -6,10 +6,8 @@
 //   - tags:               File tags & hierarchical tag categories
 //   - notes:              File notes & file annotations
 //   - metadata:           Custom metadata fields
-//   - chat_files:         Chat-as-files (filesystem-backed)
 
 mod bookmarks;
-pub mod chat_files;
 mod metadata;
 mod notes;
 mod recent;

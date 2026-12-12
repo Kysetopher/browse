@@ -5,10 +5,7 @@ import GalleryView from '@/components/explorer/GalleryView';
 import type { FileEntry } from '@/lib/tauri-api';
 
 vi.mock('@/lib/tauri-api', () => ({
-  TauriAPI: {
-    getAIIndexEntry: vi.fn(() => Promise.resolve(null)),
-    triggerAIIndexing: vi.fn(() => Promise.resolve()),
-  },
+  TauriAPI: {},
 }));
 
 vi.mock('@/hooks/use-draggable', () => ({

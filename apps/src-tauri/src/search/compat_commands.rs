@@ -6,12 +6,11 @@
 
 use super::SearchResult;
 
-use super::compat_engine::{get_ai_pipeline, get_search_engine};
+use super::compat_engine::get_search_engine;
 use super::compat_types::{
     EnhancedSearchResult, TokenizerSettings, TokenizerStats, DEFAULT_SEARCH_LIMIT,
 };
 
-use super::ai_pipeline::AIIndexEntry;
 
 #[tauri::command]
 pub async fn set_tokenizer_settings(settings: TokenizerSettings) -> Result<(), String> {
@@ -122,45 +121,4 @@ pub async fn add_whitelisted_path(path: String) -> Result<(), String> {
     })
     .await
     .map_err(|e| e.to_string())?
-}
-
-// ===== AI Tauri commands =====================================================
-
-#[tauri::command]
-pub async fn trigger_ai_indexing(
-    paths: Vec<String>,
-    provider: Option<String>,
-    api_key: Option<String>,
-    model: Option<String>,
-) -> Result<(), String> {
-    tokio::task::spawn_blocking(move || {
-        let pipeline = get_ai_pipeline();
-        pipeline.queue_files(paths);
-
-        let config = provider.map(|p| {
-            use super::ai_pipeline::{VisionProvider, VisionProviderConfig};
-            let prov = match p.as_str() {
-                "claude" => VisionProvider::Claude,
-                "openai" => VisionProvider::Openai,
-                _ => VisionProvider::Ollama,
-            };
-            VisionProviderConfig {
-                provider: prov,
-                api_key,
-                model,
-            }
-        });
-
-        pipeline.start_processing(config);
-        Ok(())
-    })
-    .await
-    .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
-pub async fn get_ai_index_entry(path: String) -> Result<Option<AIIndexEntry>, String> {
-    tokio::task::spawn_blocking(move || Ok(get_ai_pipeline().get_entry(&path)))
-        .await
-        .map_err(|e| e.to_string())?
 }

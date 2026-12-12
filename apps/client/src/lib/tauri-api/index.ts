@@ -94,8 +94,6 @@ export class TauriAPI {
   static setSearchContext = search.setSearchContext;
   static addWhitelistedPath = search.addWhitelistedPath;
   static enhancedSearch = search.enhancedSearch;
-  static triggerAIIndexing = search.triggerAIIndexing;
-  static getAIIndexEntry = search.getAIIndexEntry;
 
   // ── Git ─────────────────────────────────────────────────────────────────
   static findGitRepository = git.findGitRepository;
@@ -122,7 +120,6 @@ export class TauriAPI {
   static getFileMetadata = storage.getFileMetadata;
   static setFileMetadata = storage.setFileMetadata;
   static getAllMetadataKeys = storage.getAllMetadataKeys;
-  static createChatFile = storage.createChatFile;
 
   // ── System ──────────────────────────────────────────────────────────────
   static executeCommand = system.executeCommand;

@@ -238,8 +238,6 @@ fn main() {
             browse::search::compat_commands::set_search_context,
             browse::search::compat_commands::add_whitelisted_path,
             // AI indexing (new search engine v2 pipeline)
-            browse::search::compat_commands::trigger_ai_indexing,
-            browse::search::compat_commands::get_ai_index_entry,
             // Shortcut operations
             shortcuts::get_shortcuts,
             shortcuts::update_shortcut,
@@ -292,7 +290,6 @@ fn main() {
             storage::set_file_metadata,
             storage::get_all_metadata_keys,
             // Chat-as-Files operations
-            storage::chat_files::create_chat_file,
             // Encryption operations
             operations::encrypt_file,
             operations::decrypt_file,

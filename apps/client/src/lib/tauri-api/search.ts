@@ -2,7 +2,6 @@ import { transport } from '../transport';
 import type {
   SearchResult,
   EnhancedSearchResult,
-  AIIndexEntry,
   TokenIndex,
   TokenizerSettings,
   GrepSearchMatch,
@@ -64,21 +63,3 @@ export const enhancedSearch = async (
     language: language || null,
     limit: limit || null,
   });
-
-// ── AI Index ────────────────────────────────────────────────────────────────
-
-export const triggerAIIndexing = async (
-  paths: string[],
-  provider?: 'ollama' | 'claude' | 'openai',
-  apiKey?: string,
-  model?: string,
-): Promise<void> =>
-  await transport('trigger_ai_indexing', {
-    paths,
-    provider: provider || null,
-    apiKey: apiKey || null,
-    model: model || null,
-  });
-
-export const getAIIndexEntry = async (path: string): Promise<AIIndexEntry | null> =>
-  await transport('get_ai_index_entry', { path });

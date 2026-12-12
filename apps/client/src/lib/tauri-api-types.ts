@@ -322,17 +322,6 @@ export interface EnhancedSearchResult {
   total_scanned: number;
 }
 
-// ── AI Index types ───────────────────────────────────────────────────────────
-
-export interface AIIndexEntry {
-  path: string;
-  description?: string;
-  extracted_text?: string;
-  tags: string[];
-  model_used: string;
-  indexed_at: number;
-}
-
 // ── Progress types ───────────────────────────────────────────────────────────
 
 export interface IndexingProgress {

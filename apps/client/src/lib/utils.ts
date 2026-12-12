@@ -32,7 +32,6 @@ import {
   FolderTree,
   GalleryHorizontal,
   Columns,
-  MessageSquare,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -129,8 +128,6 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
     case 'bat':
     case 'cmd':
       return icon(Zap, 'text-muted-foreground');
-    case 'chat':
-      return icon(MessageSquare, 'text-muted-foreground');
     default:
       return icon(FileIcon, 'text-text-dim');
   }
