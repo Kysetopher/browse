@@ -72,6 +72,18 @@ const loadLayout = (): SplitLayoutState => {
           if (typedParsed.maximizedGroupId === undefined) {
             typedParsed.maximizedGroupId = null;
           }
+          // Splitting was removed: a layout saved with several panes reopens as its active pane alone.
+          if (leafIds.length > 1) {
+            const keep = typedParsed.groups[typedParsed.activeGroupId]
+              ? typedParsed.activeGroupId
+              : leafIds[0];
+            return {
+              rootNode: { type: 'leaf', groupId: keep },
+              groups: { [keep]: typedParsed.groups[keep] },
+              activeGroupId: keep,
+              maximizedGroupId: null,
+            };
+          }
           return typedParsed;
         }
       }

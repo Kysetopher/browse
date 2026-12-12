@@ -238,21 +238,12 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
           }
         }
       },
-      // browse has no tabs: a folder opens in a new window (a tab in the desktop's window panel)
+      // browse has no tabs: a folder opens as a new desktop tab (a browse window in this window's tab group)
       openInNewTab: (file: FileEntry) => {
-        if (file.is_dir) {
-          TauriAPI.openNewWindow(file.path).catch((err) =>
-            console.error('Failed to open new window:', err),
-          );
-          return;
-        }
-        const newTab: TabItem = {
-          id: `${file.path}-${Date.now()}`,
-          name: file.name,
-          path: file.path,
-          type: 'file',
-        };
-        splitLayoutRef.current.addTab(activeGroupIdRef.current, newTab, true);
+        if (!file.is_dir) return;
+        TauriAPI.openNewWindow(file.path).catch((err) =>
+          console.error('Failed to open new window:', err),
+        );
       },
       openInEditor: (file: FileEntry) => {
         dialogsRef.current.openPreview(file);

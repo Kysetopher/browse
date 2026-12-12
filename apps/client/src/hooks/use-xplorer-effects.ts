@@ -142,8 +142,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     navigateForwardInHistory,
     setCurrentPath,
     handleFileDoubleClick: _handleFileDoubleClick,
-    splitLayoutRef,
-    activeGroupRef,
     splitLayout,
     activeGroup,
     activeTabObj,
@@ -360,27 +358,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     },
     'file-explorer',
   );
-
-  // ── Split-pane keyboard shortcuts ─────────────────────────────────────────
-  useEffect(() => {
-    const handleSplitShortcuts = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) {
-        return;
-      }
-      if (e.ctrlKey && e.key === '\\') {
-        e.preventDefault();
-        const ag = activeGroupRef.current;
-        if (e.shiftKey) {
-          splitLayoutRef.current.splitGroup(ag.id, 'horizontal');
-        } else {
-          splitLayoutRef.current.splitGroup(ag.id, 'vertical');
-        }
-      }
-    };
-    document.addEventListener('keydown', handleSplitShortcuts);
-    return () => document.removeEventListener('keydown', handleSplitShortcuts);
-  }, [activeGroupRef, splitLayoutRef]);
 
   // ── Command Palette, Quick Look, Undo/Redo ────────────────────────────────
   useEffect(() => {

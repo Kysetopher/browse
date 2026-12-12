@@ -249,12 +249,15 @@ export class ContextMenuFactory {
         action: () => this.actions.openFile(file),
       });
 
-      items.push({
-        id: 'open-new-tab',
-        label: i18n.t('contextMenu.openInNewTab'),
-        icon: mi(ExternalLink),
-        action: () => this.actions.openInNewTab(file),
-      });
+      // A folder opens as a new desktop tab (another browse window in this window's tab group).
+      if (file.is_dir) {
+        items.push({
+          id: 'open-new-tab',
+          label: i18n.t('contextMenu.openInNewTab'),
+          icon: mi(ExternalLink),
+          action: () => this.actions.openInNewTab(file),
+        });
+      }
 
       if (!file.is_dir && isEditableFile(file)) {
         items.push({

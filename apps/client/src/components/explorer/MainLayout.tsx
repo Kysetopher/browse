@@ -279,8 +279,6 @@ const MainLayout = (props: MainLayoutProps) => {
         onAddTab: (_groupId: string) => {
           TauriAPI.openNewWindow().catch((err) => console.error('Failed to open new window:', err));
         },
-        onSplitHorizontal: (groupId: string) => splitLayout.splitGroup(groupId, 'horizontal'),
-        onSplitVertical: (groupId: string) => splitLayout.splitGroup(groupId, 'vertical'),
         onCloseGroup: splitLayout.closeGroup,
         onSetActiveGroup: splitLayout.setActiveGroup,
         onNavigate: splitLayout.navigate,

@@ -94,8 +94,6 @@ interface EditorGroupPaneProps {
   onSwitchTab: (groupId: string, tabId: string) => void;
   onCloseTab: (groupId: string, tabId: string) => void;
   onAddTab: (groupId: string) => void;
-  onSplitHorizontal: (groupId: string) => void;
-  onSplitVertical: (groupId: string) => void;
   onCloseGroup: (groupId: string) => void;
   onSetActiveGroup: (groupId: string) => void;
   onNavigate: (groupId: string, path: string, name: string) => void;
@@ -141,8 +139,6 @@ const EditorGroupPane = ({
   onSwitchTab,
   onCloseTab,
   onAddTab,
-  onSplitHorizontal,
-  onSplitVertical,
   onCloseGroup,
   onSetActiveGroup,
   onNavigate,
@@ -554,8 +550,6 @@ const EditorGroupPane = ({
           onSwitchTab={(tabId) => onSwitchTab(group.id, tabId)}
           onCloseTab={(tabId) => onCloseTab(group.id, tabId)}
           onAddTab={() => onAddTab(group.id)}
-          onSplitHorizontal={() => onSplitHorizontal(group.id)}
-          onSplitVertical={() => onSplitVertical(group.id)}
           onCloseGroup={() => onCloseGroup(group.id)}
           onFocus={() => {
             if (!isActive) onSetActiveGroup(group.id);

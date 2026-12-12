@@ -31,8 +31,6 @@ export interface SplitActionsContextValue {
   onSwitchTab: (groupId: string, tabId: string) => void;
   onCloseTab: (groupId: string, tabId: string) => void;
   onAddTab: (groupId: string) => void;
-  onSplitHorizontal: (groupId: string) => void;
-  onSplitVertical: (groupId: string) => void;
   onCloseGroup: (groupId: string) => void;
   onSetActiveGroup: (groupId: string) => void;
   onNavigate: (groupId: string, path: string, name: string) => void;

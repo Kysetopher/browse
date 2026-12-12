@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, X, Columns, Rows, Pin, Maximize2, Minimize2, Link, Unlink } from 'lucide-react';
+import { Plus, X, Pin, Maximize2, Minimize2, Link, Unlink } from 'lucide-react';
 import type { TabItem } from '@/types/split-view';
 import type { CrossTabSelection } from '@/hooks/use-cross-tab-selection';
 import { useCrossTabSelectionContext } from '@/contexts/CrossTabSelectionContext';
@@ -16,8 +16,6 @@ interface PaneTabBarProps {
   onSwitchTab: (tabId: string) => void;
   onCloseTab: (tabId: string) => void;
   onAddTab: () => void;
-  onSplitHorizontal: () => void;
-  onSplitVertical: () => void;
   onCloseGroup: () => void;
   onFocus: () => void;
   onTogglePin?: (tabId: string) => void;
@@ -238,8 +236,6 @@ const PaneTabBar = ({
   onSwitchTab,
   onCloseTab,
   onAddTab,
-  onSplitHorizontal,
-  onSplitVertical,
   onCloseGroup,
   onFocus,
   onTogglePin,
@@ -511,8 +507,9 @@ const PaneTabBar = ({
                     return 'color-mix(in srgb, var(--color-foreground) 20%, var(--color-surface-dim))';
                   }
                   if (isActive) return 'var(--color-surface)';
-                  if (isPinned)
-                    {return 'color-mix(in srgb, var(--color-foreground) 8%, var(--color-surface-dim))';}
+                  if (isPinned) {
+                    return 'color-mix(in srgb, var(--color-foreground) 8%, var(--color-surface-dim))';
+                  }
                   return 'transparent';
                 })(),
                 borderBottom: (() => {
@@ -709,54 +706,6 @@ const PaneTabBar = ({
             {paneSyncEnabled ? <Link size={14} /> : <Unlink size={14} />}
           </button>
         )}
-        <button
-          onClick={onSplitHorizontal}
-          style={{
-            padding: 4,
-            borderRadius: 4,
-            border: 'none',
-            background: 'transparent',
-            cursor: 'pointer',
-            color: 'var(--color-text-dim)',
-            display: 'flex',
-            alignItems: 'center',
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
-          }}
-          title={t('splitView.splitRight')}
-        >
-          <Columns size={14} />
-        </button>
-        <button
-          onClick={onSplitVertical}
-          style={{
-            padding: 4,
-            borderRadius: 4,
-            border: 'none',
-            background: 'transparent',
-            cursor: 'pointer',
-            color: 'var(--color-text-dim)',
-            display: 'flex',
-            alignItems: 'center',
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
-          }}
-          title={t('splitView.splitDown')}
-        >
-          <Rows size={14} />
-        </button>
         {canClose && (
           <button
             onClick={handleToggleMaximize}
