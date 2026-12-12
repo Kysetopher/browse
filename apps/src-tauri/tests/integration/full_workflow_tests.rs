@@ -1,7 +1,7 @@
 use std::fs;
 use tempfile::TempDir;
-use xplorer::shortcuts::manager::*;
-use xplorer::shortcuts::types::*;
+use browse::shortcuts::manager::*;
+use browse::shortcuts::types::*;
 
 /// Test shortcuts manager with shortcut bindings and extension action creation
 #[test]

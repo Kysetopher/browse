@@ -1,4 +1,4 @@
-use xplorer::git::*;
+use browse::git::*;
 
 #[test]
 fn test_git_commit_serialization() {

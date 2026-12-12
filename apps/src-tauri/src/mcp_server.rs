@@ -5,7 +5,7 @@
 //! responses to stdout.  This allows Claude Code (and other MCP
 //! clients) to connect:
 //!
-//!     claude --mcp-server "xplorer --mcp-server"
+//!     claude --mcp-server "browse --mcp-server"
 //!
 //! Supported methods:
 //!   - `initialize`  — handshake, returns server capabilities
@@ -59,7 +59,7 @@ const INTERNAL_ERROR: i64 = -32603;
 // ─── MCP Protocol Constants ──────────────────────────────────────────────────
 
 const MCP_PROTOCOL_VERSION: &str = "2024-11-05";
-const SERVER_NAME: &str = "xplorer";
+const SERVER_NAME: &str = "browse";
 const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 // ─── Response Builders ───────────────────────────────────────────────────────

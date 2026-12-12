@@ -1,6 +1,6 @@
 //! browse as a file picker ("Open…" / "Save…" dialogs of other apps).
 //!
-//! The portal service (`portal.rs`, `xplorer --portal`) answers an app's file-chooser request by starting
+//! The portal service (`portal.rs`, `browse --portal`) answers an app's file-chooser request by starting
 //! browse with `BROWSE_PICK=<request file>`. browse then runs in picker mode: one window, a pick bar at the
 //! bottom, nothing saved to its own UI state. The user's answer is written to the request's `out` file and
 //! browse exits; the portal reads it and replies to the app.

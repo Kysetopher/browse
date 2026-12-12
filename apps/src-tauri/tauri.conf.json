@@ -1,7 +1,7 @@
 {
   "productName": "browse",
   "version": "0.99.1",
-  "identifier": "com.xplorer.app",
+  "identifier": "com.chris.browse",
   "build": {
     "beforeBuildCommand": "pnpm -w frontend:build",
     "frontendDist": "../client/dist",

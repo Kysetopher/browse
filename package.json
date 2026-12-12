@@ -1,7 +1,7 @@
 {
-  "name": "xplorer",
+  "name": "browse",
   "version": "1.0.0-alpha.1",
-  "description": "Xplorer - A modern, AI-powered file explorer built with Tauri and React",
+  "description": "browse: the file explorer (a fork of Xplorer)",
   "type": "module",
   "license": "AGPL-3.0",
   "engines": {

@@ -15,7 +15,7 @@ use super::compat_types::TokenizerSettings;
 fn data_dir() -> PathBuf {
     let dir = dirs::data_local_dir()
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("xplorer");
+        .join("browse");
     fs::create_dir_all(&dir).ok();
     dir
 }

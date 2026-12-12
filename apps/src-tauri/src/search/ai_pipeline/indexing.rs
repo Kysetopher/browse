@@ -254,7 +254,7 @@ impl AIPipeline {
 /// Path to the on-disk AI index file.
 fn ai_index_path() -> PathBuf {
     let base = dirs::data_local_dir().unwrap_or_else(|| PathBuf::from("."));
-    base.join("xplorer").join("ai_index.json")
+    base.join("browse").join("ai_index.json")
 }
 
 /// Atomically write the AI index to disk (write to temp, then rename).

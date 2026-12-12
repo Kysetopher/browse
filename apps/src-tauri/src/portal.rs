@@ -1,4 +1,4 @@
-//! `xplorer --portal`: browse's file-chooser portal backend.
+//! `browse --portal`: browse's file-chooser portal backend.
 //!
 //! Apps ask xdg-desktop-portal for a file dialog; with `org.freedesktop.impl.portal.FileChooser=browse` in the
 //! portal config it forwards the call here (D-Bus name `org.freedesktop.impl.portal.desktop.browse`). Each call
@@ -150,7 +150,7 @@ async fn run_picker(req: PickRequest, req_path: PathBuf) -> (u32, Variant) {
     if std::fs::write(&req_path, json).is_err() {
         return (RESPONSE_OTHER, empty);
     }
-    let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("xplorer"));
+    let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("browse"));
     let launcher = gio::SubprocessLauncher::new(gio::SubprocessFlags::NONE);
     launcher.setenv(PICK_ENV, &req_path, true);
     let child = match launcher.spawn(&[exe.as_os_str()]) {

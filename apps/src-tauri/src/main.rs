@@ -3,22 +3,42 @@
 
 use tauri::{Emitter, Listener, Manager, WindowEvent};
 
-// All modules are declared in lib.rs (the `xplorer` library crate).
+// All modules are declared in lib.rs (the `browse` library crate).
 // Import them here so the binary can register Tauri commands.
-use xplorer::file_watcher;
-use xplorer::git;
-use xplorer::mcp_host;
-use xplorer::mcp_server;
-use xplorer::operations;
-use xplorer::picker;
-use xplorer::shortcuts;
-use xplorer::storage;
-use xplorer::user_info;
+use browse::file_watcher;
+use browse::git;
+use browse::mcp_host;
+use browse::mcp_server;
+use browse::operations;
+use browse::picker;
+use browse::shortcuts;
+use browse::storage;
+use browse::user_info;
 // git_integration is consolidated into git module
 
 use tracing::warn;
 
+/// browse was Xplorer: its data folders kept the old names until 2026-12. Move them once, before anything opens
+/// them (Tauri's app data dir holds the WebView's localStorage, i.e. the settings), so nothing is lost.
+fn migrate_xplorer_dirs() {
+    let Some(base) = dirs::data_local_dir() else { return };
+    for (old, new) in [
+        ("com.xplorer.app", "com.chris.browse"),
+        ("xplorer", "browse"),
+        (".xplorer_trash", ".browse_trash"),
+    ] {
+        let (old, new) = (base.join(old), base.join(new));
+        if old.is_dir() && !new.exists() {
+            if let Err(e) = std::fs::rename(&old, &new) {
+                eprintln!("browse: could not move {} to {}: {e}", old.display(), new.display());
+            }
+        }
+    }
+}
+
 fn main() {
+    migrate_xplorer_dirs();
+
     // Load environment variables from .env file
     dotenvy::dotenv().ok();
 
@@ -26,7 +46,7 @@ fn main() {
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("xplorer=info,warn")),
+                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("browse=info,warn")),
         )
         .with_target(true)
         .init();
@@ -43,7 +63,7 @@ fn main() {
     // `--portal`: serve org.freedesktop.impl.portal.FileChooser; each dialog runs browse in picker mode.
     #[cfg(target_os = "linux")]
     if std::env::args().any(|a| a == "--portal") {
-        xplorer::portal::run_portal();
+        browse::portal::run_portal();
         return;
     }
 
@@ -206,20 +226,20 @@ fn main() {
             // Symlink creation
             operations::file_ops::create_symlink,
             // Search engine v2 (replaces old tokenizer commands)
-            xplorer::search::compat_commands::set_tokenizer_settings,
-            xplorer::search::compat_commands::get_tokenizer_settings,
-            xplorer::search::compat_commands::rebuild_token_index,
-            xplorer::search::compat_commands::search_tokens,
-            xplorer::search::compat_commands::get_tokenizer_stats,
-            xplorer::search::compat_commands::is_tokenizer_indexing,
-            xplorer::search::compat_commands::enhanced_search,
+            browse::search::compat_commands::set_tokenizer_settings,
+            browse::search::compat_commands::get_tokenizer_settings,
+            browse::search::compat_commands::rebuild_token_index,
+            browse::search::compat_commands::search_tokens,
+            browse::search::compat_commands::get_tokenizer_stats,
+            browse::search::compat_commands::is_tokenizer_indexing,
+            browse::search::compat_commands::enhanced_search,
             // Auto-index and context-aware search
-            xplorer::search::compat_commands::index_directory,
-            xplorer::search::compat_commands::set_search_context,
-            xplorer::search::compat_commands::add_whitelisted_path,
+            browse::search::compat_commands::index_directory,
+            browse::search::compat_commands::set_search_context,
+            browse::search::compat_commands::add_whitelisted_path,
             // AI indexing (new search engine v2 pipeline)
-            xplorer::search::compat_commands::trigger_ai_indexing,
-            xplorer::search::compat_commands::get_ai_index_entry,
+            browse::search::compat_commands::trigger_ai_indexing,
+            browse::search::compat_commands::get_ai_index_entry,
             // Shortcut operations
             shortcuts::get_shortcuts,
             shortcuts::update_shortcut,
