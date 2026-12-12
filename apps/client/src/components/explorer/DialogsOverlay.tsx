@@ -4,8 +4,6 @@ import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog
 import type { Toast } from '@/hooks/use-toast';
 import type { FileChangeSet } from '@/hooks/use-focus-change-tracker';
 import type { CrossTabSelection } from '@/hooks/use-cross-tab-selection';
-import type { WorkspaceLayoutUiState } from '@/lib/workspace-layouts';
-import type { SplitLayoutState } from '@/types/split-view';
 import type { Command } from '@/components/CommandPalette';
 import type { EncryptionMode } from '@/components/dialogs/EncryptionDialog';
 import type { FileDetailsTab } from '@/components/dialogs/FileDetailsDialog';
@@ -22,9 +20,6 @@ const TemplatePickerDialog = React.lazy(() => import('@/components/dialogs/Templ
 const PathBookmarksDialog = React.lazy(() => import('@/components/dialogs/PathBookmarksDialog'));
 const CrossTabOperationsDialog = React.lazy(
   () => import('@/components/dialogs/CrossTabOperationsDialog'),
-);
-const WorkspaceLayoutDialog = React.lazy(
-  () => import('@/components/dialogs/WorkspaceLayoutDialog'),
 );
 const CommandPalette = React.lazy(() => import('@/components/CommandPalette'));
 const FileOperationProgressDialog = React.lazy(
@@ -147,13 +142,6 @@ export interface DialogsOverlayProps {
   onClosePathBookmarks: () => void;
   onNavigate: (path: string) => void;
 
-  // ── Workspace Layout ─────────────────────────────────────────────────────
-  workspaceLayoutDialogOpen: boolean;
-  onCloseWorkspaceLayout: () => void;
-  currentLayout: SplitLayoutState;
-  currentUiState: WorkspaceLayoutUiState;
-  onApplyLayout: (layout: SplitLayoutState, uiState: WorkspaceLayoutUiState) => void;
-
   // ── Cross-Tab Operations ─────────────────────────────────────────────────
   crossTabDialogOpen: boolean;
   onCloseCrossTabDialog: () => void;
@@ -210,12 +198,6 @@ const DialogsOverlay = ({
   pathBookmarksDialogOpen,
   onClosePathBookmarks,
   onNavigate,
-  // Workspace Layout
-  workspaceLayoutDialogOpen,
-  onCloseWorkspaceLayout,
-  currentLayout,
-  currentUiState,
-  onApplyLayout,
   // Cross-Tab Operations
   crossTabDialogOpen,
   onCloseCrossTabDialog,
@@ -287,17 +269,6 @@ const DialogsOverlay = ({
             onClose={onClosePathBookmarks}
             currentPath={currentPath}
             onNavigate={onNavigate}
-          />
-        )}
-
-        {/* Workspace Layout Dialog */}
-        {workspaceLayoutDialogOpen && (
-          <WorkspaceLayoutDialog
-            isOpen={workspaceLayoutDialogOpen}
-            onClose={onCloseWorkspaceLayout}
-            currentLayout={currentLayout}
-            currentUiState={currentUiState}
-            onApplyLayout={onApplyLayout}
           />
         )}
 

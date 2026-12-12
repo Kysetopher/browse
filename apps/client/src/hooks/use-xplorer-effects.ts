@@ -95,7 +95,6 @@ export interface XplorerEffectsDeps {
   // Dialog state setters
   setCommandPaletteOpen: React.Dispatch<React.SetStateAction<boolean>>;
   commandPaletteOpen: boolean;
-  setWorkspaceLayoutDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShowChangeSummaryToast: React.Dispatch<React.SetStateAction<boolean>>;
@@ -164,7 +163,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     theme,
     setCommandPaletteOpen,
     commandPaletteOpen,
-    setWorkspaceLayoutDialogOpen,
     setPathBookmarksDialogOpen,
     setShortcutsDialogOpen,
     setShowChangeSummaryToast,
@@ -376,11 +374,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
         setTimeout(() => leftSidebarRef?.current?.focusSearch(), 50);
         return;
       }
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
-        e.preventDefault();
-        setWorkspaceLayoutDialogOpen((prev) => !prev);
-        return;
-      }
       if ((e.ctrlKey || e.metaKey) && e.key === '/') {
         e.preventDefault();
         setShortcutsDialogOpen((prev) => !prev);
@@ -445,7 +438,6 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     setCommandPaletteOpen,
     leftSidebarRef,
     setLeftSidebarCollapsed,
-    setWorkspaceLayoutDialogOpen,
     setShortcutsDialogOpen,
     setRightSidebarCollapsed,
     setRightPanelTab,

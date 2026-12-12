@@ -6,7 +6,6 @@ import { formatError } from '@/lib/file-operation-helpers';
 import { showConfirmationToast, showInputToast } from '@/components/ui/Toast';
 import type { TabItem, EditorGroup } from '@/types/split-view';
 import type { SharedPaneActions } from '@/components/split-view/EditorGroupPane';
-import type { WorkspaceLayoutUiState } from '@/lib/workspace-layouts';
 import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog';
 import type { SplitLayoutHook } from '@/hooks/use-split-layout';
 import type { Toast } from '@/hooks/use-toast';
@@ -81,7 +80,6 @@ export interface XplorerActionsDeps {
   setCommandPaletteOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setQuickLookFile: React.Dispatch<React.SetStateAction<FileEntry | null>>;
   setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setWorkspaceLayoutDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setCrossTabDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -110,12 +108,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     topBarRef: _topBarRef,
     leftSidebarRef,
     dismissFileChanges,
-    viewMode,
-    leftSidebarCollapsed,
-    rightSidebarCollapsed,
-    setLeftSidebarCollapsed,
-    setRightSidebarCollapsed,
-    setViewMode,
     setShowChangeSummaryToast,
     setFileConflict,
     setTemplatePickerOpen,
@@ -124,7 +116,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     setCommandPaletteOpen,
     setQuickLookFile,
     setPathBookmarksDialogOpen,
-    setWorkspaceLayoutDialogOpen,
     setCrossTabDialogOpen,
     setShortcutsDialogOpen,
   } = deps;
@@ -179,29 +170,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     dismissFileChanges();
   }, [dismissFileChanges, setShowChangeSummaryToast]);
 
-  // ── Workspace layout save/restore ─────────────────────────────────────────
-
-  const workspaceUiState: WorkspaceLayoutUiState = useMemo(
-    () => ({
-      viewMode,
-      theme,
-      leftSidebarCollapsed,
-      rightSidebarCollapsed,
-    }),
-    [viewMode, theme, leftSidebarCollapsed, rightSidebarCollapsed],
-  );
-
-  const handleApplyLayout = useCallback(
-    (newLayout: import('@/types/split-view').SplitLayoutState, uiState: WorkspaceLayoutUiState) => {
-      splitLayoutRef.current.dispatch({ type: 'REPLACE_STATE', state: newLayout });
-      setViewMode(uiState.viewMode);
-      setTheme(uiState.theme);
-      setLeftSidebarCollapsed(uiState.leftSidebarCollapsed);
-      setRightSidebarCollapsed(uiState.rightSidebarCollapsed);
-    },
-    [setTheme, setViewMode, setLeftSidebarCollapsed, setRightSidebarCollapsed],
-  );
-
   // ── Dialog close/action callbacks ─────────────────────────────────────────
 
   const handleCloseTemplatePicker = useCallback(
@@ -243,10 +211,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
   const handleClosePathBookmarks = useCallback(
     () => setPathBookmarksDialogOpen(false),
     [setPathBookmarksDialogOpen],
-  );
-  const handleCloseWorkspaceLayout = useCallback(
-    () => setWorkspaceLayoutDialogOpen(false),
-    [setWorkspaceLayoutDialogOpen],
   );
   const handleCloseCrossTabDialog = useCallback(
     () => setCrossTabDialogOpen(false),
@@ -497,10 +461,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     handleCrossTabCompressAll: fileActions.handleCrossTabCompressAll,
     handleCrossTabDeleteAll: fileActions.handleCrossTabDeleteAll,
 
-    // Workspace
-    workspaceUiState,
-    handleApplyLayout,
-
     // Dialog callbacks
     handleCloseTemplatePicker,
     handleCloseFolderCompare,
@@ -508,7 +468,6 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     handleCommandPaletteFileSelect,
     handleCloseQuickLook,
     handleClosePathBookmarks,
-    handleCloseWorkspaceLayout,
     handleCloseCrossTabDialog,
     handleCloseShortcutsDialog,
     handleOpenSettings,

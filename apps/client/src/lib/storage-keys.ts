@@ -39,7 +39,6 @@ export const STORAGE_KEYS = {
   CUSTOM_THEMES: 'xplorer:custom-themes',
   CUSTOM_TEMPLATES: 'xplorer:custom-templates',
   CONTEXT_MENU_RULES: 'xplorer:context-menu-rules',
-  WORKSPACE_LAYOUTS: 'xplorer:workspace-layouts',
   CLIPBOARD_HISTORY: 'xplorer:clipboard-history',
   NOTIFICATION_HISTORY: 'xplorer-notification-history',
 

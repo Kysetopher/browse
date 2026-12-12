@@ -210,7 +210,6 @@ const ExplorerUnified = () => {
     setCommandPaletteOpen: dialogManager.setCommandPaletteOpen,
     setQuickLookFile: dialogManager.setQuickLookFile,
     setPathBookmarksDialogOpen: dialogManager.setPathBookmarksDialogOpen,
-    setWorkspaceLayoutDialogOpen: dialogManager.setWorkspaceLayoutDialogOpen,
     setCrossTabDialogOpen: dialogManager.setCrossTabDialogOpen,
     setShortcutsDialogOpen: dialogManager.setShortcutsDialogOpen,
   });
@@ -259,7 +258,6 @@ const ExplorerUnified = () => {
     theme,
     setCommandPaletteOpen: dialogManager.setCommandPaletteOpen,
     commandPaletteOpen: dialogManager.commandPaletteOpen,
-    setWorkspaceLayoutDialogOpen: dialogManager.setWorkspaceLayoutDialogOpen,
     setPathBookmarksDialogOpen: dialogManager.setPathBookmarksDialogOpen,
     setShortcutsDialogOpen: dialogManager.setShortcutsDialogOpen,
     setShowChangeSummaryToast: dialogManager.setShowChangeSummaryToast,
@@ -344,10 +342,6 @@ const ExplorerUnified = () => {
       handleCloseQuickLook={actions.handleCloseQuickLook}
       pathBookmarksDialogOpen={dialogManager.pathBookmarksDialogOpen}
       handleClosePathBookmarks={actions.handleClosePathBookmarks}
-      workspaceLayoutDialogOpen={dialogManager.workspaceLayoutDialogOpen}
-      handleCloseWorkspaceLayout={actions.handleCloseWorkspaceLayout}
-      workspaceUiState={actions.workspaceUiState}
-      handleApplyLayout={actions.handleApplyLayout}
       crossTabDialogOpen={dialogManager.crossTabDialogOpen}
       handleCloseCrossTabDialog={actions.handleCloseCrossTabDialog}
       handleCrossTabMoveAll={actions.handleCrossTabMoveAll}

@@ -16,7 +16,6 @@ import type { CrossTabSelectionState } from '@/hooks/use-cross-tab-selection';
 import type { PaneSyncState } from '@/hooks/use-pane-sync';
 import type { Toast } from '@/hooks/use-toast';
 import type { Command } from '@/components/CommandPalette';
-import type { WorkspaceLayoutUiState } from '@/lib/workspace-layouts';
 import type { FileChangeSet } from '@/hooks/use-focus-change-tracker';
 import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog';
 
@@ -153,10 +152,6 @@ export interface MainLayoutProps {
   handleCloseQuickLook: () => void;
   pathBookmarksDialogOpen: boolean;
   handleClosePathBookmarks: () => void;
-  workspaceLayoutDialogOpen: boolean;
-  handleCloseWorkspaceLayout: () => void;
-  workspaceUiState: WorkspaceLayoutUiState;
-  handleApplyLayout: (layout: SplitLayoutState, uiState: WorkspaceLayoutUiState) => void;
   crossTabDialogOpen: boolean;
   handleCloseCrossTabDialog: () => void;
   handleCrossTabMoveAll: (destination: string) => Promise<void>;
@@ -236,10 +231,6 @@ const MainLayout = (props: MainLayoutProps) => {
     handleCloseQuickLook,
     pathBookmarksDialogOpen,
     handleClosePathBookmarks,
-    workspaceLayoutDialogOpen,
-    handleCloseWorkspaceLayout,
-    workspaceUiState,
-    handleApplyLayout,
     crossTabDialogOpen,
     handleCloseCrossTabDialog,
     handleCrossTabMoveAll,
@@ -493,11 +484,6 @@ const MainLayout = (props: MainLayoutProps) => {
             pathBookmarksDialogOpen={pathBookmarksDialogOpen}
             onClosePathBookmarks={handleClosePathBookmarks}
             onNavigate={navigateWithHistory}
-            workspaceLayoutDialogOpen={workspaceLayoutDialogOpen}
-            onCloseWorkspaceLayout={handleCloseWorkspaceLayout}
-            currentLayout={layoutState}
-            currentUiState={workspaceUiState}
-            onApplyLayout={handleApplyLayout}
             crossTabDialogOpen={crossTabDialogOpen}
             onCloseCrossTabDialog={handleCloseCrossTabDialog}
             crossTabSelections={crossTabSelection.selections}

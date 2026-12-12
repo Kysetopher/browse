@@ -121,10 +121,6 @@ export interface DialogState {
   commandPaletteOpen: boolean;
   setCommandPaletteOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
-  // Workspace Layout dialog
-  workspaceLayoutDialogOpen: boolean;
-  setWorkspaceLayoutDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
-
   // Path Bookmarks dialog
   pathBookmarksDialogOpen: boolean;
   setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -353,9 +349,6 @@ export const useDialogs = (): DialogState => {
   // Command Palette
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
-  // Workspace Layout dialog
-  const [workspaceLayoutDialogOpen, setWorkspaceLayoutDialogOpen] = useState(false);
-
   // Path Bookmarks dialog
   const [pathBookmarksDialogOpen, setPathBookmarksDialogOpen] = useState(false);
 
@@ -392,7 +385,6 @@ export const useDialogs = (): DialogState => {
   ) {
     (window as unknown as Record<string, unknown>).__dialogStates__ = {
       setCommandPaletteOpen,
-      setWorkspaceLayoutDialogOpen,
       setPathBookmarksDialogOpen,
       setTemplatePickerOpen,
       setFolderCompareOpen,
@@ -474,8 +466,6 @@ export const useDialogs = (): DialogState => {
     setShowAdvancedSelect,
     commandPaletteOpen,
     setCommandPaletteOpen,
-    workspaceLayoutDialogOpen,
-    setWorkspaceLayoutDialogOpen,
     pathBookmarksDialogOpen,
     setPathBookmarksDialogOpen,
     templatePickerOpen,
