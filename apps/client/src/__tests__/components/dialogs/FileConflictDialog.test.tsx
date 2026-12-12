@@ -201,12 +201,12 @@ describe('FileConflictDialog', () => {
       expect(mockOnResolve).toHaveBeenCalledWith('skip', false);
     });
 
-    it('ignores a click outside the dialog', async () => {
+    it('closes on a click outside, within the browse window', async () => {
       render(<FileConflictDialog {...defaultProps} />);
       // Radix registers its outside-pointerdown listener one tick after opening.
       await act(() => new Promise((r) => setTimeout(r, 0)));
       fireEvent.pointerDown(document.body);
-      expect(mockOnResolve).not.toHaveBeenCalled();
+      expect(mockOnResolve).toHaveBeenCalled();
     });
   });
 });

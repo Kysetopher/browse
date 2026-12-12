@@ -272,7 +272,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
     >
       <DialogContent
         className="max-h-[85dvh] max-w-xl overflow-hidden"
-        onInteractOutside={(e) => e.preventDefault()}
+        onFocusOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
           <DialogTitle>{t('dialogs.extract.title')}</DialogTitle>

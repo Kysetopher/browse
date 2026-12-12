@@ -151,7 +151,7 @@ const CrossTabOperationsDialog = ({
       <DialogContent
         className="max-h-[80dvh] max-w-xl"
         // A stray click shouldn't drop a typed destination.
-        onInteractOutside={(e) => e.preventDefault()}
+        onFocusOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
           <DialogTitle className="text-base">{t('dialogs.crossTab.title')}</DialogTitle>

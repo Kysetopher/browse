@@ -56,10 +56,10 @@ describe('AdvancedSelectDialog', () => {
     expect(onClose).toHaveBeenCalledTimes(3);
   });
 
-  it('does not close on an outside click (it would lose the filters)', async () => {
+  it('closes on a click outside, within the browse window', async () => {
     render(<AdvancedSelectDialog {...props} />);
     await act(() => new Promise((r) => setTimeout(r, 0)));
     fireEvent.pointerDown(document.body);
-    expect(onClose).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalled();
   });
 });

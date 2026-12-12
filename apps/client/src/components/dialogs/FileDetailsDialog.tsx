@@ -62,7 +62,7 @@ const FileDetailsDialog = ({
     >
       <DialogContent
         className="max-h-[80dvh] max-w-lg gap-0 overflow-hidden p-0 sm:p-0"
-        onInteractOutside={(e) => e.preventDefault()}
+        onFocusOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => {
           if ((e.target as HTMLElement | null)?.closest?.('[data-local-escape]')) {
             e.preventDefault();

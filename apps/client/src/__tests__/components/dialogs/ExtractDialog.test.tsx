@@ -343,13 +343,12 @@ describe('ExtractDialog', () => {
       expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
     });
 
-    it('does not close on a click outside (the chosen settings would be lost)', async () => {
+    it('closes on a click outside, within the browse window', async () => {
       render(<ExtractDialog {...defaultProps} />);
       // Radix registers its outside-pointerdown listener one tick after opening.
       await act(() => new Promise((r) => setTimeout(r, 0)));
       fireEvent.pointerDown(document.body);
-      expect(defaultProps.onClose).not.toHaveBeenCalled();
-      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(defaultProps.onClose).toHaveBeenCalled();
     });
   });
 

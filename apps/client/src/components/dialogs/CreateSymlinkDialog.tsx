@@ -110,7 +110,7 @@ const CreateSymlinkDialog = ({
     >
       <DialogContent
         className="max-w-md"
-        onInteractOutside={(e) => e.preventDefault()}
+        onFocusOutside={(e) => e.preventDefault()}
         onOpenAutoFocus={(e) => {
           // Focus the link path with its text selected, ready to overwrite.
           e.preventDefault();

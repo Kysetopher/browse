@@ -69,10 +69,10 @@ describe('FileDetailsDialog', () => {
     );
   });
 
-  it('does not close on an outside click (it would lose unsaved input)', async () => {
+  it('closes on a click outside, within the browse window', async () => {
     render(<FileDetailsDialog {...props} />);
     await flush();
     fireEvent.pointerDown(document.body);
-    expect(onClose).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalled();
   });
 });

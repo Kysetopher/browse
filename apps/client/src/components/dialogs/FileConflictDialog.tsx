@@ -135,7 +135,7 @@ export const FileConflictDialog = ({
         if (!open) onResolve('skip', false);
       }}
     >
-      <DialogContent onInteractOutside={(e) => e.preventDefault()}>
+      <DialogContent onFocusOutside={(e) => e.preventDefault()}>
         <DialogHeader className="flex-row items-start gap-3">
           <Icon name="triangle-alert" className="text-muted-foreground mt-0.5" />
           <div className="flex flex-col gap-1">

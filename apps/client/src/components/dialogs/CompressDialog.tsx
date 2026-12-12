@@ -218,7 +218,7 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
     >
       <DialogContent
         className="max-h-[85dvh] max-w-xl overflow-hidden"
-        onInteractOutside={(e) => e.preventDefault()}
+        onFocusOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
           <DialogTitle>{t('dialogs.compress.title')}</DialogTitle>

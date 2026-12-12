@@ -324,7 +324,7 @@ const MoveTreePreviewDialog = ({
     >
       <DialogContent
         className="max-h-[85dvh] max-w-4xl overflow-hidden"
-        onInteractOutside={(e) => e.preventDefault()}
+        onFocusOutside={(e) => e.preventDefault()}
       >
         {/* ── Header ─────────────────────────────────────────────────────── */}
         <DialogHeader className="flex-row items-center gap-3">

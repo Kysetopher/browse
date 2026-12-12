@@ -91,11 +91,11 @@ describe('FileTagsDialog', () => {
     expect(mockSetFileTags).not.toHaveBeenCalled();
   });
 
-  it('does not close on a click outside (unsaved tag edits would be lost)', async () => {
+  it('closes on a click outside, within the browse window', async () => {
     render(<FileTagsDialog {...props} />);
     await screen.findByText('work');
     await act(() => new Promise((r) => setTimeout(r, 0)));
     fireEvent.pointerDown(document.body);
-    expect(onClose).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalled();
   });
 });

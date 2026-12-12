@@ -175,12 +175,11 @@ describe('MoveTreePreviewDialog', () => {
       expect(defaultProps.onCancel).toHaveBeenCalled();
     });
 
-    it('does not cancel on an outside click (it would lose chosen resolutions)', async () => {
+    it('closes on a click outside, within the browse window', async () => {
       render(<MoveTreePreviewDialog {...defaultProps} />);
       await act(() => new Promise((r) => setTimeout(r, 0)));
       fireEvent.pointerDown(document.body);
-      expect(defaultProps.onCancel).not.toHaveBeenCalled();
-      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(defaultProps.onCancel).toHaveBeenCalled();
     });
   });
 

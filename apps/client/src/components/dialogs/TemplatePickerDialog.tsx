@@ -130,7 +130,7 @@ const TemplatePickerDialog = ({
         aria-label="New from Template"
         className="max-h-[80dvh] max-w-3xl"
         // A stray click outside shouldn't throw away a chosen template and typed values.
-        onInteractOutside={(e) => e.preventDefault()}
+        onFocusOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
           <DialogTitle className="text-base">New from Template</DialogTitle>

@@ -82,7 +82,7 @@ export const PasswordPromptDialog = ({
         if (!open) handleClose();
       }}
     >
-      <DialogContent className="max-w-sm" onInteractOutside={(e) => e.preventDefault()}>
+      <DialogContent className="max-w-sm" onFocusOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>{displayTitle}</DialogTitle>
           {/* Legacy SSH connection details for backward compatibility */}

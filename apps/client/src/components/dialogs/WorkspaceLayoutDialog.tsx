@@ -174,10 +174,7 @@ const WorkspaceLayoutDialog = ({
             setSavingName(false);
           }
         }}
-        onInteractOutside={(e) => {
-          // Don't drop a layout name that's being typed.
-          if (savingName) e.preventDefault();
-        }}
+        onFocusOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
           <div className="flex items-center gap-2">

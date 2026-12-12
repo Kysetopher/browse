@@ -314,13 +314,12 @@ describe('BulkRenameDialog', () => {
       expect(mockProps.onClose).toHaveBeenCalledTimes(1);
     });
 
-    it('does not close on a click outside (the typed pattern would be lost)', async () => {
+    it('closes on a click outside, within the browse window', async () => {
       render(<BulkRenameDialog {...mockProps} />);
       // Radix registers its outside-pointerdown listener one tick after opening.
       await act(() => new Promise((r) => setTimeout(r, 0)));
       fireEvent.pointerDown(document.body);
-      expect(mockProps.onClose).not.toHaveBeenCalled();
-      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(mockProps.onClose).toHaveBeenCalled();
     });
 
     it('resets state when dialog closes and reopens', async () => {

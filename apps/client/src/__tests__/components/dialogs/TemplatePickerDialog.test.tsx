@@ -389,13 +389,13 @@ describe('TemplatePickerDialog', () => {
       expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
     });
 
-    it('ignores a click outside the dialog (keeps the chosen template and typed values)', async () => {
+    it('closes on a click outside, within the browse window', async () => {
       render(<TemplatePickerDialog {...defaultProps} />);
       fireEvent.click(screen.getByText('README.md'));
       // Radix registers its outside-pointerdown listener one tick after opening.
       await act(() => new Promise((r) => setTimeout(r, 0)));
       fireEvent.pointerDown(document.body);
-      expect(defaultProps.onClose).not.toHaveBeenCalled();
+      expect(defaultProps.onClose).toHaveBeenCalled();
       expect(screen.getByDisplayValue('README.md')).toBeInTheDocument();
     });
 

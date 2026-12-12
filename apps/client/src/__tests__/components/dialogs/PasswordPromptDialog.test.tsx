@@ -260,12 +260,12 @@ describe('PasswordPromptDialog', () => {
     expect(mockProps.onClose).toHaveBeenCalledTimes(1);
   });
 
-  test('ignores a click outside the dialog', async () => {
+  test('closes on a click outside, within the browse window', async () => {
     render(<PasswordPromptDialog {...mockProps} />);
     // Radix registers its outside-pointerdown listener one tick after opening.
     await act(() => new Promise((r) => setTimeout(r, 0)));
     fireEvent.pointerDown(document.body);
-    expect(mockProps.onClose).not.toHaveBeenCalled();
+    expect(mockProps.onClose).toHaveBeenCalled();
   });
 
   test('shows security notice', () => {

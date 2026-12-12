@@ -301,7 +301,7 @@ const PasteRenameDialog = React.memo(
       >
         <DialogContent
           className="max-h-[85dvh] max-w-3xl overflow-hidden"
-          onInteractOutside={(e) => e.preventDefault()}
+          onFocusOutside={(e) => e.preventDefault()}
         >
           {/* Header */}
           <DialogHeader className="flex-row items-center gap-2.5">

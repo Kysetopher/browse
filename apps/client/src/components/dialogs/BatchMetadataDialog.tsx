@@ -317,7 +317,7 @@ const BatchMetadataDialog = React.memo(
         <DialogContent
           className="max-h-[85dvh] max-w-2xl"
           // Queued tag changes and a typed note would be lost by a stray click.
-          onInteractOutside={(e) => e.preventDefault()}
+          onFocusOutside={(e) => e.preventDefault()}
         >
           <DialogHeader>
             <div className="flex items-center gap-2">

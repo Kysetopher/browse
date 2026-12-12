@@ -137,7 +137,7 @@ const EncryptionDialog = ({
         if (!open) handleClose();
       }}
     >
-      <DialogContent className="max-w-md" onInteractOutside={(e) => e.preventDefault()}>
+      <DialogContent className="max-w-md" onFocusOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {isEncrypt ? (

@@ -236,11 +236,11 @@ describe('PasteRenameDialog', () => {
       expect(defaultProps.onClose).toHaveBeenCalled();
     });
 
-    it('does not close on an outside click (it would lose the pasted names)', async () => {
+    it('closes on a click outside, within the browse window', async () => {
       render(<PasteRenameDialog {...defaultProps} />);
       await act(() => new Promise((r) => setTimeout(r, 0)));
       fireEvent.pointerDown(document.body);
-      expect(defaultProps.onClose).not.toHaveBeenCalled();
+      expect(defaultProps.onClose).toHaveBeenCalled();
     });
   });
 });

@@ -198,13 +198,12 @@ describe('CreateSymlinkDialog', () => {
       expect(defaultProps.onClose).toHaveBeenCalled();
     });
 
-    it('does not close on a click outside (the edited path would be lost)', async () => {
+    it('closes on a click outside, within the browse window', async () => {
       render(<CreateSymlinkDialog {...defaultProps} />);
       // Radix registers its outside-pointerdown listener one tick after opening.
       await act(() => new Promise((r) => setTimeout(r, 0)));
       fireEvent.pointerDown(document.body);
-      expect(defaultProps.onClose).not.toHaveBeenCalled();
-      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(defaultProps.onClose).toHaveBeenCalled();
     });
   });
 

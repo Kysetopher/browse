@@ -403,7 +403,7 @@ const FolderCompareDialog = ({
     >
       <DialogContent
         className="max-h-[90dvh] max-w-5xl overflow-hidden"
-        onInteractOutside={(e) => e.preventDefault()}
+        onFocusOutside={(e) => e.preventDefault()}
       >
         {/* Header */}
         <DialogHeader>

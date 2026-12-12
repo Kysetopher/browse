@@ -37,7 +37,7 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
     >
       <DialogContent
         className="max-h-[85dvh] max-w-4xl overflow-hidden"
-        onInteractOutside={(e) => e.preventDefault()}
+        onFocusOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">

@@ -105,12 +105,12 @@ describe('BatchMetadataDialog', () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
-  it('ignores a click outside the dialog (keeps queued changes)', async () => {
+  it('closes on a click outside, within the browse window', async () => {
     render(<BatchMetadataDialog {...props} />);
     await loaded();
     await act(() => new Promise((r) => setTimeout(r, 0)));
     fireEvent.pointerDown(document.body);
-    expect(onClose).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalled();
   });
 
   it('does not close while changes are being applied', async () => {

@@ -242,12 +242,12 @@ describe('WorkspaceLayoutDialog', () => {
       expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
     });
 
-    it('ignores a click outside while a layout name is being typed', async () => {
+    it('closes on a click outside, even while a layout name is being typed', async () => {
       render(<WorkspaceLayoutDialog {...defaultProps} />);
       fireEvent.click(screen.getByText('Save Current'));
       await tick();
       fireEvent.pointerDown(document.body);
-      expect(defaultProps.onClose).not.toHaveBeenCalled();
+      expect(defaultProps.onClose).toHaveBeenCalled();
     });
   });
 });

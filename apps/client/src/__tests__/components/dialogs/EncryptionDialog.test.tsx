@@ -280,11 +280,21 @@ describe('EncryptionDialog', () => {
       expect(defaultProps.onClose).toHaveBeenCalled();
     });
 
-    it('does not close on a click outside (the typed password would be lost)', async () => {
+    it('closes on a click outside, within the browse window', async () => {
       render(<EncryptionDialog {...defaultProps} />);
       await act(() => new Promise((r) => setTimeout(r, 0)));
       fireEvent.pointerDown(document.body);
+      expect(defaultProps.onClose).toHaveBeenCalled();
+    });
+
+    it('stays open when focus leaves it (switching to another window)', async () => {
+      const outside = document.createElement('button');
+      document.body.appendChild(outside);
+      render(<EncryptionDialog {...defaultProps} />);
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      fireEvent.focusIn(outside);
       expect(defaultProps.onClose).not.toHaveBeenCalled();
+      outside.remove();
     });
 
     it('cannot be closed with Escape while processing', async () => {
