@@ -3,9 +3,6 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 import en from './locales/en.json';
-import zh from './locales/zh.json';
-import ja from './locales/ja.json';
-import id from './locales/id.json';
 import { STORAGE_KEYS } from './lib/storage-keys';
 
 const SETTINGS_KEY = STORAGE_KEYS.SETTINGS;
@@ -45,9 +42,6 @@ i18n
   .init({
     resources: {
       en: { translation: en },
-      zh: { translation: zh },
-      ja: { translation: ja },
-      id: { translation: id },
     },
     fallbackLng: 'en',
     detection: {
