@@ -11,12 +11,6 @@ vi.mock('@/lib/constants', () => ({
   ROOT_PATH: 'C:\\',
 }));
 
-// Mock folder-colors
-vi.mock('@/lib/folder-colors', () => ({
-  getFolderColorHex: vi.fn(() => null),
-  getAllFolderColors: vi.fn(() => ({})),
-}));
-
 // Mock path-bookmarks
 vi.mock('@/lib/path-bookmarks', () => ({
   getPathBookmarks: vi.fn(() => []),

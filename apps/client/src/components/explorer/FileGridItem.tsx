@@ -5,7 +5,6 @@ import { useDroppable } from '@/hooks/use-droppable';
 import { TagDots, GitStatusDot, LockBadge, isImageFile } from './FileGridHelpers';
 import { FileGridItemProps, SizeBadgeInfo } from './FileGridTypes';
 import { formatFileSize } from '@/lib/utils';
-import { getFolderColorHex } from '@/lib/folder-colors';
 import { validateFileName } from '@/lib/validate-filename';
 import ThumbnailPreview from './ThumbnailPreview';
 
@@ -349,7 +348,6 @@ const FileGridItem = React.memo(
     const dropRef = useDroppable(file.path, !file.is_dir, file.is_dir);
 
     // Folder color coding
-    const folderColorHex = file.is_dir ? getFolderColorHex(file.path) : null;
 
     // ─── Thumbnail hover preview (image files only) ──────────────────────────
     const [showThumb, setShowThumb] = useState(false);
@@ -441,26 +439,8 @@ const FileGridItem = React.memo(
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        {/* Folder color bar — left edge indicator */}
-        {folderColorHex && (
-          <div
-            style={{
-              position: 'absolute',
-              left: 0,
-              top: 0,
-              bottom: 0,
-              width: 4,
-              borderRadius: '4px 0 0 4px',
-              backgroundColor: folderColorHex,
-              zIndex: 4,
-            }}
-          />
-        )}
         {showSizeBadge && sizeBadgeInfo && <SizeBadge file={file} info={sizeBadgeInfo} />}
-        <div
-          className={`${itemSize} ${isGridView ? 'mb-2' : ''} flex-shrink-0`}
-          style={folderColorHex ? { color: folderColorHex } : undefined}
-        >
+        <div className={`${itemSize} ${isGridView ? 'mb-2' : ''} flex-shrink-0`}>
           {getFileIcon(file)}
         </div>
         <div className={`${isGridView ? 'w-full min-w-0' : 'min-w-0 flex-1'} select-none`}>

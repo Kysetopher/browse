@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import type { FileEntry } from '@/lib/tauri-api';
 import {
   getFileIcon,
@@ -15,8 +15,6 @@ import { useClipboardContext } from '@/contexts/ExplorerContext';
 import FileGrid from '@/components/explorer/FileGrid';
 import TokenizerStatusIndicator from '@/components/ui/TokenizerStatusIndicator';
 import { SizeDistributionChart } from '@/components/explorer/SizeDistributionChart';
-import FolderColorLegend from '@/components/explorer/FolderColorLegend';
-import { getAllFolderColors } from '@/lib/folder-colors';
 import { useSmartView } from '@/hooks/use-smart-view';
 
 interface PaneFileExplorerProps {
@@ -150,34 +148,7 @@ const PaneFileExplorer = React.memo(
       [setSavedView, setViewMode],
     );
 
-    // Folder color filter
-    const [colorFilter, setColorFilter] = useState<string | null>(null);
-    const handleColorFilter = useCallback((colorId: string | null) => setColorFilter(colorId), []);
-
-    // Re-read folder colors on change so the filter stays in sync
-    const [folderColorVersion, setFolderColorVersion] = useState(0);
-    useEffect(() => {
-      const handler = () => setFolderColorVersion((v) => v + 1);
-      window.addEventListener('folder-colors-changed', handler);
-      return () => window.removeEventListener('folder-colors-changed', handler);
-    }, []);
-
-    // When a color filter is active, only show folders with that color (plus all non-folder items)
-    const displayFiles = useMemo(() => {
-      // folderColorVersion triggers re-computation when folder colors change
-      void folderColorVersion;
-      if (!colorFilter) return sortedFiles;
-      const allColors = getAllFolderColors();
-      const matchingPaths = new Set(
-        allColors.filter((c) => c.colorId === colorFilter).map((c) => c.path),
-      );
-      return sortedFiles.filter((f) => !f.is_dir || matchingPaths.has(f.path));
-    }, [sortedFiles, colorFilter, folderColorVersion]);
-
-    // Clear color filter when navigating to a different directory
-    useEffect(() => {
-      setColorFilter(null);
-    }, [currentPath]);
+    const displayFiles = sortedFiles;
 
     return (
       <>
@@ -241,7 +212,7 @@ const PaneFileExplorer = React.memo(
         <div ref={scrollContainerRef} className="flex-1 overflow-auto p-4">
           <FileGrid
             files={displayFiles}
-            fileGroups={colorFilter ? null : fileGroups}
+            fileGroups={fileGroups}
             isLoading={isLoading}
             viewMode={viewMode}
             selectedFiles={selectedFiles}
@@ -270,16 +241,9 @@ const PaneFileExplorer = React.memo(
         <div className="bg-surface-dim border-border text-text-dim flex-shrink-0 border-t px-4 py-2 text-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <span>
-                {displayFiles.length} items{colorFilter ? ` (filtered)` : ''}
-              </span>
+              <span>{displayFiles.length} items</span>
               <span>{selectedFiles.size} selected</span>
               {showSizeBadges && <SizeDistributionChart files={displayFiles} />}
-              <FolderColorLegend
-                files={sortedFiles}
-                onFilterByColor={handleColorFilter}
-                activeColorFilter={colorFilter}
-              />
             </div>
             <TokenizerStatusIndicator />
           </div>

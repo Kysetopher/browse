@@ -22,7 +22,6 @@ export const STORAGE_KEYS = {
 
   // Bookmarks, colors
   PATH_BOOKMARKS: 'xplorer:path-bookmarks',
-  FOLDER_COLORS: 'xplorer:folder-colors',
 
   // Indexing
   AUTO_WHITELIST_VISITED: 'xplorer:auto-whitelist-visited',

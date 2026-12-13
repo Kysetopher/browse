@@ -56,18 +56,11 @@ import {
   ClipboardList,
   Link2,
   FileCode2,
-  Palette,
   FolderSync,
   MoreHorizontal,
   Fingerprint,
   type LucideIcon,
 } from 'lucide-react';
-import {
-  FOLDER_COLORS,
-  getFolderColor,
-  setFolderColor,
-  removeFolderColor,
-} from '@/lib/folder-colors';
 export type { ContextMenuItem } from '@/components/ui/ContextMenu';
 
 // Helper to create a context menu icon element
@@ -774,61 +767,6 @@ export class ContextMenuFactory {
         label: i18n.t('contextMenu.pinToSidebar'),
         icon: mi(Pin),
         action: () => this.actions.pinToSidebar(file),
-      });
-    }
-
-    // Set Folder Color (folders only, single select)
-    if (!isMultiSelect && file.is_dir) {
-      const currentFolderColor = getFolderColor(file.path);
-      const colorSubmenu: ContextMenuItem[] = FOLDER_COLORS.map((c) => ({
-        id: `folder-color-${c.id}`,
-        label: c.label,
-        icon: React.createElement('span', {
-          style: {
-            display: 'inline-block',
-            width: 12,
-            height: 12,
-            borderRadius: '50%',
-            backgroundColor: c.hex,
-            border:
-              currentFolderColor?.colorId === c.id
-                ? '2px solid var(--color-primary-foreground)'
-                : '1px solid color-mix(in srgb, var(--color-primary-foreground) 20%, transparent)',
-            flexShrink: 0,
-          },
-        }),
-        action: () => {
-          setFolderColor(file.path, c.id, c.label);
-        },
-      }));
-
-      if (currentFolderColor) {
-        colorSubmenu.push({ id: 'folder-color-sep', label: '', separator: true });
-        colorSubmenu.push({
-          id: 'folder-color-remove',
-          label: i18n.t('contextMenu.removeColor'),
-          icon: React.createElement('span', {
-            style: {
-              display: 'inline-block',
-              width: 12,
-              height: 12,
-              borderRadius: '50%',
-              border:
-                '1.5px solid color-mix(in srgb, var(--color-primary-foreground) 40%, transparent)',
-              position: 'relative',
-            },
-          }),
-          action: () => {
-            removeFolderColor(file.path);
-          },
-        });
-      }
-
-      moreItems.push({
-        id: 'folder-color',
-        label: i18n.t('contextMenu.setFolderColor'),
-        icon: mi(Palette),
-        submenu: colorSubmenu,
       });
     }
 

@@ -76,11 +76,6 @@ vi.mock('@/lib/tauri-api', () => ({
   FileEntry: {},
 }));
 
-vi.mock('@/lib/folder-colors', () => ({
-  getFolderColorHex: vi.fn(() => null),
-  getAllFolderColors: vi.fn(() => ({})),
-}));
-
 vi.mock('@/lib/path-bookmarks', () => ({
   getPathBookmarks: vi.fn(() => []),
   removePathBookmark: vi.fn(),

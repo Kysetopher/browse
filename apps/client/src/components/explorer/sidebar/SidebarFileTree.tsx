@@ -3,8 +3,6 @@ import { HardDrive } from 'lucide-react';
 import { SidebarSection } from '@chris/ui';
 import { FileEntry, TauriAPI } from '@/lib/tauri-api';
 import { PATH_SEPARATOR, ROOT_PATH } from '@/lib/constants';
-import { getFolderColorHex } from '@/lib/folder-colors';
-import { useWindowEvent } from '@/hooks/use-window-event';
 import { useTranslation } from 'react-i18next';
 
 type SortBy = 'name' | 'dateModified' | 'size' | 'type';
@@ -35,8 +33,6 @@ const SidebarFileTree = ({
   const [loadingFolders, setLoadingFolders] = useState<Set<string>>(new Set());
 
   // Re-render when folder colors change
-  const [_folderColorVersion, setFolderColorVersion] = useState(0);
-  useWindowEvent('folder-colors-changed', () => setFolderColorVersion((v) => v + 1));
 
   // Sort is currently fixed; declared as the union type to keep the switch exhaustive
 
@@ -223,24 +219,6 @@ const SidebarFileTree = ({
             )}
 
             <span className="mr-1 flex-shrink-0">{getFileIcon(file)}</span>
-            {file.is_dir &&
-              (() => {
-                const treeColor = getFolderColorHex(file.path);
-                return treeColor ? (
-                  <span
-                    style={{
-                      display: 'inline-block',
-                      width: 6,
-                      height: 6,
-                      borderRadius: '50%',
-                      backgroundColor: treeColor,
-                      flexShrink: 0,
-                      marginRight: 2,
-                    }}
-                    aria-hidden="true"
-                  />
-                ) : null;
-              })()}
             <span className="flex-1 truncate">{file.name}</span>
           </div>
         </div>
