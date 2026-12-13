@@ -31,7 +31,7 @@ sudo pacman -S webkit2gtk-4.1 gtk3 libsoup3 libappindicator-gtk3 librsvg
 ### Prerequisites
 
 - Node.js 20+
-- pnpm 10+
+- npm (comes with Node.js)
 - Rust (latest stable via `rustup`)
 - Git
 
@@ -40,8 +40,8 @@ sudo pacman -S webkit2gtk-4.1 gtk3 libsoup3 libappindicator-gtk3 librsvg
 ```bash
 git clone https://github.com/kimlimjustin/xplorer.git -b next
 cd xplorer
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 This starts the Vite dev server and the Tauri desktop app together. The app will hot-reload on file changes.
@@ -54,9 +54,9 @@ This starts the Vite dev server and the Tauri desktop app together. The app will
 ### Running Tests
 
 ```bash
-pnpm test         # Vitest unit tests
-pnpm test:tauri   # Rust backend tests
-pnpm check        # TypeScript type checking
+npm run test         # Vitest unit tests
+npm run test:tauri   # Rust backend tests
+npm run check        # TypeScript type checking
 ```
 
 ## Guidelines

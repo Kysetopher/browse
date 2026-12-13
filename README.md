@@ -111,7 +111,7 @@ Download the latest release for your platform from the [Releases page](https://g
 ### Prerequisites
 
 - **Node.js** 20+
-- **pnpm** 10+
+- **npm** (comes with Node.js)
 - **Rust** (latest stable via [rustup](https://rustup.rs))
 
 ### Setup
@@ -119,8 +119,8 @@ Download the latest release for your platform from the [Releases page](https://g
 ```bash
 git clone https://github.com/kimlimjustin/xplorer.git -b next
 cd xplorer
-pnpm install
-pnpm dev:app
+npm install
+npm run dev:app
 ```
 
 This starts the React frontend and Tauri backend. The app window will open automatically.
@@ -128,9 +128,9 @@ This starts the React frontend and Tauri backend. The app window will open autom
 ### Build and Test
 
 ```bash
-pnpm build              # Production build
-pnpm test               # Frontend unit tests (Vitest)
-pnpm run test:tauri      # Rust backend tests
+npm run build              # Production build
+npm run test               # Frontend unit tests (Vitest)
+npm run run test:tauri      # Rust backend tests
 ```
 
 ## Architecture

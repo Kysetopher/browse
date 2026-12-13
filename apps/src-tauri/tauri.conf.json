@@ -3,7 +3,7 @@
   "version": "0.99.1",
   "identifier": "com.chris.browse",
   "build": {
-    "beforeBuildCommand": "pnpm -w frontend:build",
+    "beforeBuildCommand": "npm run frontend:build",
     "frontendDist": "../client/dist",
     "devUrl": "http://localhost:5174"
   },
