@@ -4,6 +4,7 @@ import { FileEntry, TauriAPI } from '@/lib/tauri-api';
 import { ContextMenuItem } from '@/components/ui/ContextMenu';
 import { PATH_SEPARATOR } from '@/lib/constants';
 import { isEditableFile } from '@/lib/editable-files';
+import { defaultPreviewFactory } from '@/lib/preview-factory';
 import { toast } from '@/hooks/use-toast';
 import { getRecentEntries, type ClipboardEntry } from '@/hooks/use-clipboard-history';
 import type { SortField } from '@/lib/utils';
@@ -241,6 +242,24 @@ export class ContextMenuFactory {
         icon: mi(FolderOpen),
         action: () => this.actions.openFile(file),
       });
+
+      // Open (above) shows a previewable file in the preview slide; this hands it to the system's default app.
+      if (!file.is_dir && defaultPreviewFactory.canPreview(file)) {
+        items.push({
+          id: 'open-default-app',
+          label: i18n.t('contextMenu.openInDefaultApp'),
+          icon: mi(ExternalLink),
+          action: () => {
+            TauriAPI.openFile(file.path).catch((error) =>
+              toast({
+                variant: 'destructive',
+                title: 'Open File Failed',
+                description: `Failed to open "${file.name}": ${String(error)}`,
+              }),
+            );
+          },
+        });
+      }
 
       // A folder opens as a new desktop tab (another browse window in this window's tab group).
       if (file.is_dir) {

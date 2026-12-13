@@ -185,7 +185,8 @@
     "bookmarkFolder": "Bookmark this folder",
     "pinToSidebar": "Pin to Sidebar",
     "lockFile": "Lock File",
-    "unlockFile": "Unlock File"
+    "unlockFile": "Unlock File",
+    "openInDefaultApp": "Open in default app"
   },
   "drives": {
     "eject": "Eject",
