@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef } from 'react';
+import { opensInPreview } from '@/lib/open-in-preview';
 import { TauriAPI, type FileEntry, type ConflictFileInfo } from '@/lib/tauri-api';
 import { PATH_SEPARATOR, detectSep } from '@/lib/constants';
-import { isEditableFile } from '@/lib/editable-files';
 import { formatError } from '@/lib/file-operation-helpers';
 import { showConfirmationToast, showInputToast } from '@/components/ui/Toast';
 import type { TabItem, EditorGroup } from '@/types/split-view';
@@ -230,8 +230,8 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
   const sharedActions: SharedPaneActions = useMemo(
     () => ({
       handleFileOpen: async (file: FileEntry) => {
-        if (isEditableFile(file)) {
-          // browse shows text/code in the preview sheet; the file list stays where it was.
+        if (opensInPreview(file)) {
+          // browse shows text/code, video, audio, images, PDF… in the preview slide; the file list stays put.
           setQuickLookFile(file);
         } else {
           try {

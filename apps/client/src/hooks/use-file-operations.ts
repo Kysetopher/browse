@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo, useRef } from 'react';
+import { opensInPreview } from '@/lib/open-in-preview';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileEntry, type ConflictFileInfo } from '@/lib/tauri-api';
 import { PATH_SEPARATOR, detectSep } from '@/lib/constants';
@@ -226,6 +227,8 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
       openFile: async (file: FileEntry) => {
         if (file.is_dir) {
           navigateToPathRef.current(file.path);
+        } else if (opensInPreview(file)) {
+          dialogsRef.current.openPreview(file);
         } else {
           try {
             await TauriAPI.openFile(file.path);

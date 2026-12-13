@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { formatError } from '@/lib/file-operation-helpers';
 import { isPicker, PICK_FILE_EVENT } from '@/lib/picker';
-import { defaultPreviewFactory } from '@/lib/preview-factory';
+import { opensInPreview } from '@/lib/open-in-preview';
 import { showConfirmationToast } from '@/components/ui/Toast';
 import type { TabItem, EditorGroup } from '@/types/split-view';
 import type { SplitLayoutHook } from '@/hooks/use-split-layout';
@@ -148,7 +148,7 @@ export const useFileActions = (deps: FileActionsDeps) => {
 
       // Anything the preview slide can show (video, audio, images, PDF, documents, text…) opens there, not in
       // another app's window. Right-click → Open in default app still hands it to the system default.
-      if (defaultPreviewFactory.canPreview(file)) {
+      if (opensInPreview(file)) {
         openPreview(file);
         return;
       }

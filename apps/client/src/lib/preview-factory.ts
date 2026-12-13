@@ -258,10 +258,13 @@ export class PreviewFactory {
   // Check if file can be previewed
   public canPreview(file: FileEntry): boolean {
     if (file.is_dir) return false;
-    if (file.size > this.config.maxFileSize) return false;
 
     const fileType = this.getFileType(file);
-    return fileType !== 'unknown';
+    if (fileType === 'unknown') return false;
+    // Video streams and audio has a big-file mode, so neither is capped; the rest is read whole.
+    if (fileType !== 'video' && fileType !== 'audio' && file.size > this.config.maxFileSize)
+      {return false;}
+    return true;
   }
 
   // Get preview component for file
