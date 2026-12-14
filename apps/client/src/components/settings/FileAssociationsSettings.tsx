@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useOpenWithPrefs, type OpenHandler } from '@/hooks/use-open-with-prefs';
 import { SectionTitle, Divider } from './shared';
-import { Icon } from '@chris/ui';
+import { Button, Icon } from '@chris/ui';
 
 const HANDLER_LABELS: Record<OpenHandler, string> = {
   'browse-editor': 'openWith.browseEditor',
@@ -43,14 +43,15 @@ const FileAssociationsSettings = () => {
                     </span>
                   </div>
                 </div>
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  icon="trash-2"
                   onClick={() => clearPreference(ext)}
-                  className="text-muted-foreground hover:text-bad rounded-md p-1.5 transition-colors active:opacity-70 active:transition-none"
                   title={t('settings.fileAssociations.reset')}
                   aria-label={t('settings.fileAssociations.resetExt', { ext })}
-                >
-                  <Icon name="trash-2" size="sm" />
-                </button>
+                  className="hover:text-bad"
+                />
               </div>
             ))}
           </div>

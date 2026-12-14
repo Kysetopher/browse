@@ -1,5 +1,5 @@
 import React from 'react';
-import { Icon, Menu } from '@chris/ui';
+import { Button, Icon, Menu } from '@chris/ui';
 import { TauriAPI } from '@/lib/tauri-api';
 import { useTranslation } from 'react-i18next';
 import type { SortField } from '@/lib/utils';
@@ -93,14 +93,14 @@ const OperationBar = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-1">
           {onRefresh && (
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
+              icon="refresh-cw"
               onClick={onRefresh}
-              className="hover:bg-hover active:bg-pressed rounded p-1.5 transition-colors active:transition-none"
               title={t('topBar.refresh')}
               aria-label={t('topBar.refresh')}
-            >
-              <Icon name="refresh-cw" size="sm" />
-            </button>
+            />
           )}
           {/* Sort menu */}
           {sortOptions ? (
@@ -173,43 +173,44 @@ const OperationBar = ({
           </Menu>
           {/* Copy / Cut / Paste / Delete — icon-only, Finder-style */}
           {onCopy && (
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
+              icon="copy"
               onClick={onCopy}
               disabled={selectedFiles.size === 0}
-              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed rounded p-1 transition-colors active:transition-none disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.copy')}
-            >
-              <Icon name="copy" />
-            </button>
+            />
           )}
           {onCut && (
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
+              icon="scissors"
               onClick={onCut}
               disabled={selectedFiles.size === 0}
-              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed rounded p-1 transition-colors active:transition-none disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.cut')}
-            >
-              <Icon name="scissors" />
-            </button>
+            />
           )}
           {onPaste && (
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
+              icon="clipboard"
               onClick={onPaste}
               disabled={!hasClipboard}
-              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed rounded p-1 transition-colors active:transition-none disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.paste')}
-            >
-              <Icon name="clipboard" />
-            </button>
+            />
           )}
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
+            icon="trash-2"
             onClick={handleDelete}
             disabled={selectedFiles.size === 0}
-            className="text-muted-foreground hover:text-bad hover:bg-bad/10 rounded p-1 transition-colors active:opacity-80 active:transition-none disabled:pointer-events-none disabled:opacity-30"
             title={t('contextMenu.delete')}
-          >
-            <Icon name="trash-2" />
-          </button>
+            className="hover:text-bad hover:bg-bad/10"
+          />
 
           {/* Separator */}
           <div className="bg-border h-4 w-px" />

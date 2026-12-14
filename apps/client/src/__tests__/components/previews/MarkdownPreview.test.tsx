@@ -109,7 +109,7 @@ describe('MarkdownPreview', () => {
 
       await waitFor(() => {
         const renderedButton = screen.getByText('Rendered');
-        expect(renderedButton).toHaveClass('bg-selection', 'text-foreground');
+        expect(renderedButton.closest('[role="radio"]')).toHaveAttribute('aria-checked', 'true');
       });
     });
 
@@ -147,7 +147,7 @@ describe('MarkdownPreview', () => {
       fireEvent.click(screen.getByText('Rendered'));
 
       const renderedButton = screen.getByText('Rendered');
-      expect(renderedButton).toHaveClass('bg-selection', 'text-foreground');
+      expect(renderedButton.closest('[role="radio"]')).toHaveAttribute('aria-checked', 'true');
     });
   });
 

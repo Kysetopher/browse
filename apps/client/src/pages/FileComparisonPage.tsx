@@ -6,7 +6,7 @@ import {
   type ComparisonOptions,
   type SideBySideLine,
 } from '@/lib/file-comparison';
-import { Icon } from '@chris/ui';
+import { Button, Icon } from '@chris/ui';
 import {
   getLanguageFromPath,
   detectHunks,
@@ -216,20 +216,9 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
           <div style={{ fontSize: 13, color: 'var(--color-foreground)', marginBottom: 12 }}>
             Comparison failed
           </div>
-          <button
-            onClick={runComparison}
-            style={{
-              padding: '6px 12px',
-              fontSize: 12,
-              borderRadius: 4,
-              backgroundColor: 'var(--color-foreground)',
-              color: 'var(--color-primary-foreground)',
-              border: 'none',
-              cursor: 'pointer',
-            }}
-          >
+          <Button variant="primary" onClick={runComparison}>
             Try Again
-          </button>
+          </Button>
         </div>
       </div>
     );

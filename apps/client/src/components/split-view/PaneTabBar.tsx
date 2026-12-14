@@ -5,7 +5,7 @@ import type { CrossTabSelection } from '@/hooks/use-cross-tab-selection';
 import { useCrossTabSelectionContext } from '@/contexts/CrossTabSelectionContext';
 import { getTabIcon } from '@/lib/tab-utils';
 import type { PaneSyncMode } from '@/hooks/use-pane-sync';
-import { Icon } from '@chris/ui';
+import { Button, Icon } from '@chris/ui';
 
 interface PaneTabBarProps {
   groupId: string;
@@ -631,33 +631,21 @@ const PaneTabBar = ({
       <div
         style={{ display: 'flex', alignItems: 'center', flexShrink: 0, padding: '0 4px', gap: 2 }}
       >
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
+          icon="plus"
           onClick={onAddTab}
-          style={{
-            padding: 4,
-            borderRadius: 4,
-            border: 'none',
-            background: 'transparent',
-            cursor: 'pointer',
-            color: 'var(--color-muted-foreground)',
-            display: 'flex',
-            alignItems: 'center',
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-muted-foreground)';
-          }}
           title={t('splitView.newTab')}
-        >
-          <Icon name="plus" size="sm" />
-        </button>
+          aria-label={t('splitView.newTab')}
+        />
         {/* Sync navigation toggle — only shown when multiple panes exist */}
         {hasMultiplePanes && onTogglePaneSync && (
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
+            icon={paneSyncEnabled ? 'link' : 'unlink'}
+            aria-pressed={paneSyncEnabled}
             onClick={onTogglePaneSync}
             onContextMenu={(e) => {
               e.preventDefault();
@@ -666,33 +654,7 @@ const PaneTabBar = ({
                 onSwitchPaneSyncMode(paneSyncMode === 'mirror' ? 'relative' : 'mirror');
               }
             }}
-            style={{
-              padding: 4,
-              borderRadius: 4,
-              border: paneSyncEnabled ? '1px solid var(--color-foreground)' : 'none',
-              background: paneSyncEnabled
-                ? 'color-mix(in srgb, var(--color-foreground) 15%, transparent)'
-                : 'transparent',
-              cursor: 'pointer',
-              color: paneSyncEnabled ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
-              display: 'flex',
-              alignItems: 'center',
-              position: 'relative',
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = paneSyncEnabled
-                ? 'color-mix(in srgb, var(--color-foreground) 25%, transparent)'
-                : 'var(--color-hover)';
-              (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = paneSyncEnabled
-                ? 'color-mix(in srgb, var(--color-foreground) 15%, transparent)'
-                : 'transparent';
-              (e.currentTarget as HTMLElement).style.color = paneSyncEnabled
-                ? 'var(--color-foreground)'
-                : 'var(--color-muted-foreground)';
-            }}
+            className={paneSyncEnabled ? 'bg-accent text-foreground' : undefined}
             title={
               paneSyncEnabled
                 ? t('splitView.syncNavOnTitle', {
@@ -703,68 +665,29 @@ const PaneTabBar = ({
                   })
                 : t('splitView.syncNavOffTitle')
             }
-          >
-            {paneSyncEnabled ? <Icon name="link" size="sm" /> : <Icon name="unlink" size="sm" />}
-          </button>
+          />
         )}
         {canClose && (
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
+            icon={isMaximized ? 'minimize-2' : 'maximize-2'}
             onClick={handleToggleMaximize}
-            style={{
-              padding: 4,
-              borderRadius: 4,
-              border: 'none',
-              background: 'transparent',
-              cursor: 'pointer',
-              color: isMaximized ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
-              display: 'flex',
-              alignItems: 'center',
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-              (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'transparent';
-              (e.currentTarget as HTMLElement).style.color = isMaximized
-                ? 'var(--color-foreground)'
-                : 'var(--color-muted-foreground)';
-            }}
+            className={isMaximized ? 'text-foreground' : undefined}
             title={isMaximized ? t('splitView.restorePane') : t('splitView.maximizePane')}
-          >
-            {isMaximized ? (
-              <Icon name="minimize-2" size="sm" />
-            ) : (
-              <Icon name="maximize-2" size="sm" />
-            )}
-          </button>
+            aria-label={isMaximized ? t('splitView.restorePane') : t('splitView.maximizePane')}
+          />
         )}
         {canClose && (
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
+            icon="x"
             onClick={onCloseGroup}
-            style={{
-              padding: 4,
-              borderRadius: 4,
-              border: 'none',
-              background: 'transparent',
-              cursor: 'pointer',
-              color: 'var(--color-muted-foreground)',
-              display: 'flex',
-              alignItems: 'center',
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background =
-                'color-mix(in srgb, var(--color-bad) 20%, transparent)';
-              (e.currentTarget as HTMLElement).style.color = 'var(--color-bad)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'transparent';
-              (e.currentTarget as HTMLElement).style.color = 'var(--color-muted-foreground)';
-            }}
+            className="hover:bg-bad/20 hover:text-bad"
             title={t('splitView.closePane')}
-          >
-            <Icon name="x" size="sm" />
-          </button>
+            aria-label={t('splitView.closePane')}
+          />
         )}
       </div>
 

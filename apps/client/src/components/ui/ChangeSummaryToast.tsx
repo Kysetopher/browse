@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Button } from '@chris/ui';
 import type { FileChangeSet } from '@/hooks/use-focus-change-tracker';
 
 const AUTO_DISMISS_MS = 30_000; // 30 seconds
@@ -110,34 +111,6 @@ const ChangeSummaryToast = React.memo(
       padding: '0 12px 10px 38px',
     };
 
-    const btnBase: React.CSSProperties = {
-      padding: '4px 12px',
-      fontSize: 11,
-      fontWeight: 500,
-      borderRadius: 4,
-      border: 'none',
-      cursor: 'pointer',
-      transition: 'background 0.15s ease',
-    };
-
-    const reviewBtnStyle: React.CSSProperties = {
-      ...btnBase,
-      background: 'var(--color-foreground)',
-      color: 'var(--color-primary-foreground)',
-    };
-
-    const expandBtnStyle: React.CSSProperties = {
-      ...btnBase,
-      background: 'var(--color-hover)',
-      color: 'var(--color-muted-foreground)',
-    };
-
-    const dismissBtnStyle: React.CSSProperties = {
-      ...btnBase,
-      background: 'transparent',
-      color: 'var(--color-muted-foreground)',
-    };
-
     const listStyle: React.CSSProperties = {
       maxHeight: 180,
       overflowY: 'auto',
@@ -204,15 +177,15 @@ const ChangeSummaryToast = React.memo(
         </div>
 
         <div style={buttonRowStyle}>
-          <button style={reviewBtnStyle} onClick={handleReview}>
+          <Button variant="primary" onClick={handleReview}>
             Review
-          </button>
-          <button style={expandBtnStyle} onClick={handleExpand}>
+          </Button>
+          <Button variant="ghost" onClick={handleExpand}>
             {expanded ? 'Collapse' : 'Details'}
-          </button>
-          <button style={dismissBtnStyle} onClick={handleDismiss}>
+          </Button>
+          <Button variant="ghost" onClick={handleDismiss}>
             Dismiss
-          </button>
+          </Button>
         </div>
 
         {expanded && (

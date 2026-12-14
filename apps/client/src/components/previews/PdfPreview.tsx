@@ -1,3 +1,4 @@
+import { Button } from '@chris/ui';
 import React, { useState, useEffect } from 'react';
 import { PreviewProps } from '@/lib/preview-factory';
 import { convertAssetUrl } from '@/lib/transport';
@@ -108,25 +109,17 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
 
           {numPages > 0 && (
             <div className="bg-surface border-border mt-2 flex items-center justify-between rounded border px-2 py-1 text-xs">
-              <button
-                onClick={goToPrevPage}
-                disabled={pageNumber <= 1}
-                className="bg-surface-dim border-border hover:bg-hover active:bg-pressed rounded border px-2 py-1 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
-              >
+              <Button variant="default" onClick={goToPrevPage} disabled={pageNumber <= 1}>
                 Previous
-              </button>
+              </Button>
 
               <span className="text-muted-foreground">
                 Page {pageNumber} of {numPages}
               </span>
 
-              <button
-                onClick={goToNextPage}
-                disabled={pageNumber >= numPages}
-                className="bg-surface-dim border-border hover:bg-hover active:bg-pressed rounded border px-2 py-1 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
-              >
+              <Button variant="default" onClick={goToNextPage} disabled={pageNumber >= numPages}>
                 Next
-              </button>
+              </Button>
             </div>
           )}
         </div>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PreviewProps } from '@/lib/preview-factory';
 import { TauriAPI } from '@/lib/tauri-api';
-import { ScrollArea } from '@chris/ui';
+import { ScrollArea, Segmented } from '@chris/ui';
 
 const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const [jsonData, setJsonData] = useState<unknown>(null);
@@ -117,28 +117,14 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
     <div className="mt-4">
       <div className="mb-2 flex items-center justify-between">
         <h4 className="text-muted-foreground text-xs font-medium">JSON Preview</h4>
-        <div className="flex space-x-1">
-          <button
-            onClick={() => setViewMode('formatted')}
-            className={`rounded px-2 py-1 text-xs ${
-              viewMode === 'formatted'
-                ? 'bg-selection text-foreground'
-                : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
-            }`}
-          >
-            Formatted
-          </button>
-          <button
-            onClick={() => setViewMode('raw')}
-            className={`rounded px-2 py-1 text-xs ${
-              viewMode === 'raw'
-                ? 'bg-selection text-foreground'
-                : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
-            }`}
-          >
-            Raw
-          </button>
-        </div>
+        <Segmented
+          value={viewMode}
+          onChange={setViewMode}
+          options={[
+            { value: 'formatted', label: 'Formatted' },
+            { value: 'raw', label: 'Raw' },
+          ]}
+        />
       </div>
 
       {loading && (

@@ -8,7 +8,7 @@ import {
   type AppSettings,
   DEFAULT_SETTINGS,
 } from './shared';
-import { Icon } from '@chris/ui';
+import { Button } from '@chris/ui';
 
 interface GeneralSettingsProps {
   settings: AppSettings;
@@ -53,13 +53,14 @@ const GeneralSettings = ({ settings, updateSetting, setSettings }: GeneralSettin
 
       <Divider />
       <div className="px-4 pt-4">
-        <button
+        <Button
+          variant="ghost"
+          icon="rotate-ccw"
           onClick={() => setSettings(DEFAULT_SETTINGS)}
-          className="text-bad hover:bg-bad/10 flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors active:opacity-80 active:transition-none"
+          className="text-bad hover:bg-bad/10 text-bad"
         >
-          <Icon name="rotate-ccw" size="sm" />
           {t('settings.resetAll')}
-        </button>
+        </Button>
       </div>
     </div>
   );

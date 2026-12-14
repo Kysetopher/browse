@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import DOMPurify from 'dompurify';
 import { PreviewProps } from '@/lib/preview-factory';
 import { TauriAPI } from '@/lib/tauri-api';
-import { ScrollArea } from '@chris/ui';
+import { ScrollArea, Segmented } from '@chris/ui';
 
 const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const [content, setContent] = useState<string>('');
@@ -100,28 +100,14 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
     <div className="flex h-full flex-col overflow-hidden">
       <div className="flex flex-shrink-0 items-center justify-between px-3 py-2">
         <h4 className="text-muted-foreground text-xs font-medium">Markdown Preview</h4>
-        <div className="flex space-x-1">
-          <button
-            onClick={() => setViewMode('rendered')}
-            className={`rounded px-2 py-1 text-xs ${
-              viewMode === 'rendered'
-                ? 'bg-selection text-foreground'
-                : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
-            }`}
-          >
-            Rendered
-          </button>
-          <button
-            onClick={() => setViewMode('raw')}
-            className={`rounded px-2 py-1 text-xs ${
-              viewMode === 'raw'
-                ? 'bg-selection text-foreground'
-                : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
-            }`}
-          >
-            Raw
-          </button>
-        </div>
+        <Segmented
+          value={viewMode}
+          onChange={setViewMode}
+          options={[
+            { value: 'rendered', label: 'Rendered' },
+            { value: 'raw', label: 'Raw' },
+          ]}
+        />
       </div>
 
       <ScrollArea className="min-h-0 flex-1">

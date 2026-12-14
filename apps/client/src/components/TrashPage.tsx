@@ -5,7 +5,7 @@ import { TauriAPI, type TrashItem } from '@/lib/tauri-api';
 import { useToast } from '@/hooks/use-toast';
 import { getFileIcon, formatFileSize, formatDate } from '@/lib/utils';
 import { showConfirmationToast } from '@/components/ui/Toast';
-import { Icon, ScrollArea } from '@chris/ui';
+import { Button, Icon, ScrollArea } from '@chris/ui';
 
 interface RecycleBinProps {
   onClose?: () => void;
@@ -234,38 +234,38 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           >
             {isAllSelected ? t('pages.trash.deselectAll') : t('pages.trash.selectAll')}
           </button>
-          <button
+          <Button
+            variant="default"
             onClick={() => handleRestore()}
             disabled={selectedItems.size === 0}
-            className="bg-selection text-foreground rounded px-3 py-1 text-sm hover:opacity-80 active:opacity-80 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaRestoreCount', { count: selectedItems.size })}
           >
             {t('pages.trash.restoreCount', { count: selectedItems.size })}
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="danger"
             onClick={() => handlePermanentDelete()}
             disabled={selectedItems.size === 0}
-            className="bg-bad text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 active:opacity-80 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaDeleteCount', { count: selectedItems.size })}
           >
             {t('pages.trash.deletePermanentlyCount', { count: selectedItems.size })}
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="danger"
             onClick={handleEmptyTrash}
             disabled={trashItems.length === 0}
-            className="bg-bad text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 active:opacity-80 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaEmptyBin')}
           >
             {t('pages.trash.emptyRecycleBin')}
-          </button>
+          </Button>
           {onClose && (
-            <button
+            <Button
+              variant="default"
               onClick={onClose}
-              className="bg-surface-dim hover:bg-hover border-border active:bg-pressed rounded border px-3 py-1 text-sm active:transition-none"
               aria-label={t('pages.trash.ariaBackToHome')}
             >
               {t('pages.trash.backToHome')}
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -329,26 +329,26 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                         {formatDate(item.deletion_date * 1000)}
                       </div>
                       <div className="ml-4 flex space-x-2">
-                        <button
+                        <Button
+                          variant="default"
                           onClick={(e) => {
                             e.stopPropagation();
                             handleRestore(item.original_path);
                           }}
-                          className="bg-selection text-foreground rounded px-2 py-1 text-xs hover:opacity-80 active:opacity-80 active:transition-none"
                           aria-label={t('pages.trash.ariaRestoreItem', { name: item.name })}
                         >
                           {t('pages.trash.restore')}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="danger"
                           onClick={(e) => {
                             e.stopPropagation();
                             handlePermanentDelete(item.original_path);
                           }}
-                          className="bg-bad text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80 active:opacity-80 active:transition-none"
                           aria-label={t('pages.trash.ariaDeleteItem', { name: item.name })}
                         >
                           {t('common.delete')}
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </div>

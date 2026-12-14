@@ -193,15 +193,15 @@ const TemplatePickerDialog = ({
                           {template.name}
                         </span>
                         {!template.isBuiltin && (
-                          <button
-                            type="button"
-                            className="text-muted-foreground hover:bg-hover hover:text-foreground active:bg-pressed ml-auto flex shrink-0 items-center justify-center p-0.5 active:transition-none"
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            icon="x"
                             onClick={(e) => handleDeleteCustom(e, template.id)}
                             title="Delete custom template"
                             aria-label={`Delete template ${template.name}`}
-                          >
-                            <Icon name="x" size="sm" />
-                          </button>
+                            className="ml-auto shrink-0"
+                          />
                         )}
                       </div>
                       <span className="text-muted-foreground text-xs tracking-wide uppercase">

@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import type { TabItem } from '@/types/split-view';
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@chris/ui';
+import { Button } from '@chris/ui';
 
 export interface TopBarHandle {
   // Retained for API compatibility — search now lives in the sidebar
@@ -146,35 +146,14 @@ const TopBar = React.memo(
 
               {/* Clear Selection button */}
               {onClearCrossTabSelection && (
-                <button
+                <Button
+                  variant="ghost"
+                  icon="x"
                   onClick={onClearCrossTabSelection}
-                  style={{
-                    padding: '3px 10px',
-                    fontSize: 11,
-                    fontWeight: 500,
-                    borderRadius: 5,
-                    border: '1px solid var(--color-border)',
-                    background: 'var(--color-hover)',
-                    color: 'var(--color-muted-foreground)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 4,
-                    transition: 'background 0.15s ease',
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = 'var(--color-surface-dim)';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--color-foreground)';
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--color-muted-foreground)';
-                  }}
                   title={t('topBar.clearSelectionDesc')}
                 >
-                  <Icon name="x" size="sm" />
                   {t('topBar.clearSelection')}
-                </button>
+                </Button>
               )}
             </div>
           )}

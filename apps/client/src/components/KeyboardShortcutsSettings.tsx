@@ -1,4 +1,4 @@
-import { Icon, type IconName, SearchField, Spinner } from '@chris/ui';
+import { Button, Icon, type IconName, SearchField, Spinner } from '@chris/ui';
 import { useState, useEffect, useCallback } from 'react';
 import { TauriAPI, ShortcutBinding } from '@/lib/tauri-api';
 import {
@@ -286,22 +286,24 @@ const KeyboardShortcutsSettings = () => {
                         {/* Confirm / Reset */}
                         {isEditing && capturedCombo ? (
                           <div className="flex items-center gap-1">
-                            <button
+                            <Button
+                              variant="primary"
                               onClick={handleConfirmEdit}
-                              className="bg-foreground hover:bg-foreground/80 text-primary-foreground shrink-0 rounded px-2 py-1 text-xs font-medium transition-colors active:opacity-80 active:transition-none"
+                              className="shrink-0"
                             >
                               Save
-                            </button>
-                            <button
+                            </Button>
+                            <Button
+                              variant="ghost"
                               onClick={() => {
                                 setEditingId(null);
                                 setCapturedCombo(null);
                                 setConflict(null);
                               }}
-                              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed shrink-0 rounded px-2 py-1 text-xs transition-colors active:transition-none"
+                              className="shrink-0"
                             >
                               Cancel
-                            </button>
+                            </Button>
                           </div>
                         ) : (
                           !isEditing &&
@@ -345,13 +347,14 @@ const KeyboardShortcutsSettings = () => {
 
       {/* Reset all */}
       <div className="pt-2">
-        <button
+        <Button
+          variant="ghost"
+          icon="rotate-ccw"
           onClick={handleResetAll}
-          className="text-muted-foreground hover:text-bad hover:bg-bad/5 flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors active:opacity-80 active:transition-none"
+          className="hover:text-bad hover:bg-bad/5 text-bad"
         >
-          <Icon name="rotate-ccw" size="sm" />
           Reset all shortcuts to defaults
-        </button>
+        </Button>
       </div>
     </div>
   );

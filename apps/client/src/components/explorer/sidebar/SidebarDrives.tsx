@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Icon, type IconName, SidebarSection } from '@chris/ui';
+import { Button, Icon, type IconName, SidebarSection } from '@chris/ui';
 import ResizeGrip from './ResizeGrip';
 import { TauriAPI } from '@/lib/tauri-api';
 import type { DriveEntry } from '@/lib/tauri-api/system';
@@ -172,14 +172,15 @@ const SidebarDrives = ({
               drive.path !== '/' &&
               drive.path !== 'C:\\' &&
               !/^\/(boot|home|nix|var|usr)(\/|$)/.test(drive.path) && (
-                <button
-                  className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed absolute top-1/2 right-1 -translate-y-1/2 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100 active:transition-none"
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  icon="arrow-up-from-line"
                   onClick={(e) => handleEjectVolume(drive.path, e)}
                   title={t('drives.eject')}
                   aria-label={t('drives.eject')}
-                >
-                  <Icon name="arrow-up-from-line" size="sm" />
-                </button>
+                  className="absolute top-1/2 right-1 -translate-y-1/2 opacity-0 group-hover:opacity-100"
+                />
               )}
           </div>
         );

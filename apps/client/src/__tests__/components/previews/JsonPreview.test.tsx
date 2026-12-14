@@ -94,10 +94,10 @@ describe('JsonPreview', () => {
 
       await waitFor(() => {
         const formattedButton = screen.getByText('Formatted');
-        expect(formattedButton).toHaveClass('bg-selection', 'text-foreground');
+        expect(formattedButton.closest('[role="radio"]')).toHaveAttribute('aria-checked', 'true');
 
         const rawButton = screen.getByText('Raw');
-        expect(rawButton).not.toHaveClass('bg-selection', 'text-foreground');
+        expect(rawButton.closest('[role="radio"]')).toHaveAttribute('aria-checked', 'false');
       });
     });
 
@@ -110,10 +110,10 @@ describe('JsonPreview', () => {
         const rawButton = screen.getByText('Raw');
         fireEvent.click(rawButton);
 
-        expect(rawButton).toHaveClass('bg-selection', 'text-foreground');
+        expect(rawButton.closest('[role="radio"]')).toHaveAttribute('aria-checked', 'true');
 
         const formattedButton = screen.getByText('Formatted');
-        expect(formattedButton).not.toHaveClass('bg-selection', 'text-foreground');
+        expect(formattedButton.closest('[role="radio"]')).toHaveAttribute('aria-checked', 'false');
       });
     });
 
@@ -284,7 +284,7 @@ describe('JsonPreview', () => {
       await waitFor(() => {
         const rawButton = screen.getByText('Raw');
         fireEvent.click(rawButton);
-        expect(rawButton).toHaveClass('bg-selection');
+        expect(rawButton.closest('[role="radio"]')).toHaveAttribute('aria-checked', 'true');
       });
 
       // Update with new content
@@ -295,7 +295,7 @@ describe('JsonPreview', () => {
       await waitFor(() => {
         // Should still be in raw view
         const rawButton = screen.getByText('Raw');
-        expect(rawButton).toHaveClass('bg-selection');
+        expect(rawButton.closest('[role="radio"]')).toHaveAttribute('aria-checked', 'true');
       });
     });
   });

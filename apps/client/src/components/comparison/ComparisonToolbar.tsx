@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { DiffHunk, ViewMode } from '@/pages/file-comparison-helpers';
-import { Icon } from '@chris/ui';
+import { Button, Icon, Segmented } from '@chris/ui';
 
 // ─── Statistics header ───────────────────────────────────────────────────
 interface StatsHeaderProps {
@@ -180,29 +180,6 @@ export const DiffToolbar = ({
   onRefresh,
 }: DiffToolbarProps) => {
   const { t } = useTranslation();
-  const btnStyle: React.CSSProperties = {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '3px 8px',
-    fontSize: 11,
-    borderRadius: 4,
-    border: '1px solid var(--color-border)',
-    backgroundColor: 'transparent',
-    color: 'var(--color-muted-foreground)',
-    cursor: 'pointer',
-    transition: 'background-color 0.15s, color 0.15s',
-  };
-  const btnActiveStyle: React.CSSProperties = {
-    ...btnStyle,
-    backgroundColor: 'var(--color-foreground)',
-    color: 'var(--color-primary-foreground)',
-    borderColor: 'var(--color-foreground)',
-  };
-  const navBtnStyle: React.CSSProperties = {
-    ...btnStyle,
-    padding: '3px 6px',
-  };
 
   return (
     <div
@@ -217,24 +194,14 @@ export const DiffToolbar = ({
       }}
     >
       {/* View mode toggle */}
-      <div style={{ display: 'flex', gap: 2 }}>
-        <button
-          style={viewMode === 'side-by-side' ? btnActiveStyle : btnStyle}
-          onClick={() => onViewModeChange('side-by-side')}
-          title={t('comparison.sideBySideViewTitle')}
-        >
-          <Icon name="columns" style={{ width: 13, height: 13, marginRight: 4 }} />
-          {t('comparison.sideBySide')}
-        </button>
-        <button
-          style={viewMode === 'unified' ? btnActiveStyle : btnStyle}
-          onClick={() => onViewModeChange('unified')}
-          title={t('comparison.unifiedViewTitle')}
-        >
-          <Icon name="rows" style={{ width: 13, height: 13, marginRight: 4 }} />
-          {t('comparison.unified')}
-        </button>
-      </div>
+      <Segmented
+        value={viewMode}
+        onChange={onViewModeChange}
+        options={[
+          { value: 'side-by-side', label: t('comparison.sideBySide') },
+          { value: 'unified', label: t('comparison.unified') },
+        ]}
+      />
 
       {/* Spacer */}
       <div style={{ flex: 1 }} />
@@ -242,18 +209,15 @@ export const DiffToolbar = ({
       {/* Change navigation */}
       {hunks.length > 0 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <button
-            style={{
-              ...navBtnStyle,
-              opacity: currentHunkIdx <= 0 ? 0.4 : 1,
-              cursor: currentHunkIdx <= 0 ? 'default' : 'pointer',
-            }}
+          <Button
+            variant="ghost"
+            size="icon"
+            icon="chevrons-up"
             onClick={onPrev}
             disabled={currentHunkIdx <= 0}
             title={t('comparison.prevChangeTitle')}
-          >
-            <Icon name="chevrons-up" style={{ width: 13, height: 13 }} />
-          </button>
+            aria-label={t('comparison.prevChangeTitle')}
+          />
           <span
             style={{
               padding: '2px 8px',
@@ -271,25 +235,27 @@ export const DiffToolbar = ({
               total: hunks.length,
             })}
           </span>
-          <button
-            style={{
-              ...navBtnStyle,
-              opacity: currentHunkIdx >= hunks.length - 1 ? 0.4 : 1,
-              cursor: currentHunkIdx >= hunks.length - 1 ? 'default' : 'pointer',
-            }}
+          <Button
+            variant="ghost"
+            size="icon"
+            icon="chevrons-down"
             onClick={onNext}
             disabled={currentHunkIdx >= hunks.length - 1}
             title={t('comparison.nextChangeTitle')}
-          >
-            <Icon name="chevrons-down" style={{ width: 13, height: 13 }} />
-          </button>
+            aria-label={t('comparison.nextChangeTitle')}
+          />
         </div>
       )}
 
       {/* Refresh */}
-      <button style={navBtnStyle} onClick={onRefresh} title={t('comparison.refreshTitle')}>
-        <Icon name="refresh-cw" style={{ width: 13, height: 13 }} />
-      </button>
+      <Button
+        variant="ghost"
+        size="icon"
+        icon="refresh-cw"
+        onClick={onRefresh}
+        title={t('comparison.refreshTitle')}
+        aria-label={t('comparison.refreshTitle')}
+      />
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Icon, PathBar, type PathBarStatus, type PathSuggestion } from '@chris/ui';
+import { Button, Icon, PathBar, type PathBarStatus, type PathSuggestion } from '@chris/ui';
 import { PATH_SEPARATOR, isWindows } from '@/lib/constants';
 import { TauriAPI } from '@/lib/tauri-api';
 import { useTranslation } from 'react-i18next';
@@ -229,42 +229,39 @@ const NavigationBar = ({
     onSelect: () => navigateToPath?.(seg.fullPath),
   }));
 
-  const navButton =
-    'hover:bg-hover flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30 active:bg-pressed active:transition-none';
-
   return (
     <div className="bg-surface-dim border-border flex items-center gap-1 border-b px-3 py-1.5">
       {onBack && (
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
+          icon="arrow-left"
           onClick={onBack}
           disabled={canBack ? !canBack() : false}
-          className={navButton}
           title={t('topBar.goBack')}
           aria-label={t('topBar.goBack')}
-        >
-          <Icon name="arrow-left" size="sm" />
-        </button>
+        />
       )}
       {onForward && (
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
+          icon="arrow-right"
           onClick={onForward}
           disabled={canForward ? !canForward() : false}
-          className={navButton}
           title={t('topBar.goForward')}
           aria-label={t('topBar.goForward')}
-        >
-          <Icon name="arrow-right" size="sm" />
-        </button>
+        />
       )}
       {onUp && (
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
+          icon="arrow-up"
           onClick={onUp}
-          className={navButton}
           title={t('topBar.goUp')}
           aria-label={t('topBar.goUp')}
-        >
-          <Icon name="arrow-up" size="sm" />
-        </button>
+        />
       )}
       <PathBar
         items={items}

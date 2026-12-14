@@ -4,7 +4,7 @@ import { transport } from '@/lib/transport';
 import { TauriAPI } from '@/lib/tauri-api';
 import { getFileExtension } from '@/lib/editable-files';
 import { COPY_FEEDBACK_MS } from '@/lib/constants';
-import { Icon } from '@chris/ui';
+import { Button } from '@chris/ui';
 
 interface FileEditorViewProps {
   filePath: string;
@@ -192,44 +192,40 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
           )}
         </div>
         <div className="flex items-center gap-1">
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
+            icon={copied ? 'check' : 'copy'}
             onClick={handleCopy}
-            className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed rounded p-1.5 transition-colors active:transition-none"
             title={t('pages.editor.titleCopyContents')}
-          >
-            {copied ? (
-              <Icon name="check" className="text-muted-foreground" />
-            ) : (
-              <Icon name="copy" />
-            )}
-          </button>
-          <button
+            aria-label={t('pages.editor.titleCopyContents')}
+          />
+          <Button
+            variant="ghost"
+            size="icon"
+            icon="wrap-text"
+            aria-pressed={wordWrap}
             onClick={() => setWordWrap(!wordWrap)}
-            className={`hover:bg-hover rounded p-1.5 transition-colors ${
-              wordWrap
-                ? 'text-foreground'
-                : 'text-muted-foreground hover:text-foreground active:opacity-70 active:transition-none'
-            }`}
+            className={wordWrap ? 'bg-accent text-foreground' : undefined}
             title={t('pages.editor.titleToggleWordWrap')}
-          >
-            <Icon name="wrap-text" />
-          </button>
-          <button
+            aria-label={t('pages.editor.titleToggleWordWrap')}
+          />
+          <Button
+            variant="ghost"
+            size="icon"
+            icon="rotate-ccw"
             onClick={handleRevert}
             disabled={!isDirty}
-            className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed rounded p-1.5 transition-colors active:transition-none disabled:opacity-30"
             title={t('pages.editor.titleRevertChanges')}
-          >
-            <Icon name="rotate-ccw" />
-          </button>
-          <button
+          />
+          <Button
+            variant="ghost"
+            size="icon"
+            icon="save"
             onClick={handleSave}
             disabled={!isDirty || saving}
-            className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed rounded p-1.5 transition-colors active:transition-none disabled:opacity-30"
             title={t('pages.editor.titleSave')}
-          >
-            <Icon name="save" />
-          </button>
+          />
         </div>
       </div>
 

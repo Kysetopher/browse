@@ -135,15 +135,14 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
                     {/* The tag's own colour (user data) shows as a swatch. */}
                     <span className="size-2 shrink-0" style={{ backgroundColor: tag.color }} />
                     <span>{tag.name}</span>
-                    <button
-                      type="button"
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      icon="x"
                       onClick={() => handleRemoveTag(idx)}
-                      className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed flex items-center p-0.5 transition-colors active:transition-none"
                       title={t('dialogs.tags.removeTag', { name: tag.name })}
                       aria-label={t('dialogs.tags.removeTagAria', { name: tag.name })}
-                    >
-                      <Icon name="x" size="sm" />
-                    </button>
+                    />
                   </span>
                 ))}
               </div>
