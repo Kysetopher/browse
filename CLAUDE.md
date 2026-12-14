@@ -1,6 +1,7 @@
-# Xplorer
+# browse
 
-Tauri 2.x desktop file manager. React 18 + TypeScript frontend, Rust backend, pnpm monorepo.
+Tauri 2.x desktop file manager (a fork of Xplorer). React + TypeScript frontend, Rust backend, npm (pnpm until
+2026-12-13). Built for the desktop by Nix from `main` (~/system/nixos/pkgs/browse) through `sysbuild request`.
 
 ## Project structure
 
@@ -14,15 +15,15 @@ Tauri 2.x desktop file manager. React 18 + TypeScript frontend, Rust backend, pn
 ## Commands
 
 ```
-pnpm install                     # Install deps -- NEVER use npm
-pnpm run dev                     # Frontend + Tauri dev server
-pnpm run build                   # Production build
+npm install                      # Install deps (npm since 2026-12-13; .npmrc has legacy-peer-deps)
+npm run dev                      # Frontend + Tauri dev server
+npm run build                    # Production build
 npx vitest run                   # Frontend unit tests
 npx vitest run <path>            # Run a single test file
 cd apps/src-tauri && cargo test  # Rust tests
-pnpm run lint                    # ESLint
-pnpm run lint:fix                # ESLint autofix
-pnpm run format                  # Prettier
+npm run lint                     # ESLint
+npm run lint:fix                 # ESLint autofix
+npm run format                   # Prettier
 npx tsc --noEmit                 # TypeScript type check
 ```
 
@@ -31,7 +32,7 @@ npx tsc --noEmit                 # TypeScript type check
 IMPORTANT: After making code changes, always verify by running the relevant subset:
 1. `npx tsc --noEmit` -- typecheck passes
 2. `npx vitest run <changed-test>` -- affected tests pass
-3. `pnpm run lint` -- no lint errors
+3. `npm run lint` -- no lint errors
 
 Do NOT run the full test suite unless asked. Prefer running single test files for speed.
 
@@ -94,7 +95,7 @@ Do NOT run the full test suite unless asked. Prefer running single test files fo
 
 ## Common gotchas
 
-- Windows paths: this runs on Windows. Use forward slashes in JS/TS, but be aware Rust paths use `\\`.
+- Linux only (NixOS + Hyprland); the Windows/macOS code paths are upstream leftovers.
 - Tauri v2 uses `@tauri-apps/api` (not `@tauri-apps/api/tauri`). Check imports carefully.
 - The test setup mocks `@tauri-apps/api/core` invoke. If a new Tauri command is added, the mock must handle it.
 - Mutex poisoning in Rust is a real risk in this codebase. Always use the guard pattern above.

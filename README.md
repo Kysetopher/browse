@@ -1,163 +1,35 @@
-<div align="center">
+# browse
 
-<img height="120" src="apps/src-tauri/icons/icon.png" alt="Xplorer" />
+The file explorer of a personal NixOS + Hyprland desktop: a Tauri 2 (Rust) + React app, Linux only. It is also the
+desktop's file chooser (an xdg-desktop-portal backend, `browse --portal`). Private until v1.
 
-# Xplorer
+browse is a fork of [Xplorer](https://github.com/kimlimjustin/xplorer) by Justin Maximillian Kimlim, under the same
+license, [AGPL-3.0](LICENSE).
 
-**A modern, AI-powered file manager built with Rust and React.**
+## Build and run
 
-Cross-platform. AI-integrated. One app for all your files.
+On the desktop it is built by Nix from this repo's committed `main` (the package lives in the system repo,
+`~/system/nixos/pkgs/browse`): commit here, then `sysbuild request` (the system's build service). It shares its UI
+library and design tokens with the desktop's other apps (`@chris/ui`, `@chris/tokens`).
 
-[![LICENSE](https://img.shields.io/github/license/kimlimjustin/xplorer.svg?style=flat-square)](https://github.com/kimlimjustin/xplorer/blob/next/LICENSE) [![Downloads](https://img.shields.io/github/downloads/kimlimjustin/xplorer/total.svg?style=flat-square)](https://github.com/kimlimjustin/xplorer/releases) [![Stars](https://img.shields.io/github/stars/kimlimjustin/xplorer.svg?style=flat-square)](https://github.com/kimlimjustin/xplorer/stargazers)
-[![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/kimlimjustin/xplorer/releases)[![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/kimlimjustin/xplorer/releases)[![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)](https://github.com/kimlimjustin/xplorer/releases)
+For development:
 
-[Discussions](https://github.com/kimlimjustin/xplorer/discussions)
-
-</div>
-
----
-
-<div align="center">
-<img src="images/xplorer.png" alt="Xplorer — File Manager" width="100%" />
-</div>
-
-## Why Xplorer?
-
-Most file managers haven't changed in decades. Xplorer is a ground-up rethink: a Tauri 2 desktop app with a Rust backend for speed and a React frontend for flexibility. It ships with AI chat, Git integration, and themeable UI out of the box.
-
-> **Note:** This is the `next` branch -- a full rewrite using Tauri 2 and React 18. Not yet production-ready, but actively developed. Feedback welcome!
-
-## Features
-
-<table>
-<tr>
-<td width="50%">
-
-**File Management**
-- Cross-platform: Windows, macOS, Linux
-- 6 view modes: Grid, List, Details, Column, Gallery, Tree
-- Hardware-accelerated file operations (memory-mapped I/O, parallel chunked transfers)
-- Archive support: ZIP, TAR, GZ, BZ2, XZ with password protection
-- Multi-tab browsing, split panes, session persistence
-
-</td>
-<td width="50%">
-
-**AI Integration**
-- Connect any AI provider through API (OpenAI, Anthropic, Google, DeepSeek, Mistral, Ollama)
-- Natural language, fuzzy, and semantic file search
-- AI chat with full file context awareness
-- Agentic file operations and smart categorization
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-**Developer Tools**
-- Full Git integration: branches, staging, commits, diffs, blame, stash
-- Integrated terminal with SSH remote browsing
-- Rich file preview: code (syntax highlighted), Markdown, PDF, Word, spreadsheets, audio, video
-- Command palette and configurable keyboard shortcuts
-
-</td>
-</tr>
-</table>
-
-## Use Cases
-
-### For Developers
-Split-pane file browsing with integrated Git status, terminal, and code editor. Stage commits, view diffs, and manage branches without leaving the file manager.
-
-<img src="images/xplorerfordeveloper.png" alt="Developer workflow with Git integration and terminal" width="100%" />
-
-### For Researchers and Students
-AI chat that understands your files. Ask questions about documents, get summaries, and search by meaning — not just filename.
-
-<img src="images/xplorerforstudents.png" alt="AI chat analyzing documents with context" width="100%" />
-
-### For Power Users
-Command palette, vim keybindings, custom keyboard shortcuts, and per-folder view settings. Six view modes, smart search with filters, and bulk file operations.
-
-<img src="images/xplorerforpowerusers.png" alt="Command palette and advanced file operations" width="100%" />
-
-## Screenshots
-
-<div align="center">
-<table>
-<tr>
-<td><img src="images/demo1.png" alt="File browsing with split view" width="100%" /></td>
-<td><img src="images/demo2.png" alt="Rich file previews" width="100%" /></td>
-</tr>
-<tr>
-<td><img src="images/demo3.png" alt="AI chat assistant" width="100%" /></td>
-<td><img src="images/demo5.png" alt="Git integration" width="100%" /></td>
-</tr>
-</table>
-</div>
-
-## Installation
-
-Download the latest release for your platform from the [Releases page](https://github.com/kimlimjustin/xplorer/releases).
-
-| Platform | Format |
-|---|---|
-| Windows | `.msi` / `.exe` |
-| macOS | `.dmg` |
-| Linux | `.deb` / `.AppImage` |
-
-## Getting Started (Development)
-
-### Prerequisites
-
-- **Node.js** 20+
-- **npm** (comes with Node.js)
-- **Rust** (latest stable via [rustup](https://rustup.rs))
-
-### Setup
-
-```bash
-git clone https://github.com/kimlimjustin/xplorer.git -b next
-cd xplorer
+```sh
+nix-shell            # Rust, Node and the GTK/WebKit libraries (shell.nix)
 npm install
-npm run dev:app
+npm run dev:app      # the frontend dev server + the Tauri app
 ```
 
-This starts the React frontend and Tauri backend. The app window will open automatically.
+## Checks
 
-### Build and Test
-
-```bash
-npm run build              # Production build
-npm run test               # Frontend unit tests (Vitest)
-npm run run test:tauri      # Rust backend tests
+```sh
+npm run check        # TypeScript
+npm run lint         # ESLint
+npm run test:run     # Vitest
+npm run test:tauri   # Rust tests (apps/src-tauri)
 ```
 
-## Architecture
+## Layout
 
-```
-xplorer/
-├── apps/
-│   ├── client/           # React 18 + TypeScript + Vite frontend
-│   └── src-tauri/        # Rust backend (Tauri 2, Tokio, Rayon)
-```
-
-| Layer | Technology |
-|---|---|
-| Desktop framework | Tauri 2 |
-| Backend | Rust (Tokio + Rayon) |
-| Frontend | React 18 + TypeScript |
-| Styling | Tailwind CSS |
-| Build tool | Vite |
-| AI | Any provider via API (OpenAI, Anthropic, Google, Ollama, etc.) |
-
-## Contributing
-
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and guidelines.
-
-- **Bug reports** -- [GitHub Issues](https://github.com/kimlimjustin/xplorer/issues)
-- **Feature requests** -- [Discussions](https://github.com/kimlimjustin/xplorer/discussions)
-
-## License
-
-[AGPL-3.0](LICENSE)
+- `apps/client` — the React frontend (pages, components, hooks, i18n)
+- `apps/src-tauri` — the Rust backend (file operations, previews, search, the portal)
