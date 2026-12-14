@@ -109,17 +109,17 @@ export const createDefaultGroup = (id?: string): EditorGroup => {
   const homeTab: TabItem = {
     id: `tab-home-${groupId}`,
     name: 'Home',
-    path: 'xplorer://home',
+    path: 'browse://home',
     type: 'folder',
-    pathHistory: ['xplorer://home'],
+    pathHistory: ['browse://home'],
     historyIndex: 0,
   };
   return {
     id: groupId,
     tabs: [homeTab],
     activeTabId: homeTab.id,
-    currentPath: 'xplorer://home',
-    pathHistory: ['xplorer://home'],
+    currentPath: 'browse://home',
+    pathHistory: ['browse://home'],
     historyIndex: 0,
   };
 };

@@ -58,7 +58,7 @@
       "icons/icon.png",
       "icons/icon.ico"
     ],
-    "publisher": "Xplorer",
+    "publisher": "browse",
     "copyright": "Copyright 2025 Xplorer",
     "category": "Utility",
     "shortDescription": "Modern file explorer",

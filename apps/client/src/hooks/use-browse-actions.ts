@@ -20,7 +20,7 @@ import { useFileActions } from './use-file-actions';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
-export interface XplorerActionsDeps {
+export interface BrowseActionsDeps {
   currentPath: string;
   splitLayout: SplitLayoutHook;
   activeGroup: EditorGroup;
@@ -84,7 +84,7 @@ export interface XplorerActionsDeps {
   setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export const useXplorerActions = (deps: XplorerActionsDeps) => {
+export const useXplorerActions = (deps: BrowseActionsDeps) => {
   const {
     currentPath,
     splitLayout,
@@ -221,7 +221,7 @@ export const useXplorerActions = (deps: XplorerActionsDeps) => {
     [setShortcutsDialogOpen],
   );
   const handleOpenSettings = useCallback(
-    () => navigation.navigateWithHistory('xplorer://settings'),
+    () => navigation.navigateWithHistory('browse://settings'),
     [navigation],
   );
 

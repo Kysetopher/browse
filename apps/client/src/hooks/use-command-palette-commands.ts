@@ -42,7 +42,7 @@ export const useCommandPaletteCommands = ({
         title: t('commands.goHome'),
         shortcut: 'Alt+H',
         category: t('commands.categories.navigation'),
-        action: () => navigateWithHistory('xplorer://home'),
+        action: () => navigateWithHistory('browse://home'),
       },
       {
         id: 'up',
@@ -168,13 +168,13 @@ export const useCommandPaletteCommands = ({
         title: t('commands.openSettings'),
         shortcut: 'Ctrl+,',
         category: t('commands.categories.other'),
-        action: () => navigateWithHistory('xplorer://settings'),
+        action: () => navigateWithHistory('browse://settings'),
       },
       {
         id: 'trash',
         title: t('commands.openTrash'),
         category: t('commands.categories.other'),
-        action: () => navigateWithHistory('xplorer://trash'),
+        action: () => navigateWithHistory('browse://trash'),
       },
       {
         id: 'keyboard-shortcuts',

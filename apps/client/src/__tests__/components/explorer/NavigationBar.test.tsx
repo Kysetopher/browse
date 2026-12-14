@@ -58,13 +58,13 @@ describe('NavigationBar', () => {
   });
 
   describe('Special paths', () => {
-    it('displays "Home" label for xplorer://home', () => {
-      render(<NavigationBar {...defaultProps} currentPath="xplorer://home" />);
+    it('displays "Home" label for browse://home', () => {
+      render(<NavigationBar {...defaultProps} currentPath="browse://home" />);
       expect(screen.getByText('home')).toBeInTheDocument();
     });
 
-    it('displays "Trash" label for xplorer://trash', () => {
-      render(<NavigationBar {...defaultProps} currentPath="xplorer://trash" />);
+    it('displays "Trash" label for browse://trash', () => {
+      render(<NavigationBar {...defaultProps} currentPath="browse://trash" />);
       expect(screen.getByText('trash')).toBeInTheDocument();
     });
   });

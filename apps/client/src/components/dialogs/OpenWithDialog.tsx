@@ -37,9 +37,9 @@ interface HandlerOption {
 
 const HANDLER_OPTIONS: HandlerOption[] = [
   {
-    id: 'xplorer-editor',
-    labelKey: 'openWith.xplorerEditor',
-    descriptionKey: 'openWith.xplorerEditorDesc',
+    id: 'browse-editor',
+    labelKey: 'openWith.browseEditor',
+    descriptionKey: 'openWith.browseEditorDesc',
     // "file-code" is not in @chris/ui's icon set; size-icon keeps it at the token size.
     icon: <FileCode className="size-icon" aria-hidden />,
   },
@@ -59,7 +59,7 @@ const HANDLER_OPTIONS: HandlerOption[] = [
 
 const OpenWithDialog = ({ isOpen, onClose, filePath, onChoose }: OpenWithDialogProps) => {
   const { t } = useTranslation();
-  const [selected, setSelected] = useState<OpenHandler>('xplorer-editor');
+  const [selected, setSelected] = useState<OpenHandler>('browse-editor');
   const [rememberChoice, setRememberChoice] = useState(false);
 
   const ext = getFileExtension(filePath);
@@ -75,7 +75,7 @@ const OpenWithDialog = ({ isOpen, onClose, filePath, onChoose }: OpenWithDialogP
   }, [rememberChoice, ext, selected, onChoose, onClose]);
 
   const handleClose = useCallback(() => {
-    setSelected('xplorer-editor');
+    setSelected('browse-editor');
     setRememberChoice(false);
     onClose();
   }, [onClose]);
@@ -84,7 +84,7 @@ const OpenWithDialog = ({ isOpen, onClose, filePath, onChoose }: OpenWithDialogP
   // The caller should not open this for non-code files, but guard just in case.
   const options = isCode
     ? HANDLER_OPTIONS
-    : HANDLER_OPTIONS.filter((o) => o.id !== 'xplorer-editor');
+    : HANDLER_OPTIONS.filter((o) => o.id !== 'browse-editor');
 
   return (
     <Dialog

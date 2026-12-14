@@ -204,10 +204,10 @@ const EditorGroupPane = ({
     staleTime: 0,
     enabled:
       activeTab?.type !== 'editor' &&
-      currentPath !== 'xplorer://home' &&
-      currentPath !== 'xplorer://trash' &&
-      !currentPath.startsWith('xplorer://drive/') &&
-      !currentPath.startsWith('xplorer://settings') &&
+      currentPath !== 'browse://home' &&
+      currentPath !== 'browse://trash' &&
+      !currentPath.startsWith('browse://drive/') &&
+      !currentPath.startsWith('browse://settings') &&
       !currentPath.startsWith('comparison://'),
   });
   // In picker mode only files matching the app's chosen filter are shown (folders always are).
@@ -372,7 +372,7 @@ const EditorGroupPane = ({
     prevSyncEmitPathRef.current = currentPath;
 
     // Don't sync special protocol paths
-    if (currentPath.startsWith('xplorer://') || currentPath.startsWith('comparison://')) return;
+    if (currentPath.startsWith('browse://') || currentPath.startsWith('comparison://')) return;
 
     emitPaneSyncNavigate({
       sourceGroupId: group.id,
@@ -391,7 +391,7 @@ const EditorGroupPane = ({
       // Ignore events emitted by this pane.
       if (detail.sourceGroupId === group.id) return;
       // Don't react to special protocol paths.
-      if (detail.path.startsWith('xplorer://') || detail.path.startsWith('comparison://')) return;
+      if (detail.path.startsWith('browse://') || detail.path.startsWith('comparison://')) return;
 
       let targetPath: string | null;
 
@@ -415,7 +415,7 @@ const EditorGroupPane = ({
 
   // Render content based on current path / tab type
   const renderContent = () => {
-    if (currentPath === 'xplorer://home') {
+    if (currentPath === 'browse://home') {
       return (
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <HomePage
@@ -428,7 +428,7 @@ const EditorGroupPane = ({
     }
 
     // Settings: one section's page in the view; the left sidebar lists the sections under Settings
-    if (currentPath.startsWith('xplorer://settings')) {
+    if (currentPath.startsWith('browse://settings')) {
       return (
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <Settings section={settingsSectionOf(currentPath)} />
@@ -437,8 +437,8 @@ const EditorGroupPane = ({
     }
 
     // A partition that is not mounted has no files to show: its health page, with a Mount button
-    if (currentPath.startsWith('xplorer://drive/')) {
-      const device = currentPath.slice('xplorer://drive/'.length);
+    if (currentPath.startsWith('browse://drive/')) {
+      const device = currentPath.slice('browse://drive/'.length);
       return (
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <DriveHealthPage
@@ -452,10 +452,10 @@ const EditorGroupPane = ({
       );
     }
 
-    if (currentPath === 'xplorer://trash') {
+    if (currentPath === 'browse://trash') {
       return (
         <ScrollArea className="flex-1">
-          <TrashPage onClose={() => onNavigate(group.id, 'xplorer://home', 'Home')} />
+          <TrashPage onClose={() => onNavigate(group.id, 'browse://home', 'Home')} />
         </ScrollArea>
       );
     }
@@ -526,7 +526,7 @@ const EditorGroupPane = ({
   // (cross-pane drag, or dropping on empty space). Folder-level data-drop-target
   // attributes inside FileGrid take priority via closest().
   const isEditorTab = activeTab?.type === 'editor';
-  const isDroppablePath = !isEditorTab && !currentPath.startsWith('xplorer://');
+  const isDroppablePath = !isEditorTab && !currentPath.startsWith('browse://');
 
   // browse has no tabs; the bar only appears to hold the pane controls when the window is split
   const showTabBar = totalGroups > 1;
@@ -576,7 +576,7 @@ const EditorGroupPane = ({
       )}
 
       {/* Navigation / Address Bar */}
-      {!isEditorTab && !currentPath.startsWith('xplorer://settings') && (
+      {!isEditorTab && !currentPath.startsWith('browse://settings') && (
         <NavigationBar
           currentPath={currentPath}
           navigateToPath={sharedActions.navigateToPath}

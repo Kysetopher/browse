@@ -168,8 +168,8 @@ describe('StatusBar', () => {
       expect(screen.getByText('C:\\Short')).toBeInTheDocument();
     });
 
-    it('strips xplorer:// prefix for display', () => {
-      render(<StatusBar {...defaultProps} currentPath="xplorer://favorites" />);
+    it('strips browse:// prefix for display', () => {
+      render(<StatusBar {...defaultProps} currentPath="browse://favorites" />);
 
       expect(screen.getByText('favorites')).toBeInTheDocument();
     });
@@ -202,8 +202,8 @@ describe('StatusBar', () => {
       });
     });
 
-    it('does not fetch git info for xplorer:// paths', () => {
-      render(<StatusBar {...defaultProps} currentPath="xplorer://favorites" />);
+    it('does not fetch git info for browse:// paths', () => {
+      render(<StatusBar {...defaultProps} currentPath="browse://favorites" />);
 
       expect(TauriAPI.findGitRepository).not.toHaveBeenCalled();
     });
@@ -230,8 +230,8 @@ describe('StatusBar', () => {
       });
     });
 
-    it('does not show free space for xplorer:// paths', () => {
-      render(<StatusBar {...defaultProps} currentPath="xplorer://favorites" />);
+    it('does not show free space for browse:// paths', () => {
+      render(<StatusBar {...defaultProps} currentPath="browse://favorites" />);
 
       expect(TauriAPI.listDrives).not.toHaveBeenCalled();
     });

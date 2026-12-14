@@ -89,7 +89,7 @@ import type { FileEntry } from '@/lib/tauri-api';
 describe('Navigation Integration', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    localStorage.removeItem('xplorer:auto-whitelist-visited');
+    localStorage.removeItem('browse:auto-whitelist-visited');
   });
 
   afterEach(() => {
@@ -139,14 +139,14 @@ describe('Navigation Integration', () => {
       expect(navigateToPath).toHaveBeenCalledWith(expect.stringMatching(/^C:\\?/));
     });
 
-    it('renders special label for xplorer://home', () => {
-      render(<NavigationBar currentPath="xplorer://home" navigateToPath={vi.fn()} />);
+    it('renders special label for browse://home', () => {
+      render(<NavigationBar currentPath="browse://home" navigateToPath={vi.fn()} />);
 
       expect(screen.getByText('home')).toBeInTheDocument();
     });
 
-    it('renders special label for xplorer://trash', () => {
-      render(<NavigationBar currentPath="xplorer://trash" navigateToPath={vi.fn()} />);
+    it('renders special label for browse://trash', () => {
+      render(<NavigationBar currentPath="browse://trash" navigateToPath={vi.fn()} />);
 
       expect(screen.getByText('trash')).toBeInTheDocument();
     });

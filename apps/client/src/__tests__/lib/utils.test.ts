@@ -448,12 +448,12 @@ describe('loadCustomThemes', () => {
 
   it('returns parsed themes from localStorage', () => {
     const data = { 'my-theme': { name: 'My Theme' } };
-    store['xplorer:custom-themes'] = JSON.stringify(data);
+    store['browse:custom-themes'] = JSON.stringify(data);
     expect(loadCustomThemes()).toEqual(data);
   });
 
   it('returns empty object for corrupted JSON', () => {
-    store['xplorer:custom-themes'] = 'not json!';
+    store['browse:custom-themes'] = 'not json!';
     expect(loadCustomThemes()).toEqual({});
   });
 });
@@ -464,10 +464,7 @@ describe('saveCustomThemes', () => {
       'my-theme': { name: 'My Theme' },
     } as unknown as Record<string, CustomThemeColors>;
     saveCustomThemes(data);
-    expect(localStorage.setItem).toHaveBeenCalledWith(
-      'xplorer:custom-themes',
-      JSON.stringify(data),
-    );
+    expect(localStorage.setItem).toHaveBeenCalledWith('browse:custom-themes', JSON.stringify(data));
   });
 });
 
@@ -489,13 +486,13 @@ describe('applyFontSize', () => {
 
   it('saves the font size to localStorage', () => {
     applyFontSize('small');
-    expect(localStorage.setItem).toHaveBeenCalledWith('xplorer:font-size', 'small');
+    expect(localStorage.setItem).toHaveBeenCalledWith('browse:font-size', 'small');
   });
 });
 
 describe('loadFontSize', () => {
   it('loads saved font size from localStorage', () => {
-    store['xplorer:font-size'] = 'xl';
+    store['browse:font-size'] = 'xl';
     loadFontSize();
     expect(document.documentElement.classList.add).toHaveBeenCalledWith('font-xl');
   });

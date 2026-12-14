@@ -55,7 +55,7 @@ const SidebarQuickAccess = ({ currentPath, navigateToPath }: SidebarQuickAccessP
 
   const items = userDirectories
     ? ([
-        { path: 'xplorer://home', icon: 'house', label: t('sidebar.home') },
+        { path: 'browse://home', icon: 'house', label: t('sidebar.home') },
         {
           path: `${userDirectories.home + PATH_SEPARATOR}GitHub`,
           icon: 'folder-git',
@@ -76,7 +76,7 @@ const SidebarQuickAccess = ({ currentPath, navigateToPath }: SidebarQuickAccessP
     : [];
   // Settings' sections show below it only while Settings (or one of them) is open — like the
   // Application Harness nav; the view then shows just that section's page
-  const inSettings = currentPath.startsWith('xplorer://settings');
+  const inSettings = currentPath.startsWith('browse://settings');
   const section = inSettings ? settingsSectionOf(currentPath) : null;
 
   return (

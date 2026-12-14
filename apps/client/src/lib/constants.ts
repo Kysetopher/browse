@@ -108,9 +108,9 @@ export const ARCHIVE_PREVIEW_LIMIT = 20;
 // ── Route constants ─────────────────────────────────────────────────────────
 
 export const ROUTES = {
-  HOME: 'xplorer://home',
-  TRASH: 'xplorer://trash',
-  SETTINGS: 'xplorer://settings',
+  HOME: 'browse://home',
+  TRASH: 'browse://trash',
+  SETTINGS: 'browse://settings',
 } as const;
 
 // ── Byte-size multipliers ───────────────────────────────────────────────────

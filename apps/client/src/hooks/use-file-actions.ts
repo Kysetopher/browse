@@ -88,7 +88,7 @@ export const useFileActions = (deps: FileActionsDeps) => {
     async (file: FileEntry, handler: OpenHandler) => {
       try {
         switch (handler) {
-          case 'xplorer-editor':
+          case 'browse-editor':
             openPreview(file);
             break;
           case 'vscode': {

@@ -108,7 +108,7 @@ const FileGrid = ({
   }, []);
 
   useEffect(() => {
-    if (!currentPath || currentPath.startsWith('xplorer://')) {
+    if (!currentPath || currentPath.startsWith('browse://')) {
       setGitStatusMap(new Map());
       return;
     }
@@ -163,7 +163,7 @@ const FileGrid = ({
     if (files.length === 0) return;
 
     // Only fetch tags when on a real filesystem path (not special pages)
-    if (currentPath.startsWith('xplorer://')) return;
+    if (currentPath.startsWith('browse://')) return;
 
     let cancelled = false;
     const loadAllTags = async () => {
@@ -298,7 +298,7 @@ const FileGrid = ({
     setRenamingPath(null);
   }, [currentPath, setRenamingPath]);
 
-  // Listen for global inline-rename events (dispatched by F2 shortcut in xplorer.tsx)
+  // Listen for global inline-rename events (dispatched by F2 shortcut in browse.tsx)
   useEffect(() => {
     if (!onRenameFile) return;
     const handler = (e: Event) => {
@@ -423,7 +423,7 @@ const FileGrid = ({
   );
 
   // Background drop target — the whole grid accepts drops into currentPath
-  const isSpecialPage = currentPath.startsWith('xplorer://');
+  const isSpecialPage = currentPath.startsWith('browse://');
   const bgDropRef = useDroppable(currentPath, isSpecialPage);
 
   // ─── Virtual scrolling hooks (must be called before any early returns) ───

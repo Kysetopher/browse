@@ -1,6 +1,8 @@
 use keyring::Entry;
 use tracing::{info, warn};
 
+// The keyring service the credentials are stored under: still the Xplorer-era name, on purpose (renaming it would
+// lose every saved password).
 const SERVICE_NAME: &str = "xplorer-file-manager";
 
 /// Store a secret in the OS keychain

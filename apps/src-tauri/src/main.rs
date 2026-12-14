@@ -110,7 +110,7 @@ fn main() {
             let args: Vec<String> = std::env::args().collect();
             let mut deferred_events: Vec<(&str, String)> = Vec::new();
 
-            // Check CLI args for folder path (opened via "Open with Xplorer" or set-as-default)
+            // Check CLI args for folder path (opened via "Open with browse" or set-as-default)
             for arg in &args[1..] {
                 let path = std::path::Path::new(arg);
                 if path.is_dir() {
@@ -157,7 +157,7 @@ fn main() {
                     if let Some(window) = app.get_webview_window("main") {
                         window.open_devtools();
                     } else {
-                        warn!("[Xplorer] could not find 'main' webview window to open devtools");
+                        warn!("[browse] could not find 'main' webview window to open devtools");
                     }
                 }
             }

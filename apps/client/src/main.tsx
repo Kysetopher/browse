@@ -1,3 +1,5 @@
+// first: copies Xplorer-era saved state to its browse names before anything reads a setting (lib/legacy-names.ts)
+import './lib/legacy-names';
 import { createRoot } from 'react-dom/client';
 import './i18n';
 import App from './App';

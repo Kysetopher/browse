@@ -1,6 +1,6 @@
 //! MCP Server — JSON-RPC 2.0 over stdio for external AI clients.
 //!
-//! When Xplorer is launched with `--mcp-server`, it starts a headless
+//! When browse is launched with `--mcp-server`, it starts a headless
 //! MCP server that reads JSON-RPC requests from stdin and writes
 //! responses to stdout.  This allows Claude Code (and other MCP
 //! clients) to connect:
@@ -210,7 +210,7 @@ async fn dispatch(req: JsonRpcRequest) -> Option<JsonRpcResponse> {
 /// to be called from `main()` when `--mcp-server` is passed.
 pub fn run_mcp_server() {
     info!(
-        "[MCP Server] Starting Xplorer MCP server v{}",
+        "[MCP Server] Starting browse MCP server v{}",
         SERVER_VERSION
     );
 

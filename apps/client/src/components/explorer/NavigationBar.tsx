@@ -24,8 +24,8 @@ const SPECIAL_PATHS_CONFIG: Record<
   string,
   { labelKey: string; label?: string; icon: React.ReactNode }
 > = {
-  'xplorer://home': { labelKey: 'navigation.home', icon: <Home size={14} /> },
-  'xplorer://trash': { labelKey: 'navigation.trash', icon: <Trash2 size={14} /> },
+  'browse://home': { labelKey: 'navigation.home', icon: <Home size={14} /> },
+  'browse://trash': { labelKey: 'navigation.trash', icon: <Trash2 size={14} /> },
 };
 
 const AUTOCOMPLETE_DEBOUNCE_MS = 200;
@@ -79,7 +79,7 @@ const splitParentAndPrefix = (inputPath: string): { parentDir: string; prefix: s
 
 const parseBreadcrumbSegments = (path: string): PathSegment[] => {
   if (!path) return [];
-  if (path.startsWith('xplorer://') || path.startsWith('comparison://')) {
+  if (path.startsWith('browse://') || path.startsWith('comparison://')) {
     return [];
   }
 
@@ -138,7 +138,7 @@ const NavigationBar = ({
 
   /** Folders that continue what is typed. */
   const fetchSuggestions = useCallback(async (inputPath: string) => {
-    if (!inputPath || inputPath.startsWith('xplorer://')) return setSuggestions([]);
+    if (!inputPath || inputPath.startsWith('browse://')) return setSuggestions([]);
     try {
       const expanded = await expandTilde(inputPath);
       const { parentDir, prefix } = splitParentAndPrefix(expanded);
@@ -165,7 +165,7 @@ const NavigationBar = ({
 
   /** Does what is typed exist? */
   const validatePath = useCallback(async (inputPath: string) => {
-    if (!inputPath || inputPath.startsWith('xplorer://')) return setStatus('idle');
+    if (!inputPath || inputPath.startsWith('browse://')) return setStatus('idle');
     setStatus('checking');
     try {
       await TauriAPI.getFileProperties(await expandTilde(inputPath));
@@ -197,13 +197,13 @@ const NavigationBar = ({
     [navigateToPath],
   );
 
-  // xplorer://drive/<device>: the health page of a partition that is not mounted
+  // browse://drive/<device>: the health page of a partition that is not mounted
   const specialConfig =
     SPECIAL_PATHS_CONFIG[currentPath] ??
-    (currentPath.startsWith('xplorer://drive/')
+    (currentPath.startsWith('browse://drive/')
       ? {
           labelKey: '',
-          label: currentPath.slice('xplorer://drive/'.length),
+          label: currentPath.slice('browse://drive/'.length),
           icon: <HardDrive size={14} />,
         }
       : undefined);

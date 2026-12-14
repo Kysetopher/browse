@@ -60,7 +60,7 @@ export const addToRecentFolders = async (path: string): Promise<void> =>
 export interface DriveEntry {
   letter: string;
   label: string;
-  /** The mount point, or `xplorer://drive/<device>` for a partition that is not mounted. */
+  /** The mount point, or `browse://drive/<device>` for a partition that is not mounted. */
   path: string;
   total_space: number;
   free_space: number;

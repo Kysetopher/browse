@@ -35,7 +35,7 @@ export const useNavigationActions = (deps: NavigationActionsDeps) => {
 
       sl.navigate(ag.id, newPath, newPath.split(/[/\\]/).pop() || newPath);
 
-      if (!newPath.startsWith('xplorer://') && !newPath.startsWith('comparison://')) {
+      if (!newPath.startsWith('browse://') && !newPath.startsWith('comparison://')) {
         TauriAPI.setSearchContext(newPath).catch((err) =>
           console.error('Failed to set search context:', err),
         );
@@ -56,7 +56,7 @@ export const useNavigationActions = (deps: NavigationActionsDeps) => {
   );
 
   const navigateUp = useCallback(() => {
-    if (currentPath === 'xplorer://home') return;
+    if (currentPath === 'browse://home') return;
     if (currentPath.startsWith('/')) {
       const parts = currentPath.split('/').filter(Boolean);
       if (parts.length <= 1) return;
@@ -79,7 +79,7 @@ export const useNavigationActions = (deps: NavigationActionsDeps) => {
   navigateToPathRef.current = navigateToPath;
 
   const navigateToHome = useCallback(() => {
-    navigateWithHistory('xplorer://home');
+    navigateWithHistory('browse://home');
   }, [navigateWithHistory]);
 
   const navigateFromHome = useCallback(

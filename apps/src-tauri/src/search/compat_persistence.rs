@@ -1,4 +1,4 @@
-// Xplorer Search Engine — Compatibility Layer Persistence
+// browse Search Engine — Compatibility Layer Persistence
 //
 // Disk persistence helpers for SearchEngine settings and file I/O
 // utilities used during indexing (content reading, metadata extraction).

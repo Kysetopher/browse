@@ -39,7 +39,7 @@ export const useFocusChangeTracker = (currentPath: string) => {
 
   // Take a snapshot of the current directory listing
   const takeSnapshot = useCallback(async (path: string) => {
-    if (!path || path.startsWith('xplorer://') || path.startsWith('comparison://')) {
+    if (!path || path.startsWith('browse://') || path.startsWith('comparison://')) {
       snapshotRef.current = null;
       snapshotPathRef.current = '';
       return;

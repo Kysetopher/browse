@@ -5,7 +5,7 @@ import { SEARCH_DEBOUNCE_MS } from '@/lib/constants';
 /** Emit a message to the Activity Log */
 const logOutput = (msg: string) => {
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('xplorer-output', { detail: msg }));
+    window.dispatchEvent(new CustomEvent('browse-output', { detail: msg }));
   }
 };
 

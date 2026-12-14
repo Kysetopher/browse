@@ -7,8 +7,8 @@ import { STORAGE_KEYS } from './lib/storage-keys';
 
 const SETTINGS_KEY = STORAGE_KEYS.SETTINGS;
 
-const xplorerSettingsDetector = {
-  name: 'xplorerSettings',
+const browseSettingsDetector = {
+  name: 'browseSettings',
   lookup(): string | undefined {
     try {
       const saved = localStorage.getItem(SETTINGS_KEY);
@@ -34,7 +34,7 @@ const xplorerSettingsDetector = {
 };
 
 const languageDetector = new LanguageDetector();
-languageDetector.addDetector(xplorerSettingsDetector);
+languageDetector.addDetector(browseSettingsDetector);
 
 i18n
   .use(languageDetector)
@@ -45,8 +45,8 @@ i18n
     },
     fallbackLng: 'en',
     detection: {
-      order: ['xplorerSettings', 'navigator'],
-      caches: ['xplorerSettings'],
+      order: ['browseSettings', 'navigator'],
+      caches: ['browseSettings'],
     },
     interpolation: {
       escapeValue: false,

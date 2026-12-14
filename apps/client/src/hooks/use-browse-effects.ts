@@ -44,7 +44,7 @@ const saveUiState = (patch: Record<string, unknown>) => {
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
-export interface XplorerEffectsDeps {
+export interface BrowseEffectsDeps {
   currentPath: string;
   files: FileEntry[];
   selectedFiles: Set<string>;
@@ -121,7 +121,7 @@ export interface XplorerEffectsDeps {
 
 // ── Hook ─────────────────────────────────────────────────────────────────────
 
-export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
+export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
   const {
     currentPath,
     files,
@@ -207,7 +207,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
         }
       },
       onNewFolder: async () => {
-        if (!currentPath || currentPath.startsWith('xplorer://')) {
+        if (!currentPath || currentPath.startsWith('browse://')) {
           return;
         }
         const folderName = await showInputToast({
@@ -245,7 +245,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
         }
       },
       onDuplicate: async () => {
-        if (selectedFiles.size === 0 || !currentPath || currentPath.startsWith('xplorer://')) {
+        if (selectedFiles.size === 0 || !currentPath || currentPath.startsWith('browse://')) {
           return;
         }
         const filesToDuplicate = Array.from(selectedFiles);
@@ -291,7 +291,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
         navigateForwardInHistory();
       },
       onGoHome: () => {
-        setCurrentPath('xplorer://home');
+        setCurrentPath('browse://home');
       },
       onGoToPath: () => {
         leftSidebarRef?.current?.focusSearch();
@@ -319,7 +319,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
         leftSidebarRef?.current?.focusSearch();
       },
       onOpenSettings: () => {
-        navigateWithHistory('xplorer://settings');
+        navigateWithHistory('browse://settings');
       },
       onToggleFullscreen: () => {
         document.fullscreenElement
@@ -470,7 +470,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
       e.stopPropagation();
 
       if (e.shiftKey) {
-        if (currentPath && !currentPath.startsWith('xplorer://')) {
+        if (currentPath && !currentPath.startsWith('browse://')) {
           assignPathBookmark(slot, currentPath);
           toast({ title: `Saved to bookmark ${slot}`, description: getFolderName(currentPath) });
         }
@@ -491,7 +491,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     const isRealPath =
       currentPath &&
       activeTabObj?.type !== 'editor' &&
-      !currentPath.startsWith('xplorer://') &&
+      !currentPath.startsWith('browse://') &&
       !currentPath.startsWith('comparison://');
     if (!isRealPath) return;
     let watcherId: string | null = null;
@@ -552,7 +552,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
     actions: vimActions,
   });
 
-  // ── Listen for folder-opened event (from shell integration / "Open with Xplorer") ──
+  // ── Listen for folder-opened event (from shell integration / "Open with browse") ──
   useEffect(() => {
     let unlisten: (() => void) | undefined;
 
@@ -606,7 +606,7 @@ export const useXplorerEffects = (deps: XplorerEffectsDeps) => {
       };
       if (
         currentPath &&
-        !currentPath.startsWith('xplorer://') &&
+        !currentPath.startsWith('browse://') &&
         !currentPath.startsWith('comparison://')
       ) {
         patch.lastRealPath = currentPath;

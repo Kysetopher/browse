@@ -15,8 +15,8 @@ import { useDialogManager } from '@/hooks/use-dialog-manager';
 import { useThemeManager } from '@/hooks/use-theme-manager';
 import { useFocusChangeTracker } from '@/hooks/use-focus-change-tracker';
 import { useLayoutState } from '@/hooks/use-layout-state';
-import { useXplorerActions } from '@/hooks/use-xplorer-actions';
-import { useXplorerEffects } from '@/hooks/use-xplorer-effects';
+import { useXplorerActions } from '@/hooks/use-browse-actions';
+import { useXplorerEffects } from '@/hooks/use-browse-effects';
 
 // Components
 import { TopBarHandle } from '@/components/explorer/TopBar';
@@ -68,7 +68,7 @@ const ExplorerUnified = () => {
   // Expose for E2E testing
   if (
     typeof window !== 'undefined' &&
-    (window as unknown as Record<string, unknown>).__XPLORER_E2E__
+    (window as unknown as Record<string, unknown>).__BROWSE_E2E__
   ) {
     (window as unknown as Record<string, unknown>).__setFileConflict__ = setFileConflict;
   }
@@ -268,7 +268,7 @@ const ExplorerUnified = () => {
 
   // ── Extension: compare-files event ────────────────────────────────────────
   useWindowEvent(
-    'xplorer-compare-files',
+    'browse-compare-files',
     (e: Event) => {
       const { path } = (e as CustomEvent<{ path: string }>).detail;
       if (!path) return;

@@ -30,12 +30,12 @@ export const SETTINGS_SECTIONS: { id: SettingsTab; labelKey: string; icon: IconN
   { id: 'shortcuts', labelKey: 'settings.tabs.shortcuts', icon: 'code' },
 ];
 
-/** `xplorer://settings` (General) or `xplorer://settings/<section>` */
+/** `browse://settings` (General) or `browse://settings/<section>` */
 export const settingsPath = (id: SettingsTab | string) =>
-  id === 'general' ? 'xplorer://settings' : `xplorer://settings/${id}`;
+  id === 'general' ? 'browse://settings' : `browse://settings/${id}`;
 export const settingsSectionOf = (path: string): SettingsTab => {
-  const id = path.startsWith('xplorer://settings/')
-    ? path.slice('xplorer://settings/'.length)
+  const id = path.startsWith('browse://settings/')
+    ? path.slice('browse://settings/'.length)
     : 'general';
   return (SETTINGS_SECTIONS.some((x) => x.id === id) ? id : 'general') as SettingsTab;
 };

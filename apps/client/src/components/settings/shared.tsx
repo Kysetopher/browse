@@ -164,7 +164,7 @@ export const SystemIntegrationSettings = () => {
       <SettingRow
         icon={Monitor}
         label="Default File Explorer"
-        description="Double-clicking folders opens Xplorer instead of Windows Explorer"
+        description="Double-clicking folders opens browse instead of Windows Explorer"
       >
         <Toggle
           id="defaultExplorer"
@@ -186,7 +186,7 @@ export const SystemIntegrationSettings = () => {
       <SettingRow
         icon={FolderOpen}
         label="Folder Context Menu"
-        description="Add 'Open with Xplorer' to folder right-click menu"
+        description="Add 'Open with browse' to folder right-click menu"
       >
         <Toggle
           id="contextMenu"
@@ -213,7 +213,7 @@ export const SystemIntegrationSettings = () => {
       {isDefaultHandler && (
         <div className="text-warn flex items-center gap-2 px-4 py-2 text-xs">
           <AlertTriangle size={12} />
-          Folders will open in Xplorer. Disable to restore Windows Explorer.
+          Folders will open in browse. Disable to restore Windows Explorer.
         </div>
       )}
     </>

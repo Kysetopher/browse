@@ -12,6 +12,7 @@ import {
 } from '@/types/split-view';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
 import { isPicker } from '@/lib/picker';
+import { fromLegacyPath } from '@/lib/legacy-names';
 
 // ── Persistence ──────────────────────────────────────────────────────────────
 
@@ -19,13 +20,14 @@ const STORAGE_KEY = STORAGE_KEYS.SPLIT_LAYOUT;
 const MAX_PATH_HISTORY = 200;
 
 // Paths of removed features may still be in a saved layout: Collections (`collection://<id>`)
-// and Google Drive (`gdrive://<account>/<folder>`, `xplorer://gdrive-manager`). Show Home in
+// and Google Drive (`gdrive://<account>/<folder>`, `browse://gdrive-manager`). Show Home in
 // their place.
-const LEGACY_PATH_PREFIXES = ['collection://', 'gdrive://', 'xplorer://gdrive-manager'];
-const HOME_PATH = 'xplorer://home';
+const LEGACY_PATH_PREFIXES = ['collection://', 'gdrive://', 'browse://gdrive-manager'];
+const HOME_PATH = 'browse://home';
 const isLegacyPath = (path: unknown): boolean =>
   typeof path === 'string' && LEGACY_PATH_PREFIXES.some((prefix) => path.startsWith(prefix));
-const dropLegacyPath = (path: string): string => (isLegacyPath(path) ? HOME_PATH : path);
+const dropLegacyPath = (path: string): string =>
+  isLegacyPath(path) ? HOME_PATH : fromLegacyPath(path);
 const dropLegacyTabPaths = (tab: TabItem): void => {
   if (isLegacyPath(tab.path)) {
     tab.path = HOME_PATH;
@@ -179,13 +181,13 @@ const splitLayoutReducer = (
           {
             id: `tab-home-${newGroupId}`,
             name: 'Home',
-            path: sourceGroup?.currentPath ?? 'xplorer://home',
+            path: sourceGroup?.currentPath ?? 'browse://home',
             type: 'folder',
           },
         ],
         activeTabId: `tab-home-${newGroupId}`,
-        currentPath: sourceGroup?.currentPath ?? 'xplorer://home',
-        pathHistory: [sourceGroup?.currentPath ?? 'xplorer://home'],
+        currentPath: sourceGroup?.currentPath ?? 'browse://home',
+        pathHistory: [sourceGroup?.currentPath ?? 'browse://home'],
         historyIndex: 0,
       };
 
@@ -708,9 +710,9 @@ const splitLayoutReducer = (
         const homeTab: TabItem = {
           id: `tab-home-${groupId}-${Date.now()}`,
           name: 'Home',
-          path: 'xplorer://home',
+          path: 'browse://home',
           type: 'folder',
-          pathHistory: ['xplorer://home'],
+          pathHistory: ['browse://home'],
           historyIndex: 0,
         };
         return {
@@ -721,8 +723,8 @@ const splitLayoutReducer = (
               ...group,
               tabs: [homeTab],
               activeTabId: homeTab.id,
-              currentPath: 'xplorer://home',
-              pathHistory: ['xplorer://home'],
+              currentPath: 'browse://home',
+              pathHistory: ['browse://home'],
               historyIndex: 0,
             },
           },

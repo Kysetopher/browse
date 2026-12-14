@@ -49,13 +49,13 @@ describe('OpenWithDialog', () => {
       fireEvent.click(screen.getByRole('checkbox'));
     });
     fireEvent.click(screen.getByRole('button', { name: 'open' }));
-    expect(setOpenPreference).toHaveBeenCalledWith('ts', 'xplorer-editor');
+    expect(setOpenPreference).toHaveBeenCalledWith('ts', 'browse-editor');
   });
 
   it('Enter on an option opens with it', () => {
     render(<OpenWithDialog {...props} />);
     fireEvent.keyDown(screen.getByRole('radio', { name: /systemDefault/ }), { key: 'Enter' });
-    expect(onChoose).toHaveBeenCalledWith('xplorer-editor');
+    expect(onChoose).toHaveBeenCalledWith('browse-editor');
   });
 
   it('Escape, Cancel and the close button call onClose without choosing', () => {

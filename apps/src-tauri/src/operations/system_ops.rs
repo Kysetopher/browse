@@ -19,7 +19,7 @@ pub struct CommandExecutionResult {
 pub struct DriveInfo {
     pub letter: String,
     pub label: String,
-    /// Where to browse it: the mount point, or `xplorer://drive/<device>` when it is not mounted.
+    /// Where to browse it: the mount point, or `browse://drive/<device>` when it is not mounted.
     pub path: String,
     pub total_space: u64,
     pub free_space: u64,
@@ -1062,7 +1062,7 @@ pub async fn grep_search(
 // ─── Directory Diagnostics ──────────────────────────────────────────────────
 
 /// Linux: every partition (and whole disk without partitions) from `lsblk`, mounted ones first. Swap, loop and zram are left out.
-/// A partition that is not mounted gets the path `xplorer://drive/<device>`, which opens its health page.
+/// A partition that is not mounted gets the path `browse://drive/<device>`, which opens its health page.
 #[cfg(target_os = "linux")]
 fn linux_drives() -> Vec<DriveInfo> {
     let Ok(out) = std::process::Command::new("lsblk")
@@ -1126,7 +1126,7 @@ fn linux_drives() -> Vec<DriveInfo> {
             out.push(DriveInfo {
                 letter: String::new(),
                 label: if !label.is_empty() { label } else if mount.as_deref() == Some("/") { "Root".into() } else { device.clone() },
-                path: mount.clone().unwrap_or_else(|| format!("xplorer://drive/{device}")),
+                path: mount.clone().unwrap_or_else(|| format!("browse://drive/{device}")),
                 total_space: if mount.is_some() { total } else { size },
                 free_space: if mount.is_some() { free } else { 0 },
                 device,
