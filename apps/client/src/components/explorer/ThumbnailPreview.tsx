@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@chris/ui';
 import { formatFileSize } from '@/lib/utils';
 
 interface ThumbnailPreviewProps {
@@ -10,127 +11,61 @@ interface ThumbnailPreviewProps {
   fileSize: number;
   /** Bounding rect of the hovered element (for positioning) */
   anchorRect: DOMRect;
-  /** Whether the tooltip is visible (controls fade animation) */
+  /** Whether it shows (the file item's own hover logic decides) */
   visible: boolean;
 }
 
 /**
- * Tooltip that shows a 200x200 image thumbnail preview on hover.
- *
- * Positioned above or below the anchor element depending on available
- * viewport space. Displays image dimensions and file size below the
- * thumbnail. Uses a fade-in / fade-out animation.
+ * A 200x200 image thumbnail on hover, with the image's dimensions and the file size: the shared HoverCard, anchored
+ * at the hovered item (above it when there's room, else below; the card keeps itself on screen).
  */
 const ThumbnailPreview = React.memo(
   ({ thumbnailUrl, fileName, fileSize, anchorRect, visible }: ThumbnailPreviewProps) => {
     const [imgDimensions, setImgDimensions] = useState<{ w: number; h: number } | null>(null);
     const [loadError, setLoadError] = useState(false);
-    const tooltipRef = useRef<HTMLDivElement>(null);
 
-    // Reset state when URL changes
     useEffect(() => {
       setImgDimensions(null);
       setLoadError(false);
     }, [thumbnailUrl]);
 
-    // Calculate position: prefer above, fall back to below
-    const tooltipHeight = 260; // approximate max height (200 img + padding + info)
-    const tooltipWidth = 216; // 200 + 16 padding
-    const gap = 8;
-
-    const spaceAbove = anchorRect.top;
-    const showAbove = spaceAbove >= tooltipHeight + gap;
-
-    const top = showAbove ? anchorRect.top - tooltipHeight - gap : anchorRect.bottom + gap;
-
-    // Center horizontally on the anchor, clamped to viewport
-    let left = anchorRect.left + anchorRect.width / 2 - tooltipWidth / 2;
-    left = Math.max(8, Math.min(left, window.innerWidth - tooltipWidth - 8));
-
-    const containerStyle: React.CSSProperties = {
-      position: 'fixed',
-      top,
-      left,
-      width: tooltipWidth,
-      zIndex: 9999,
-      pointerEvents: 'none',
-      opacity: visible ? 1 : 0,
-      transform: (() => {
-        if (visible) return 'translateY(0)';
-        return showAbove ? 'translateY(6px)' : 'translateY(-6px)';
-      })(),
-      transition: 'opacity 0.15s ease, transform 0.15s ease',
-    };
-
-    const cardStyle: React.CSSProperties = {
-      background: 'var(--color-surface-dim)',
-      border: '1px solid var(--color-border)',
-      padding: 8,
-      boxShadow: 'var(--shadow-popup)',
-    };
-
-    const imgContainerStyle: React.CSSProperties = {
-      width: 200,
-      height: 200,
-      overflow: 'hidden',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      background: 'var(--color-surface)',
-    };
-
-    const imgStyle: React.CSSProperties = {
-      maxWidth: '100%',
-      maxHeight: '100%',
-      objectFit: 'contain',
-      display: 'block',
-    };
-
-    const infoStyle: React.CSSProperties = {
-      marginTop: 6,
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 2,
-    };
-
-    const fileNameStyle: React.CSSProperties = {
-      fontSize: 11,
-      fontWeight: 600,
-      color: 'var(--color-foreground)',
-      overflow: 'hidden',
-      textOverflow: 'ellipsis',
-      whiteSpace: 'nowrap',
-    };
-
-    const metaStyle: React.CSSProperties = {
-      fontSize: 10,
-      color: 'var(--color-muted-foreground)',
-      display: 'flex',
-      gap: 8,
-    };
-
     if (loadError) return null;
 
     return (
-      <div ref={tooltipRef} style={containerStyle}>
-        <div style={cardStyle}>
-          <div style={imgContainerStyle}>
+      <HoverCard open={visible}>
+        {/* the hovered item's box, as the card's anchor */}
+        <HoverCardTrigger asChild>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none fixed"
+            style={{
+              top: anchorRect.top,
+              left: anchorRect.left,
+              width: anchorRect.width,
+              height: anchorRect.height,
+            }}
+          />
+        </HoverCardTrigger>
+        <HoverCardContent side="top" className="pointer-events-none w-[216px] p-2">
+          <div className="bg-surface flex size-[200px] items-center justify-center overflow-hidden">
             <img
               src={thumbnailUrl}
               alt={fileName}
-              style={imgStyle}
-              onLoad={(e) => {
-                const img = e.currentTarget;
-                setImgDimensions({ w: img.naturalWidth, h: img.naturalHeight });
-              }}
+              className="block max-h-full max-w-full object-contain"
+              onLoad={(e) =>
+                setImgDimensions({
+                  w: e.currentTarget.naturalWidth,
+                  h: e.currentTarget.naturalHeight,
+                })
+              }
               onError={() => setLoadError(true)}
             />
           </div>
-          <div style={infoStyle}>
-            <div style={fileNameStyle} title={fileName}>
+          <div className="mt-1.5 flex flex-col gap-0.5">
+            <div className="text-foreground truncate text-[11px] font-semibold" title={fileName}>
               {fileName}
             </div>
-            <div style={metaStyle}>
+            <div className="text-muted-foreground flex gap-2 text-[10px]">
               {imgDimensions && (
                 <span>
                   {imgDimensions.w} x {imgDimensions.h}
@@ -139,8 +74,8 @@ const ThumbnailPreview = React.memo(
               <span>{formatFileSize(fileSize)}</span>
             </div>
           </div>
-        </div>
-      </div>
+        </HoverCardContent>
+      </HoverCard>
     );
   },
 );

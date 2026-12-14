@@ -1,11 +1,11 @@
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TabItem } from '@/types/split-view';
 import type { CrossTabSelection } from '@/hooks/use-cross-tab-selection';
 import { useCrossTabSelectionContext } from '@/contexts/CrossTabSelectionContext';
 import { getTabIcon } from '@/lib/tab-utils';
 import type { PaneSyncMode } from '@/hooks/use-pane-sync';
-import { Button, Icon } from '@chris/ui';
+import { Button, Icon, PointMenu, type MenuItem } from '@chris/ui';
 
 interface PaneTabBarProps {
   groupId: string;
@@ -49,6 +49,7 @@ interface ContextMenuState {
   y: number;
 }
 
+/** A tab's right-click menu: the shared PointMenu (keyboard navigation, edge handling and look from @chris/ui). */
 const TabContextMenu = ({
   menu,
   tab,
@@ -73,154 +74,38 @@ const TabContextMenu = ({
   onCloseAllTabs?: () => void;
 }) => {
   const { t } = useTranslation();
-  const menuRef = useRef<HTMLDivElement>(null);
+  const tabIndex = tabs.findIndex((x) => x.id === tab.id);
+  const hasTabsToRight = tabs.slice(tabIndex + 1).some((x) => !x.isPinned);
+  const hasOtherTabs = tabs.filter((x) => x.id !== tab.id && !x.isPinned).length > 0;
 
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        onClose();
-      }
-    };
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEsc);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEsc);
-    };
-  }, [onClose]);
-
-  // Adjust position so menu doesn't overflow viewport
-  useEffect(() => {
-    if (!menuRef.current) return;
-    const rect = menuRef.current.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    if (rect.right > vw) {
-      menuRef.current.style.left = `${menu.x - rect.width}px`;
-    }
-    if (rect.bottom > vh) {
-      menuRef.current.style.top = `${menu.y - rect.height}px`;
-    }
-  }, [menu.x, menu.y]);
-
-  const tabIndex = tabs.findIndex((t) => t.id === tab.id);
-  const hasTabsToRight = tabs.slice(tabIndex + 1).some((t) => !t.isPinned);
-  const hasOtherTabs = tabs.filter((t) => t.id !== tab.id && !t.isPinned).length > 0;
-
-  const items: { label: string; action: () => void; disabled?: boolean; separator?: boolean }[] = [
+  const items: MenuItem[] = [
     {
       label: tab.isPinned ? t('splitView.unpinTab') : t('splitView.pinTab'),
-      action: () => {
-        onTogglePin?.(tab.id);
-        onClose();
-      },
+      icon: tab.isPinned ? 'pin-off' : 'pin',
+      onSelect: () => onTogglePin?.(tab.id),
     },
-    {
-      label: t('splitView.duplicateTab'),
-      action: () => {
-        onDuplicateTab?.(tab.id);
-        onClose();
-      },
-    },
+    { label: t('splitView.duplicateTab'), icon: 'copy', onSelect: () => onDuplicateTab?.(tab.id) },
     {
       label: t('splitView.closeTab'),
-      action: () => {
-        onCloseTab(tab.id);
-        onClose();
-      },
+      icon: 'x',
       disabled: !!tab.isPinned,
-      separator: true,
+      onSelect: () => onCloseTab(tab.id),
     },
+    { separator: true },
     {
       label: t('splitView.closeOtherTabs'),
-      action: () => {
-        onCloseOtherTabs?.(tab.id);
-        onClose();
-      },
       disabled: !hasOtherTabs,
+      onSelect: () => onCloseOtherTabs?.(tab.id),
     },
     {
       label: t('splitView.closeTabsToRight'),
-      action: () => {
-        onCloseTabsToRight?.(tab.id);
-        onClose();
-      },
       disabled: !hasTabsToRight,
+      onSelect: () => onCloseTabsToRight?.(tab.id),
     },
-    {
-      label: t('splitView.closeAllTabs'),
-      action: () => {
-        onCloseAllTabs?.();
-        onClose();
-      },
-    },
+    { label: t('splitView.closeAllTabs'), onSelect: () => onCloseAllTabs?.() },
   ];
 
-  const menuStyle: React.CSSProperties = {
-    position: 'fixed',
-    top: menu.y,
-    left: menu.x,
-    zIndex: 9999,
-    minWidth: 180,
-    background: 'var(--color-surface-dim)',
-    border: '1px solid var(--color-border)',
-    padding: '4px 0',
-    boxShadow: 'var(--shadow-popup)',
-  };
-
-  const itemBaseStyle: React.CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-    padding: '6px 12px',
-    fontSize: 12,
-    color: 'var(--color-foreground)',
-    cursor: 'pointer',
-    border: 'none',
-    background: 'transparent',
-    width: '100%',
-    textAlign: 'left',
-  };
-
-  const disabledStyle: React.CSSProperties = {
-    ...itemBaseStyle,
-    color: 'var(--color-muted-foreground)',
-    cursor: 'default',
-    opacity: 0.5,
-  };
-
-  const separatorStyle: React.CSSProperties = {
-    height: 1,
-    background: 'var(--color-border)',
-    margin: '4px 8px',
-  };
-
-  return (
-    <div ref={menuRef} style={menuStyle}>
-      {items.map((item, _i) => (
-        <React.Fragment key={item.label}>
-          <button
-            style={item.disabled ? disabledStyle : itemBaseStyle}
-            onMouseEnter={(e) => {
-              if (!item.disabled) {
-                (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-              }
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'transparent';
-            }}
-            onClick={item.disabled ? undefined : item.action}
-            disabled={item.disabled}
-          >
-            {item.label}
-          </button>
-          {item.separator && <div style={separatorStyle} />}
-        </React.Fragment>
-      ))}
-    </div>
-  );
+  return <PointMenu at={{ x: menu.x, y: menu.y }} items={items} onClose={onClose} />;
 };
 
 // ── Main Component ────────────────────────────────────────────────────────────

@@ -67,11 +67,14 @@ Do NOT run the full test suite unless asked. Prefer running single test files fo
 
 ## Styling
 
-- Tailwind CSS with `--xp-*` CSS variables (defined in `apps/client/src/styles/tokyo-night.css`).
-- Utility classes: `.bg-xp-*`, `.text-xp-*`, `.border-xp-*`.
-- Theme classes on `document.documentElement`: `.theme-glass` (default), `.theme-tokyo-night`, `.theme-dracula`, `.theme-nord`, `.theme-catppuccin`.
-- Default: Xplorer Glass (semi-transparent RGBA + backdrop-filter blur).
-- Toggle via `applyTheme()` in `apps/client/src/lib/utils.ts`.
+- Colours, radii and shadows come from the shared design tokens (`@chris/tokens/theme.css`, imported in
+  `index.css`) and the shared components (`@chris/ui`); the desktop's theme (`ui-theme <name>`) is followed at
+  runtime (`lib/system-theme.ts`). No hard-coded colours or sizes, and no global overrides: Browse looks like the other
+  apps because it uses the same components and tokens (the old "square, no blur" override was removed 2026-12-14).
+- Tailwind token classes (`bg-surface`, `text-muted-foreground`, `border-border`, `rounded-md` = the theme's radius,
+  `shadow-popup`); `xp-*` names are thin aliases kept for old code.
+- Flat: no blur, no glow; shadows only on popups (`var(--shadow-popup)`), never on cards or buttons.
+- Menus, hover cards, toasts: the library's (`PointMenu`/`Menu`, `HoverCard`, `ToastCard`), not hand-built panels.
 
 ## Rust conventions
 

@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Button } from '@chris/ui';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Badge, Button, ScrollArea, ToastCard } from '@chris/ui';
 import type { FileChangeSet } from '@/hooks/use-focus-change-tracker';
 
 const AUTO_DISMISS_MS = 30_000; // 30 seconds
+const DOT = { good: 'bg-good', bad: 'bg-bad', warn: 'bg-warn' } as const;
 
 interface ChangeSummaryToastProps {
   changes: FileChangeSet;
@@ -10,203 +11,75 @@ interface ChangeSummaryToastProps {
   onReview: () => void;
 }
 
+/** "N files changed while you were away": the shared toast card, above the status bar, with Review / Details /
+ * Dismiss. It closes itself after 30 s unless you touch it. */
 const ChangeSummaryToast = React.memo(
   ({ changes, onDismiss, onReview }: ChangeSummaryToastProps) => {
-    const [visible, setVisible] = useState(false);
     const [expanded, setExpanded] = useState(false);
     const [interacted, setInteracted] = useState(false);
-    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    // Animate in on mount
-    useEffect(() => {
-      const t = setTimeout(() => setVisible(true), 20);
-      return () => clearTimeout(t);
-    }, []);
-
-    // Auto-dismiss after 30 seconds if not interacted
     useEffect(() => {
       if (interacted) return;
-      timerRef.current = setTimeout(() => {
-        setVisible(false);
-        setTimeout(onDismiss, 300);
-      }, AUTO_DISMISS_MS);
-      return () => {
-        if (timerRef.current) clearTimeout(timerRef.current);
-      };
+      const timer = setTimeout(onDismiss, AUTO_DISMISS_MS);
+      return () => clearTimeout(timer);
     }, [interacted, onDismiss]);
-
-    const handleDismiss = useCallback(() => {
-      setVisible(false);
-      setTimeout(onDismiss, 300);
-    }, [onDismiss]);
-
-    const handleReview = useCallback(() => {
-      setInteracted(true);
-      setVisible(false);
-      setTimeout(onReview, 300);
-    }, [onReview]);
 
     const handleExpand = useCallback(() => {
       setInteracted(true);
       setExpanded((prev) => !prev);
     }, []);
 
-    const containerStyle: React.CSSProperties = {
-      position: 'fixed',
-      bottom: 40,
-      right: 16,
-      zIndex: 9999,
-      minWidth: 320,
-      maxWidth: 420,
-      background: 'var(--color-surface-dim)',
-      border: '1px solid var(--color-border)',
-      boxShadow: 'var(--shadow-popup)',
-      transform: visible ? 'translateY(0)' : 'translateY(20px)',
-      opacity: visible ? 1 : 0,
-      transition: 'transform 0.3s ease, opacity 0.3s ease',
-      overflow: 'hidden',
-    };
-
-    const headerStyle: React.CSSProperties = {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 8,
-      padding: '10px 12px',
-    };
-
-    const iconStyle: React.CSSProperties = {
-      width: 18,
-      height: 18,
-      color: 'var(--color-foreground)',
-      flexShrink: 0,
-    };
-
-    const titleStyle: React.CSSProperties = {
-      flex: 1,
-      fontSize: 12,
-      fontWeight: 600,
-      color: 'var(--color-foreground)',
-    };
-
-    const subtitleStyle: React.CSSProperties = {
-      fontSize: 11,
-      color: 'var(--color-muted-foreground)',
-      display: 'flex',
-      alignItems: 'center',
-      gap: 8,
-      padding: '0 12px 8px 38px',
-    };
-
-    const countStyle = (color: string): React.CSSProperties => ({
-      fontSize: 11,
-      fontWeight: 600,
-      color,
-    });
-
-    const buttonRowStyle: React.CSSProperties = {
-      display: 'flex',
-      gap: 6,
-      padding: '0 12px 10px 38px',
-    };
-
-    const listStyle: React.CSSProperties = {
-      maxHeight: 180,
-      overflowY: 'auto',
-      borderTop: '1px solid var(--color-border)',
-      padding: '6px 0',
-    };
-
-    const listItemStyle = (_color: string): React.CSSProperties => ({
-      display: 'flex',
-      alignItems: 'center',
-      gap: 6,
-      padding: '3px 12px',
-      fontSize: 11,
-      color: 'var(--color-foreground)',
-    });
-
-    const typeIndicatorStyle = (color: string): React.CSSProperties => ({
-      width: 6,
-      height: 6,
-      background: color,
-      flexShrink: 0,
-    });
-
     const allChanges = [
-      ...changes.added.map((c) => ({ ...c, color: 'var(--color-good)' })),
-      ...changes.removed.map((c) => ({ ...c, color: 'var(--color-bad)' })),
-      ...changes.modified.map((c) => ({ ...c, color: 'var(--color-warn)' })),
+      ...changes.added.map((c) => ({ ...c, tone: 'good' as const })),
+      ...changes.removed.map((c) => ({ ...c, tone: 'bad' as const })),
+      ...changes.modified.map((c) => ({ ...c, tone: 'warn' as const })),
     ];
 
     return (
-      <div style={containerStyle}>
-        <div style={headerStyle}>
-          {/* Bell/change icon */}
-          <svg
-            style={iconStyle}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-            />
-          </svg>
-          <span style={titleStyle}>
-            {changes.totalCount} file{changes.totalCount !== 1 ? 's' : ''} changed while you were
-            away
-          </span>
-        </div>
-
-        <div style={subtitleStyle}>
-          {changes.added.length > 0 && (
-            <span style={countStyle('var(--color-good)')}>+{changes.added.length} new</span>
-          )}
-          {changes.removed.length > 0 && (
-            <span style={countStyle('var(--color-bad)')}>-{changes.removed.length} deleted</span>
-          )}
-          {changes.modified.length > 0 && (
-            <span style={countStyle('var(--color-warn)')}>~{changes.modified.length} modified</span>
-          )}
-        </div>
-
-        <div style={buttonRowStyle}>
-          <Button variant="primary" onClick={handleReview}>
-            Review
-          </Button>
-          <Button variant="ghost" onClick={handleExpand}>
-            {expanded ? 'Collapse' : 'Details'}
-          </Button>
-          <Button variant="ghost" onClick={handleDismiss}>
-            Dismiss
-          </Button>
-        </div>
-
-        {expanded && (
-          <div style={listStyle}>
-            {allChanges.map((change) => (
-              <div key={change.path} style={listItemStyle(change.color)}>
-                <div style={typeIndicatorStyle(change.color)} />
-                <span
-                  style={{
-                    flex: 1,
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {change.name}
-                </span>
-                <span style={{ fontSize: 10, color: 'var(--color-muted-foreground)' }}>
-                  {change.type}
-                </span>
+      // placed above the status bar (the shared toast stack sits in the corner, over it)
+      <div className="pointer-events-none fixed right-4 bottom-10 z-[80] w-96 max-w-[calc(100vw-2rem)]">
+        <ToastCard
+          title={`${changes.totalCount} file${changes.totalCount !== 1 ? 's' : ''} changed while you were away`}
+          onClose={onDismiss}
+          body={
+            <div className="flex flex-col gap-2 pt-1">
+              <div className="flex flex-wrap gap-1.5">
+                {changes.added.length > 0 && <Badge tone="good">+{changes.added.length} new</Badge>}
+                {changes.removed.length > 0 && (
+                  <Badge tone="bad">-{changes.removed.length} deleted</Badge>
+                )}
+                {changes.modified.length > 0 && (
+                  <Badge tone="warn">~{changes.modified.length} modified</Badge>
+                )}
               </div>
-            ))}
-          </div>
-        )}
+              <div className="flex gap-1.5">
+                <Button variant="primary" onClick={onReview}>
+                  Review
+                </Button>
+                <Button variant="ghost" onClick={handleExpand}>
+                  {expanded ? 'Collapse' : 'Details'}
+                </Button>
+              </div>
+              {expanded && (
+                <ScrollArea className="border-border max-h-44 border-t pt-1">
+                  {allChanges.map((change) => (
+                    <div
+                      key={change.path}
+                      className="text-foreground flex items-center gap-1.5 py-0.5"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`size-1.5 shrink-0 ${DOT[change.tone]}`}
+                      />
+                      <span className="min-w-0 flex-1 truncate">{change.name}</span>
+                      <span className="text-muted-foreground text-[10px]">{change.type}</span>
+                    </div>
+                  ))}
+                </ScrollArea>
+              )}
+            </div>
+          }
+        />
       </div>
     );
   },
