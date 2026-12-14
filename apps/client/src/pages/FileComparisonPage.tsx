@@ -166,26 +166,14 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
   // ─── Loading state ─────────────────────────────────────────────────
   if (loading) {
     return (
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: 'var(--color-surface-dim)',
-        }}
-      >
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+      <div className="bg-surface-dim flex flex-1 items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
           <Icon
             name="refresh-cw"
-            style={{
-              width: 24,
-              height: 24,
-              color: 'var(--color-foreground)',
-              animation: 'spin 1s linear infinite',
-            }}
+            className="text-foreground h-6 w-6"
+            style={{ animation: 'spin 1s linear infinite' }}
           />
-          <div style={{ fontSize: 13, color: 'var(--color-foreground)' }}>Comparing files...</div>
+          <div className="text-foreground text-base">Comparing files...</div>
         </div>
       </div>
     );
@@ -194,28 +182,10 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
   // ─── Error / no result ─────────────────────────────────────────────
   if (!result) {
     return (
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: 'var(--color-surface-dim)',
-        }}
-      >
-        <div style={{ textAlign: 'center' }}>
-          <Icon
-            name="alert-triangle"
-            style={{
-              width: 40,
-              height: 40,
-              margin: '0 auto 12px',
-              color: 'var(--color-muted-foreground)',
-            }}
-          />
-          <div style={{ fontSize: 13, color: 'var(--color-foreground)', marginBottom: 12 }}>
-            Comparison failed
-          </div>
+      <div className="bg-surface-dim flex flex-1 items-center justify-center">
+        <div className="text-center">
+          <Icon name="alert-triangle" className="text-muted-foreground mx-auto mb-3 h-10 w-10" />
+          <div className="text-foreground mb-3 text-base">Comparison failed</div>
           <Button variant="primary" onClick={runComparison}>
             Try Again
           </Button>
@@ -229,15 +199,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
   // ─── Image comparison ──────────────────────────────────────────────
   if (comparisonType === 'image') {
     return (
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          backgroundColor: 'var(--color-surface-dim)',
-          overflow: 'hidden',
-        }}
-      >
+      <div className="bg-surface-dim flex flex-1 flex-col overflow-hidden">
         <StatsHeader
           file1={file1}
           file2={file2}
@@ -254,26 +216,19 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
           onRefresh={runComparison}
           formatSize={formatSize}
         />
-        <div
-          style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', overflow: 'hidden' }}
-        >
+        <div className="grid flex-1 overflow-hidden" style={{ gridTemplateColumns: '1fr 1fr' }}>
           {[file1, file2].map((file, i) => (
             <div
               // eslint-disable-next-line react/no-array-index-key
               key={i}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: 16,
-                overflow: 'auto',
-                borderRight: i === 0 ? '1px solid var(--color-border)' : undefined,
-              }}
+              className="flex items-center justify-center overflow-auto p-4"
+              style={{ borderRight: i === 0 ? '1px solid var(--color-border)' : undefined }}
             >
               <img
                 src={convertAssetUrl(file.path)}
                 alt={file.name}
-                style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+                className="max-h-full max-w-full"
+                style={{ objectFit: 'contain' }}
                 draggable={false}
               />
             </div>
@@ -286,15 +241,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
   // ─── Video comparison ──────────────────────────────────────────────
   if (comparisonType === 'video') {
     return (
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          backgroundColor: 'var(--color-surface-dim)',
-          overflow: 'hidden',
-        }}
-      >
+      <div className="bg-surface-dim flex flex-1 flex-col overflow-hidden">
         <StatsHeader
           file1={file1}
           file2={file2}
@@ -311,27 +258,15 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
           onRefresh={runComparison}
           formatSize={formatSize}
         />
-        <div
-          style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', overflow: 'hidden' }}
-        >
+        <div className="grid flex-1 overflow-hidden" style={{ gridTemplateColumns: '1fr 1fr' }}>
           {[file1, file2].map((file, i) => (
             <div
               // eslint-disable-next-line react/no-array-index-key
               key={i}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: 16,
-                overflow: 'auto',
-                borderRight: i === 0 ? '1px solid var(--color-border)' : undefined,
-              }}
+              className="flex items-center justify-center overflow-auto p-4"
+              style={{ borderRight: i === 0 ? '1px solid var(--color-border)' : undefined }}
             >
-              <video
-                src={convertAssetUrl(file.path)}
-                controls
-                style={{ maxWidth: '100%', maxHeight: '100%' }}
-              />
+              <video src={convertAssetUrl(file.path)} controls className="max-h-full max-w-full" />
             </div>
           ))}
         </div>
@@ -341,15 +276,7 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
 
   // ─── Text diff ─────────────────────────────────────────────────────
   return (
-    <div
-      style={{
-        flex: 1,
-        display: 'flex',
-        flexDirection: 'column',
-        backgroundColor: 'var(--color-surface-dim)',
-        overflow: 'hidden',
-      }}
-    >
+    <div className="bg-surface-dim flex flex-1 flex-col overflow-hidden">
       {/* Statistics header */}
       <StatsHeader
         file1={file1}
@@ -402,27 +329,16 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
       )}
 
       {/* Footer */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 16,
-          padding: '5px 16px',
-          borderTop: '1px solid var(--color-border)',
-          fontSize: 10,
-          color: 'var(--color-muted-foreground)',
-          flexShrink: 0,
-        }}
-      >
-        <span style={{ color: 'var(--color-muted-foreground)' }}>+{metadata.linesAdded}</span>
-        <span style={{ color: 'var(--color-bad)' }}>-{metadata.linesRemoved}</span>
+      <div className="border-border text-muted-foreground flex shrink-0 items-center gap-4 border-t px-4 py-1.5 text-[10px]">
+        <span className="text-muted-foreground">+{metadata.linesAdded}</span>
+        <span className="text-bad">-{metadata.linesRemoved}</span>
         <span>
           {metadata.totalLines1} / {metadata.totalLines2} lines
         </span>
         <span>
           {hunks.length} change{hunks.length !== 1 ? 's' : ''}
         </span>
-        <span style={{ marginLeft: 'auto' }}>{metadata.processingTime}ms</span>
+        <span className="ml-auto">{metadata.processingTime}ms</span>
       </div>
     </div>
   );

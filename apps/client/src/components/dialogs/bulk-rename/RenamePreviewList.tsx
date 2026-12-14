@@ -28,43 +28,16 @@ const RenamePreviewList = ({
 
   return (
     <div>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: 8,
-        }}
-      >
+      <div className="mb-2 flex items-center justify-between">
         <label
-          style={{
-            fontSize: 12,
-            fontWeight: 500,
-            color: 'var(--color-muted-foreground)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-          }}
+          className="text-muted-foreground text-sm font-medium uppercase"
+          style={{ letterSpacing: '0.05em' }}
         >
           {results ? 'Results' : 'Preview'}
         </label>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            fontSize: 11,
-            color: 'var(--color-muted-foreground)',
-          }}
-        >
+        <div className="text-muted-foreground flex items-center gap-3 text-xs">
           {hasConflicts && (
-            <span
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 4,
-                color: 'var(--color-muted-foreground)',
-              }}
-            >
+            <span className="text-muted-foreground flex items-center gap-1">
               <WarningIcon /> {conflictSet.size} conflict
               {conflictSet.size !== 1 ? 's' : ''}
             </span>
@@ -73,72 +46,25 @@ const RenamePreviewList = ({
           <span>{displayData.length - changedCount} unchanged</span>
         </div>
       </div>
-      <div
-        style={{
-          backgroundColor: 'var(--color-surface)',
-          border: '1px solid var(--color-border)',
-          overflow: 'hidden',
-        }}
-      >
-        <div style={{ maxHeight: 280, overflowY: 'auto' }}>
-          <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
+      <div className="bg-surface border-border overflow-hidden border">
+        <div className="max-h-70 overflow-y-auto">
+          <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
             <thead>
-              <tr
-                style={{
-                  position: 'sticky',
-                  top: 0,
-                  backgroundColor: 'var(--color-surface-dim)',
-                  zIndex: 1,
-                }}
-              >
+              <tr className="bg-surface-dim sticky top-0 z-[1]">
                 <th
-                  style={{
-                    textAlign: 'left',
-                    padding: '8px 10px',
-                    color: 'var(--color-muted-foreground)',
-                    fontWeight: 500,
-                    fontSize: 11,
-                    borderBottom: '1px solid var(--color-border)',
-                    width: '42%',
-                  }}
+                  className="text-muted-foreground border-border border-b px-2.5 py-2 text-left text-xs font-medium"
+                  style={{ width: '42%' }}
                 >
                   Current Name
                 </th>
+                <th className="text-muted-foreground border-border w-7.5 border-b px-1 py-2 text-center text-xs font-medium" />
                 <th
-                  style={{
-                    textAlign: 'center',
-                    padding: '8px 4px',
-                    color: 'var(--color-muted-foreground)',
-                    fontWeight: 500,
-                    fontSize: 11,
-                    borderBottom: '1px solid var(--color-border)',
-                    width: '30px',
-                  }}
-                />
-                <th
-                  style={{
-                    textAlign: 'left',
-                    padding: '8px 10px',
-                    color: 'var(--color-muted-foreground)',
-                    fontWeight: 500,
-                    fontSize: 11,
-                    borderBottom: '1px solid var(--color-border)',
-                    width: '42%',
-                  }}
+                  className="text-muted-foreground border-border border-b px-2.5 py-2 text-left text-xs font-medium"
+                  style={{ width: '42%' }}
                 >
                   New Name
                 </th>
-                <th
-                  style={{
-                    textAlign: 'center',
-                    padding: '8px 10px',
-                    color: 'var(--color-muted-foreground)',
-                    fontWeight: 500,
-                    fontSize: 11,
-                    borderBottom: '1px solid var(--color-border)',
-                    width: '40px',
-                  }}
-                >
+                <th className="text-muted-foreground border-border w-10 border-b px-2.5 py-2 text-center text-xs font-medium">
                   Status
                 </th>
               </tr>
@@ -164,16 +90,10 @@ const RenamePreviewList = ({
       {/* Conflict warning */}
       {hasConflicts && !results && (
         <div
+          className="text-muted-foreground mt-2 flex items-center gap-2 px-3 py-2 text-sm"
           style={{
-            marginTop: 8,
-            padding: '8px 12px',
             backgroundColor: 'color-mix(in srgb, var(--color-warn) 10%, transparent)',
             border: '1px solid color-mix(in srgb, var(--color-warn) 30%, transparent)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            fontSize: 12,
-            color: 'var(--color-muted-foreground)',
           }}
         >
           <WarningIcon />
@@ -186,20 +106,16 @@ const RenamePreviewList = ({
 
       {/* Error details for results */}
       {results && results.some((r) => !r.success) && (
-        <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div className="mt-2 flex flex-col gap-1">
           {results
             .filter((r) => !r.success)
             .map((r) => (
               <div
                 key={r.original_name}
-                style={{
-                  fontSize: 11,
-                  color: 'var(--color-bad)',
-                  backgroundColor: 'color-mix(in srgb, var(--color-bad) 8%, transparent)',
-                  padding: '4px 10px',
-                }}
+                className="text-bad px-2.5 py-1 text-xs"
+                style={{ backgroundColor: 'color-mix(in srgb, var(--color-bad) 8%, transparent)' }}
               >
-                <span style={{ fontWeight: 600 }}>{r.original_name}:</span> {r.error}
+                <span className="font-semibold">{r.original_name}:</span> {r.error}
               </div>
             ))}
         </div>
@@ -232,15 +148,13 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
   let statusCell: React.ReactNode;
   if (isResult) {
     statusCell = item.success ? (
-      <span
-        style={{ color: 'var(--color-muted-foreground)', fontSize: 11, fontWeight: 600 }}
-        title="Success"
-      >
+      <span className="text-muted-foreground text-xs font-semibold" title="Success">
         OK
       </span>
     ) : (
       <span
-        style={{ color: 'var(--color-bad)', fontSize: 11, fontWeight: 600, cursor: 'help' }}
+        className="text-bad text-xs font-semibold"
+        style={{ cursor: 'help' }}
         title={item.error || 'Failed'}
       >
         ERR
@@ -253,17 +167,7 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
       </span>
     );
   } else if (nameChanged) {
-    statusCell = (
-      <span
-        style={{
-          display: 'inline-block',
-          width: 8,
-          height: 8,
-          backgroundColor: 'var(--color-foreground)',
-        }}
-        title="Will be renamed"
-      />
-    );
+    statusCell = <span className="bg-foreground inline-block h-2 w-2" title="Will be renamed" />;
   } else {
     statusCell = (
       <span title="No change">
@@ -298,16 +202,7 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
     >
       {/* Current Name */}
       <td
-        style={{
-          padding: '6px 10px',
-          fontFamily: 'monospace',
-          fontSize: 12,
-          color: 'var(--color-foreground)',
-          maxWidth: 0,
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-        }}
+        className="text-foreground max-w-0 overflow-hidden px-2.5 py-1.5 font-mono text-sm text-ellipsis whitespace-nowrap"
         title={item.original_name}
       >
         {diff ? <DiffText spans={diff.oldSpans} /> : item.original_name}
@@ -315,39 +210,27 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
 
       {/* Arrow */}
       <td
-        style={{
-          padding: '6px 4px',
-          textAlign: 'center',
-          color: nameChanged ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
-          fontSize: 14,
-        }}
+        className="px-1 py-1.5 text-center text-base"
+        style={{ color: nameChanged ? 'var(--color-foreground)' : 'var(--color-muted-foreground)' }}
       >
         {nameChanged ? '\u2192' : '='}
       </td>
 
       {/* New Name */}
       <td
-        style={{
-          padding: '6px 10px',
-          fontFamily: 'monospace',
-          fontSize: 12,
-          color: nameChanged ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
-          maxWidth: 0,
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-        }}
+        className="max-w-0 overflow-hidden px-2.5 py-1.5 font-mono text-sm text-ellipsis whitespace-nowrap"
+        style={{ color: nameChanged ? 'var(--color-foreground)' : 'var(--color-muted-foreground)' }}
         title={item.new_name}
       >
         {diff ? (
           <DiffText spans={diff.newSpans} />
         ) : (
-          <span style={{ fontStyle: 'italic' }}>{item.original_name}</span>
+          <span className="italic">{item.original_name}</span>
         )}
       </td>
 
       {/* Status */}
-      <td style={{ padding: '6px 10px', textAlign: 'center' }}>{statusCell}</td>
+      <td className="px-2.5 py-1.5 text-center">{statusCell}</td>
     </tr>
   );
 };

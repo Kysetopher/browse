@@ -45,16 +45,10 @@ const SizeBadge = ({
   return (
     <div
       title={tooltipText}
+      className="absolute top-1 right-1 z-[5] h-3 w-3 cursor-default"
       style={{
-        position: 'absolute',
-        top: 4,
-        right: 4,
-        width: 12,
-        height: 12,
         backgroundColor: info.color,
         border: '1.5px solid var(--color-border)',
-        zIndex: 5,
-        cursor: 'default',
         transition: 'transform 0.15s ease',
       }}
       onMouseEnter={(e) => {
@@ -73,13 +67,7 @@ const ValidationIcon = ({ valid, warning }: { valid: boolean; warning: boolean }
   if (warning) {
     // Yellow warning triangle
     return (
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        style={{ flexShrink: 0, marginLeft: 4 }}
-      >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="ml-1 shrink-0">
         <path
           d="M12 2L1 21h22L12 2z"
           fill="var(--color-muted-foreground)"
@@ -94,13 +82,7 @@ const ValidationIcon = ({ valid, warning }: { valid: boolean; warning: boolean }
   if (!valid) {
     // Red X
     return (
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        style={{ flexShrink: 0, marginLeft: 4 }}
-      >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="ml-1 shrink-0">
         <circle cx="12" cy="12" r="10" fill="var(--color-bad)" />
         <path
           d="M8 8l8 8M16 8l-8 8"
@@ -113,13 +95,7 @@ const ValidationIcon = ({ valid, warning }: { valid: boolean; warning: boolean }
   }
   // Green checkmark
   return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      style={{ flexShrink: 0, marginLeft: 4 }}
-    >
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="ml-1 shrink-0">
       <circle cx="12" cy="12" r="10" fill="var(--color-muted-foreground)" />
       <path
         d="M7 12l3 3 7-7"
@@ -241,7 +217,7 @@ const InlineRenameInput = React.memo(
 
     return (
       <div
-        style={{ display: 'flex', alignItems: 'center', width: '100%', minWidth: 0 }}
+        className="flex w-full min-w-0 items-center"
         onClick={(e) => e.stopPropagation()}
         onDoubleClick={(e) => e.stopPropagation()}
       >
@@ -254,43 +230,24 @@ const InlineRenameInput = React.memo(
           onBlur={handleBlur}
           title={validation.message || undefined}
           aria-label="Rename file"
-          className="rounded-md"
+          className={`text-foreground bg-surface-dim min-w-0 flex-1 rounded-md px-1.5 py-0.5 font-[inherit] font-medium outline-none ${isListView ? 'text-sm' : 'text-base'}`}
           aria-invalid={!validation.valid}
           style={{
-            flex: 1,
-            minWidth: 0,
-            padding: '2px 6px',
-            fontSize: isListView ? '0.75rem' : '0.875rem',
-            fontWeight: 500,
-            fontFamily: 'inherit',
-            color: 'var(--color-foreground)',
-            background: 'var(--color-surface-dim)',
             border: `2px solid ${borderColor}`,
-            outline: 'none',
             transition: 'border-color 0.15s ease',
           }}
         />
         <ValidationIcon valid={validation.valid} warning={validation.warning} />
         {validation.message && (
           <span
+            className="bg-surface-dim border-border pointer-events-none absolute left-0 z-[20] mt-0.5 border px-1.5 py-0.5 text-[10px] leading-tight whitespace-nowrap"
             style={{
-              position: 'absolute',
-              left: 0,
               top: '100%',
-              marginTop: 2,
-              padding: '2px 6px',
-              fontSize: '0.65rem',
-              lineHeight: 1.3,
               color: (() => {
                 if (validation.warning) return 'var(--color-muted-foreground)';
                 if (!validation.valid) return 'var(--color-bad)';
                 return 'var(--color-muted-foreground)';
               })(),
-              background: 'var(--color-surface-dim)',
-              border: '1px solid var(--color-border)',
-              whiteSpace: 'nowrap',
-              zIndex: 20,
-              pointerEvents: 'none',
             }}
           >
             {validation.message}
@@ -411,7 +368,7 @@ const FileGridItem = React.memo(
         tabIndex={
           isSelected || (selectedFiles.size === 0 && allFiles[0]?.path === file.path) ? 0 : -1
         }
-        className={`cursor-pointer transition-colors duration-150 ${
+        className={`${`cursor-pointer transition-colors duration-150 ${
           isSelected
             ? 'bg-selection/20 border-foreground border'
             : 'hover:bg-hover active:bg-pressed border border-transparent active:transition-none'
@@ -421,8 +378,7 @@ const FileGridItem = React.memo(
             return 'flex min-w-0 items-center space-x-2 overflow-hidden p-2 text-left';
           }
           return 'flex items-center space-x-3 overflow-hidden p-2';
-        })()} `}
-        style={{ position: 'relative' }}
+        })()} `} relative`}
         onClick={(e) => {
           if (!isRenaming) onFileClick(file, e);
         }}

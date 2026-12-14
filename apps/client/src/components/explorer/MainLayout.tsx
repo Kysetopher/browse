@@ -313,22 +313,9 @@ const MainLayout = (props: MainLayoutProps) => {
   return (
     <DragDropProvider>
       <CrossTabSelectionProvider value={crossTabSelection}>
-        <div
-          className="text-foreground"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            overflow: 'hidden',
-            background: 'var(--color-surface)',
-          }}
-        >
+        <div className="text-foreground bg-surface absolute top-0 right-0 bottom-0 left-0 flex flex-col overflow-hidden">
           {/* Main Content Area: the sidebar runs the full height; the top bar sits inside the content column. */}
-          <div style={{ flex: '1 1 0%', display: 'flex', overflow: 'hidden', minHeight: 0 }}>
+          <div className="flex min-h-0 overflow-hidden" style={{ flex: '1 1 0%' }}>
             <LeftSidebar
               ref={leftSidebarRef}
               width={leftSidebarWidth}
@@ -343,7 +330,7 @@ const MainLayout = (props: MainLayoutProps) => {
               getFileIcon={getFileIcon}
             />
 
-            <div className="flex min-w-0 flex-1 flex-col" style={{ minHeight: 0 }}>
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
               {/* Top Bar */}
               <TopBar
                 ref={topBarRef}
@@ -361,10 +348,7 @@ const MainLayout = (props: MainLayoutProps) => {
               />
 
               {/* Center Content -- Split Panes */}
-              <div
-                className="flex flex-1 flex-col overflow-hidden"
-                style={{ minHeight: 0, position: 'relative' }}
-              >
+              <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
                 <ErrorBoundary>
                   <ExplorerProvider value={explorerContextValue}>
                     <SplitContainer
@@ -379,17 +363,8 @@ const MainLayout = (props: MainLayoutProps) => {
                 {/* Pane sync visual connector line */}
                 {paneSync.enabled && Object.keys(layoutState.groups).length > 1 && (
                   <div
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      pointerEvents: 'none',
-                      zIndex: 50,
-                      border: '2px solid var(--color-foreground)',
-                      opacity: 0.3,
-                    }}
+                    className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-[50] opacity-30"
+                    style={{ border: '2px solid var(--color-foreground)' }}
                   />
                 )}
               </div>

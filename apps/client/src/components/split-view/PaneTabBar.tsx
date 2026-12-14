@@ -230,12 +230,9 @@ const PaneTabBar = ({
 
   return (
     <div
+      className="bg-surface-dim flex shrink-0 items-center"
       style={{
-        display: 'flex',
-        alignItems: 'center',
         borderBottom: `1px solid ${isActiveGroup ? 'var(--color-foreground)' : 'var(--color-border)'}`,
-        flexShrink: 0,
-        background: 'var(--color-surface-dim)',
       }}
       onMouseDown={onFocus}
       onDoubleClick={(e) => {
@@ -250,7 +247,7 @@ const PaneTabBar = ({
       }}
     >
       {/* Tabs */}
-      <div style={{ flex: 1, display: 'flex', overflowX: 'auto', minWidth: 0 }}>
+      <div className="flex min-w-0 flex-1 overflow-x-auto">
         {sortedTabs.map((tab, index) => {
           const tabIcon = getTabIcon(tab);
           const isActive = activeTabId === tab.id;
@@ -285,16 +282,10 @@ const PaneTabBar = ({
                 handleCrossTabFileDrop(e, tab);
               }}
               onClick={() => onSwitchTab(tab.id)}
+              className="border-border relative flex min-w-0 cursor-pointer items-center border-r select-none"
               style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
                 padding: isPinned ? '6px 8px' : '6px 12px',
-                borderRight: '1px solid var(--color-border)',
-                cursor: 'pointer',
-                minWidth: 0,
                 maxWidth: isPinned ? 120 : 180,
-                userSelect: 'none',
                 background: (() => {
                   if (isCrossDropTarget) {
                     return 'color-mix(in srgb, var(--color-foreground) 20%, var(--color-surface-dim))';
@@ -331,48 +322,25 @@ const PaneTabBar = ({
             >
               {/* Drop indicator - left edge */}
               {isDropTarget && dragIndex !== null && dragIndex > index && (
-                <div style={{ ...dropIndicatorStyle, left: -1 }} />
+                <div className="left-0" style={{ ...dropIndicatorStyle }} />
               )}
               {/* Drop indicator - right edge */}
               {isDropTarget && dragIndex !== null && dragIndex < index && (
-                <div style={{ ...dropIndicatorStyle, right: -1 }} />
+                <div className="right-0" style={{ ...dropIndicatorStyle }} />
               )}
 
               {/* Pin icon for pinned tabs */}
               {isPinned && <Icon name="pin" size="sm" style={pinIconStyle} />}
 
-              <Icon
-                name={tabIcon}
-                size="sm"
-                style={{
-                  marginRight: 6,
-                  flexShrink: 0,
-                  color: 'var(--color-muted-foreground)',
-                }}
-              />
-              <span
-                style={{
-                  fontSize: 12,
-                  fontWeight: 500,
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
-                  color: 'var(--color-foreground)',
-                }}
-              >
+              <Icon name={tabIcon} size="sm" className="text-muted-foreground mr-1.5 shrink-0" />
+              <span className="text-foreground overflow-hidden text-sm font-medium text-ellipsis whitespace-nowrap">
                 {tab.name}
               </span>
 
               {/* Cross-tab selection badge */}
               {hasCrossSelection && (
                 <span
-                  style={{
-                    width: 7,
-                    height: 7,
-                    background: 'var(--color-foreground)',
-                    flexShrink: 0,
-                    marginLeft: 4,
-                  }}
+                  className="bg-foreground ml-1 h-2 w-2 shrink-0"
                   title={t('splitView.crossTabBadgeTitle')}
                 />
               )}
@@ -384,21 +352,8 @@ const PaneTabBar = ({
                     e.stopPropagation();
                     onCloseTab(tab.id);
                   }}
-                  style={{
-                    marginLeft: 4,
-                    padding: 2,
-                    border: 'none',
-                    background: 'transparent',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                    color: 'var(--color-muted-foreground)',
-                    opacity: 0,
-                    transition: 'opacity 0.1s',
-                  }}
-                  className="tab-close-btn"
+                  style={{ transition: 'opacity 0.1s' }}
+                  className="tab-close-btn text-muted-foreground ml-1 flex shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0.5 opacity-0"
                   aria-label={`Close ${tab.name}`}
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
@@ -418,9 +373,7 @@ const PaneTabBar = ({
       </div>
 
       {/* Actions */}
-      <div
-        style={{ display: 'flex', alignItems: 'center', flexShrink: 0, padding: '0 4px', gap: 2 }}
-      >
+      <div className="flex shrink-0 items-center gap-0.5 px-1 py-0">
         <Button
           variant="ghost"
           size="icon"

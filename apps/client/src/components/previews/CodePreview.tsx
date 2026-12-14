@@ -184,10 +184,11 @@ const CodePreview = ({ file, onError, onLoad }: PreviewProps) => {
                 language={language}
                 style={oneDark}
                 customStyle={{
+                  // the highlighter only takes a style: sizes from the theme's tokens
                   margin: 0,
-                  padding: '12px',
-                  fontSize: '11px',
-                  lineHeight: '1.4',
+                  padding: 'calc(var(--spacing) * 3)',
+                  fontSize: 'var(--text-xs)',
+                  lineHeight: 'var(--text-xs--line-height)',
                   height: '100%',
                   backgroundColor: 'var(--color-surface-dim)',
                   color: 'var(--color-foreground)',

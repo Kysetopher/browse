@@ -89,10 +89,7 @@ const SplitContainer = ({ node, groups, activeGroupId, path }: SplitContainerPro
           className="flex h-full w-full overflow-hidden"
           style={{ flexDirection: isHorizontal ? 'row' : 'column' }}
         >
-          <div
-            style={{ width: '100%', height: '100%', overflow: 'hidden' }}
-            className="flex flex-col"
-          >
+          <div className="flex h-full w-full flex-col overflow-hidden">
             <SplitContainer
               node={maxChild}
               groups={groups}
@@ -120,9 +117,8 @@ const SplitContainer = ({ node, groups, activeGroupId, path }: SplitContainerPro
               style={{
                 [isHorizontal ? 'width' : 'height']: `${sizePct}%`,
                 [isHorizontal ? 'minWidth' : 'minHeight']: 120,
-                overflow: 'hidden',
               }}
-              className="flex flex-col"
+              className="flex flex-col overflow-hidden"
             >
               <SplitContainer
                 node={child}

@@ -292,11 +292,10 @@ export const DiffText = ({ spans }: { spans: DiffSpan[] }) => {
             <span
               // eslint-disable-next-line react/no-array-index-key
               key={i}
+              className="text-bad px-0.5 py-0"
               style={{
                 backgroundColor: 'color-mix(in srgb, var(--color-bad) 25%, transparent)',
-                color: 'var(--color-bad)',
                 textDecoration: 'line-through',
-                padding: '0 1px',
               }}
             >
               {span.text}
@@ -308,11 +307,8 @@ export const DiffText = ({ spans }: { spans: DiffSpan[] }) => {
           <span
             // eslint-disable-next-line react/no-array-index-key
             key={i}
-            style={{
-              backgroundColor: 'color-mix(in srgb, var(--color-good) 25%, transparent)',
-              color: 'var(--color-muted-foreground)',
-              padding: '0 1px',
-            }}
+            className="text-muted-foreground px-0.5 py-0"
+            style={{ backgroundColor: 'color-mix(in srgb, var(--color-good) 25%, transparent)' }}
           >
             {span.text}
           </span>
@@ -329,7 +325,8 @@ export const WarningIcon = () => {
       height="16"
       viewBox="0 0 16 16"
       fill="none"
-      style={{ display: 'inline-block', verticalAlign: 'middle' }}
+      className="inline-block"
+      style={{ verticalAlign: 'middle' }}
     >
       <path
         d="M8 1L15 14H1L8 1Z"
@@ -360,7 +357,8 @@ export const CheckIcon = () => {
       height="16"
       viewBox="0 0 16 16"
       fill="none"
-      style={{ display: 'inline-block', verticalAlign: 'middle' }}
+      className="inline-block"
+      style={{ verticalAlign: 'middle' }}
     >
       <path
         d="M3 8.5L6.5 12L13 4"
@@ -380,8 +378,8 @@ export const ChevronIcon = ({ open }: { open: boolean }) => {
       height="14"
       viewBox="0 0 14 14"
       fill="none"
+      className="inline-block"
       style={{
-        display: 'inline-block',
         verticalAlign: 'middle',
         transition: 'transform 0.2s',
         transform: open ? 'rotate(90deg)' : 'rotate(0deg)',

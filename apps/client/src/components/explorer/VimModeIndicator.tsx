@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Badge } from '@chris/ui';
 import type { VimMode } from '@/hooks/use-vim-mode';
 
 // ── Mode color mapping ───────────────────────────────────────────────────────
@@ -78,102 +79,45 @@ const VimModeIndicator = React.memo(
     const color = MODE_COLORS[mode];
     const label = MODE_LABELS[mode];
 
-    // Container style — sits inline in the status bar left section
-    const containerStyle: React.CSSProperties = {
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '6px',
-      position: 'relative',
-    };
-
-    // Mode badge style
-    const badgeStyle: React.CSSProperties = {
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '4px',
-      padding: '1px 8px',
-      background: `${color}22`,
-      border: `1px solid ${color}66`,
-      color,
-      fontSize: '11px',
-      fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
-      fontWeight: 700,
-      lineHeight: '16px',
-      letterSpacing: '0.05em',
-      whiteSpace: 'nowrap',
-      cursor: 'default',
-      transition: 'background 0.15s ease, border-color 0.15s ease, color 0.15s ease',
-      animation: isPulsing ? 'vim-mode-pulse 0.3s ease-out' : 'none',
-      // CSS variable for the pulse keyframe
-      ['--vim-pulse-color' as string]: `${color}44`,
-    };
-
-    // Pending keys display
-    const pendingStyle: React.CSSProperties = {
-      display: 'inline-flex',
-      alignItems: 'center',
-      padding: '1px 5px',
-      background: 'var(--color-hover)',
-      border: '1px solid var(--color-border)',
-      color: 'var(--color-muted-foreground)',
-      fontSize: '11px',
-      fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
-      lineHeight: '16px',
-      whiteSpace: 'nowrap',
-      cursor: 'default',
-    };
-
-    // Hints tooltip style (shown below on hover or always when learning mode)
-    const hintsStyle: React.CSSProperties = {
-      position: 'absolute',
-      bottom: '100%',
-      left: 0,
-      marginBottom: '6px',
-      padding: '4px 8px',
-      background: 'var(--color-surface-dim)',
-      border: '1px solid var(--color-border)',
-      color: 'var(--color-muted-foreground)',
-      fontSize: '10px',
-      fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
-      lineHeight: '14px',
-      whiteSpace: 'nowrap',
-      pointerEvents: 'none',
-      zIndex: 50,
-      boxShadow: 'var(--shadow-popup)',
-    };
-
-    // The dot indicator before the mode label
-    const dotStyle: React.CSSProperties = {
-      width: '6px',
-      height: '6px',
-      background: color,
-      flexShrink: 0,
-    };
-
     return (
-      <div style={containerStyle} title={`Vim mode: ${label}`}>
+      <div className="relative inline-flex items-center gap-1.5" title={`Vim mode: ${label}`}>
         {/* Learning mode hints (shown above) */}
         {learningMode && (
-          <div style={hintsStyle} aria-hidden="true">
+          <div
+            aria-hidden="true"
+            className="bg-surface-dim border-border text-muted-foreground pointer-events-none absolute bottom-full left-0 z-50 mb-1.5 border px-2 py-1 font-mono text-[10px] whitespace-nowrap"
+            style={{ boxShadow: 'var(--shadow-popup)' }}
+          >
             {MODE_HINTS[mode]}
           </div>
         )}
 
-        {/* Mode badge */}
-        <span style={badgeStyle} role="status" aria-label={`Vim mode: ${label}`} aria-live="polite">
-          <span style={dotStyle} aria-hidden="true" />
+        {/* Mode: a Badge in the mode's colour (pulses briefly when it changes) */}
+        <Badge
+          color={color}
+          variant="outline"
+          role="status"
+          aria-label={`Vim mode: ${label}`}
+          aria-live="polite"
+          media={
+            <span aria-hidden="true" className="size-1.5 shrink-0" style={{ background: color }} />
+          }
+          className="font-mono font-bold tracking-wider"
+          style={{ animation: isPulsing ? 'vim-mode-pulse 0.3s ease-out' : 'none' }}
+        >
           {label}
-        </span>
+        </Badge>
 
         {/* Pending key sequence */}
         {pendingKeys && (
-          <span
-            style={pendingStyle}
+          <Badge
+            variant="outline"
+            className="font-mono"
             title={`Pending keys: ${pendingKeys}_`}
             aria-label={`Pending key sequence: ${pendingKeys}`}
           >
             {pendingKeys}_
-          </span>
+          </Badge>
         )}
       </div>
     );

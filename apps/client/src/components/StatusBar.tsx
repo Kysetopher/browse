@@ -6,7 +6,7 @@ import type { TabItem } from '@/types/split-view';
 import type { VimModeState } from '@/hooks/use-vim-mode';
 import VimModeIndicator from '@/components/explorer/VimModeIndicator';
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@chris/ui';
+import { Badge as UiBadge, Icon } from '@chris/ui';
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -70,17 +70,6 @@ const isTextFile = (file: FileEntry): boolean => {
 
 // ── Badge sub-component ──────────────────────────────────────────────────────
 
-const badgeStyle: React.CSSProperties = {
-  padding: '1px 6px',
-  background: 'var(--color-hover)',
-  color: 'var(--color-muted-foreground)',
-  fontSize: '11px',
-  lineHeight: '16px',
-  cursor: 'default',
-  whiteSpace: 'nowrap',
-  border: '1px solid var(--color-border)',
-};
-
 const Badge = ({
   children,
   title,
@@ -89,25 +78,16 @@ const Badge = ({
   children: React.ReactNode;
   title?: string;
   ariaLabel?: string;
-}) => {
-  return (
-    <span style={badgeStyle} title={title} aria-label={ariaLabel}>
-      {children}
-    </span>
-  );
-};
+}) => (
+  <UiBadge variant="outline" title={title} aria-label={ariaLabel}>
+    {children}
+  </UiBadge>
+);
 
 // ── Separator ────────────────────────────────────────────────────────────────
 
-const separatorStyle: React.CSSProperties = {
-  width: '1px',
-  height: '12px',
-  background: 'var(--color-border)',
-  flexShrink: 0,
-};
-
 const Separator = () => {
-  return <span style={separatorStyle} aria-hidden="true" />;
+  return <span className="bg-border h-3 w-px shrink-0" aria-hidden="true" />;
 };
 
 // ── Cursor position event type ───────────────────────────────────────────────
@@ -345,8 +325,7 @@ const StatusBar = ({ files, selectedFiles, currentPath, activeTab, vimState }: S
     <div
       role="status"
       aria-live="polite"
-      className="bg-surface-dim border-border text-muted-foreground flex flex-shrink-0 items-center justify-between border-t px-3 text-xs select-none"
-      style={{ minHeight: '24px', height: '24px' }}
+      className="bg-surface-dim border-border text-muted-foreground flex h-6 min-h-6 flex-shrink-0 items-center justify-between border-t px-3 text-xs select-none"
     >
       {/* Left section */}
       <div className="flex items-center gap-3" aria-label={t('statusBar.fileCount')}>
@@ -429,15 +408,7 @@ const StatusBar = ({ files, selectedFiles, currentPath, activeTab, vimState }: S
               {gitInfo.branch}
               {totalGitChanges > 0 && (
                 <span
-                  style={{
-                    marginLeft: '3px',
-                    padding: '0 4px',
-                    fontSize: '10px',
-                    lineHeight: '14px',
-                    fontWeight: 600,
-                    background: 'var(--color-muted-foreground)',
-                    color: 'var(--color-surface)',
-                  }}
+                  className="bg-muted-foreground text-surface ml-1 px-1 py-0 text-[10px] leading-tight font-semibold"
                   title={`${gitInfo.modifiedCount}M ${gitInfo.stagedCount}S ${gitInfo.untrackedCount}U`}
                 >
                   {totalGitChanges}

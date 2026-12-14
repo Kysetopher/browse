@@ -324,22 +324,9 @@ const DragOverlay = ({
   return createPortal(
     <div
       ref={overlayRef}
-      className="xp-drag-overlay"
+      className="xp-drag-overlay pointer-events-none fixed top-0 left-0 z-[99999] flex items-center gap-1.5 px-2.5 py-1 font-[inherit] text-sm font-medium whitespace-nowrap"
       style={{
-        position: 'fixed',
-        left: 0,
-        top: 0,
         willChange: 'transform',
-        pointerEvents: 'none',
-        zIndex: 99999,
-        display: 'flex',
-        alignItems: 'center',
-        gap: '6px',
-        padding: '4px 10px',
-        fontSize: '12px',
-        fontWeight: 500,
-        fontFamily: 'inherit',
-        whiteSpace: 'nowrap',
         background: isCopy
           ? 'color-mix(in srgb, var(--color-good) 15%, transparent)'
           : 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
@@ -348,19 +335,9 @@ const DragOverlay = ({
         boxShadow: 'var(--shadow-popup)',
       }}
     >
-      <span style={{ fontSize: '14px' }}>{isCopy ? '+' : '\u2192'}</span>
+      <span className="text-base">{isCopy ? '+' : '\u2192'}</span>
       <span>{isCopy ? 'Copy' : 'Move'}</span>
-      <span
-        style={{
-          opacity: 0.7,
-          fontSize: '11px',
-          maxWidth: '140px',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-        }}
-      >
-        {label}
-      </span>
+      <span className="max-w-35 overflow-hidden text-xs text-ellipsis opacity-70">{label}</span>
     </div>,
     document.body,
   );

@@ -68,29 +68,17 @@ export const StatsHeader = ({
   }
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 16,
-        padding: '6px 16px',
-        borderBottom: '1px solid var(--color-border)',
-        fontSize: 11,
-        backgroundColor: 'var(--color-hover)',
-        flexShrink: 0,
-        flexWrap: 'wrap',
-      }}
-    >
+    <div className="border-border bg-hover flex shrink-0 flex-wrap items-center gap-4 border-b px-4 py-1.5 text-xs">
       {/* Change counts */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ color: 'var(--color-muted-foreground)', fontWeight: 600 }}>
+      <div className="flex items-center gap-2">
+        <span className="text-muted-foreground font-semibold">
           +{metadata.linesAdded} {t('comparison.additions', { count: metadata.linesAdded })}
         </span>
-        <span style={{ color: 'var(--color-bad)', fontWeight: 600 }}>
+        <span className="text-bad font-semibold">
           -{metadata.linesRemoved} {t('comparison.deletions', { count: metadata.linesRemoved })}
         </span>
         {metadata.linesModified > 0 && (
-          <span style={{ color: 'var(--color-muted-foreground)', fontWeight: 600 }}>
+          <span className="text-muted-foreground font-semibold">
             ~{metadata.linesModified}{' '}
             {t('comparison.modifications', { count: metadata.linesModified })}
           </span>
@@ -98,60 +86,36 @@ export const StatsHeader = ({
       </div>
 
       {/* Separator */}
-      <span style={{ color: 'var(--color-border)', userSelect: 'none' }}>|</span>
+      <span className="text-border select-none">|</span>
 
       {/* File sizes */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 6,
-          color: 'var(--color-muted-foreground)',
-        }}
-      >
+      <div className="text-muted-foreground flex items-center gap-1.5">
         <span>{formatSize(file1.size)}</span>
-        <span style={{ color: 'var(--color-muted-foreground)' }}>{t('comparison.vs')}</span>
+        <span className="text-muted-foreground">{t('comparison.vs')}</span>
         <span>{formatSize(file2.size)}</span>
         <span
-          style={{
-            fontSize: 10,
-            padding: '1px 5px',
-            backgroundColor: sizeBgColor,
-            color: sizeTextColor,
-          }}
+          className="px-1.5 py-0.5 text-[10px]"
+          style={{ backgroundColor: sizeBgColor, color: sizeTextColor }}
         >
           {sizeDiffStr}
         </span>
       </div>
 
       {/* Separator */}
-      <span style={{ color: 'var(--color-border)', userSelect: 'none' }}>|</span>
+      <span className="text-border select-none">|</span>
 
       {/* Similarity */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-        <span style={{ color: 'var(--color-muted-foreground)' }}>{t('comparison.similarity')}</span>
-        <span
-          style={{
-            fontWeight: 600,
-            color: similarityColor,
-          }}
-        >
+      <div className="flex items-center gap-1">
+        <span className="text-muted-foreground">{t('comparison.similarity')}</span>
+        <span className="font-semibold" style={{ color: similarityColor }}>
           {(similarity * 100).toFixed(1)}%
         </span>
       </div>
 
       {/* Encoding (both are UTF-8 text in this comparison) */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 4,
-          color: 'var(--color-muted-foreground)',
-          marginLeft: 'auto',
-        }}
-      >
+      <div className="text-muted-foreground ml-auto flex items-center gap-1">
         <span>UTF-8</span>
-        <span style={{ color: 'var(--color-border)' }}>|</span>
+        <span className="text-border">|</span>
         <span>{metadata.algorithm}</span>
       </div>
     </div>
@@ -181,17 +145,7 @@ export const DiffToolbar = ({
   const { t } = useTranslation();
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 8,
-        padding: '4px 16px',
-        borderBottom: '1px solid var(--color-border)',
-        fontSize: 11,
-        flexShrink: 0,
-      }}
-    >
+    <div className="border-border flex shrink-0 items-center gap-2 border-b px-4 py-1 text-xs">
       {/* View mode toggle */}
       <Segmented
         value={viewMode}
@@ -203,11 +157,11 @@ export const DiffToolbar = ({
       />
 
       {/* Spacer */}
-      <div style={{ flex: 1 }} />
+      <div className="flex-1" />
 
       {/* Change navigation */}
       {hunks.length > 0 && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <div className="flex items-center gap-1">
           <Button
             variant="ghost"
             size="icon"
@@ -218,14 +172,10 @@ export const DiffToolbar = ({
             aria-label={t('comparison.prevChangeTitle')}
           />
           <span
+            className="text-muted-foreground min-w-15 px-2 py-0.5 text-center text-[10px]"
             style={{
-              padding: '2px 8px',
-              fontSize: 10,
-              color: 'var(--color-muted-foreground)',
               backgroundColor: 'color-mix(in srgb, var(--color-foreground) 4%, transparent)',
               fontVariantNumeric: 'tabular-nums',
-              minWidth: 60,
-              textAlign: 'center',
             }}
           >
             {t('comparison.changeOf', {
@@ -281,112 +231,45 @@ export const FileNameBar = ({
   const { t } = useTranslation();
   if (viewMode === 'unified') {
     return (
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 12,
-          padding: '5px 16px',
-          borderBottom: '1px solid var(--color-border)',
-          fontSize: 12,
-          flexShrink: 0,
-        }}
-      >
-        <Icon
-          name="file"
-          style={{ width: 14, height: 14, color: 'var(--color-bad)', flexShrink: 0 }}
-        />
-        <span style={{ color: 'var(--color-foreground)', fontWeight: 500 }} title={file1.path}>
+      <div className="border-border flex shrink-0 items-center gap-3 border-b px-4 py-1.5 text-sm">
+        <Icon name="file" className="text-bad h-3.5 w-3.5 shrink-0" />
+        <span className="text-foreground font-medium" title={file1.path}>
           {file1.name}
         </span>
-        <span style={{ color: 'var(--color-muted-foreground)' }}>{formatSize(file1.size)}</span>
-        <span style={{ color: 'var(--color-muted-foreground)', margin: '0 4px' }}>
-          {t('comparison.vs')}
-        </span>
-        <Icon
-          name="file"
-          style={{ width: 14, height: 14, color: 'var(--color-muted-foreground)', flexShrink: 0 }}
-        />
-        <span style={{ color: 'var(--color-foreground)', fontWeight: 500 }} title={file2.path}>
+        <span className="text-muted-foreground">{formatSize(file1.size)}</span>
+        <span className="text-muted-foreground mx-1 my-0">{t('comparison.vs')}</span>
+        <Icon name="file" className="text-muted-foreground h-3.5 w-3.5 shrink-0" />
+        <span className="text-foreground font-medium" title={file2.path}>
           {file2.name}
         </span>
-        <span style={{ color: 'var(--color-muted-foreground)' }}>{formatSize(file2.size)}</span>
+        <span className="text-muted-foreground">{formatSize(file2.size)}</span>
       </div>
     );
   }
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        borderBottom: '1px solid var(--color-border)',
-        fontSize: 12,
-        flexShrink: 0,
-      }}
-    >
+    <div className="border-border flex shrink-0 items-center border-b text-sm">
       {/* Left file */}
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          padding: '5px 16px',
-          borderRight: '1px solid var(--color-border)',
-          minWidth: 0,
-        }}
-      >
-        <Icon
-          name="file"
-          style={{ width: 14, height: 14, color: 'var(--color-bad)', flexShrink: 0 }}
-        />
+      <div className="border-border flex min-w-0 flex-1 items-center gap-2 border-r px-4 py-1.5">
+        <Icon name="file" className="text-bad h-3.5 w-3.5 shrink-0" />
         <span
-          style={{
-            color: 'var(--color-foreground)',
-            fontWeight: 500,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-          }}
+          className="text-foreground overflow-hidden font-medium text-ellipsis whitespace-nowrap"
           title={file1.path}
         >
           {file1.name}
         </span>
-        <span style={{ color: 'var(--color-muted-foreground)', flexShrink: 0, fontSize: 11 }}>
-          {formatSize(file1.size)}
-        </span>
+        <span className="text-muted-foreground shrink-0 text-xs">{formatSize(file1.size)}</span>
       </div>
       {/* Right file */}
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          padding: '5px 16px',
-          minWidth: 0,
-        }}
-      >
-        <Icon
-          name="file"
-          style={{ width: 14, height: 14, color: 'var(--color-muted-foreground)', flexShrink: 0 }}
-        />
+      <div className="flex min-w-0 flex-1 items-center gap-2 px-4 py-1.5">
+        <Icon name="file" className="text-muted-foreground h-3.5 w-3.5 shrink-0" />
         <span
-          style={{
-            color: 'var(--color-foreground)',
-            fontWeight: 500,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-          }}
+          className="text-foreground overflow-hidden font-medium text-ellipsis whitespace-nowrap"
           title={file2.path}
         >
           {file2.name}
         </span>
-        <span style={{ color: 'var(--color-muted-foreground)', flexShrink: 0, fontSize: 11 }}>
-          {formatSize(file2.size)}
-        </span>
+        <span className="text-muted-foreground shrink-0 text-xs">{formatSize(file2.size)}</span>
       </div>
     </div>
   );

@@ -88,12 +88,8 @@ const DocumentPreview = ({ file, onError, onLoad }: PreviewProps) => {
         <ScrollArea className="bg-surface-dim border-border max-h-64 border">
           <div className="p-4">
             <div
-              className="text-foreground prose prose-sm max-w-none text-xs"
+              className="text-foreground prose prose-sm max-w-none font-[inherit] text-xs text-inherit"
               dangerouslySetInnerHTML={{ __html: htmlContent }}
-              style={{
-                fontFamily: 'inherit',
-                color: 'inherit',
-              }}
             />
           </div>
         </ScrollArea>

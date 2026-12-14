@@ -42,32 +42,16 @@ const TopBar = React.memo(
           {/* Cross-tab selection floating action bar */}
           {hasMultiTabSelection && crossTabTotalCount > 0 && (
             <div
+              className="text-foreground flex items-center gap-2 px-3 py-1 text-sm"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '4px 12px',
                 background:
                   'color-mix(in srgb, var(--color-foreground) 12%, var(--color-surface-dim))',
                 borderTop:
                   '1px solid color-mix(in srgb, var(--color-foreground) 25%, var(--color-border))',
-                fontSize: 12,
-                color: 'var(--color-foreground)',
               }}
             >
               {/* Selection badge */}
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 4,
-                  padding: '2px 8px',
-                  background: 'var(--color-foreground)',
-                  color: 'var(--color-primary-foreground)',
-                  fontSize: 11,
-                  fontWeight: 600,
-                }}
-              >
+              <span className="bg-foreground text-primary-foreground inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold">
                 <svg
                   width="12"
                   height="12"
@@ -92,30 +76,17 @@ const TopBar = React.memo(
                     })}
               </span>
 
-              <span style={{ color: 'var(--color-muted-foreground)', fontSize: 11 }}>
-                {t('topBar.crossTabHint')}
-              </span>
+              <span className="text-muted-foreground text-xs">{t('topBar.crossTabHint')}</span>
 
               {/* Spacer */}
-              <div style={{ flex: 1 }} />
+              <div className="flex-1" />
 
               {/* Batch Actions button */}
               {onOpenBatchActions && (
                 <button
                   onClick={onOpenBatchActions}
-                  style={{
-                    padding: '3px 10px',
-                    fontSize: 11,
-                    fontWeight: 500,
-                    border: '1px solid var(--color-foreground)',
-                    background: 'var(--color-foreground)',
-                    color: 'var(--color-primary-foreground)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 4,
-                    transition: 'opacity 0.15s ease',
-                  }}
+                  className="border-foreground bg-foreground text-primary-foreground flex cursor-pointer items-center gap-1 border px-2.5 py-1 text-xs font-medium"
+                  style={{ transition: 'opacity 0.15s ease' }}
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLElement).style.opacity = '0.85';
                   }}

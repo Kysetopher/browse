@@ -41,14 +41,8 @@ const ColumnFileRow = React.memo(
         onKeyDown={(e) => {
           if (e.key === 'Enter') onDoubleClick();
         }}
+        className="text-foreground box-border flex cursor-pointer items-center gap-2 px-3 py-1 text-base outline-none"
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          padding: '4px 12px',
-          cursor: 'pointer',
-          fontSize: '13px',
-          color: 'var(--color-foreground)',
           backgroundColor: (() => {
             if (isActive) return 'var(--color-foreground)';
             if (isSelected) return 'color-mix(in srgb, var(--color-primary) 20%, transparent)';
@@ -56,9 +50,7 @@ const ColumnFileRow = React.memo(
           })(),
           borderBottom:
             '1px solid color-mix(in srgb, var(--color-primary-foreground) 5%, transparent)',
-          outline: 'none',
           height: `${COLUMN_ROW_HEIGHT}px`,
-          boxSizing: 'border-box',
         }}
         onMouseEnter={(e) => {
           if (!isActive) {
@@ -84,39 +76,12 @@ const ColumnFileRow = React.memo(
           (e.currentTarget as HTMLElement).style.boxShadow = 'none';
         }}
       >
-        <span
-          style={{
-            flexShrink: 0,
-            width: '16px',
-            height: '16px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
+        <span className="flex h-4 w-4 shrink-0 items-center justify-center">
           {getFileIcon(file)}
         </span>
-        <span
-          style={{
-            flex: 1,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {file.name}
-        </span>
+        <span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{file.name}</span>
         {file.is_dir && (
-          <span
-            style={{
-              color: 'var(--color-muted-foreground)',
-              fontSize: '14px',
-              lineHeight: 1,
-              flexShrink: 0,
-            }}
-          >
-            ›
-          </span>
+          <span className="text-muted-foreground shrink-0 text-base leading-none">›</span>
         )}
       </div>
     );
@@ -157,15 +122,7 @@ const VirtualizedColumnPane = ({
     return (
       <div
         key={`${column.path}-${colIndex}`}
-        style={{
-          minWidth: '220px',
-          maxWidth: '280px',
-          width: '250px',
-          height: '100%',
-          borderRight: '1px solid var(--color-border)',
-          overflowY: 'auto',
-          flexShrink: 0,
-        }}
+        className="border-border h-full w-62.5 max-w-70 min-w-55 shrink-0 overflow-y-auto border-r"
       >
         {column.files.map((file) => (
           <ColumnFileRow
@@ -180,16 +137,7 @@ const VirtualizedColumnPane = ({
           />
         ))}
         {column.files.length === 0 && (
-          <div
-            style={{
-              padding: '20px',
-              textAlign: 'center',
-              color: 'var(--color-muted-foreground)',
-              fontSize: '12px',
-            }}
-          >
-            Empty folder
-          </div>
+          <div className="text-muted-foreground p-5 text-center text-sm">Empty folder</div>
         )}
       </div>
     );
@@ -198,33 +146,16 @@ const VirtualizedColumnPane = ({
   return (
     <div
       ref={columnScrollRef}
-      style={{
-        minWidth: '220px',
-        maxWidth: '280px',
-        width: '250px',
-        height: '100%',
-        borderRight: '1px solid var(--color-border)',
-        overflowY: 'auto',
-        flexShrink: 0,
-      }}
+      className="border-border h-full w-62.5 max-w-70 min-w-55 shrink-0 overflow-y-auto border-r"
     >
-      <div
-        style={{
-          height: `${virtualizer.getTotalSize()}px`,
-          width: '100%',
-          position: 'relative',
-        }}
-      >
+      <div className="relative w-full" style={{ height: `${virtualizer.getTotalSize()}px` }}>
         {virtualizer.getVirtualItems().map((virtualRow) => {
           const file = column.files[virtualRow.index];
           return (
             <div
               key={virtualRow.key}
+              className="absolute top-0 left-0 w-full"
               style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
                 height: `${virtualRow.size}px`,
                 transform: `translateY(${virtualRow.start}px)`,
               }}
@@ -333,12 +264,7 @@ const ColumnView = ({
     <div
       ref={scrollRef}
       onContextMenu={handleBackgroundRightClick || undefined}
-      style={{
-        display: 'flex',
-        height: '100%',
-        overflowX: 'auto',
-        overflowY: 'hidden',
-      }}
+      className="flex h-full overflow-x-auto overflow-y-hidden"
     >
       {columns.map((column, colIndex) => (
         <VirtualizedColumnPane
@@ -354,64 +280,32 @@ const ColumnView = ({
       ))}
 
       {selectedFileForPreview && (
-        <div
-          style={{
-            minWidth: '250px',
-            width: '300px',
-            height: '100%',
-            padding: '16px',
-            overflowY: 'auto',
-            flexShrink: 0,
-            borderRight: '1px solid var(--color-border)',
-          }}
-        >
-          <div style={{ textAlign: 'center', marginBottom: '12px' }}>
-            <div
-              style={{
-                fontSize: '48px',
-                marginBottom: '8px',
-                display: 'flex',
-                justifyContent: 'center',
-              }}
-            >
+        <div className="border-border h-full w-75 min-w-62.5 shrink-0 overflow-y-auto border-r p-4">
+          <div className="mb-3 text-center">
+            <div className="mb-2 flex justify-center text-2xl">
               {getFileIcon(selectedFileForPreview)}
             </div>
-            <div
-              style={{
-                fontSize: '14px',
-                fontWeight: 600,
-                color: 'var(--color-foreground)',
-                wordBreak: 'break-all',
-              }}
-            >
+            <div className="text-foreground text-base font-semibold break-all">
               {selectedFileForPreview.name}
             </div>
           </div>
-          <div
-            style={{
-              fontSize: '12px',
-              color: 'var(--color-muted-foreground)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <div className="text-muted-foreground flex flex-col gap-1.5 text-sm">
+            <div className="flex justify-between">
               <span>Size:</span>
               <span>{formatFileSize(selectedFileForPreview.size)}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+            <div className="flex justify-between">
               <span>Modified:</span>
               <span>{formatDate(selectedFileForPreview.modified)}</span>
             </div>
             {selectedFileForPreview.file_type && (
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div className="flex justify-between">
                 <span>Type:</span>
                 <span>{selectedFileForPreview.file_type}</span>
               </div>
             )}
             {getExtension(selectedFileForPreview.name) && (
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div className="flex justify-between">
                 <span>Extension:</span>
                 <span>.{getExtension(selectedFileForPreview.name)}</span>
               </div>

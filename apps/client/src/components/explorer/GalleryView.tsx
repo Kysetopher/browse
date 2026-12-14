@@ -38,19 +38,6 @@ const GalleryStripThumb = React.memo(
     const dragHandlers = useDraggable({ file, selectedFiles, allFiles });
     const dropRef = useDroppable(file.path, !file.is_dir);
 
-    const dimensionOverlayStyle: React.CSSProperties = {
-      position: 'absolute',
-      bottom: 1,
-      right: 1,
-      fontSize: 7,
-      lineHeight: 1,
-      padding: '1px 3px',
-      background: 'rgba(0,0,0,0.6)',
-      color: 'var(--color-primary-foreground)',
-      pointerEvents: 'none',
-      whiteSpace: 'nowrap',
-    };
-
     return (
       <div
         ref={dropRef}
@@ -59,12 +46,11 @@ const GalleryStripThumb = React.memo(
         aria-selected={isSelected}
         aria-label={`${file.name}${file.is_dir ? ', folder' : ', file'}`}
         data-gallery-path={file.path}
-        className={`h-16 w-16 flex-shrink-0 cursor-pointer overflow-hidden border-2 transition-all ${(() => {
+        className={`${`h-16 w-16 flex-shrink-0 cursor-pointer overflow-hidden border-2 transition-all ${(() => {
           if (isFocused) return 'border-foreground/70 scale-105';
           if (isSelected) return 'border-foreground/50';
           return 'hover:border-text-dim/30 border-transparent active:opacity-70 active:transition-none';
-        })()} `}
-        style={{ position: 'relative' }}
+        })()} `} relative`}
         onClick={onClick}
         onDoubleClick={onDoubleClick}
         onContextMenu={onRightClick}
@@ -84,7 +70,7 @@ const GalleryStripThumb = React.memo(
               onError={() => setThumbError(true)}
             />
             {dimensions && (
-              <span style={dimensionOverlayStyle}>
+              <span className="bg-background/70 text-foreground pointer-events-none absolute right-px bottom-px px-0.5 text-[8px] leading-none whitespace-nowrap">
                 {dimensions.w}x{dimensions.h}
               </span>
             )}
@@ -237,19 +223,7 @@ const GalleryView = ({
                 />
                 {/* Image dimensions overlay */}
                 {previewDimensions && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: 8,
-                      right: 8,
-                      fontSize: 11,
-                      padding: '3px 8px',
-                      background: 'rgba(0,0,0,0.55)',
-                      color: 'var(--color-primary-foreground)',
-                      pointerEvents: 'none',
-                      fontVariantNumeric: 'tabular-nums',
-                    }}
-                  >
+                  <div className="bg-background/70 text-foreground pointer-events-none absolute top-2 right-2 px-2 py-1 text-xs tabular-nums">
                     {previewDimensions.w} x {previewDimensions.h}
                   </div>
                 )}
@@ -283,29 +257,19 @@ const GalleryView = ({
 
       {/* -- Horizontal filmstrip (virtualized) -- */}
       <div className="border-border bg-surface-dim flex-shrink-0 border-t">
-        <div
-          ref={stripRef}
-          className="gallery-filmstrip overflow-x-auto p-2"
-          style={{ position: 'relative', height: '72px' }}
-        >
+        <div ref={stripRef} className="gallery-filmstrip relative h-18 overflow-x-auto p-2">
           <div
-            style={{
-              width: `${filmstripVirtualizer.getTotalSize()}px`,
-              height: '100%',
-              position: 'relative',
-            }}
+            className="relative h-full"
+            style={{ width: `${filmstripVirtualizer.getTotalSize()}px` }}
           >
             {filmstripVirtualizer.getVirtualItems().map((virtualItem) => {
               const file = files[virtualItem.index];
               return (
                 <div
                   key={virtualItem.key}
+                  className="absolute top-0 left-0 h-16"
                   style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
                     width: `${virtualItem.size - 4}px`,
-                    height: '64px',
                     transform: `translateX(${virtualItem.start}px)`,
                   }}
                 >

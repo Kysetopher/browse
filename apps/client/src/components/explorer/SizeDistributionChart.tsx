@@ -51,39 +51,18 @@ export const SizeDistributionChart = React.memo(({ files }: SizeDistributionChar
   const chartTitle = segments.map((s) => `${s.label}: ${s.count}`).join(', ');
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 6,
-      }}
-    >
-      <span
-        style={{
-          color: 'var(--color-muted-foreground)',
-          fontSize: 11,
-          whiteSpace: 'nowrap',
-        }}
-      >
-        Size:
-      </span>
+    <div className="flex items-center gap-1.5">
+      <span className="text-muted-foreground text-xs whitespace-nowrap">Size:</span>
       <div
         title={`Size Distribution — ${chartTitle}`}
-        style={{
-          display: 'flex',
-          width: 80,
-          height: 6,
-          overflow: 'hidden',
-          border: '1px solid var(--color-border)',
-          cursor: 'default',
-        }}
+        className="border-border flex h-1.5 w-20 cursor-default overflow-hidden border"
       >
         {segments.map((segment) => (
           <div
             key={segment.label}
+            className="h-full"
             style={{
               width: `${(segment.count / total) * 100}%`,
-              height: '100%',
               backgroundColor: segment.color,
               transition: 'width 0.3s ease',
             }}

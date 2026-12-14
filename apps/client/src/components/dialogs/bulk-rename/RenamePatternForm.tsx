@@ -42,31 +42,24 @@ const RenamePatternForm = ({
   onInsertRegexSnippet,
   onRegexHelperToggle,
 }: RenamePatternFormProps) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+  <div className="flex flex-col gap-4">
     {/* Pattern Template Buttons */}
     <div>
       <label
-        style={{
-          display: 'block',
-          fontSize: 12,
-          fontWeight: 500,
-          color: 'var(--color-muted-foreground)',
-          marginBottom: 8,
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-        }}
+        className="text-muted-foreground mb-2 block text-sm font-medium uppercase"
+        style={{ letterSpacing: '0.05em' }}
       >
         Pattern Templates
       </label>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+      <div className="flex flex-wrap gap-1.5">
         {PATTERN_TEMPLATES.map((tmpl) => (
           <button
             key={tmpl.label}
             onClick={() => onApplyTemplate(tmpl)}
             disabled={renaming}
             title={tmpl.description}
+            className="flex items-center gap-1.5 px-3 py-1.5 font-mono text-sm font-medium"
             style={{
-              padding: '5px 12px',
               border: `1px solid ${activeTemplateLabel === tmpl.label ? 'var(--color-foreground)' : 'var(--color-border)'}`,
               background:
                 activeTemplateLabel === tmpl.label
@@ -78,13 +71,7 @@ const RenamePatternForm = ({
                   : 'var(--color-foreground)',
               cursor: renaming ? 'not-allowed' : 'pointer',
               opacity: renaming ? 0.5 : 1,
-              fontSize: 12,
-              fontWeight: 500,
-              fontFamily: 'monospace',
               transition: 'all 0.15s',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 5,
             }}
             onMouseEnter={(e) => {
               if (!renaming && activeTemplateLabel !== tmpl.label) {
@@ -99,7 +86,7 @@ const RenamePatternForm = ({
               }
             }}
           >
-            <span style={{ opacity: 0.7, fontSize: 11 }}>{tmpl.icon}</span>
+            <span className="text-xs opacity-70">{tmpl.icon}</span>
             {tmpl.label}
           </button>
         ))}
@@ -109,31 +96,21 @@ const RenamePatternForm = ({
     {/* Preset buttons */}
     <div>
       <label
-        style={{
-          display: 'block',
-          fontSize: 12,
-          fontWeight: 500,
-          color: 'var(--color-muted-foreground)',
-          marginBottom: 8,
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-        }}
+        className="text-muted-foreground mb-2 block text-sm font-medium uppercase"
+        style={{ letterSpacing: '0.05em' }}
       >
         Quick Presets
       </label>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+      <div className="grid gap-1.5" style={{ gridTemplateColumns: '1fr 1fr' }}>
         {PRESETS.map((preset) => (
           <button
             key={preset.label}
             onClick={() => onApplyPreset(preset)}
             disabled={renaming}
+            className="border-border bg-surface border px-3 py-2 text-left"
             style={{
-              padding: '8px 12px',
-              border: '1px solid var(--color-border)',
-              background: 'var(--color-surface)',
               cursor: renaming ? 'not-allowed' : 'pointer',
               opacity: renaming ? 0.5 : 1,
-              textAlign: 'left',
               transition: 'all 0.15s',
             }}
             onMouseEnter={(e) => {
@@ -147,12 +124,8 @@ const RenamePatternForm = ({
               (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-surface)';
             }}
           >
-            <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--color-foreground)' }}>
-              {preset.label}
-            </div>
-            <div style={{ fontSize: 11, color: 'var(--color-muted-foreground)', marginTop: 2 }}>
-              {preset.description}
-            </div>
+            <div className="text-foreground text-base font-medium">{preset.label}</div>
+            <div className="text-muted-foreground mt-0.5 text-xs">{preset.description}</div>
           </button>
         ))}
       </div>
@@ -161,15 +134,8 @@ const RenamePatternForm = ({
     {/* Pattern input */}
     <div>
       <label
-        style={{
-          display: 'block',
-          fontSize: 12,
-          fontWeight: 500,
-          color: 'var(--color-muted-foreground)',
-          marginBottom: 6,
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-        }}
+        className="text-muted-foreground mb-1.5 block text-sm font-medium uppercase"
+        style={{ letterSpacing: '0.05em' }}
       >
         Pattern (Regex)
       </label>
@@ -181,10 +147,8 @@ const RenamePatternForm = ({
         className={cn('font-mono', patternError && 'border-bad')}
         placeholder="e.g. ^(.+)\.txt$ or find_this"
       />
-      {patternError && (
-        <p style={{ fontSize: 11, color: 'var(--color-bad)', marginTop: 4 }}>{patternError}</p>
-      )}
-      <p style={{ fontSize: 11, color: 'var(--color-muted-foreground)', marginTop: 4 }}>
+      {patternError && <p className="text-bad mt-1 text-xs">{patternError}</p>}
+      <p className="text-muted-foreground mt-1 text-xs">
         Applied to the filename only (not the full path). Uses regex syntax.
       </p>
     </div>
@@ -192,15 +156,8 @@ const RenamePatternForm = ({
     {/* Replacement input */}
     <div>
       <label
-        style={{
-          display: 'block',
-          fontSize: 12,
-          fontWeight: 500,
-          color: 'var(--color-muted-foreground)',
-          marginBottom: 6,
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-        }}
+        className="text-muted-foreground mb-1.5 block text-sm font-medium uppercase"
+        style={{ letterSpacing: '0.05em' }}
       >
         Replacement
       </label>
@@ -211,75 +168,20 @@ const RenamePatternForm = ({
         className="font-mono"
         placeholder="e.g. $1_renamed.txt or new_name"
       />
-      <p style={{ fontSize: 11, color: 'var(--color-muted-foreground)', marginTop: 4 }}>
-        Supports{' '}
-        <code
-          style={{
-            backgroundColor: 'var(--color-surface)',
-            padding: '1px 4px',
-            fontSize: 11,
-          }}
-        >
-          $1
-        </code>
-        ,{' '}
-        <code
-          style={{
-            backgroundColor: 'var(--color-surface)',
-            padding: '1px 4px',
-            fontSize: 11,
-          }}
-        >
-          $2
-        </code>{' '}
-        (capture groups),{' '}
-        <code
-          style={{
-            backgroundColor: 'var(--color-surface)',
-            padding: '1px 4px',
-            fontSize: 11,
-          }}
-        >
-          {'{N}'}
-        </code>{' '}
-        (zero-padded),{' '}
-        <code
-          style={{
-            backgroundColor: 'var(--color-surface)',
-            padding: '1px 4px',
-            fontSize: 11,
-          }}
-        >
-          {'{date}'}
-        </code>{' '}
-        (YYYY-MM-DD)
+      <p className="text-muted-foreground mt-1 text-xs">
+        Supports <code className="bg-surface px-1 py-0.5 text-xs">$1</code>,{' '}
+        <code className="bg-surface px-1 py-0.5 text-xs">$2</code> (capture groups),{' '}
+        <code className="bg-surface px-1 py-0.5 text-xs">{'{N}'}</code> (zero-padded),{' '}
+        <code className="bg-surface px-1 py-0.5 text-xs">{'{date}'}</code> (YYYY-MM-DD)
       </p>
     </div>
 
     {/* Regex Helper Panel (collapsible) */}
-    <div
-      style={{
-        border: '1px solid var(--color-border)',
-        overflow: 'hidden',
-      }}
-    >
+    <div className="border-border overflow-hidden border">
       <button
         onClick={() => onRegexHelperToggle(!regexHelperOpen)}
-        style={{
-          width: '100%',
-          padding: '8px 12px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          backgroundColor: 'var(--color-surface)',
-          border: 'none',
-          color: 'var(--color-muted-foreground)',
-          cursor: 'pointer',
-          fontSize: 12,
-          fontWeight: 500,
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-        }}
+        className="bg-surface text-muted-foreground flex w-full cursor-pointer items-center gap-2 border-0 px-3 py-2 text-sm font-medium uppercase"
+        style={{ letterSpacing: '0.05em' }}
         onMouseEnter={(e) => {
           (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--color-hover)';
         }}
@@ -291,39 +193,18 @@ const RenamePatternForm = ({
         Regex Quick Reference
       </button>
       {regexHelperOpen && (
-        <div
-          style={{
-            padding: '10px 12px',
-            borderTop: '1px solid var(--color-border)',
-            backgroundColor: 'var(--color-surface)',
-          }}
-        >
-          <p
-            style={{
-              fontSize: 11,
-              color: 'var(--color-muted-foreground)',
-              marginTop: 0,
-              marginBottom: 8,
-            }}
-          >
+        <div className="border-border bg-surface border-t px-3 py-2.5">
+          <p className="text-muted-foreground mt-0 mb-2 text-xs">
             Click a pattern to insert it into the search field.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+          <div className="flex flex-wrap gap-1">
             {REGEX_SNIPPETS.map((snippet) => (
               <button
                 key={snippet.label}
                 onClick={() => onInsertRegexSnippet(snippet)}
                 title={snippet.description}
-                style={{
-                  padding: '4px 8px',
-                  border: '1px solid var(--color-border)',
-                  backgroundColor: 'var(--color-surface-dim)',
-                  color: 'var(--color-muted-foreground)',
-                  cursor: 'pointer',
-                  fontSize: 12,
-                  fontFamily: 'monospace',
-                  transition: 'all 0.1s',
-                }}
+                className="border-border bg-surface-dim text-muted-foreground cursor-pointer border px-2 py-1 font-mono text-sm"
+                style={{ transition: 'all 0.1s' }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLElement).style.borderColor =
                     'var(--color-muted-foreground)';
@@ -339,23 +220,14 @@ const RenamePatternForm = ({
               </button>
             ))}
           </div>
-          <div
-            style={{
-              marginTop: 8,
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 2,
-            }}
-          >
+          <div className="mt-2 grid gap-0.5" style={{ gridTemplateColumns: '1fr 1fr' }}>
             {REGEX_SNIPPETS.map((snippet) => (
               <div
                 key={`${snippet.label}-desc`}
-                style={{ fontSize: 10, color: 'var(--color-muted-foreground)', padding: '1px 0' }}
+                className="text-muted-foreground px-0 py-0.5 text-[10px]"
               >
-                <code style={{ color: 'var(--color-muted-foreground)', fontFamily: 'monospace' }}>
-                  {snippet.label}
-                </code>
-                <span style={{ marginLeft: 6 }}>{snippet.description}</span>
+                <code className="text-muted-foreground font-mono">{snippet.label}</code>
+                <span className="ml-1.5">{snippet.description}</span>
               </div>
             ))}
           </div>

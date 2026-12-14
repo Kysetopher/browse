@@ -205,14 +205,8 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
 
     return (
       <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          flex: noQuery ? '0 0 auto' : '1 1 0',
-          minHeight: 0,
-          width: width ?? '100%',
-          overflow: 'hidden',
-        }}
+        className="flex min-h-0 flex-col overflow-hidden"
+        style={{ flex: noQuery ? '0 0 auto' : '1 1 0', width: width ?? '100%' }}
       >
         {/* Search input */}
         <SearchInput
@@ -235,16 +229,13 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
             ) : noResults ? (
               <span>No results for &apos;{query}&apos;</span>
             ) : aiResults.length > 0 ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+              <div className="flex flex-col gap-1">
                 <span>
                   {aiResults.length} result{aiResults.length !== 1 ? 's' : ''}
                   {aiProvider && aiProvider !== 'fallback' && aiProvider !== 'cancelled' && (
                     <span
+                      className="ml-1.5 px-1.5 py-0.5 text-[10px] opacity-60"
                       style={{
-                        marginLeft: '6px',
-                        fontSize: '10px',
-                        opacity: 0.6,
-                        padding: '1px 5px',
                         background: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
                       }}
                     >
@@ -252,24 +243,20 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                     </span>
                   )}
                   {aiProvider === 'fallback' && (
-                    <span style={{ marginLeft: '6px', fontSize: '10px', opacity: 0.5 }}>
+                    <span className="ml-1.5 text-[10px] opacity-50">
                       {t('search.aiNoProvider')}
                     </span>
                   )}
                 </span>
-                {aiParsedInfo && (
-                  <span style={{ fontSize: '11px', opacity: 0.7 }}>{aiParsedInfo}</span>
-                )}
+                {aiParsedInfo && <span className="text-xs opacity-70">{aiParsedInfo}</span>}
                 {searchTermsUsed.length > 0 && (
-                  <div style={{ display: 'flex', gap: '3px', flexWrap: 'wrap' }}>
+                  <div className="flex flex-wrap gap-1">
                     {searchTermsUsed.map((term) => (
                       <span
                         key={term}
+                        className="text-muted-foreground px-1.5 py-0.5 text-[10px]"
                         style={{
-                          fontSize: '10px',
-                          padding: '1px 5px',
                           background: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
-                          color: 'var(--color-muted-foreground)',
                         }}
                       >
                         {term}
@@ -321,30 +308,17 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
         {/* Results list */}
         <div
           ref={scrollContainerRef}
-          style={{
-            flex: 1,
-            overflow: 'auto',
-            minHeight: 0,
-            display: noQuery ? 'none' : undefined,
-          }}
+          className="min-h-0 flex-1 overflow-auto"
+          style={{ display: noQuery ? 'none' : undefined }}
           role="listbox"
           aria-label="Search results"
         >
           {noQuery ? (
             <EmptyState searchMode={searchMode} />
           ) : isSearching && resultCount === 0 ? (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '32px 16px',
-                gap: '8px',
-                color: 'var(--color-muted-foreground)',
-              }}
-            >
+            <div className="text-muted-foreground flex items-center justify-center gap-2 px-4 py-8">
               <Spinner />
-              <span style={{ fontSize: '12px' }}>
+              <span className="text-sm">
                 {searchMode === 'ai' ? t('search.aiThinking') : 'Searching...'}
               </span>
             </div>
@@ -356,14 +330,8 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
             <div>
               {matchedItems.length > 0 && (
                 <div
-                  style={{
-                    padding: '4px 8px',
-                    fontSize: '10px',
-                    fontWeight: 600,
-                    color: 'var(--color-muted-foreground)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.5px',
-                  }}
+                  className="text-muted-foreground px-2 py-1 text-[10px] font-semibold uppercase"
+                  style={{ letterSpacing: '0.5px' }}
                 >
                   {t('search.aiMatchedItems')}
                 </div>
@@ -385,13 +353,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
               ))}
             </div>
           ) : (
-            <div
-              style={{
-                height: `${virtualizer.getTotalSize()}px`,
-                width: '100%',
-                position: 'relative',
-              }}
-            >
+            <div className="relative w-full" style={{ height: `${virtualizer.getTotalSize()}px` }}>
               {virtualizer.getVirtualItems().map((virtualRow) => {
                 const index = virtualRow.index;
 
@@ -399,30 +361,16 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                   return (
                     <div
                       key="show-more"
+                      className="absolute top-0 left-0 flex w-full items-center justify-center"
                       style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
                         height: `${virtualRow.size}px`,
                         transform: `translateY(${virtualRow.start}px)`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
                       }}
                     >
                       <button
                         onClick={showMore}
-                        style={{
-                          background: 'none',
-                          border: '1px solid var(--color-border)',
-                          padding: '4px 12px',
-                          fontSize: '11px',
-                          color: 'var(--color-foreground)',
-                          cursor: 'pointer',
-                          transition: 'background 0.15s',
-                        }}
-                        className="hover:bg-hover active:bg-pressed active:transition-none"
+                        style={{ transition: 'background 0.15s' }}
+                        className="hover:bg-hover active:bg-pressed border-border text-foreground cursor-pointer border bg-transparent px-3 py-1 text-xs active:transition-none"
                       >
                         Show more... ({localTotalResultCount - localResultCount} remaining)
                       </button>
@@ -436,11 +384,8 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                   return (
                     <div
                       key={`header-${flatItem.parentDir}`}
+                      className="absolute top-0 left-0 w-full"
                       style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
                         height: `${virtualRow.size}px`,
                         transform: `translateY(${virtualRow.start}px)`,
                       }}
@@ -453,11 +398,8 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                 return (
                   <div
                     key={flatItem.item.file.path}
+                    className="absolute top-0 left-0 w-full"
                     style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      width: '100%',
                       height: `${virtualRow.size}px`,
                       transform: `translateY(${virtualRow.start}px)`,
                     }}
@@ -505,18 +447,9 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
 
           {/* Content search: searching spinner */}
           {searchMode === 'local' && isContentSearching && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '32px 16px',
-                gap: '8px',
-                color: 'var(--color-muted-foreground)',
-              }}
-            >
+            <div className="text-muted-foreground flex items-center justify-center gap-2 px-4 py-8">
               <Spinner />
-              <span style={{ fontSize: '12px' }}>Searching file contents...</span>
+              <span className="text-sm">Searching file contents...</span>
             </div>
           )}
 
@@ -526,23 +459,9 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
             !isContentSearching &&
             contentResults.length === 0 &&
             localResultCount === 0 && (
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '24px 16px',
-                  gap: '4px',
-                  color: 'var(--color-muted-foreground)',
-                }}
-              >
-                <span style={{ fontSize: '12px' }}>
-                  No content matches for &apos;{localQuery}&apos;
-                </span>
-                <span style={{ fontSize: '11px', opacity: 0.7 }}>
-                  Try a shorter or different search term
-                </span>
+              <div className="text-muted-foreground flex flex-col items-center justify-center gap-1 px-4 py-6">
+                <span className="text-sm">No content matches for &apos;{localQuery}&apos;</span>
+                <span className="text-xs opacity-70">Try a shorter or different search term</span>
               </div>
             )}
         </div>
@@ -594,33 +513,13 @@ const SearchStatusBar = ({
   noResults?: boolean;
   query?: string;
 }) => (
-  <div
-    style={{
-      padding: '4px 8px',
-      fontSize: '10px',
-      color: 'var(--color-muted-foreground)',
-      borderBottom: '1px solid var(--color-border)',
-      display: 'flex',
-      alignItems: 'center',
-      gap: '6px',
-    }}
-  >
+  <div className="text-muted-foreground border-border flex items-center gap-1.5 border-b px-2 py-1 text-[10px]">
     {children}
   </div>
 );
 
 const EmptyState = ({ searchMode }: { searchMode: SearchMode }) => (
-  <div
-    style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '32px 16px',
-      gap: '12px',
-      color: 'var(--color-muted-foreground)',
-    }}
-  >
+  <div className="text-muted-foreground flex flex-col items-center justify-center gap-3 px-4 py-8">
     {searchMode === 'local' ? (
       <>
         <svg
@@ -632,15 +531,13 @@ const EmptyState = ({ searchMode }: { searchMode: SearchMode }) => (
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          style={{ opacity: 0.4 }}
+          className="opacity-40"
         >
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
-        <span style={{ fontSize: '12px', textAlign: 'center' }}>
-          Type to search files and folders
-        </span>
-        <span style={{ fontSize: '10px', opacity: 0.7, textAlign: 'center' }}>
+        <span className="text-center text-sm">Type to search files and folders</span>
+        <span className="text-center text-[10px] opacity-70">
           Ctrl+Shift+F to toggle this panel
         </span>
       </>
@@ -655,7 +552,7 @@ const EmptyState = ({ searchMode }: { searchMode: SearchMode }) => (
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          style={{ opacity: 0.4 }}
+          className="opacity-40"
         >
           <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
           <path d="M5 3v4" />
@@ -663,15 +560,8 @@ const EmptyState = ({ searchMode }: { searchMode: SearchMode }) => (
           <path d="M3 5h4" />
           <path d="M17 19h4" />
         </svg>
-        <span style={{ fontSize: '12px', textAlign: 'center' }}>AI-powered search</span>
-        <span
-          style={{
-            fontSize: '10px',
-            opacity: 0.7,
-            textAlign: 'center',
-            maxWidth: '200px',
-          }}
-        >
+        <span className="text-center text-sm">AI-powered search</span>
+        <span className="max-w-50 text-center text-[10px] opacity-70">
           Try natural language like &quot;large images from last week&quot; or &quot;recently
           modified code files&quot;
         </span>
@@ -691,17 +581,7 @@ const NoResultsState = ({
   onSearchContents?: () => void;
   isContentSearching?: boolean;
 }) => (
-  <div
-    style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '32px 16px',
-      gap: '8px',
-      color: 'var(--color-muted-foreground)',
-    }}
-  >
+  <div className="text-muted-foreground flex flex-col items-center justify-center gap-2 px-4 py-8">
     <svg
       width="32"
       height="32"
@@ -711,32 +591,19 @@ const NoResultsState = ({
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{ opacity: 0.4 }}
+      className="opacity-40"
     >
       <circle cx="11" cy="11" r="8" />
       <line x1="21" y1="21" x2="16.65" y2="16.65" />
       <line x1="8" y1="11" x2="14" y2="11" />
     </svg>
-    <span style={{ fontSize: '12px', textAlign: 'center' }}>
-      No files matching &apos;{query}&apos;
-    </span>
+    <span className="text-center text-sm">No files matching &apos;{query}&apos;</span>
     {searchMode === 'local' && onSearchContents && (
       <button
         onClick={onSearchContents}
         disabled={isContentSearching}
-        style={{
-          marginTop: '4px',
-          fontSize: '11px',
-          color: 'var(--color-foreground)',
-          background: 'none',
-          border: '1px solid var(--color-border)',
-          padding: '4px 12px',
-          cursor: isContentSearching ? 'wait' : 'pointer',
-          transition: 'all 0.15s',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '4px',
-        }}
+        className="text-foreground border-border mt-1 flex items-center gap-1 border bg-transparent px-3 py-1 text-xs"
+        style={{ cursor: isContentSearching ? 'wait' : 'pointer', transition: 'all 0.15s' }}
       >
         {isContentSearching ? (
           <>
@@ -803,11 +670,8 @@ const ContentSearchResults = ({
         <mark
           // eslint-disable-next-line react/no-array-index-key
           key={i}
-          style={{
-            backgroundColor: 'color-mix(in srgb, var(--color-warn) 30%, transparent)',
-            color: 'inherit',
-            padding: '0 1px',
-          }}
+          className="px-0.5 py-0 text-inherit"
+          style={{ backgroundColor: 'color-mix(in srgb, var(--color-warn) 30%, transparent)' }}
         >
           {part}
         </mark>
@@ -819,16 +683,11 @@ const ContentSearchResults = ({
   };
 
   return (
-    <div style={{ borderTop: '1px solid var(--color-border)' }}>
+    <div className="border-border border-t">
       <div
+        className="text-muted-foreground border-border border-b px-2 py-1.5 text-[10px] font-semibold uppercase"
         style={{
-          padding: '6px 8px',
-          fontSize: '10px',
-          fontWeight: 600,
-          color: 'var(--color-muted-foreground)',
-          textTransform: 'uppercase',
           letterSpacing: '0.05em',
-          borderBottom: '1px solid var(--color-border)',
           background: 'color-mix(in srgb, var(--color-primary) 5%, transparent)',
         }}
       >
@@ -840,22 +699,10 @@ const ContentSearchResults = ({
           <button
             onClick={() => onFileSelect(filePath)}
             style={{
-              width: '100%',
-              padding: '4px 8px',
-              fontSize: '11px',
-              fontWeight: 500,
-              color: 'var(--color-foreground)',
               background: 'color-mix(in srgb, var(--color-primary) 8%, transparent)',
-              border: 'none',
-              borderBottom: '1px solid var(--color-border)',
-              cursor: 'pointer',
-              textAlign: 'left',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
               transition: 'background 0.15s',
             }}
-            className="hover:bg-hover active:bg-pressed active:transition-none"
+            className="hover:bg-hover active:bg-pressed text-foreground border-border flex w-full cursor-pointer items-center gap-1 border-0 border-b px-2 py-1 text-left text-xs font-medium active:transition-none"
             title={filePath}
           >
             <svg
@@ -871,7 +718,7 @@ const ContentSearchResults = ({
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
             </svg>
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span className="overflow-hidden text-ellipsis whitespace-nowrap">
               {matches[0].filename}
             </span>
           </button>
@@ -880,46 +727,14 @@ const ContentSearchResults = ({
             <button
               key={`${match.file}:${match.line}`}
               onClick={() => onFileSelect(match.file)}
-              style={{
-                width: '100%',
-                padding: '2px 8px 2px 24px',
-                fontSize: '11px',
-                color: 'var(--color-foreground)',
-                background: 'none',
-                border: 'none',
-                borderBottom: '1px solid color-mix(in srgb, var(--color-border) 30%, transparent)',
-                cursor: 'pointer',
-                textAlign: 'left',
-                display: 'flex',
-                alignItems: 'baseline',
-                gap: '8px',
-                transition: 'background 0.15s',
-                lineHeight: '20px',
-              }}
-              className="hover:bg-hover active:bg-pressed active:transition-none"
+              style={{ transition: 'background 0.15s' }}
+              className="hover:bg-hover active:bg-pressed text-foreground border-border/30 flex w-full cursor-pointer items-baseline gap-2 border-0 border-b bg-transparent pt-0.5 pr-2 pb-0.5 pl-6 text-left text-xs leading-5 active:transition-none"
               title={`${match.file}:${match.line}`}
             >
-              <span
-                style={{
-                  color: 'var(--color-muted-foreground)',
-                  fontSize: '10px',
-                  minWidth: '32px',
-                  textAlign: 'right',
-                  flexShrink: 0,
-                  fontFamily: 'monospace',
-                }}
-              >
+              <span className="text-muted-foreground min-w-8 shrink-0 text-right font-mono text-[10px]">
                 {match.line}
               </span>
-              <span
-                style={{
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
-                  fontFamily: 'monospace',
-                  fontSize: '11px',
-                }}
-              >
+              <span className="overflow-hidden font-mono text-xs text-ellipsis whitespace-nowrap">
                 {highlightContent(match.content.trim())}
               </span>
             </button>

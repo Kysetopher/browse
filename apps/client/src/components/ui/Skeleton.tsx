@@ -9,10 +9,16 @@ interface SkeletonLineProps {
   width?: string | number;
   height?: string | number;
   style?: React.CSSProperties;
+  className?: string;
 }
 
-export const SkeletonLine = ({ width = '100%', height = 12, style }: SkeletonLineProps) => (
-  <Skeleton style={{ width: px(width), height: px(height), ...style }} />
+export const SkeletonLine = ({
+  width = '100%',
+  height = 12,
+  style,
+  className,
+}: SkeletonLineProps) => (
+  <Skeleton className={className} style={{ width: px(width), height: px(height), ...style }} />
 );
 
 interface SkeletonBlockProps {
@@ -69,25 +75,14 @@ export const FileGridSkeleton = ({ count = 12, viewMode = 'medium' }: FileGridSk
       role="status"
       aria-label="Loading files"
       aria-live="polite"
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))',
-        gap: 8,
-        padding: 8,
-      }}
+      className="grid gap-2 p-2"
+      style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))' }}
     >
       {Array.from({ length: count }, (_, i) => (
         <div
           key={i}
-          style={{
-            padding: 16,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 8,
-            border: '1px solid var(--color-border)',
-            backgroundColor: 'transparent',
-          }}
+          className="border-border flex flex-col items-center gap-2 border p-4"
+          style={{ backgroundColor: 'transparent' }}
         >
           {/* Icon placeholder */}
           <SkeletonBlock width={40} height={40} borderRadius={6} />
@@ -112,24 +107,16 @@ export const FileListSkeleton = ({ count = 10 }: FileListSkeletonProps) => {
       role="status"
       aria-label="Loading files"
       aria-live="polite"
-      style={{ padding: 8, display: 'flex', flexDirection: 'column', gap: 4 }}
+      className="flex flex-col gap-1 p-2"
     >
       {Array.from({ length: count }, (_, i) => (
-        <div
-          key={i}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 10,
-            padding: '6px 8px',
-          }}
-        >
+        <div key={i} className="flex items-center gap-2.5 px-2 py-1.5">
           {/* Icon */}
           <SkeletonBlock width={20} height={20} borderRadius={4} />
           {/* Filename */}
           <SkeletonLine width={`${55 + (i % 4) * 10}%`} height={10} />
           {/* Size column */}
-          <SkeletonLine width={48} height={10} style={{ marginLeft: 'auto', flexShrink: 0 }} />
+          <SkeletonLine width={48} height={10} className="ml-auto shrink-0" />
         </div>
       ))}
     </div>
@@ -145,22 +132,14 @@ export const PreviewSkeleton = () => {
       role="status"
       aria-label="Loading preview"
       aria-live="polite"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '100%',
-        gap: 16,
-        padding: 24,
-      }}
+      className="flex h-full flex-col items-center justify-center gap-4 p-6"
     >
       {/* Large preview area placeholder */}
       <SkeletonBlock width="100%" height={160} borderRadius={8} />
       {/* Title line */}
       <SkeletonLine width="60%" height={14} />
       {/* Subtitle / metadata lines */}
-      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div className="flex w-full flex-col gap-2">
         <SkeletonLine width="80%" height={10} />
         <SkeletonLine width="45%" height={10} />
       </div>
@@ -182,23 +161,15 @@ export const SidebarSkeleton = ({ sections = 3, itemsPerSection = 4 }: SidebarSk
       role="status"
       aria-label="Loading sidebar"
       aria-live="polite"
-      style={{ padding: '12px 8px', display: 'flex', flexDirection: 'column', gap: 16 }}
+      className="flex flex-col gap-4 px-2 py-3"
     >
       {Array.from({ length: sections }, (_, s) => (
-        <div key={s} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div key={s} className="flex flex-col gap-1.5">
           {/* Section header */}
-          <SkeletonLine width={80} height={10} style={{ marginBottom: 4 }} />
+          <SkeletonLine width={80} height={10} className="mb-1" />
           {/* Items */}
           {Array.from({ length: itemsPerSection }, (_, i) => (
-            <div
-              key={i}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                paddingLeft: 8,
-              }}
-            >
+            <div key={i} className="flex items-center gap-2 pl-2">
               <SkeletonBlock width={16} height={16} borderRadius={3} />
               <SkeletonLine width={`${50 + (i % 3) * 15}%`} height={10} />
             </div>

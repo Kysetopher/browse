@@ -606,7 +606,7 @@ const FileGrid = ({
     const isCrossTabSelected = mergedCrossTabPaths.has(file.path);
     const isFileRenaming = renamingPath === file.path;
     return (
-      <div key={file.path} style={{ position: 'relative', overflow: 'hidden', minWidth: 0 }}>
+      <div key={file.path} className="relative min-w-0 overflow-hidden">
         {isCrossTabSelected && (
           <>
             <div style={crossTabOutlineStyle} />
@@ -704,18 +704,11 @@ const FileGrid = ({
       role="listbox"
       aria-label="File list"
       aria-multiselectable={true}
-      className="relative h-full overflow-auto"
-      style={{ padding: '8px' }}
+      className="relative h-full overflow-auto p-2"
       onContextMenu={handleBackgroundRightClick || undefined}
       onKeyDown={handleGridKeyDown}
     >
-      <div
-        style={{
-          height: `${virtualizer.getTotalSize()}px`,
-          width: '100%',
-          position: 'relative',
-        }}
-      >
+      <div className="relative w-full" style={{ height: `${virtualizer.getTotalSize()}px` }}>
         {virtualizer.getVirtualItems().map((virtualRow) => {
           const startIndex = virtualRow.index * columns;
           const rowFiles = files.slice(startIndex, startIndex + columns);
@@ -723,11 +716,8 @@ const FileGrid = ({
           return (
             <div
               key={virtualRow.key}
+              className="absolute top-0 left-0 w-full"
               style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
                 height: `${virtualRow.size}px`,
                 transform: `translateY(${virtualRow.start}px)`,
                 display: listView ? 'block' : 'grid',

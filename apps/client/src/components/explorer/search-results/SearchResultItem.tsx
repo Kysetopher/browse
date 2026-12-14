@@ -23,7 +23,7 @@ export const highlightMatch = (text: string, query: string): React.ReactNode => 
     if (isMatch) {
       return (
         // eslint-disable-next-line react/no-array-index-key
-        <span key={i} style={{ fontWeight: 700, color: 'var(--color-foreground)' }}>
+        <span key={i} className="text-foreground font-bold">
           {seg}
         </span>
       );
@@ -50,17 +50,8 @@ export const ResultRow = React.memo(
       <div
         role="option"
         tabIndex={0}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          padding: '3px 8px 3px 24px',
-          cursor: 'pointer',
-          fontSize: '12px',
-          lineHeight: '20px',
-          gap: '6px',
-          transition: 'background 0.1s',
-        }}
-        className="hover:bg-hover text-foreground active:bg-pressed active:transition-none"
+        style={{ transition: 'background 0.1s' }}
+        className="hover:bg-hover text-foreground active:bg-pressed flex cursor-pointer items-center gap-1.5 pt-1 pr-2 pb-1 pl-6 text-sm leading-5 active:transition-none"
         onClick={() => onNavigate(item.parentDir, file)}
         onDoubleClick={() => onDoubleClick(file)}
         onKeyDown={(e) => {
@@ -71,29 +62,12 @@ export const ResultRow = React.memo(
         }}
         title={file.path}
       >
-        <span style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
-          {getFileIcon(file)}
-        </span>
-        <span
-          style={{
-            flex: 1,
-            minWidth: 0,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-          }}
-        >
+        <span className="flex shrink-0 items-center">{getFileIcon(file)}</span>
+        <span className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap">
           {highlightMatch(file.name, query)}
         </span>
         {!file.is_dir && (
-          <span
-            style={{
-              flexShrink: 0,
-              fontSize: '10px',
-              color: 'var(--color-muted-foreground)',
-              marginLeft: '4px',
-            }}
-          >
+          <span className="text-muted-foreground ml-1 shrink-0 text-[10px]">
             {formatFileSize(file.size)}
           </span>
         )}
@@ -135,15 +109,8 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
     <div
       role="option"
       tabIndex={0}
-      style={{
-        padding: '6px 8px',
-        cursor: 'pointer',
-        fontSize: '12px',
-        lineHeight: '18px',
-        borderBottom: '1px solid var(--color-border)',
-        transition: 'background 0.1s',
-      }}
-      className="hover:bg-hover text-foreground active:bg-pressed active:transition-none"
+      style={{ transition: 'background 0.1s' }}
+      className="hover:bg-hover text-foreground active:bg-pressed border-border cursor-pointer border-b px-2 py-1.5 text-sm leading-4.5 active:transition-none"
       onClick={() => onSelect(result)}
       onKeyDown={(e) => {
         if (e.key === 'Enter') {
@@ -153,91 +120,45 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
       }}
       title={result.path}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
-        <span
-          style={{
-            flex: 1,
-            minWidth: 0,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-            fontWeight: 500,
-          }}
-        >
+      <div className="mb-0.5 flex items-center gap-1.5">
+        <span className="min-w-0 flex-1 overflow-hidden font-medium text-ellipsis whitespace-nowrap">
           {highlightMatch(result.filename, query)}
         </span>
         <span
-          style={{
-            flexShrink: 0,
-            fontSize: '9px',
-            padding: '1px 5px',
-            backgroundColor: `${relevanceBadge.color}20`,
-            color: relevanceBadge.color,
-            fontWeight: 600,
-          }}
+          className="shrink-0 px-1.5 py-0.5 text-[10px] font-semibold"
+          style={{ backgroundColor: `${relevanceBadge.color}20`, color: relevanceBadge.color }}
         >
           {relevanceBadge.label}
         </span>
         <span
-          style={{
-            flexShrink: 0,
-            fontSize: '9px',
-            padding: '1px 5px',
-            backgroundColor: 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
-            color: 'var(--color-foreground)',
-            fontWeight: 600,
-          }}
+          className="text-foreground shrink-0 px-1.5 py-0.5 text-[10px] font-semibold"
+          style={{ backgroundColor: 'color-mix(in srgb, var(--color-primary) 15%, transparent)' }}
         >
           {(result.score ?? 0).toFixed(1)}
         </span>
       </div>
-      <div
-        style={{
-          fontSize: '10px',
-          color: 'var(--color-muted-foreground)',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-        }}
-      >
+      <div className="text-muted-foreground overflow-hidden text-[10px] text-ellipsis whitespace-nowrap">
         {result.path}
       </div>
       {result.snippet && (
-        <div
-          style={{
-            fontSize: '10px',
-            color: 'var(--color-muted-foreground)',
-            marginTop: '2px',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-            fontStyle: 'italic',
-            opacity: 0.8,
-          }}
-        >
+        <div className="text-muted-foreground mt-0.5 overflow-hidden text-[10px] text-ellipsis whitespace-nowrap italic opacity-80">
           {result.snippet}
         </div>
       )}
       {result.matches && result.matches.length > 0 && (
-        <div style={{ marginTop: '2px', display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+        <div className="mt-0.5 flex flex-wrap gap-1">
           {result.matches.slice(0, 3).map((match) => (
             <span
               key={match.token}
-              style={{
-                fontSize: '9px',
-                padding: '0 4px',
-                backgroundColor: 'color-mix(in srgb, var(--color-warn) 15%, transparent)',
-                color: 'var(--color-muted-foreground)',
-              }}
+              className="text-muted-foreground px-1 py-0 text-[10px]"
+              style={{ backgroundColor: 'color-mix(in srgb, var(--color-warn) 15%, transparent)' }}
             >
               {match.token}
               {match.context && match.context !== 'Filename match' ? ` - ${match.context}` : ''}
             </span>
           ))}
           {result.matches.length > 3 && (
-            <span style={{ fontSize: '9px', color: 'var(--color-muted-foreground)' }}>
-              +{result.matches.length - 3}
-            </span>
+            <span className="text-muted-foreground text-[10px]">+{result.matches.length - 3}</span>
           )}
         </div>
       )}
@@ -266,17 +187,8 @@ export const GroupHeader = React.memo(({ parentDir, basePath }: GroupHeaderProps
 
   return (
     <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        padding: '4px 8px',
-        fontSize: '10px',
-        fontWeight: 600,
-        letterSpacing: '0.03em',
-        gap: '4px',
-        marginTop: '4px',
-        color: 'var(--color-muted-foreground)',
-      }}
+      className="text-muted-foreground mt-1 flex items-center gap-1 px-2 py-1 text-[10px] font-semibold"
+      style={{ letterSpacing: '0.03em' }}
     >
       {/* Folder icon inline SVG */}
       <svg
@@ -288,13 +200,11 @@ export const GroupHeader = React.memo(({ parentDir, basePath }: GroupHeaderProps
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        style={{ flexShrink: 0, opacity: 0.7 }}
+        className="shrink-0 opacity-70"
       >
         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
       </svg>
-      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-        {display}
-      </span>
+      <span className="overflow-hidden text-ellipsis whitespace-nowrap">{display}</span>
     </div>
   );
 });
@@ -313,10 +223,8 @@ export const Spinner = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{
-        animation: 'spin 1s linear infinite',
-        flexShrink: 0,
-      }}
+      className="shrink-0"
+      style={{ animation: 'spin 1s linear infinite' }}
     >
       <path d="M21 12a9 9 0 1 1-6.219-8.56" />
     </svg>

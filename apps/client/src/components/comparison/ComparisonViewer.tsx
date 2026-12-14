@@ -22,29 +22,14 @@ export const SideBySideView = ({
   onToggleSection,
 }: SideBySideViewProps) => {
   return (
-    <div
-      style={{
-        flex: 1,
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        overflow: 'hidden',
-        minHeight: 0,
-      }}
-    >
+    <div className="grid min-h-0 flex-1 overflow-hidden" style={{ gridTemplateColumns: '1fr 1fr' }}>
       {/* Left */}
       <div
         ref={leftRef as React.RefObject<HTMLDivElement>}
-        style={{ overflow: 'auto', borderRight: '1px solid var(--color-border)' }}
+        className="border-border overflow-auto border-r"
         onScroll={() => onScroll('left')}
       >
-        <div
-          style={{
-            fontFamily: 'monospace',
-            fontSize: 12,
-            lineHeight: '20px',
-            minWidth: 'max-content',
-          }}
-        >
+        <div className="min-w-max font-mono text-sm leading-5">
           {segments.map((seg, segIdx) =>
             seg.kind === 'collapsed' ? (
               <CollapsedSection
@@ -70,17 +55,10 @@ export const SideBySideView = ({
       {/* Right */}
       <div
         ref={rightRef as React.RefObject<HTMLDivElement>}
-        style={{ overflow: 'auto' }}
+        className="overflow-auto"
         onScroll={() => onScroll('right')}
       >
-        <div
-          style={{
-            fontFamily: 'monospace',
-            fontSize: 12,
-            lineHeight: '20px',
-            minWidth: 'max-content',
-          }}
-        >
+        <div className="min-w-max font-mono text-sm leading-5">
           {segments.map((seg, segIdx) =>
             seg.kind === 'collapsed' ? (
               <CollapsedSection
@@ -124,16 +102,9 @@ export const UnifiedView = ({
   return (
     <div
       ref={unifiedRef as React.RefObject<HTMLDivElement>}
-      style={{ flex: 1, overflow: 'auto', minHeight: 0 }}
+      className="min-h-0 flex-1 overflow-auto"
     >
-      <div
-        style={{
-          fontFamily: 'monospace',
-          fontSize: 12,
-          lineHeight: '20px',
-          minWidth: 'max-content',
-        }}
-      >
+      <div className="min-w-max font-mono text-sm leading-5">
         {segments.map((seg, segIdx) =>
           seg.kind === 'collapsed' ? (
             <CollapsedSection
@@ -209,11 +180,8 @@ const DiffRowEnhanced = ({
   return (
     <div
       data-diff-idx={dataIdx}
-      style={{
-        display: 'flex',
-        backgroundColor: bgColor,
-        minHeight: 20,
-      }}
+      className="flex min-h-5"
+      style={{ backgroundColor: bgColor }}
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLElement).style.filter = 'brightness(1.15)';
       }}
@@ -223,36 +191,20 @@ const DiffRowEnhanced = ({
     >
       {/* Line number gutter */}
       <span
-        style={{
-          width: 48,
-          flexShrink: 0,
-          textAlign: 'right',
-          paddingRight: 8,
-          userSelect: 'none',
-          color: gutterColor,
-          backgroundColor: gutterBg,
-          opacity: isPadding ? 0 : 1,
-          fontSize: 11,
-        }}
+        className="w-12 shrink-0 pr-2 text-right text-xs select-none"
+        style={{ color: gutterColor, backgroundColor: gutterBg, opacity: isPadding ? 0 : 1 }}
       >
         {isPadding ? '' : lineNum}
       </span>
       {/* Marker gutter */}
       <span
-        style={{
-          width: 18,
-          flexShrink: 0,
-          textAlign: 'center',
-          userSelect: 'none',
-          color: gutterColor,
-          fontWeight: 700,
-          backgroundColor: gutterBg,
-        }}
+        className="w-4.5 shrink-0 text-center font-bold select-none"
+        style={{ color: gutterColor, backgroundColor: gutterBg }}
       >
         {isPadding ? '' : gutterMarker}
       </span>
       {/* Content with syntax highlighting */}
-      <span style={{ flex: 1, whiteSpace: 'pre', paddingRight: 16 }}>
+      <span className="flex-1 pr-4 whitespace-pre">
         {tokens.map((t, i) => (
           // eslint-disable-next-line react/no-array-index-key
           <span key={i} style={{ color: t.color }}>
@@ -301,7 +253,8 @@ const UnifiedDiffRow = ({
   return (
     <div
       data-diff-idx={dataIdx}
-      style={{ display: 'flex', backgroundColor: bgColor, minHeight: 20 }}
+      className="flex min-h-5"
+      style={{ backgroundColor: bgColor }}
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLElement).style.filter = 'brightness(1.15)';
       }}
@@ -311,52 +264,27 @@ const UnifiedDiffRow = ({
     >
       {/* Left line number */}
       <span
-        style={{
-          width: 48,
-          flexShrink: 0,
-          textAlign: 'right',
-          paddingRight: 4,
-          userSelect: 'none',
-          color: 'var(--color-muted-foreground)',
-          backgroundColor: gutterBg,
-          fontSize: 11,
-          opacity: row.lineLeft != null ? 1 : 0.3,
-        }}
+        className="text-muted-foreground w-12 shrink-0 pr-1 text-right text-xs select-none"
+        style={{ backgroundColor: gutterBg, opacity: row.lineLeft != null ? 1 : 0.3 }}
       >
         {row.lineLeft ?? ''}
       </span>
       {/* Right line number */}
       <span
-        style={{
-          width: 48,
-          flexShrink: 0,
-          textAlign: 'right',
-          paddingRight: 8,
-          userSelect: 'none',
-          color: 'var(--color-muted-foreground)',
-          backgroundColor: gutterBg,
-          fontSize: 11,
-          opacity: row.lineRight != null ? 1 : 0.3,
-        }}
+        className="text-muted-foreground w-12 shrink-0 pr-2 text-right text-xs select-none"
+        style={{ backgroundColor: gutterBg, opacity: row.lineRight != null ? 1 : 0.3 }}
       >
         {row.lineRight ?? ''}
       </span>
       {/* Marker */}
       <span
-        style={{
-          width: 18,
-          flexShrink: 0,
-          textAlign: 'center',
-          userSelect: 'none',
-          color: markerColor,
-          fontWeight: 700,
-          backgroundColor: gutterBg,
-        }}
+        className="w-4.5 shrink-0 text-center font-bold select-none"
+        style={{ color: markerColor, backgroundColor: gutterBg }}
       >
         {marker}
       </span>
       {/* Content */}
-      <span style={{ flex: 1, whiteSpace: 'pre', paddingRight: 16 }}>
+      <span className="flex-1 pr-4 whitespace-pre">
         {tokens.map((t, i) => (
           // eslint-disable-next-line react/no-array-index-key
           <span key={i} style={{ color: t.color }}>
@@ -372,13 +300,8 @@ const UnifiedDiffRow = ({
 const CollapsedSection = ({ count, onExpand }: { count: number; onExpand: () => void }) => {
   return (
     <div
+      className="flex min-h-6 cursor-pointer items-center justify-center px-0 py-0.5"
       style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '2px 0',
-        minHeight: 24,
-        cursor: 'pointer',
         backgroundColor: 'color-mix(in srgb, var(--color-primary) 6%, transparent)',
         borderTop: '1px solid color-mix(in srgb, var(--color-primary) 15%, transparent)',
         borderBottom: '1px solid color-mix(in srgb, var(--color-primary) 15%, transparent)',
@@ -395,11 +318,8 @@ const CollapsedSection = ({ count, onExpand }: { count: number; onExpand: () => 
       }}
       title={`Click to expand ${count} unchanged lines`}
     >
-      <Icon
-        name="chevron-down"
-        style={{ width: 12, height: 12, color: 'var(--color-foreground)', marginRight: 6 }}
-      />
-      <span style={{ fontSize: 11, color: 'var(--color-foreground)', userSelect: 'none' }}>
+      <Icon name="chevron-down" className="text-foreground mr-1.5 h-3 w-3" />
+      <span className="text-foreground text-xs select-none">
         Show {count} unchanged line{count !== 1 ? 's' : ''}
       </span>
     </div>
