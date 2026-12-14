@@ -2,7 +2,7 @@
    SYSTEM LOOK (browse)
    All colours come from the shared tokens (@chris/tokens/theme.css), switched system-wide with
    `ui-theme <name>` (the theme name is followed at runtime, see lib/system-theme.ts).
-   Flat and square: no radii, shadows, glow or blur.
+   Flat and square: no radii, glow or blur. Shadows only on popups (menus, popovers, dialogs: shadow-popup).
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -24,12 +24,11 @@ body {
   font-family: var(--font-sans);
 }
 
-/* square, flat, no blur */
+/* square, flat, no blur (shadows: popups only, from the components) */
 *,
 *::before,
 *::after {
   border-radius: 0 !important;
-  box-shadow: none !important;
   text-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

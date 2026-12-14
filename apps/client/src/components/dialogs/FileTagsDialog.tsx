@@ -165,11 +165,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
                 key={c.label}
                 type="button"
                 onClick={() => setSelectedColor(c.value)}
-                className={`flex size-5 items-center justify-center transition-colors ${
-                  selectedColor === c.value
-                    ? 'ring-foreground ring-offset-card ring-1 ring-offset-1'
-                    : ''
-                }`}
+                className="flex size-5 items-center justify-center transition-colors"
                 style={{ backgroundColor: c.value }}
                 title={c.label}
                 aria-label={t('dialogs.tags.selectColor', { color: c.label })}

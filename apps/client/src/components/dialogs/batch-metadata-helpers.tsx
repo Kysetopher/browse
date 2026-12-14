@@ -164,10 +164,7 @@ export const TagsPanel = ({
                 key={c.label}
                 type="button"
                 onClick={() => setSelectedColor(c.value)}
-                className={cn(
-                  'text-primary-foreground flex size-4 items-center justify-center p-0',
-                  selected && 'ring-foreground ring-offset-card ring-1 ring-offset-1',
-                )}
+                className="text-primary-foreground flex size-4 items-center justify-center p-0"
                 style={{ backgroundColor: c.value }}
                 title={c.label}
                 aria-label={t('dialogs.batchMetadata.selectColor', { color: c.label })}

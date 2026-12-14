@@ -417,7 +417,7 @@ const FileGridItem = React.memo(
         }
         className={`cursor-pointer rounded-lg transition-colors duration-150 ${
           isSelected
-            ? 'bg-selection/20 ring-foreground/80 border-foreground border ring-2'
+            ? 'bg-selection/20 border-foreground border'
             : 'hover:bg-hover border border-transparent'
         } ${(() => {
           if (isGridView) return 'min-w-0 overflow-hidden p-3 text-center';

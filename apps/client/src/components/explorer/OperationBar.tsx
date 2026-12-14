@@ -145,7 +145,7 @@ const OperationBar = ({
             </button>
 
             {isSortDropdownOpen && sortOptions && (
-              <div className="bg-popover border-border absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
+              <div className="bg-popover border-border shadow-popup absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 backdrop-blur-xl">
                 {Object.values(sortOptions).map((option) => (
                   <button
                     key={option.id}
@@ -217,7 +217,7 @@ const OperationBar = ({
             </button>
 
             {isViewDropdownOpen && (
-              <div className="bg-popover border-border absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 shadow-xl backdrop-blur-xl">
+              <div className="bg-popover border-border shadow-popup absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 backdrop-blur-xl">
                 {Object.values(viewModes).map((mode) => (
                   <button
                     key={mode.id}

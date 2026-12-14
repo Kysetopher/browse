@@ -533,7 +533,7 @@ const EditorGroupPane = ({
 
   return (
     <div
-      className={`flex h-full flex-col overflow-hidden ${isActive ? 'ring-foreground/30 ring-1' : ''}`}
+      className="flex h-full flex-col overflow-hidden"
       data-drop-target={isDroppablePath ? currentPath : undefined}
       onMouseDown={() => {
         if (!isActive) onSetActiveGroup(group.id);

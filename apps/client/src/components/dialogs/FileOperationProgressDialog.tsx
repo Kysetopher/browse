@@ -124,7 +124,7 @@ const FileOperationProgressDialog = () => {
         return (
           <div
             key={op.operation_id}
-            className="bg-surface-dim border-border rounded-lg border p-3 shadow-xl backdrop-blur-sm"
+            className="bg-surface-dim border-border shadow-popup rounded-lg border p-3 backdrop-blur-sm"
           >
             {/* Header */}
             <div className="mb-1.5 flex items-center justify-between">

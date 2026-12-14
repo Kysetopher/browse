@@ -61,7 +61,7 @@ const GalleryStripThumb = React.memo(
         aria-label={`${file.name}${file.is_dir ? ', folder' : ', file'}`}
         data-gallery-path={file.path}
         className={`h-16 w-16 flex-shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition-all ${(() => {
-          if (isFocused) return 'border-foreground/70 ring-foreground/50 scale-105 ring-1';
+          if (isFocused) return 'border-foreground/70 scale-105';
           if (isSelected) return 'border-foreground/50';
           return 'hover:border-text-dim/30 border-transparent';
         })()} `}

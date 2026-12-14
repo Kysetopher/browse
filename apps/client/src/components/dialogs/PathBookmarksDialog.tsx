@@ -159,7 +159,7 @@ const PathBookmarksDialog = React.memo(
                   key={slot}
                   className={cn(
                     'bg-surface-dim hover:border-foreground hover:bg-hover relative flex min-h-[90px] cursor-pointer flex-col items-center justify-center gap-1.5 border px-2.5 py-3.5 text-center transition-colors',
-                    isCurrentPath ? 'border-foreground ring-foreground ring-1' : 'border-border',
+                    isCurrentPath ? 'border-foreground' : 'border-border',
                   )}
                   onClick={() => handleSlotClick(slot)}
                   onContextMenu={(e) => handleSlotRightClick(e, slot)}

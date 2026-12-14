@@ -42,11 +42,6 @@ select:focus {
   backdrop-filter: blur(4px);
 }
 
-/* Custom shadows */
-.shadow-2xl {
-  box-shadow: none;
-}
-
 /* Resize handle */
 .cursor-col-resize {
   cursor: col-resize;

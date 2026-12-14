@@ -38,9 +38,9 @@ interface VimModeIndicatorProps {
 
 const PULSE_KEYFRAMES = `
 @keyframes vim-mode-pulse {
-  0% { opacity: 1; box-shadow: 0 0 0 0 var(--vim-pulse-color); }
-  50% { opacity: 0.85; box-shadow: 0 0 8px 2px var(--vim-pulse-color); }
-  100% { opacity: 1; box-shadow: 0 0 0 0 var(--vim-pulse-color); }
+  0% { opacity: 1; }
+  50% { opacity: 0.85; }
+  100% { opacity: 1; }
 }
 `;
 
