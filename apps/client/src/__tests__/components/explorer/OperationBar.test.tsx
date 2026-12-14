@@ -6,18 +6,18 @@ import type { SortField } from '@/lib/utils';
 
 describe('OperationBar', () => {
   const mockViewModes: Record<string, { id: string; name: string; icon: React.ReactNode }> = {
-    small: { id: 'small', name: 'Small Icons', icon: '🔹' },
-    medium: { id: 'medium', name: 'Medium Icons', icon: '🔷' },
-    large: { id: 'large', name: 'Large Icons', icon: '🔶' },
-    list: { id: 'list', name: 'List', icon: '📋' },
-    details: { id: 'details', name: 'Details', icon: '📊' },
+    small: { id: 'small', name: 'Small Icons', icon: <span>🔹</span> },
+    medium: { id: 'medium', name: 'Medium Icons', icon: <span>🔷</span> },
+    large: { id: 'large', name: 'Large Icons', icon: <span>🔶</span> },
+    list: { id: 'list', name: 'List', icon: <span>📋</span> },
+    details: { id: 'details', name: 'Details', icon: <span>📊</span> },
   };
 
   const mockSortOptions: Record<string, { id: string; name: string; icon: React.ReactNode }> = {
-    name: { id: 'name', name: 'Name', icon: '🔤' },
-    dateModified: { id: 'dateModified', name: 'Date Modified', icon: '📅' },
-    size: { id: 'size', name: 'Size', icon: '📏' },
-    type: { id: 'type', name: 'Type', icon: '📁' },
+    name: { id: 'name', name: 'Name', icon: <span>🔤</span> },
+    dateModified: { id: 'dateModified', name: 'Date Modified', icon: <span>📅</span> },
+    size: { id: 'size', name: 'Size', icon: <span>📏</span> },
+    type: { id: 'type', name: 'Type', icon: <span>📁</span> },
   };
 
   const mockProps = {
@@ -112,7 +112,7 @@ describe('OperationBar', () => {
       render(<OperationBar {...mockProps} />);
 
       const sortButton = screen.getByText('Name');
-      fireEvent.click(sortButton);
+      fireEvent.keyDown(sortButton, { key: 'Enter' });
 
       // All sort options should appear
       expect(screen.getByText('Date Modified')).toBeInTheDocument();
@@ -125,7 +125,7 @@ describe('OperationBar', () => {
 
       // Open the dropdown
       const sortButton = screen.getByText('Name');
-      fireEvent.click(sortButton);
+      fireEvent.keyDown(sortButton, { key: 'Enter' });
 
       // Click on Size
       fireEvent.click(screen.getByText('Size'));
@@ -138,7 +138,7 @@ describe('OperationBar', () => {
 
       // Open the dropdown
       const sortButton = screen.getByText('Name');
-      fireEvent.click(sortButton);
+      fireEvent.keyDown(sortButton, { key: 'Enter' });
 
       // Click on Name again (same option)
       const allNameButtons = screen.getAllByText('Name');
@@ -152,7 +152,7 @@ describe('OperationBar', () => {
       render(<OperationBar {...mockProps} />);
 
       // Open the dropdown
-      fireEvent.click(screen.getByText('Name'));
+      fireEvent.keyDown(screen.getByText('Name'), { key: 'Enter' });
       expect(screen.getByText('Date Modified')).toBeInTheDocument();
 
       // Click on Size
@@ -168,7 +168,7 @@ describe('OperationBar', () => {
       render(<OperationBar {...mockProps} />);
 
       const viewButton = screen.getByText('Medium Icons');
-      fireEvent.click(viewButton);
+      fireEvent.keyDown(viewButton, { key: 'Enter' });
 
       expect(screen.getByText('Small Icons')).toBeInTheDocument();
       expect(screen.getByText('Large Icons')).toBeInTheDocument();
@@ -179,7 +179,7 @@ describe('OperationBar', () => {
     it('calls setViewMode when a view mode is selected', () => {
       render(<OperationBar {...mockProps} />);
 
-      fireEvent.click(screen.getByText('Medium Icons'));
+      fireEvent.keyDown(screen.getByText('Medium Icons'), { key: 'Enter' });
       fireEvent.click(screen.getByText('Large Icons'));
 
       expect(mockProps.setViewMode).toHaveBeenCalledWith('large');
@@ -188,12 +188,14 @@ describe('OperationBar', () => {
     it('highlights active view mode in dropdown', () => {
       render(<OperationBar {...mockProps} />);
 
-      fireEvent.click(screen.getByText('Medium Icons'));
+      fireEvent.keyDown(screen.getByText('Medium Icons'), { key: 'Enter' });
 
-      // The active mode button should have the text-foreground class
-      const allMedium = screen.getAllByText('Medium Icons');
-      const dropdownItem = allMedium[allMedium.length - 1].closest('button');
-      expect(dropdownItem).toHaveClass('text-foreground');
+      // The active mode is marked with a check in place of its own icon
+      const items = screen.getAllByRole('menuitem');
+      const active = items.find((el) => el.textContent?.includes('Medium Icons'));
+      const other = items.find((el) => el.textContent?.includes('Small Icons'));
+      expect(active).not.toHaveTextContent('🔷');
+      expect(other).toHaveTextContent('🔹');
     });
   });
 

@@ -1,17 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
+import { Menu } from '@chris/ui';
 import { TauriAPI } from '@/lib/tauri-api';
-import {
-  ArrowUp,
-  ArrowDown,
-  ChevronDown,
-  Rows3,
-  BarChart3,
-  Copy,
-  Scissors,
-  Clipboard,
-  Trash2,
-  RefreshCw,
-} from 'lucide-react';
+import { ChevronDown, BarChart3, Copy, Scissors, Clipboard, Trash2, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { SortField } from '@/lib/utils';
 
@@ -99,25 +89,8 @@ const OperationBar = ({
   onRefresh,
 }: OperationBarProps) => {
   const { t } = useTranslation();
-  const [isViewDropdownOpen, setIsViewDropdownOpen] = useState(false);
-  const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false);
-  const barRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const anyOpen = isViewDropdownOpen || isSortDropdownOpen;
-    if (!anyOpen) return;
-    const onMouseDown = (e: MouseEvent) => {
-      if (barRef.current && !barRef.current.contains(e.target as Node)) {
-        setIsViewDropdownOpen(false);
-        setIsSortDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', onMouseDown);
-    return () => document.removeEventListener('mousedown', onMouseDown);
-  }, [isViewDropdownOpen, isSortDropdownOpen]);
-
   return (
-    <div ref={barRef} className="bg-surface-dim border-border border-b px-3 py-1.5">
+    <div className="bg-surface-dim border-border border-b px-3 py-1.5">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-1">
           {onRefresh && (
@@ -130,83 +103,66 @@ const OperationBar = ({
               <RefreshCw size={14} />
             </button>
           )}
-          {/* Sort Dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setIsSortDropdownOpen(!isSortDropdownOpen)}
-              className="text-muted-foreground hover:text-foreground hover:bg-hover flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
-              aria-label={t('operationBar.sortBy', {
-                name: sortOptions?.[sortBy]?.name || 'Name',
-                order: sortOrder === 'asc' ? 'ascending' : 'descending',
-              })}
+          {/* Sort menu */}
+          {sortOptions ? (
+            <Menu
+              align="start"
+              items={[
+                ...Object.values(sortOptions).map((option) => ({
+                  id: option.id,
+                  label: option.name,
+                  icon:
+                    sortBy === option.id
+                      ? sortOrder === 'asc'
+                        ? 'arrow-up'
+                        : 'arrow-down'
+                      : undefined,
+                  onSelect: () => (sortBy === option.id ? toggleSortOrder() : setSortBy(option.id)),
+                })),
+                ...(setGroupByDate
+                  ? [
+                      { separator: true },
+                      {
+                        id: 'group-by-date',
+                        label: t('operationBar.groupByDate'),
+                        icon: groupByDate ? 'check' : 'calendar-days',
+                        onSelect: () => setGroupByDate(!groupByDate),
+                      },
+                    ]
+                  : []),
+              ]}
             >
-              <span className="whitespace-nowrap">{sortOptions?.[sortBy]?.name || 'Name'}</span>
-              <ChevronDown size={12} className="opacity-60" />
-            </button>
-
-            {isSortDropdownOpen && sortOptions && (
-              <div className="bg-popover border-border shadow-popup absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 backdrop-blur-xl">
-                {Object.values(sortOptions).map((option) => (
-                  <button
-                    key={option.id}
-                    onClick={() => {
-                      if (sortBy === option.id) {
-                        toggleSortOrder();
-                      } else {
-                        setSortBy(option.id);
-                      }
-                      setIsSortDropdownOpen(false);
-                    }}
-                    className={`hover:bg-hover flex w-full items-center justify-between px-3 py-1.5 text-left transition-colors ${
-                      sortBy === option.id ? 'text-foreground' : ''
-                    }`}
-                  >
-                    <span className="text-xs">{option.name}</span>
-                    {sortBy === option.id &&
-                      (sortOrder === 'asc' ? <ArrowUp size={11} /> : <ArrowDown size={11} />)}
-                  </button>
-                ))}
-
-                {/* Group by Date toggle inside sort dropdown */}
-                {setGroupByDate && (
-                  <>
-                    <div className="border-border my-1 border-t" />
-                    <button
-                      onClick={() => {
-                        setGroupByDate(!groupByDate);
-                        setIsSortDropdownOpen(false);
-                      }}
-                      className={`hover:bg-hover flex w-full items-center justify-between px-3 py-1.5 text-left transition-colors ${
-                        groupByDate ? 'text-foreground' : ''
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <Rows3 size={13} className="inline-block" />
-                        <span className="text-xs">{t('operationBar.groupByDate')}</span>
-                      </div>
-                      {groupByDate && (
-                        <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
-                          <path
-                            fillRule="evenodd"
-                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                      )}
-                    </button>
-                  </>
-                )}
-              </div>
-            )}
-          </div>
+              <button
+                type="button"
+                className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors active:transition-none"
+                aria-label={t('operationBar.sortBy', {
+                  name: sortOptions?.[sortBy]?.name || 'Name',
+                  order: sortOrder === 'asc' ? 'ascending' : 'descending',
+                })}
+              >
+                <span className="whitespace-nowrap">{sortOptions?.[sortBy]?.name || 'Name'}</span>
+                <ChevronDown size={12} className="opacity-60" />
+              </button>
+            </Menu>
+          ) : (
+            <span className="text-muted-foreground px-2 py-1 text-xs whitespace-nowrap">Name</span>
+          )}
 
           {/* Separator */}
           <div className="bg-border h-4 w-px" />
-          {/* View Mode Dropdown */}
-          <div className="relative flex items-center gap-1">
+          {/* View mode menu */}
+          <Menu
+            align="start"
+            items={Object.values(viewModes).map((mode) => ({
+              id: mode.id,
+              label: mode.name,
+              icon: viewMode === mode.id ? 'check' : mode.icon,
+              onSelect: () => setViewMode(mode.id),
+            }))}
+          >
             <button
-              onClick={() => setIsViewDropdownOpen(!isViewDropdownOpen)}
-              className="text-muted-foreground hover:text-foreground hover:bg-hover flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
+              type="button"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors active:transition-none"
               aria-label={t('operationBar.viewMode', {
                 name: viewModes[viewMode]?.name || 'Medium Icons',
               })}
@@ -215,27 +171,7 @@ const OperationBar = ({
               <span className="whitespace-nowrap">{viewModes[viewMode]?.name || 'Grid'}</span>
               <ChevronDown size={12} className="opacity-60" />
             </button>
-
-            {isViewDropdownOpen && (
-              <div className="bg-popover border-border shadow-popup absolute top-full left-0 z-50 mt-1 min-w-[170px] rounded-lg border py-1 backdrop-blur-xl">
-                {Object.values(viewModes).map((mode) => (
-                  <button
-                    key={mode.id}
-                    onClick={() => {
-                      setViewMode(mode.id);
-                      setIsViewDropdownOpen(false);
-                    }}
-                    className={`hover:bg-hover flex w-full items-center gap-2.5 px-3 py-1.5 text-left transition-colors ${
-                      viewMode === mode.id ? 'text-foreground' : ''
-                    }`}
-                  >
-                    <span className="text-sm">{mode.icon}</span>
-                    <span className="text-xs">{mode.name}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          </Menu>
           {/* Copy / Cut / Paste / Delete — icon-only, Finder-style */}
           {onCopy && (
             <button
