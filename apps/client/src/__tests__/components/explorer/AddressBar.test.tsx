@@ -8,18 +8,18 @@ describe('OperationBar', () => {
     viewMode: 'medium',
     setViewMode: vi.fn(),
     viewModes: {
-      large: { id: 'large', name: 'Large Icons', icon: '◼️' },
-      medium: { id: 'medium', name: 'Medium Icons', icon: '◽' },
-      small: { id: 'small', name: 'Small Icons', icon: '▫️' },
+      large: { id: 'large', name: 'Large Icons', icon: <span>◼️</span> },
+      medium: { id: 'medium', name: 'Medium Icons', icon: <span>◽</span> },
+      small: { id: 'small', name: 'Small Icons', icon: <span>▫️</span> },
     },
     sortBy: 'name',
     setSortBy: vi.fn(),
     sortOrder: 'asc' as 'asc' | 'desc',
     toggleSortOrder: vi.fn(),
     sortOptions: {
-      name: { id: 'name', name: 'Name', icon: '📝' },
-      size: { id: 'size', name: 'Size', icon: '📊' },
-      modified: { id: 'modified', name: 'Modified', icon: '📅' },
+      name: { id: 'name', name: 'Name', icon: <span>📝</span> },
+      size: { id: 'size', name: 'Size', icon: <span>📊</span> },
+      modified: { id: 'modified', name: 'Modified', icon: <span>📅</span> },
     },
     handleCreateFolder: vi.fn(),
     handleDelete: vi.fn(),
@@ -43,7 +43,7 @@ describe('OperationBar', () => {
     render(<OperationBar {...mockProps} />);
 
     const sortButton = screen.getByText('Name');
-    fireEvent.click(sortButton);
+    fireEvent.keyDown(sortButton, { key: 'Enter' });
 
     expect(screen.getByText('Size')).toBeInTheDocument();
     expect(screen.getByText('Modified')).toBeInTheDocument();
@@ -53,7 +53,7 @@ describe('OperationBar', () => {
     render(<OperationBar {...mockProps} />);
 
     const sortButton = screen.getByText('Name');
-    fireEvent.click(sortButton);
+    fireEvent.keyDown(sortButton, { key: 'Enter' });
 
     const sizeOption = screen.getByText('Size');
     fireEvent.click(sizeOption);
@@ -65,7 +65,7 @@ describe('OperationBar', () => {
     render(<OperationBar {...mockProps} />);
 
     const sortButton = screen.getByText('Name');
-    fireEvent.click(sortButton);
+    fireEvent.keyDown(sortButton, { key: 'Enter' });
 
     // Get the dropdown option for Name (there will be two Name texts: button + dropdown)
     const nameOptions = screen.getAllByText('Name');
@@ -80,7 +80,7 @@ describe('OperationBar', () => {
     render(<OperationBar {...mockProps} />);
 
     const viewButton = screen.getByText('Medium Icons');
-    fireEvent.click(viewButton);
+    fireEvent.keyDown(viewButton, { key: 'Enter' });
 
     expect(screen.getByText('Large Icons')).toBeInTheDocument();
     expect(screen.getByText('Small Icons')).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe('OperationBar', () => {
     render(<OperationBar {...mockProps} />);
 
     const viewButton = screen.getByText('Medium Icons');
-    fireEvent.click(viewButton);
+    fireEvent.keyDown(viewButton, { key: 'Enter' });
 
     const largeOption = screen.getByText('Large Icons');
     fireEvent.click(largeOption);
