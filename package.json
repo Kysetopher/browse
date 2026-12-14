@@ -33,8 +33,8 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@chris/tokens": "https://github.com/Kysetopher/design-system/archive/aa9b4f0a6a8c787426284027e33bb27e46b296bb.tar.gz",
-    "@chris/ui": "https://github.com/Kysetopher/ui/archive/599c5d9.tar.gz",
+    "@chris/tokens": "https://github.com/Kysetopher/design-system/archive/582b76fbf1506619784409a7ad6d75c860b40f5a.tar.gz",
+    "@chris/ui": "https://github.com/Kysetopher/ui/archive/aa51c0a.tar.gz",
     "@crabnebula/tauri-plugin-drag": "^2.1.0",
     "@tanstack/react-query": "^5.60.5",
     "@tanstack/react-virtual": "^3.13.19",
