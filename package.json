@@ -9,7 +9,7 @@
   },
   "scripts": {
     "frontend:dev": "vite dev",
-    "frontend:build": "vite build",
+    "frontend:build": "tsc --noEmit && vite build",
     "frontend:preview": "vite preview",
     "docs": "npm run start --workspace docs",
     "dev": "concurrently \"npm run frontend:dev\" \"npm run tauri:dev\"",
