@@ -204,7 +204,6 @@ const ExplorerUnified = () => {
     setFolderCompareOpen: dialogManager.setFolderCompareOpen,
     setFolderComparePaths: dialogManager.setFolderComparePaths,
     setQuickLookFile: dialogManager.setQuickLookFile,
-    setPathBookmarksDialogOpen: dialogManager.setPathBookmarksDialogOpen,
     setCrossTabDialogOpen: dialogManager.setCrossTabDialogOpen,
     setShortcutsDialogOpen: dialogManager.setShortcutsDialogOpen,
   });
@@ -249,7 +248,6 @@ const ExplorerUnified = () => {
     sortBy: layout.sortBy,
     sortOrder: layout.sortOrder,
     theme,
-    setPathBookmarksDialogOpen: dialogManager.setPathBookmarksDialogOpen,
     setShortcutsDialogOpen: dialogManager.setShortcutsDialogOpen,
     setShowChangeSummaryToast: dialogManager.setShowChangeSummaryToast,
     fileOps,
@@ -327,8 +325,6 @@ const ExplorerUnified = () => {
       handleReviewChanges={actions.handleReviewChanges}
       quickLookFile={dialogManager.quickLookFile}
       handleCloseQuickLook={actions.handleCloseQuickLook}
-      pathBookmarksDialogOpen={dialogManager.pathBookmarksDialogOpen}
-      handleClosePathBookmarks={actions.handleClosePathBookmarks}
       crossTabDialogOpen={dialogManager.crossTabDialogOpen}
       handleCloseCrossTabDialog={actions.handleCloseCrossTabDialog}
       handleCrossTabMoveAll={actions.handleCrossTabMoveAll}

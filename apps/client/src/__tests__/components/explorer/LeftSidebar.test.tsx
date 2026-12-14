@@ -11,13 +11,6 @@ vi.mock('@/lib/constants', () => ({
   ROOT_PATH: 'C:\\',
 }));
 
-// Mock path-bookmarks
-vi.mock('@/lib/path-bookmarks', () => ({
-  getPathBookmarks: vi.fn(() => []),
-  removePathBookmark: vi.fn(),
-  getFolderName: vi.fn((path: string) => path.split(/[\\/]/).pop() || path),
-}));
-
 // Extend TauriAPI mock for LeftSidebar-specific methods
 vi.mock('@/lib/tauri-api', () => ({
   TauriAPI: {

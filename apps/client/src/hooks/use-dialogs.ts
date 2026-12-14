@@ -120,8 +120,6 @@ export interface DialogState {
   // Command Palette
 
   // Path Bookmarks dialog
-  pathBookmarksDialogOpen: boolean;
-  setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
   // Template Picker
   templatePickerOpen: boolean;
@@ -347,7 +345,6 @@ export const useDialogs = (): DialogState => {
   // Command Palette
 
   // Path Bookmarks dialog
-  const [pathBookmarksDialogOpen, setPathBookmarksDialogOpen] = useState(false);
 
   // Template Picker
   const [templatePickerOpen, setTemplatePickerOpen] = useState(false);
@@ -381,7 +378,6 @@ export const useDialogs = (): DialogState => {
     (window as unknown as Record<string, unknown>).__BROWSE_E2E__
   ) {
     (window as unknown as Record<string, unknown>).__dialogStates__ = {
-      setPathBookmarksDialogOpen,
       setTemplatePickerOpen,
       setFolderCompareOpen,
       setFolderComparePaths,
@@ -460,8 +456,6 @@ export const useDialogs = (): DialogState => {
     closeMoveTreePreview,
     showAdvancedSelect,
     setShowAdvancedSelect,
-    pathBookmarksDialogOpen,
-    setPathBookmarksDialogOpen,
     templatePickerOpen,
     setTemplatePickerOpen,
     folderCompareOpen,

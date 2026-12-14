@@ -76,7 +76,6 @@ export interface BrowseActionsDeps {
   setFolderCompareOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setFolderComparePaths: React.Dispatch<React.SetStateAction<{ left: string; right: string }>>;
   setQuickLookFile: React.Dispatch<React.SetStateAction<FileEntry | null>>;
-  setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setCrossTabDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -109,7 +108,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
     setFolderCompareOpen,
     setFolderComparePaths: _setFolderComparePaths,
     setQuickLookFile,
-    setPathBookmarksDialogOpen,
     setCrossTabDialogOpen,
     setShortcutsDialogOpen,
   } = deps;
@@ -175,10 +173,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
     [setFolderCompareOpen],
   );
   const handleCloseQuickLook = useCallback(() => setQuickLookFile(null), [setQuickLookFile]);
-  const handleClosePathBookmarks = useCallback(
-    () => setPathBookmarksDialogOpen(false),
-    [setPathBookmarksDialogOpen],
-  );
   const handleCloseCrossTabDialog = useCallback(
     () => setCrossTabDialogOpen(false),
     [setCrossTabDialogOpen],
@@ -432,7 +426,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
     handleCloseTemplatePicker,
     handleCloseFolderCompare,
     handleCloseQuickLook,
-    handleClosePathBookmarks,
     handleCloseCrossTabDialog,
     handleCloseShortcutsDialog,
     handleOpenSettings,

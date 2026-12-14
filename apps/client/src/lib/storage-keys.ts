@@ -19,7 +19,6 @@ export const STORAGE_KEYS = {
   SIDEBAR_HEIGHTS: 'browse-sidebar-heights',
 
   // Bookmarks, colors
-  PATH_BOOKMARKS: 'browse:path-bookmarks',
 
   // Indexing
   AUTO_WHITELIST_VISITED: 'browse:auto-whitelist-visited',

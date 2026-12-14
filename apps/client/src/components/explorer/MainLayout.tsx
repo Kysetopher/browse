@@ -145,8 +145,6 @@ export interface MainLayoutProps {
   handleReviewChanges: () => void;
   quickLookFile: FileEntry | null;
   handleCloseQuickLook: () => void;
-  pathBookmarksDialogOpen: boolean;
-  handleClosePathBookmarks: () => void;
   crossTabDialogOpen: boolean;
   handleCloseCrossTabDialog: () => void;
   handleCrossTabMoveAll: (destination: string) => Promise<void>;
@@ -220,8 +218,6 @@ const MainLayout = (props: MainLayoutProps) => {
     handleReviewChanges,
     quickLookFile,
     handleCloseQuickLook,
-    pathBookmarksDialogOpen,
-    handleClosePathBookmarks,
     crossTabDialogOpen,
     handleCloseCrossTabDialog,
     handleCrossTabMoveAll,
@@ -468,9 +464,6 @@ const MainLayout = (props: MainLayoutProps) => {
             onReviewChanges={handleReviewChanges}
             quickLookFile={quickLookFile}
             onCloseQuickLook={handleCloseQuickLook}
-            pathBookmarksDialogOpen={pathBookmarksDialogOpen}
-            onClosePathBookmarks={handleClosePathBookmarks}
-            onNavigate={navigateWithHistory}
             crossTabDialogOpen={crossTabDialogOpen}
             onCloseCrossTabDialog={handleCloseCrossTabDialog}
             crossTabSelections={crossTabSelection.selections}

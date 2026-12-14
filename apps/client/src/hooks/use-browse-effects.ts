@@ -7,11 +7,6 @@ import { PATH_SEPARATOR } from '@/lib/constants';
 import { showInputToast } from '@/components/ui/Toast';
 import { formatError } from '@/lib/file-operation-helpers';
 import { invertSelection } from '@/extensions/advanced-selection/selection-utils';
-import {
-  getBookmarkBySlot,
-  setPathBookmark as assignPathBookmark,
-  getFolderName,
-} from '@/lib/path-bookmarks';
 import { useShortcuts } from '@/hooks/use-shortcuts';
 import { useVimMode, isVimModeEnabled, type VimModeActions } from '@/hooks/use-vim-mode';
 import type { TabItem, EditorGroup } from '@/types/split-view';
@@ -90,7 +85,6 @@ export interface BrowseEffectsDeps {
   theme: string;
 
   // Dialog state setters
-  setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShowChangeSummaryToast: React.Dispatch<React.SetStateAction<boolean>>;
 
@@ -154,7 +148,6 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
     sortBy,
     sortOrder,
     theme,
-    setPathBookmarksDialogOpen,
     setShortcutsDialogOpen,
     setShowChangeSummaryToast,
     fileOps,
@@ -427,49 +420,6 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
     setRightSidebarCollapsed,
     setRightPanelTab,
   ]);
-
-  // ── Path Bookmarks keyboard shortcuts ─────────────────────────────────────
-  useEffect(() => {
-    const handleBookmarkKeys = (e: KeyboardEvent) => {
-      if (!(e.ctrlKey || e.metaKey)) return;
-      const target = e.target as HTMLElement;
-      const isInput =
-        target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
-      if (isInput) return;
-
-      if (!e.shiftKey && e.key.toLowerCase() === 'b') {
-        e.preventDefault();
-        e.stopPropagation();
-        setPathBookmarksDialogOpen((prev) => !prev);
-        return;
-      }
-
-      const digitFromKey = /^[1-9]$/.test(e.key) ? parseInt(e.key, 10) : 0;
-      const digitFromCode = /^Digit[1-9]$/.test(e.code)
-        ? parseInt(e.code.replace('Digit', ''), 10)
-        : 0;
-      const slot = digitFromKey || digitFromCode;
-      if (slot < 1 || slot > 9) return;
-
-      e.preventDefault();
-      e.stopPropagation();
-
-      if (e.shiftKey) {
-        if (currentPath && !currentPath.startsWith('browse://')) {
-          assignPathBookmark(slot, currentPath);
-          toast({ title: `Saved to bookmark ${slot}`, description: getFolderName(currentPath) });
-        }
-      } else {
-        const bm = getBookmarkBySlot(slot);
-        if (bm) {
-          navigateWithHistory(bm.path);
-          toast({ title: `Bookmark ${slot}`, description: bm.label || getFolderName(bm.path) });
-        }
-      }
-    };
-    document.addEventListener('keydown', handleBookmarkKeys, true);
-    return () => document.removeEventListener('keydown', handleBookmarkKeys, true);
-  }, [currentPath, toast, navigateWithHistory, setPathBookmarksDialogOpen]);
 
   // ── File watcher ──────────────────────────────────────────────────────────
   useEffect(() => {

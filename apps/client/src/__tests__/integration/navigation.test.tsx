@@ -76,12 +76,6 @@ vi.mock('@/lib/tauri-api', () => ({
   FileEntry: {},
 }));
 
-vi.mock('@/lib/path-bookmarks', () => ({
-  getPathBookmarks: vi.fn(() => []),
-  removePathBookmark: vi.fn(),
-  getFolderName: vi.fn((path: string) => path.split(/[/\\]/).pop() || path),
-}));
-
 import NavigationBar from '@/components/explorer/NavigationBar';
 import LeftSidebar from '@/components/explorer/LeftSidebar';
 import type { FileEntry } from '@/lib/tauri-api';

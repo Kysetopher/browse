@@ -16,7 +16,6 @@ import ChangeSummaryToast from '@/components/ui/ChangeSummaryToast';
 
 // Lazy-loaded dialogs and overlays -- only loaded when opened
 const TemplatePickerDialog = React.lazy(() => import('@/components/dialogs/TemplatePickerDialog'));
-const PathBookmarksDialog = React.lazy(() => import('@/components/dialogs/PathBookmarksDialog'));
 const CrossTabOperationsDialog = React.lazy(
   () => import('@/components/dialogs/CrossTabOperationsDialog'),
 );
@@ -132,9 +131,6 @@ export interface DialogsOverlayProps {
   onCloseQuickLook: () => void;
 
   // ── Path Bookmarks ───────────────────────────────────────────────────────
-  pathBookmarksDialogOpen: boolean;
-  onClosePathBookmarks: () => void;
-  onNavigate: (path: string) => void;
 
   // ── Cross-Tab Operations ─────────────────────────────────────────────────
   crossTabDialogOpen: boolean;
@@ -184,10 +180,6 @@ const DialogsOverlay = ({
   // Quick Look
   quickLookFile,
   onCloseQuickLook,
-  // Path Bookmarks
-  pathBookmarksDialogOpen,
-  onClosePathBookmarks,
-  onNavigate,
   // Cross-Tab Operations
   crossTabDialogOpen,
   onCloseCrossTabDialog,
@@ -244,14 +236,6 @@ const DialogsOverlay = ({
         {/* Command Palette */}
 
         {/* Path Bookmarks Dialog */}
-        {pathBookmarksDialogOpen && (
-          <PathBookmarksDialog
-            isOpen={pathBookmarksDialogOpen}
-            onClose={onClosePathBookmarks}
-            currentPath={currentPath}
-            onNavigate={onNavigate}
-          />
-        )}
 
         {/* Cross-Tab Batch Operations Dialog */}
         {crossTabDialogOpen && (
