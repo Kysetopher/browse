@@ -117,7 +117,7 @@ const SpreadsheetPreview = ({ file, onError, onLoad }: PreviewProps) => {
                   className={`rounded px-2 py-1 text-xs whitespace-nowrap ${
                     sheets.indexOf(sheet) === activeSheet
                       ? 'bg-selection text-foreground'
-                      : 'bg-surface border-border hover:bg-hover border'
+                      : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
                   }`}
                 >
                   {sheet.name}

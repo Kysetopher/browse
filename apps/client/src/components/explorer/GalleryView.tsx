@@ -63,7 +63,7 @@ const GalleryStripThumb = React.memo(
         className={`h-16 w-16 flex-shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition-all ${(() => {
           if (isFocused) return 'border-foreground/70 scale-105';
           if (isSelected) return 'border-foreground/50';
-          return 'hover:border-text-dim/30 border-transparent';
+          return 'hover:border-text-dim/30 border-transparent active:opacity-70 active:transition-none';
         })()} `}
         style={{ position: 'relative' }}
         onClick={onClick}

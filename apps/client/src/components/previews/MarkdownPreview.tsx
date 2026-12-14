@@ -78,7 +78,7 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
     // Links
     html = html.replace(
       /\[([^\]]*)\]\(([^)]*)\)/g,
-      '<a href="$2" class="text-foreground hover:underline" target="_blank">$1</a>',
+      '<a href="$2" class="text-foreground hover:underline active:opacity-70 active:transition-none" target="_blank">$1</a>',
     );
 
     // Lists
@@ -106,7 +106,7 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'rendered'
                 ? 'bg-selection text-foreground'
-                : 'bg-surface border-border hover:bg-hover border'
+                : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
             }`}
           >
             Rendered
@@ -116,7 +116,7 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'raw'
                 ? 'bg-selection text-foreground'
-                : 'bg-surface border-border hover:bg-hover border'
+                : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
             }`}
           >
             Raw

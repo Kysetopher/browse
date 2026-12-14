@@ -231,7 +231,7 @@ const NavigationBar = ({
   }));
 
   const navButton =
-    'hover:bg-hover flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30';
+    'hover:bg-hover flex-shrink-0 rounded p-1 transition-colors disabled:opacity-30 active:bg-pressed active:transition-none';
 
   return (
     <div className="bg-surface-dim border-border flex items-center gap-1 border-b px-3 py-1.5">

@@ -274,7 +274,7 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
           ) : (
             notes.map((note) => (
               <div key={note.id} className="border-border border">
-                <div className="hover:bg-hover flex w-full items-center justify-between px-3 py-1 transition-colors">
+                <div className="hover:bg-hover active:bg-pressed flex w-full items-center justify-between px-3 py-1 transition-colors active:transition-none">
                   <button
                     type="button"
                     className="flex min-w-0 flex-1 items-center gap-2 py-1 text-left"
@@ -302,7 +302,7 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="hover:text-bad"
+                      className="hover:text-bad active:opacity-70 active:transition-none"
                       onClick={() => handleDeleteNote(note.id)}
                       title="Delete"
                       aria-label="Delete"
@@ -509,12 +509,12 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                     {activeAnnotations.map((a) => (
                       <div
                         key={a.id}
-                        className="hover:bg-hover group flex items-start gap-2 px-2 py-2 transition-colors"
+                        className="hover:bg-hover group active:bg-pressed flex items-start gap-2 px-2 py-2 transition-colors active:transition-none"
                       >
                         <button
                           type="button"
                           onClick={() => handleToggleResolved(a.id)}
-                          className="text-muted-foreground hover:text-good mt-0.5 shrink-0 transition-colors"
+                          className="text-muted-foreground hover:text-good mt-0.5 shrink-0 transition-colors active:opacity-70 active:transition-none"
                           title="Mark as resolved"
                           aria-label="Mark as resolved"
                         >
@@ -530,7 +530,7 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleDelete(a.id)}
-                          className="hover:text-bad opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                          className="hover:text-bad opacity-0 group-hover:opacity-100 focus-visible:opacity-100 active:opacity-70 active:transition-none"
                           title="Delete"
                           aria-label="Delete"
                         >
@@ -549,12 +549,12 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                     {resolvedAnnotations.map((a) => (
                       <div
                         key={a.id}
-                        className="hover:bg-hover group flex items-start gap-2 px-2 py-2 opacity-60 transition-colors"
+                        className="hover:bg-hover group active:bg-pressed flex items-start gap-2 px-2 py-2 opacity-60 transition-colors active:transition-none"
                       >
                         <button
                           type="button"
                           onClick={() => handleToggleResolved(a.id)}
-                          className="hover:text-muted-foreground text-good mt-0.5 shrink-0 transition-colors"
+                          className="hover:text-muted-foreground text-good mt-0.5 shrink-0 transition-colors active:opacity-70 active:transition-none"
                           title="Unresolve"
                           aria-label="Unresolve"
                         >
@@ -570,7 +570,7 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleDelete(a.id)}
-                          className="hover:text-bad opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                          className="hover:text-bad opacity-0 group-hover:opacity-100 focus-visible:opacity-100 active:opacity-70 active:transition-none"
                           title="Delete"
                           aria-label="Delete"
                         >
@@ -780,7 +780,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                                     handleFieldChange(field._localId, 'key', key);
                                     setShowKeySuggestions(null);
                                   }}
-                                  className="text-foreground hover:bg-hover w-full px-2 py-1 text-left text-sm transition-colors"
+                                  className="text-foreground hover:bg-hover active:bg-pressed w-full px-2 py-1 text-left text-sm transition-colors active:transition-none"
                                 >
                                   {key}
                                 </button>
@@ -839,7 +839,7 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="hover:text-bad"
+                      className="hover:text-bad active:opacity-70 active:transition-none"
                       onClick={() => handleRemoveField(field._localId)}
                       title="Remove field"
                       aria-label="Remove field"

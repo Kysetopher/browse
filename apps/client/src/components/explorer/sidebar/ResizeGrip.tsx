@@ -4,7 +4,7 @@ import { Icon } from '@chris/ui';
 /** The drag handle under a sidebar section that sets its height. */
 const ResizeGrip = ({ onMouseDown }: { onMouseDown: MouseEventHandler<HTMLDivElement> }) => (
   <div
-    className="group hover:bg-accent flex h-2 cursor-row-resize items-center justify-center transition-colors"
+    className="group hover:bg-accent active:bg-pressed flex h-2 cursor-row-resize items-center justify-center transition-colors active:transition-none"
     onMouseDown={onMouseDown}
   >
     <Icon

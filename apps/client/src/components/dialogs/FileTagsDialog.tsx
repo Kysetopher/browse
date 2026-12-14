@@ -139,7 +139,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
                     <button
                       type="button"
                       onClick={() => handleRemoveTag(idx)}
-                      className="hover:bg-hover text-muted-foreground hover:text-foreground flex items-center p-0.5 transition-colors"
+                      className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed flex items-center p-0.5 transition-colors active:transition-none"
                       title={t('dialogs.tags.removeTag', { name: tag.name })}
                       aria-label={t('dialogs.tags.removeTagAria', { name: tag.name })}
                     >

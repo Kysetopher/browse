@@ -129,7 +129,7 @@ export const SelectByExtensionDialog = ({
                       className={`flex cursor-pointer items-center gap-2 border p-2 transition-colors ${
                         selectedExtensions.has(ext)
                           ? 'bg-selection border-foreground/40'
-                          : 'bg-surface hover:bg-hover border-transparent'
+                          : 'bg-surface hover:bg-hover active:bg-pressed border-transparent active:transition-none'
                       }`}
                     >
                       <Checkbox

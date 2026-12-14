@@ -425,7 +425,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                           cursor: 'pointer',
                           transition: 'background 0.15s',
                         }}
-                        className="hover:bg-hover"
+                        className="hover:bg-hover active:bg-pressed active:transition-none"
                       >
                         Show more... ({localTotalResultCount - localResultCount} remaining)
                       </button>
@@ -860,7 +860,7 @@ const ContentSearchResults = ({
               gap: '4px',
               transition: 'background 0.15s',
             }}
-            className="hover:bg-hover"
+            className="hover:bg-hover active:bg-pressed active:transition-none"
             title={filePath}
           >
             <svg
@@ -901,7 +901,7 @@ const ContentSearchResults = ({
                 transition: 'background 0.15s',
                 lineHeight: '20px',
               }}
-              className="hover:bg-hover"
+              className="hover:bg-hover active:bg-pressed active:transition-none"
               title={`${match.file}:${match.line}`}
             >
               <span

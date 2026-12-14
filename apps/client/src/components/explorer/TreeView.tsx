@@ -94,7 +94,7 @@ const TreeView = ({
         <div className="flex min-w-0 flex-1 items-center space-x-1">
           {file.is_dir && (
             <button
-              className="hover:bg-hover flex-shrink-0 rounded p-0.5"
+              className="hover:bg-hover active:bg-pressed flex-shrink-0 rounded p-0.5 active:transition-none"
               onClick={(e) => {
                 e.stopPropagation();
                 toggleFolder(file.path);

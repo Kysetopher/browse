@@ -228,7 +228,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
         <div className="flex items-center space-x-2">
           <button
             onClick={handleSelectAll}
-            className="bg-surface-dim hover:bg-hover border-border rounded border px-3 py-1 text-sm"
+            className="bg-surface-dim hover:bg-hover border-border active:bg-pressed rounded border px-3 py-1 text-sm active:transition-none"
             aria-label={
               isAllSelected ? t('pages.trash.ariaDeselectAll') : t('pages.trash.ariaSelectAll')
             }
@@ -238,7 +238,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           <button
             onClick={() => handleRestore()}
             disabled={selectedItems.size === 0}
-            className="bg-selection text-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-selection text-foreground rounded px-3 py-1 text-sm hover:opacity-80 active:opacity-80 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaRestoreCount', { count: selectedItems.size })}
           >
             {t('pages.trash.restoreCount', { count: selectedItems.size })}
@@ -246,7 +246,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           <button
             onClick={() => handlePermanentDelete()}
             disabled={selectedItems.size === 0}
-            className="bg-bad text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-bad text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 active:opacity-80 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaDeleteCount', { count: selectedItems.size })}
           >
             {t('pages.trash.deletePermanentlyCount', { count: selectedItems.size })}
@@ -254,7 +254,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           <button
             onClick={handleEmptyTrash}
             disabled={trashItems.length === 0}
-            className="bg-bad text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-bad text-primary-foreground rounded px-3 py-1 text-sm hover:opacity-80 active:opacity-80 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('pages.trash.ariaEmptyBin')}
           >
             {t('pages.trash.emptyRecycleBin')}
@@ -262,7 +262,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
           {onClose && (
             <button
               onClick={onClose}
-              className="bg-surface-dim hover:bg-hover border-border rounded border px-3 py-1 text-sm"
+              className="bg-surface-dim hover:bg-hover border-border active:bg-pressed rounded border px-3 py-1 text-sm active:transition-none"
               aria-label={t('pages.trash.ariaBackToHome')}
             >
               {t('pages.trash.backToHome')}
@@ -335,7 +335,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                             e.stopPropagation();
                             handleRestore(item.original_path);
                           }}
-                          className="bg-selection text-foreground rounded px-2 py-1 text-xs hover:opacity-80"
+                          className="bg-selection text-foreground rounded px-2 py-1 text-xs hover:opacity-80 active:opacity-80 active:transition-none"
                           aria-label={t('pages.trash.ariaRestoreItem', { name: item.name })}
                         >
                           {t('pages.trash.restore')}
@@ -345,7 +345,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                             e.stopPropagation();
                             handlePermanentDelete(item.original_path);
                           }}
-                          className="bg-bad text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80"
+                          className="bg-bad text-primary-foreground rounded px-2 py-1 text-xs hover:opacity-80 active:opacity-80 active:transition-none"
                           aria-label={t('pages.trash.ariaDeleteItem', { name: item.name })}
                         >
                           {t('common.delete')}

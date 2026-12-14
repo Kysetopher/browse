@@ -200,7 +200,7 @@ const KeyboardShortcutsDialog = ({
                   {items.map((shortcut) => (
                     <div
                       key={shortcut.id}
-                      className="hover:bg-hover flex items-center justify-between gap-3 px-2 py-1.5"
+                      className="hover:bg-hover active:bg-pressed flex items-center justify-between gap-3 px-2 py-1.5 active:transition-none"
                     >
                       <span className="text-foreground min-w-0 flex-1 truncate text-sm">
                         {shortcut.description || getLabelForAction(shortcut.action)}

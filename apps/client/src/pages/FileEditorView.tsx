@@ -194,7 +194,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
         <div className="flex items-center gap-1">
           <button
             onClick={handleCopy}
-            className="hover:bg-hover text-muted-foreground hover:text-foreground rounded p-1.5 transition-colors"
+            className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed rounded p-1.5 transition-colors active:transition-none"
             title={t('pages.editor.titleCopyContents')}
           >
             {copied ? <Check size={15} className="text-muted-foreground" /> : <Copy size={15} />}
@@ -202,7 +202,9 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
           <button
             onClick={() => setWordWrap(!wordWrap)}
             className={`hover:bg-hover rounded p-1.5 transition-colors ${
-              wordWrap ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+              wordWrap
+                ? 'text-foreground'
+                : 'text-muted-foreground hover:text-foreground active:opacity-70 active:transition-none'
             }`}
             title={t('pages.editor.titleToggleWordWrap')}
           >
@@ -211,7 +213,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
           <button
             onClick={handleRevert}
             disabled={!isDirty}
-            className="hover:bg-hover text-muted-foreground hover:text-foreground rounded p-1.5 transition-colors disabled:opacity-30"
+            className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed rounded p-1.5 transition-colors active:transition-none disabled:opacity-30"
             title={t('pages.editor.titleRevertChanges')}
           >
             <RotateCcw size={15} />
@@ -219,7 +221,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
           <button
             onClick={handleSave}
             disabled={!isDirty || saving}
-            className="hover:bg-hover text-muted-foreground hover:text-foreground rounded p-1.5 transition-colors disabled:opacity-30"
+            className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed rounded p-1.5 transition-colors active:transition-none disabled:opacity-30"
             title={t('pages.editor.titleSave')}
           >
             <Save size={15} />

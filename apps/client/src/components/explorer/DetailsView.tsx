@@ -121,7 +121,7 @@ const FileRow = React.memo(
             }
             return (
               <button
-                className="text-muted-foreground hover:text-foreground underline decoration-dotted transition-colors"
+                className="text-muted-foreground hover:text-foreground underline decoration-dotted transition-colors active:opacity-70 active:transition-none"
                 onClick={handleCalculateClick}
                 title={t('explorer.details.calculateTitle')}
               >

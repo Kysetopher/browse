@@ -179,7 +179,7 @@ const SidebarFileTree = ({
           <div className="flex min-w-0 flex-1 items-center space-x-1">
             {file.is_dir ? (
               <button
-                className="hover:bg-hover flex h-5 w-5 flex-shrink-0 items-center justify-center rounded p-0.5 transition-colors"
+                className="hover:bg-hover active:bg-pressed flex h-5 w-5 flex-shrink-0 items-center justify-center rounded p-0.5 transition-colors active:transition-none"
                 onClick={(e) => toggleFolder(file.path, e)}
                 aria-expanded={isExpanded}
                 aria-label={isExpanded ? `Collapse ${file.name}` : `Expand ${file.name}`}
@@ -250,7 +250,7 @@ const SidebarFileTree = ({
               onClick={() => navigateToPath(rootPath)}
             >
               <button
-                className="hover:bg-hover flex h-5 w-5 flex-shrink-0 items-center justify-center rounded p-0.5 transition-colors"
+                className="hover:bg-hover active:bg-pressed flex h-5 w-5 flex-shrink-0 items-center justify-center rounded p-0.5 transition-colors active:transition-none"
                 onClick={(e) => toggleFolder(rootPath, e)}
                 aria-expanded={expandedFolders.has(rootPath)}
                 aria-label={

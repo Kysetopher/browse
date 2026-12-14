@@ -140,7 +140,7 @@ const FileOperationProgressDialog = () => {
                 {isActive && (
                   <button
                     onClick={() => cancelOperation(op.operation_id)}
-                    className="text-muted-foreground hover:text-bad p-0.5 transition-colors"
+                    className="text-muted-foreground hover:text-bad p-0.5 transition-colors active:opacity-70 active:transition-none"
                     title={t('dialogs.fileOp.cancelOperation')}
                   >
                     <Square size={10} />
@@ -148,7 +148,7 @@ const FileOperationProgressDialog = () => {
                 )}
                 <button
                   onClick={() => dismiss(op.operation_id)}
-                  className="text-muted-foreground hover:text-foreground p-0.5 transition-colors"
+                  className="text-muted-foreground hover:text-foreground p-0.5 transition-colors active:opacity-70 active:transition-none"
                 >
                   <X size={12} />
                 </button>

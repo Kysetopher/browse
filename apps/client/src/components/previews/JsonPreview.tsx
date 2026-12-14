@@ -123,7 +123,7 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'formatted'
                 ? 'bg-selection text-foreground'
-                : 'bg-surface border-border hover:bg-hover border'
+                : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
             }`}
           >
             Formatted
@@ -133,7 +133,7 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
             className={`rounded px-2 py-1 text-xs ${
               viewMode === 'raw'
                 ? 'bg-selection text-foreground'
-                : 'bg-surface border-border hover:bg-hover border'
+                : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
             }`}
           >
             Raw

@@ -111,7 +111,7 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
               <button
                 onClick={goToPrevPage}
                 disabled={pageNumber <= 1}
-                className="bg-surface-dim border-border hover:bg-hover rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-50"
+                className="bg-surface-dim border-border hover:bg-hover active:bg-pressed rounded border px-2 py-1 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Previous
               </button>
@@ -123,7 +123,7 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
               <button
                 onClick={goToNextPage}
                 disabled={pageNumber >= numPages}
-                className="bg-surface-dim border-border hover:bg-hover rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-50"
+                className="bg-surface-dim border-border hover:bg-hover active:bg-pressed rounded border px-2 py-1 active:transition-none disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Next
               </button>

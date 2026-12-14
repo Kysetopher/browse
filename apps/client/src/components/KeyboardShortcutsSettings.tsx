@@ -221,7 +221,7 @@ const KeyboardShortcutsSettings = () => {
               {/* Category header */}
               <button
                 onClick={() => toggleCategory(cat)}
-                className="bg-surface-dim/50 hover:bg-surface-dim flex w-full items-center gap-2 px-4 py-2.5 text-left transition-colors"
+                className="bg-surface-dim/50 hover:bg-surface-dim active:bg-pressed flex w-full items-center gap-2 px-4 py-2.5 text-left transition-colors active:transition-none"
               >
                 {isCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
                 <Icon size={15} className="text-muted-foreground" />
@@ -242,7 +242,9 @@ const KeyboardShortcutsSettings = () => {
                       <div
                         key={shortcut.id}
                         className={`flex items-center gap-3 px-4 py-2.5 transition-colors ${
-                          isEditing ? 'bg-foreground/5' : 'hover:bg-hover/30'
+                          isEditing
+                            ? 'bg-foreground/5'
+                            : 'hover:bg-hover/30 active:bg-pressed active:transition-none'
                         }`}
                       >
                         {/* Label + description */}
@@ -277,7 +279,7 @@ const KeyboardShortcutsSettings = () => {
                           className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 font-mono text-xs transition-all ${
                             isEditing
                               ? 'border-foreground bg-foreground/10 text-foreground animate-pulse'
-                              : 'border-border bg-surface text-muted-foreground hover:border-muted-foreground hover:text-foreground'
+                              : 'border-border bg-surface text-muted-foreground hover:border-muted-foreground hover:text-foreground active:opacity-70 active:transition-none'
                           }`}
                         >
                           {(() => {
@@ -295,7 +297,7 @@ const KeyboardShortcutsSettings = () => {
                           <div className="flex items-center gap-1">
                             <button
                               onClick={handleConfirmEdit}
-                              className="bg-foreground hover:bg-foreground/80 text-primary-foreground shrink-0 rounded px-2 py-1 text-xs font-medium transition-colors"
+                              className="bg-foreground hover:bg-foreground/80 text-primary-foreground shrink-0 rounded px-2 py-1 text-xs font-medium transition-colors active:opacity-80 active:transition-none"
                             >
                               Save
                             </button>
@@ -305,7 +307,7 @@ const KeyboardShortcutsSettings = () => {
                                 setCapturedCombo(null);
                                 setConflict(null);
                               }}
-                              className="text-muted-foreground hover:text-foreground hover:bg-hover shrink-0 rounded px-2 py-1 text-xs transition-colors"
+                              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed shrink-0 rounded px-2 py-1 text-xs transition-colors active:transition-none"
                             >
                               Cancel
                             </button>
@@ -316,7 +318,7 @@ const KeyboardShortcutsSettings = () => {
                             <button
                               onClick={() => handleResetSingle(shortcut.id)}
                               title="Reset to default"
-                              className="text-muted-foreground/40 hover:text-muted-foreground shrink-0 rounded p-1 transition-colors"
+                              className="text-muted-foreground/40 hover:text-muted-foreground shrink-0 rounded p-1 transition-colors active:opacity-70 active:transition-none"
                             >
                               <RotateCcw size={13} />
                             </button>
@@ -354,7 +356,7 @@ const KeyboardShortcutsSettings = () => {
       <div className="pt-2">
         <button
           onClick={handleResetAll}
-          className="text-muted-foreground hover:text-bad hover:bg-bad/5 flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors"
+          className="text-muted-foreground hover:text-bad hover:bg-bad/5 flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors active:opacity-80 active:transition-none"
         >
           <RotateCcw size={14} />
           Reset all shortcuts to defaults

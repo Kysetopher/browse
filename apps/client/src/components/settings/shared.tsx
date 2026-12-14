@@ -62,7 +62,7 @@ export const SettingRow = ({
   description?: string;
   children: React.ReactNode;
 }) => (
-  <div className="hover:bg-hover/50 group flex items-center justify-between gap-4 rounded-lg px-4 py-3 transition-colors">
+  <div className="hover:bg-hover/50 group active:bg-pressed flex items-center justify-between gap-4 rounded-lg px-4 py-3 transition-colors active:transition-none">
     <div className="flex min-w-0 items-center gap-3">
       {Icon && <Icon size={18} className="text-muted-foreground shrink-0" />}
       <div className="min-w-0">
@@ -127,8 +127,8 @@ export const PermToggle = ({ enabled, onChange }: { enabled: boolean; onChange: 
     onClick={onChange}
     className={`rounded-md px-3 py-1 text-xs font-semibold tracking-wide transition-all ${
       enabled
-        ? 'border-good/40 bg-good/20 text-good hover:bg-good/30 border'
-        : 'border-bad/20 bg-bad/10 text-bad/70 hover:bg-bad/20 border'
+        ? 'border-good/40 bg-good/20 text-good hover:bg-good/30 border active:opacity-80 active:transition-none'
+        : 'border-bad/20 bg-bad/10 text-bad/70 hover:bg-bad/20 border active:opacity-80 active:transition-none'
     }`}
   >
     {enabled ? 'ON' : 'OFF'}

@@ -221,7 +221,10 @@ export const TagsPanel = ({
                 key={tag.name}
                 type="button"
                 onClick={() => handleAddToRemoveList(tag.name)}
-                className={cn(TAG_CHIP, 'opacity-85 hover:opacity-100')}
+                className={cn(
+                  TAG_CHIP,
+                  'opacity-85 hover:opacity-100 active:opacity-80 active:transition-none',
+                )}
                 style={{ backgroundColor: tag.color }}
                 title={t('dialogs.batchMetadata.removeTagFromAll', { name: tag.name })}
               >
@@ -243,7 +246,7 @@ export const TagsPanel = ({
                   <button
                     type="button"
                     onClick={() => handleUndoRemove(name)}
-                    className="text-muted-foreground hover:text-foreground text-xs no-underline"
+                    className="text-muted-foreground hover:text-foreground text-xs no-underline active:opacity-70 active:transition-none"
                     title={t('dialogs.batchMetadata.undoRemove')}
                   >
                     {t('dialogs.batchMetadata.undo')}
@@ -268,7 +271,10 @@ export const TagsPanel = ({
                 key={tag.name}
                 type="button"
                 onClick={() => handleQuickAddSystemTag(tag)}
-                className={cn(TAG_CHIP, 'opacity-70 hover:opacity-100')}
+                className={cn(
+                  TAG_CHIP,
+                  'opacity-70 hover:opacity-100 active:opacity-80 active:transition-none',
+                )}
                 style={{ backgroundColor: tag.color }}
                 title={t('dialogs.batchMetadata.addTagToAll', { name: tag.name })}
               >

@@ -96,7 +96,7 @@ const OperationBar = ({
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="hover:bg-hover rounded p-1.5 transition-colors"
+              className="hover:bg-hover active:bg-pressed rounded p-1.5 transition-colors active:transition-none"
               title={t('topBar.refresh')}
               aria-label={t('topBar.refresh')}
             >
@@ -177,7 +177,7 @@ const OperationBar = ({
             <button
               onClick={onCopy}
               disabled={selectedFiles.size === 0}
-              className="text-muted-foreground hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed rounded p-1 transition-colors active:transition-none disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.copy')}
             >
               <Copy size={15} />
@@ -187,7 +187,7 @@ const OperationBar = ({
             <button
               onClick={onCut}
               disabled={selectedFiles.size === 0}
-              className="text-muted-foreground hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed rounded p-1 transition-colors active:transition-none disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.cut')}
             >
               <Scissors size={15} />
@@ -197,7 +197,7 @@ const OperationBar = ({
             <button
               onClick={onPaste}
               disabled={!hasClipboard}
-              className="text-muted-foreground hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed rounded p-1 transition-colors active:transition-none disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.paste')}
             >
               <Clipboard size={15} />
@@ -206,7 +206,7 @@ const OperationBar = ({
           <button
             onClick={handleDelete}
             disabled={selectedFiles.size === 0}
-            className="text-muted-foreground hover:text-bad hover:bg-bad/10 rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+            className="text-muted-foreground hover:text-bad hover:bg-bad/10 rounded p-1 transition-colors active:opacity-80 active:transition-none disabled:pointer-events-none disabled:opacity-30"
             title={t('contextMenu.delete')}
           >
             <Trash2 size={15} />
@@ -222,7 +222,7 @@ const OperationBar = ({
               className={`flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors ${
                 showSizeBadges
                   ? 'text-foreground bg-selection/10'
-                  : 'text-text-dim hover:text-foreground hover:bg-hover'
+                  : 'text-text-dim hover:text-foreground hover:bg-hover active:bg-pressed active:transition-none'
               }`}
               title={
                 showSizeBadges
@@ -251,7 +251,7 @@ const OperationBar = ({
           {selectedFiles.size > 0 && (
             <button
               onClick={handleDelete}
-              className="hover:bg-bad/20 text-bad rounded p-1.5 transition-colors"
+              className="hover:bg-bad/20 text-bad rounded p-1.5 transition-colors active:opacity-80 active:transition-none"
               title={t('operationBar.deleteItems', { count: selectedFiles.size })}
               aria-label={t('operationBar.deleteItemsAria', { count: selectedFiles.size })}
             >
@@ -269,7 +269,7 @@ const OperationBar = ({
             onClick={() => {
               if (currentPath) TauriAPI.openInTerminal(currentPath).catch(() => {});
             }}
-            className="hover:bg-hover rounded p-1.5 transition-colors"
+            className="hover:bg-hover active:bg-pressed rounded p-1.5 transition-colors active:transition-none"
             title={t('operationBar.openTerminal')}
             aria-label={t('operationBar.openTerminal')}
           >

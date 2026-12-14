@@ -32,7 +32,7 @@ const FileAssociationsSettings = () => {
             {entries.map(([ext, handler]) => (
               <div
                 key={ext}
-                className="hover:bg-hover/50 flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors"
+                className="hover:bg-hover/50 active:bg-pressed flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors active:transition-none"
               >
                 <div className="flex items-center gap-3">
                   <FileCode size={16} className="text-muted-foreground shrink-0" />
@@ -45,7 +45,7 @@ const FileAssociationsSettings = () => {
                 </div>
                 <button
                   onClick={() => clearPreference(ext)}
-                  className="text-muted-foreground hover:text-bad rounded-md p-1.5 transition-colors"
+                  className="text-muted-foreground hover:text-bad rounded-md p-1.5 transition-colors active:opacity-70 active:transition-none"
                   title={t('settings.fileAssociations.reset')}
                   aria-label={t('settings.fileAssociations.resetExt', { ext })}
                 >
@@ -60,7 +60,7 @@ const FileAssociationsSettings = () => {
           <div className="px-4 py-2">
             <button
               onClick={clearAll}
-              className="text-muted-foreground hover:text-bad text-sm transition-colors"
+              className="text-muted-foreground hover:text-bad text-sm transition-colors active:opacity-70 active:transition-none"
             >
               {t('settings.fileAssociations.resetAll')}
             </button>

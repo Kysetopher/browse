@@ -119,8 +119,11 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 </thead>
                 <tbody>
                   {data.map((row, rowIndex) => (
-                    // eslint-disable-next-line react/no-array-index-key
-                    <tr key={rowIndex} className="hover:bg-surface">
+                     
+                    <tr
+                      key={rowIndex}
+                      className="hover:bg-surface active:bg-pressed active:transition-none"
+                    >
                       {row.map((cell, cellIndex) => (
                         <td
                           // eslint-disable-next-line react/no-array-index-key

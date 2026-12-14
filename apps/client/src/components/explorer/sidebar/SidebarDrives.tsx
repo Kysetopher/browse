@@ -173,7 +173,7 @@ const SidebarDrives = ({
               drive.path !== 'C:\\' &&
               !/^\/(boot|home|nix|var|usr)(\/|$)/.test(drive.path) && (
                 <button
-                  className="text-muted-foreground hover:text-foreground hover:bg-hover absolute top-1/2 right-1 -translate-y-1/2 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100"
+                  className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed absolute top-1/2 right-1 -translate-y-1/2 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100 active:transition-none"
                   onClick={(e) => handleEjectVolume(drive.path, e)}
                   title={t('drives.eject')}
                   aria-label={t('drives.eject')}

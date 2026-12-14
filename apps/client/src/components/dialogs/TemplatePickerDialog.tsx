@@ -147,7 +147,7 @@ const TemplatePickerDialog = ({
                 key={cat.value}
                 type="button"
                 className={cn(
-                  'hover:bg-hover w-full px-3 py-2 text-left text-sm transition-colors',
+                  'hover:bg-hover active:bg-pressed w-full px-3 py-2 text-left text-sm transition-colors active:transition-none',
                   activeCategory === cat.value
                     ? 'bg-hover text-foreground font-semibold'
                     : 'text-muted-foreground',
@@ -174,7 +174,7 @@ const TemplatePickerDialog = ({
                     <div
                       key={template.id}
                       className={cn(
-                        'hover:border-foreground focus-visible:ring-ring flex cursor-pointer flex-col gap-1.5 border p-3 transition-colors focus-visible:ring-1 focus-visible:outline-none',
+                        'hover:border-foreground focus-visible:ring-ring flex cursor-pointer flex-col gap-1.5 border p-3 transition-colors focus-visible:ring-1 focus-visible:outline-none active:opacity-70 active:transition-none',
                         selected ? 'border-foreground bg-hover' : 'border-border bg-surface-dim',
                       )}
                       onClick={() => setSelectedTemplate(template)}
@@ -195,7 +195,7 @@ const TemplatePickerDialog = ({
                         {!template.isBuiltin && (
                           <button
                             type="button"
-                            className="text-muted-foreground hover:bg-hover hover:text-foreground ml-auto flex shrink-0 items-center justify-center p-0.5"
+                            className="text-muted-foreground hover:bg-hover hover:text-foreground active:bg-pressed ml-auto flex shrink-0 items-center justify-center p-0.5 active:transition-none"
                             onClick={(e) => handleDeleteCustom(e, template.id)}
                             title="Delete custom template"
                             aria-label={`Delete template ${template.name}`}

@@ -181,7 +181,7 @@ export const FileConflictDialog = ({
         <div className="flex flex-col gap-2">
           <ResolutionOption
             onClick={() => onResolve('replace', false)}
-            className="hover:bg-bad/15 hover:border-bad/40"
+            className="hover:bg-bad/15 hover:border-bad/40 active:opacity-80 active:transition-none"
             aria-label="Replace existing file"
             // "replace" is not in @chris/ui's icon set; size-icon keeps it at the token size.
             icon={<Replace className="text-bad size-icon shrink-0" aria-hidden />}
@@ -190,7 +190,7 @@ export const FileConflictDialog = ({
           />
           <ResolutionOption
             onClick={() => onResolve('keep-both', false)}
-            className="hover:bg-selection/15 hover:border-foreground/40"
+            className="hover:bg-selection/15 hover:border-foreground/40 active:opacity-80 active:transition-none"
             aria-label="Keep both files"
             icon={<Icon name="copy" className="text-foreground" />}
             title="Keep Both"
@@ -198,7 +198,7 @@ export const FileConflictDialog = ({
           />
           <ResolutionOption
             onClick={() => onResolve('skip', false)}
-            className="hover:bg-surface-dim"
+            className="hover:bg-surface-dim active:bg-pressed active:transition-none"
             aria-label="Skip this file"
             icon={<Icon name="x" className="text-muted-foreground" />}
             title="Skip"

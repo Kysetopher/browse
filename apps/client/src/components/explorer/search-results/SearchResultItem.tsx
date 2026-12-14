@@ -61,7 +61,7 @@ export const ResultRow = React.memo(
           borderRadius: '4px',
           transition: 'background 0.1s',
         }}
-        className="hover:bg-hover text-foreground"
+        className="hover:bg-hover text-foreground active:bg-pressed active:transition-none"
         onClick={() => onNavigate(item.parentDir, file)}
         onDoubleClick={() => onDoubleClick(file)}
         onKeyDown={(e) => {
@@ -144,7 +144,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
         borderBottom: '1px solid var(--color-border)',
         transition: 'background 0.1s',
       }}
-      className="hover:bg-hover text-foreground"
+      className="hover:bg-hover text-foreground active:bg-pressed active:transition-none"
       onClick={() => onSelect(result)}
       onKeyDown={(e) => {
         if (e.key === 'Enter') {
