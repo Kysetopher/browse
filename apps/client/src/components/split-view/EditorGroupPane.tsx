@@ -98,11 +98,6 @@ interface EditorGroupPaneProps {
   onSetActiveGroup: (groupId: string) => void;
   onNavigate: (groupId: string, path: string, name: string) => void;
   // Tab management actions
-  onTogglePin?: (groupId: string, tabId: string) => void;
-  onDuplicateTab?: (groupId: string, tabId: string) => void;
-  onCloseOtherTabs?: (groupId: string, tabId: string) => void;
-  onCloseTabsToRight?: (groupId: string, tabId: string) => void;
-  onCloseAllTabs?: (groupId: string) => void;
   onReorderTab?: (groupId: string, fromIndex: number, toIndex: number) => void;
   // Maximize/restore
   isMaximized?: boolean;
@@ -142,11 +137,6 @@ const EditorGroupPane = ({
   onCloseGroup,
   onSetActiveGroup,
   onNavigate,
-  onTogglePin,
-  onDuplicateTab,
-  onCloseOtherTabs,
-  onCloseTabsToRight,
-  onCloseAllTabs,
   onReorderTab,
   isMaximized,
   onMaximizePane,
@@ -554,15 +544,6 @@ const EditorGroupPane = ({
           onFocus={() => {
             if (!isActive) onSetActiveGroup(group.id);
           }}
-          onTogglePin={onTogglePin ? (tabId) => onTogglePin(group.id, tabId) : undefined}
-          onDuplicateTab={onDuplicateTab ? (tabId) => onDuplicateTab(group.id, tabId) : undefined}
-          onCloseOtherTabs={
-            onCloseOtherTabs ? (tabId) => onCloseOtherTabs(group.id, tabId) : undefined
-          }
-          onCloseTabsToRight={
-            onCloseTabsToRight ? (tabId) => onCloseTabsToRight(group.id, tabId) : undefined
-          }
-          onCloseAllTabs={onCloseAllTabs ? () => onCloseAllTabs(group.id) : undefined}
           onReorderTab={onReorderTab ? (from, to) => onReorderTab(group.id, from, to) : undefined}
           isMaximized={isMaximized}
           onMaximizePane={onMaximizePane ? () => onMaximizePane(group.id) : undefined}

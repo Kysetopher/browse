@@ -1199,13 +1199,6 @@
     }
   },
   "splitView": {
-    "pinTab": "Pin Tab",
-    "unpinTab": "Unpin Tab",
-    "duplicateTab": "Duplicate Tab",
-    "closeTab": "Close Tab",
-    "closeOtherTabs": "Close Other Tabs",
-    "closeTabsToRight": "Close Tabs to the Right",
-    "closeAllTabs": "Close All Tabs",
     "crossTabBadgeTitle": "Has files selected for cross-tab operations",
     "newTab": "New tab",
     "syncNavOnTitle": "Sync Navigation ON ({{mode}}) — Click to disable, Right-click to switch mode",

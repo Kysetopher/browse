@@ -59,11 +59,6 @@ const SplitContainer = ({ node, groups, activeGroupId, path }: SplitContainerPro
         isMaximized={splitActions.maximizedGroupId === group.id}
         onMaximizePane={splitActions.onMaximizePane}
         onRestorePane={splitActions.onRestorePane}
-        onTogglePin={splitActions.onTogglePin}
-        onDuplicateTab={splitActions.onDuplicateTab}
-        onCloseOtherTabs={splitActions.onCloseOtherTabs}
-        onCloseTabsToRight={splitActions.onCloseTabsToRight}
-        onCloseAllTabs={splitActions.onCloseAllTabs}
         onReorderTab={splitActions.onReorderTab}
         navigateBackInHistory={navigation.back}
         navigateForwardInHistory={navigation.forward}

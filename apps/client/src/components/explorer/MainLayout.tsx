@@ -258,11 +258,6 @@ const MainLayout = (props: MainLayoutProps) => {
         maximizedGroupId: layoutState.maximizedGroupId,
         onMaximizePane: splitLayout.maximizePane,
         onRestorePane: splitLayout.restorePane,
-        onTogglePin: splitLayout.togglePinTab,
-        onDuplicateTab: splitLayout.duplicateTab,
-        onCloseOtherTabs: splitLayout.closeOtherTabs,
-        onCloseTabsToRight: splitLayout.closeTabsToRight,
-        onCloseAllTabs: splitLayout.closeAllTabs,
         onReorderTab: splitLayout.reorderTab,
       },
       paneSync: {

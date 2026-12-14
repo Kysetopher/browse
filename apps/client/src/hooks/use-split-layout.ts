@@ -362,17 +362,6 @@ const splitLayoutReducer = (
       };
     }
 
-    case 'TOGGLE_PIN_TAB': {
-      const { groupId, tabId } = action;
-      const group = state.groups[groupId];
-      if (!group) return state;
-      const newTabs = group.tabs.map((t) => (t.id === tabId ? { ...t, isPinned: !t.isPinned } : t));
-      return {
-        ...state,
-        groups: { ...state.groups, [groupId]: { ...group, tabs: newTabs } },
-      };
-    }
-
     case 'SWITCH_TAB': {
       const { groupId, tabId } = action;
       const group = state.groups[groupId];
@@ -629,168 +618,6 @@ const splitLayoutReducer = (
       };
     }
 
-    case 'CLOSE_OTHER_TABS': {
-      const { groupId, tabId } = action;
-      const group = state.groups[groupId];
-      if (!group) return state;
-
-      const keepTabs = group.tabs.filter((t) => t.id === tabId || t.isPinned);
-      if (keepTabs.length === group.tabs.length) return state;
-
-      const newActiveTabId = keepTabs.find((t) => t.id === group.activeTabId)
-        ? group.activeTabId
-        : tabId;
-      const newActiveTab = keepTabs.find((t) => t.id === newActiveTabId);
-
-      return {
-        ...state,
-        groups: {
-          ...state.groups,
-          [groupId]: {
-            ...group,
-            tabs: keepTabs,
-            activeTabId: newActiveTabId,
-            currentPath: newActiveTab?.path ?? group.currentPath,
-            pathHistory: newActiveTab?.pathHistory ?? group.pathHistory,
-            historyIndex: newActiveTab?.historyIndex ?? group.historyIndex,
-          },
-        },
-      };
-    }
-
-    case 'CLOSE_TABS_TO_RIGHT': {
-      const { groupId, tabId } = action;
-      const group = state.groups[groupId];
-      if (!group) return state;
-
-      const tabIndex = group.tabs.findIndex((t) => t.id === tabId);
-      if (tabIndex < 0) return state;
-
-      // Keep tabs at or before the target index, plus any pinned tabs after
-      const keepTabs = group.tabs.filter((t, i) => i <= tabIndex || t.isPinned);
-      if (keepTabs.length === group.tabs.length) return state;
-
-      const newActiveTabId = keepTabs.find((t) => t.id === group.activeTabId)
-        ? group.activeTabId
-        : tabId;
-      const newActiveTab = keepTabs.find((t) => t.id === newActiveTabId);
-
-      return {
-        ...state,
-        groups: {
-          ...state.groups,
-          [groupId]: {
-            ...group,
-            tabs: keepTabs,
-            activeTabId: newActiveTabId,
-            currentPath: newActiveTab?.path ?? group.currentPath,
-            pathHistory: newActiveTab?.pathHistory ?? group.pathHistory,
-            historyIndex: newActiveTab?.historyIndex ?? group.historyIndex,
-          },
-        },
-      };
-    }
-
-    case 'CLOSE_ALL_TABS': {
-      const { groupId } = action;
-      const group = state.groups[groupId];
-      if (!group) return state;
-
-      // Keep only pinned tabs
-      const pinnedTabs = group.tabs.filter((t) => t.isPinned);
-      if (pinnedTabs.length === group.tabs.length) return state;
-
-      if (pinnedTabs.length === 0) {
-        // No pinned tabs — close the group if other groups exist, else reset to home
-        const allIds = collectGroupIds(state.rootNode);
-        if (allIds.length > 1) {
-          return splitLayoutReducer(state, { type: 'CLOSE_GROUP', groupId });
-        }
-        // Last group: reset to home tab
-        const homeTab: TabItem = {
-          id: `tab-home-${groupId}-${Date.now()}`,
-          name: 'Home',
-          path: 'browse://home',
-          type: 'folder',
-          pathHistory: ['browse://home'],
-          historyIndex: 0,
-        };
-        return {
-          ...state,
-          groups: {
-            ...state.groups,
-            [groupId]: {
-              ...group,
-              tabs: [homeTab],
-              activeTabId: homeTab.id,
-              currentPath: 'browse://home',
-              pathHistory: ['browse://home'],
-              historyIndex: 0,
-            },
-          },
-        };
-      }
-
-      const newActiveTab = pinnedTabs[pinnedTabs.length - 1];
-      return {
-        ...state,
-        groups: {
-          ...state.groups,
-          [groupId]: {
-            ...group,
-            tabs: pinnedTabs,
-            activeTabId: newActiveTab.id,
-            currentPath: newActiveTab.path,
-            pathHistory: newActiveTab.pathHistory ?? [newActiveTab.path],
-            historyIndex: newActiveTab.historyIndex ?? 0,
-          },
-        },
-      };
-    }
-
-    case 'DUPLICATE_TAB': {
-      const { groupId, tabId } = action;
-      const group = state.groups[groupId];
-      if (!group) return state;
-
-      const tab = group.tabs.find((t) => t.id === tabId);
-      if (!tab) return state;
-
-      const newTab: TabItem = {
-        ...tab,
-        id: `tab-dup-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        isPinned: false,
-        pathHistory: [tab.path],
-        historyIndex: 0,
-      };
-
-      // Save current tab's history, then insert duplicate after source
-      const tabIndex = group.tabs.findIndex((t) => t.id === tabId);
-      const updatedTabs = group.tabs.map((t) =>
-        t.id === group.activeTabId
-          ? { ...t, pathHistory: group.pathHistory, historyIndex: group.historyIndex }
-          : t,
-      );
-      const newTabs = [...updatedTabs];
-      newTabs.splice(tabIndex + 1, 0, newTab);
-
-      return {
-        ...state,
-        groups: {
-          ...state.groups,
-          [groupId]: {
-            ...group,
-            tabs: newTabs,
-            activeTabId: newTab.id,
-            currentPath: newTab.path,
-            pathHistory: newTab.pathHistory!,
-            historyIndex: newTab.historyIndex!,
-          },
-        },
-        activeGroupId: groupId,
-      };
-    }
-
     case 'MAXIMIZE_PANE': {
       const { groupId } = action;
       // Only meaningful when there are multiple groups
@@ -904,11 +731,6 @@ export const useSplitLayout = () => {
     [],
   );
 
-  const togglePinTab = useCallback(
-    (groupId: string, tabId: string) => dispatch({ type: 'TOGGLE_PIN_TAB', groupId, tabId }),
-    [],
-  );
-
   const switchTab = useCallback(
     (groupId: string, tabId: string) => dispatch({ type: 'SWITCH_TAB', groupId, tabId }),
     [],
@@ -947,26 +769,6 @@ export const useSplitLayout = () => {
     [],
   );
 
-  const closeOtherTabs = useCallback(
-    (groupId: string, tabId: string) => dispatch({ type: 'CLOSE_OTHER_TABS', groupId, tabId }),
-    [],
-  );
-
-  const closeTabsToRight = useCallback(
-    (groupId: string, tabId: string) => dispatch({ type: 'CLOSE_TABS_TO_RIGHT', groupId, tabId }),
-    [],
-  );
-
-  const closeAllTabs = useCallback(
-    (groupId: string) => dispatch({ type: 'CLOSE_ALL_TABS', groupId }),
-    [],
-  );
-
-  const duplicateTab = useCallback(
-    (groupId: string, tabId: string) => dispatch({ type: 'DUPLICATE_TAB', groupId, tabId }),
-    [],
-  );
-
   const maximizePane = useCallback(
     (groupId: string) => dispatch({ type: 'MAXIMIZE_PANE', groupId }),
     [],
@@ -983,7 +785,6 @@ export const useSplitLayout = () => {
     setActiveGroup,
     addTab,
     closeTab,
-    togglePinTab,
     switchTab,
     navigate,
     navigateBack,
@@ -991,10 +792,6 @@ export const useSplitLayout = () => {
     resizeSplit,
     moveTab,
     reorderTab,
-    closeOtherTabs,
-    closeTabsToRight,
-    closeAllTabs,
-    duplicateTab,
     maximizePane,
     restorePane,
   };

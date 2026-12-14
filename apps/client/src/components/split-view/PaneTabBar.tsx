@@ -5,7 +5,7 @@ import type { CrossTabSelection } from '@/hooks/use-cross-tab-selection';
 import { useCrossTabSelectionContext } from '@/contexts/CrossTabSelectionContext';
 import { getTabIcon } from '@/lib/tab-utils';
 import type { PaneSyncMode } from '@/hooks/use-pane-sync';
-import { Button, Icon, PointMenu, type MenuItem } from '@chris/ui';
+import { Button, Icon } from '@chris/ui';
 
 interface PaneTabBarProps {
   groupId: string;
@@ -18,11 +18,6 @@ interface PaneTabBarProps {
   onAddTab: () => void;
   onCloseGroup: () => void;
   onFocus: () => void;
-  onTogglePin?: (tabId: string) => void;
-  onDuplicateTab?: (tabId: string) => void;
-  onCloseOtherTabs?: (tabId: string) => void;
-  onCloseTabsToRight?: (tabId: string) => void;
-  onCloseAllTabs?: () => void;
   onReorderTab?: (fromIndex: number, toIndex: number) => void;
   /** Whether this pane is currently maximized */
   isMaximized?: boolean;
@@ -41,73 +36,6 @@ interface PaneTabBarProps {
   hasMultiplePanes?: boolean;
 }
 
-// ── Context Menu ──────────────────────────────────────────────────────────────
-
-interface ContextMenuState {
-  tabId: string;
-  x: number;
-  y: number;
-}
-
-/** A tab's right-click menu: the shared PointMenu (keyboard navigation, edge handling and look from @chris/ui). */
-const TabContextMenu = ({
-  menu,
-  tab,
-  tabs,
-  onClose,
-  onTogglePin,
-  onDuplicateTab,
-  onCloseTab,
-  onCloseOtherTabs,
-  onCloseTabsToRight,
-  onCloseAllTabs,
-}: {
-  menu: ContextMenuState;
-  tab: TabItem;
-  tabs: TabItem[];
-  onClose: () => void;
-  onTogglePin?: (tabId: string) => void;
-  onDuplicateTab?: (tabId: string) => void;
-  onCloseTab: (tabId: string) => void;
-  onCloseOtherTabs?: (tabId: string) => void;
-  onCloseTabsToRight?: (tabId: string) => void;
-  onCloseAllTabs?: () => void;
-}) => {
-  const { t } = useTranslation();
-  const tabIndex = tabs.findIndex((x) => x.id === tab.id);
-  const hasTabsToRight = tabs.slice(tabIndex + 1).some((x) => !x.isPinned);
-  const hasOtherTabs = tabs.filter((x) => x.id !== tab.id && !x.isPinned).length > 0;
-
-  const items: MenuItem[] = [
-    {
-      label: tab.isPinned ? t('splitView.unpinTab') : t('splitView.pinTab'),
-      icon: tab.isPinned ? 'pin-off' : 'pin',
-      onSelect: () => onTogglePin?.(tab.id),
-    },
-    { label: t('splitView.duplicateTab'), icon: 'copy', onSelect: () => onDuplicateTab?.(tab.id) },
-    {
-      label: t('splitView.closeTab'),
-      icon: 'x',
-      disabled: !!tab.isPinned,
-      onSelect: () => onCloseTab(tab.id),
-    },
-    { separator: true },
-    {
-      label: t('splitView.closeOtherTabs'),
-      disabled: !hasOtherTabs,
-      onSelect: () => onCloseOtherTabs?.(tab.id),
-    },
-    {
-      label: t('splitView.closeTabsToRight'),
-      disabled: !hasTabsToRight,
-      onSelect: () => onCloseTabsToRight?.(tab.id),
-    },
-    { label: t('splitView.closeAllTabs'), onSelect: () => onCloseAllTabs?.() },
-  ];
-
-  return <PointMenu at={{ x: menu.x, y: menu.y }} items={items} onClose={onClose} />;
-};
-
 // ── Main Component ────────────────────────────────────────────────────────────
 
 const PaneTabBar = ({
@@ -121,11 +49,6 @@ const PaneTabBar = ({
   onAddTab,
   onCloseGroup,
   onFocus,
-  onTogglePin,
-  onDuplicateTab,
-  onCloseOtherTabs,
-  onCloseTabsToRight,
-  onCloseAllTabs,
   onReorderTab,
   isMaximized,
   onMaximizePane,
@@ -155,9 +78,6 @@ const PaneTabBar = ({
     () => crossTabSelections ?? ctxCrossTab?.selections ?? new Map<string, CrossTabSelection>(),
     [crossTabSelections, ctxCrossTab?.selections],
   );
-
-  // Context menu state
-  const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
 
   // Drag-to-reorder state
   const [dragIndex, setDragIndex] = useState<number | null>(null);
@@ -209,14 +129,6 @@ const PaneTabBar = ({
     },
     [onCrossTabDrop],
   );
-
-  const handleContextMenu = useCallback((e: React.MouseEvent, tabId: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setContextMenu({ tabId, x: e.clientX, y: e.clientY });
-  }, []);
-
-  const closeContextMenu = useCallback(() => setContextMenu(null), []);
 
   // Sort tabs: pinned first, then unpinned (preserving relative order within each group)
   const sortedTabs = React.useMemo(() => {
@@ -372,7 +284,6 @@ const PaneTabBar = ({
                 handleDrop(e, index);
                 handleCrossTabFileDrop(e, tab);
               }}
-              onContextMenu={(e) => handleContextMenu(e, tab.id)}
               onClick={() => onSwitchTab(tab.id)}
               style={{
                 position: 'relative',
@@ -569,27 +480,6 @@ const PaneTabBar = ({
           />
         )}
       </div>
-
-      {/* Context menu */}
-      {contextMenu &&
-        (() => {
-          const ctxTab = tabs.find((t) => t.id === contextMenu.tabId);
-          if (!ctxTab) return null;
-          return (
-            <TabContextMenu
-              menu={contextMenu}
-              tab={ctxTab}
-              tabs={tabs}
-              onClose={closeContextMenu}
-              onTogglePin={onTogglePin}
-              onDuplicateTab={onDuplicateTab}
-              onCloseTab={onCloseTab}
-              onCloseOtherTabs={onCloseOtherTabs}
-              onCloseTabsToRight={onCloseTabsToRight}
-              onCloseAllTabs={onCloseAllTabs}
-            />
-          );
-        })()}
 
       {/* Inline style for the close button hover reveal */}
       <style>{`

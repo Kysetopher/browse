@@ -38,11 +38,6 @@ export interface SplitActionsContextValue {
   maximizedGroupId?: string | null;
   onMaximizePane?: (groupId: string) => void;
   onRestorePane?: () => void;
-  onTogglePin?: (groupId: string, tabId: string) => void;
-  onDuplicateTab?: (groupId: string, tabId: string) => void;
-  onCloseOtherTabs?: (groupId: string, tabId: string) => void;
-  onCloseTabsToRight?: (groupId: string, tabId: string) => void;
-  onCloseAllTabs?: (groupId: string) => void;
   onReorderTab?: (groupId: string, fromIndex: number, toIndex: number) => void;
 }
 

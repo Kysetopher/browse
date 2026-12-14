@@ -59,11 +59,10 @@ Do NOT run the full test suite unless asked. Prefer running single test files fo
 
 ## i18n
 
-- i18next + react-i18next. Locales: `en`, `zh`, `ja`, `id`.
-- Files: `apps/client/src/locales/{lang}.json`.
+- i18next + react-i18next. One locale: `en` (`apps/client/src/locales/en.json`); the others were removed.
 - Components: `const { t } = useTranslation()` then `t('namespace.key')`.
 - Non-React: `import i18n from '@/i18n'` then `i18n.t('key')`.
-- Add new keys to ALL 4 locale files when adding translatable strings.
+- Add new keys to `en.json`.
 
 ## Styling
 

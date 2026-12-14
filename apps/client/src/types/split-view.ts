@@ -81,7 +81,6 @@ export type SplitLayoutAction =
   | { type: 'SET_ACTIVE_GROUP'; groupId: string }
   | { type: 'ADD_TAB'; groupId: string; tab: TabItem; activate?: boolean }
   | { type: 'CLOSE_TAB'; groupId: string; tabId: string }
-  | { type: 'TOGGLE_PIN_TAB'; groupId: string; tabId: string }
   | { type: 'SWITCH_TAB'; groupId: string; tabId: string }
   | { type: 'NAVIGATE'; groupId: string; path: string; name: string }
   | { type: 'NAVIGATE_BACK'; groupId: string }
@@ -89,10 +88,6 @@ export type SplitLayoutAction =
   | { type: 'RESIZE_SPLIT'; path: number[]; sizes: number[] }
   | { type: 'MOVE_TAB'; fromGroupId: string; tabId: string; toGroupId: string; toIndex?: number }
   | { type: 'REORDER_TAB'; groupId: string; fromIndex: number; toIndex: number }
-  | { type: 'CLOSE_OTHER_TABS'; groupId: string; tabId: string }
-  | { type: 'CLOSE_TABS_TO_RIGHT'; groupId: string; tabId: string }
-  | { type: 'CLOSE_ALL_TABS'; groupId: string }
-  | { type: 'DUPLICATE_TAB'; groupId: string; tabId: string }
   | { type: 'MAXIMIZE_PANE'; groupId: string }
   | { type: 'RESTORE_PANE' }
   | { type: 'REPLACE_STATE'; state: SplitLayoutState };
