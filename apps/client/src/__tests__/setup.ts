@@ -50,6 +50,8 @@ vi.mock('@tauri-apps/plugin-dialog', () => ({
 vi.mock('@/lib/tauri-api', () => ({
   TauriAPI: {
     readDirectory: vi.fn(() => Promise.resolve([])),
+    findFiles: vi.fn(() => Promise.resolve([])),
+    grepSearch: vi.fn(() => Promise.resolve([])),
     getFileIcon: vi.fn(() => '📄'),
     formatFileSize: vi.fn(() => '1 KB'),
     formatDate: vi.fn(() => '2024-01-01'),

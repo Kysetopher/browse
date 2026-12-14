@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { TauriAPI, type FileEntry, type GrepSearchMatch } from '@/lib/tauri-api';
 import { SEARCH_DEBOUNCE_MS } from '@/lib/constants';
+import { parseSearchTokens, type ParsedTokens, type TokenChip } from '@/hooks/use-search-tokens';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -137,18 +138,29 @@ const scoreRelevance = (name: string, queryParts: string[]): number => {
 
 // ── Backend-powered file search ─────────────────────────────────────────────
 
+/** The search words (`kind:`, `ext:`, `size:`, `date:`) a file has to pass. */
+const passesTokens = (entry: FileEntry, t: ParsedTokens): boolean => {
+  if (t.extensionFilter.length && !t.extensionFilter.includes(entry.file_type)) return false;
+  if (t.sizeMin !== undefined && entry.size < t.sizeMin) return false;
+  if (t.sizeMax !== undefined && entry.size > t.sizeMax) return false;
+  if (t.dateAfter !== undefined && entry.modified < t.dateAfter) return false;
+  return true;
+};
+
 const searchFiles = async (
   basePath: string,
   searchTerm: string,
   queryParts: string[],
   filter: SearchFilterType,
+  tokens: ParsedTokens,
   maxResults: number,
   abortSignal: { aborted: boolean },
 ): Promise<LiveSearchResult[]> => {
-  // Use the Rust find_files command which walks the directory tree in a single IPC call
-  let filePaths: string[];
+  // Use the Rust find_files command which walks the directory tree in a single IPC call (files only, with their
+  // size and modified time)
+  let found: { path: string; size: number; modified: number }[];
   try {
-    filePaths = await TauriAPI.findFiles(searchTerm, basePath);
+    found = await TauriAPI.findFiles(searchTerm, basePath);
   } catch {
     return [];
   }
@@ -157,7 +169,7 @@ const searchFiles = async (
 
   const results: LiveSearchResult[] = [];
 
-  for (const filePath of filePaths) {
+  for (const { path: filePath, size, modified } of found) {
     if (abortSignal.aborted) break;
     if (results.length >= maxResults) break;
 
@@ -169,22 +181,20 @@ const searchFiles = async (
     if (name.startsWith('.')) continue;
 
     const parentDir = pathParts.join(sep);
-    const ext = name.split('.').pop()?.toLowerCase() || '';
-    // We don't have is_dir from find_files, but we can infer from extension presence
-    // find_files returns all matches; we approximate is_dir = no extension
-    const is_dir = ext === '' && !name.includes('.');
+    const ext = name.includes('.') ? name.split('.').pop()!.toLowerCase() : '';
 
     const entry: FileEntry = {
       name,
       path: filePath,
-      is_dir,
-      size: 0,
-      modified: 0,
+      is_dir: false, // find_files returns files only
+      size,
+      modified,
       file_type: ext,
       is_readonly: false,
     };
 
     if (!matchesFilter(entry, filter)) continue;
+    if (!passesTokens(entry, tokens)) continue;
 
     const relevance = scoreRelevance(name, queryParts);
     if (relevance === 0) continue;
@@ -226,6 +236,8 @@ export const useLiveSearch = (basePath: string) => {
   const [activeFilter, setActiveFilter] = useState<SearchFilterType>('all');
   const [displayLimit, setDisplayLimit] = useState(DISPLAY_LIMIT);
 
+  // the search words in the query (kind:, ext:, size:, date:) and the rest, the name to look for
+  const tokens = useMemo(() => parseSearchTokens(query), [query]);
   const abortRef = useRef<{ aborted: boolean }>({ aborted: false });
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -244,9 +256,9 @@ export const useLiveSearch = (basePath: string) => {
     // Abort any in-progress search
     abortRef.current.aborted = true;
 
-    const trimmed = query.trim();
+    const trimmed = tokens.remainingQuery;
 
-    if (!trimmed) {
+    if (!trimmed && tokens.chips.length === 0) {
       setResults([]);
       setIsSearching(false);
       return;
@@ -265,6 +277,7 @@ export const useLiveSearch = (basePath: string) => {
           trimmed,
           queryParts,
           activeFilter,
+          tokens,
           MAX_RESULTS,
           signal,
         );
@@ -288,7 +301,7 @@ export const useLiveSearch = (basePath: string) => {
       }
       abortRef.current.aborted = true;
     };
-  }, [query, basePath, activeFilter]);
+  }, [tokens, basePath, activeFilter]);
 
   // Group results by parent directory
   const groupedResults = useMemo((): GroupedResults[] => {
@@ -348,7 +361,7 @@ export const useLiveSearch = (basePath: string) => {
   }, [query, activeFilter]);
 
   const triggerContentSearch = useCallback(async () => {
-    const trimmed = query.trim();
+    const trimmed = tokens.remainingQuery;
     if (!trimmed) return;
 
     setIsContentSearching(true);
@@ -357,18 +370,40 @@ export const useLiveSearch = (basePath: string) => {
 
     try {
       const grepResults = await TauriAPI.grepSearch(trimmed, basePath, 500);
-      setContentResults(grepResults);
+      // kind:/ext: narrow content matches too (size and date need each file's details: name search only)
+      const exts = tokens.extensionFilter;
+      setContentResults(
+        exts.length
+          ? grepResults.filter((m) =>
+              exts.includes(m.filename.split('.').pop()?.toLowerCase() ?? ''),
+            )
+          : grepResults,
+      );
     } catch (err) {
       console.error('Content search error:', err);
       setContentResults([]);
     } finally {
       setIsContentSearching(false);
     }
-  }, [query, basePath]);
+  }, [tokens, basePath]);
+
+  /** Take one search word out of the query (its chip's ✕). */
+  const removeToken = useCallback(
+    (chip: TokenChip) =>
+      setQuery((q) =>
+        q
+          .replace(`${chip.key}:${chip.rawValue}`, '')
+          .replace(/\s{2,}/g, ' ')
+          .trim(),
+      ),
+    [],
+  );
 
   return {
     query,
     setQuery,
+    tokens: tokens.chips,
+    removeToken,
     results,
     groupedResults,
     isSearching,

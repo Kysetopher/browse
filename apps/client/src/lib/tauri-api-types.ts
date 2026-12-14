@@ -1,5 +1,12 @@
 // ── Core file types ──────────────────────────────────────────────────────────
 
+/** A file whose name matched a search (find_files): its size, and when it changed (seconds). */
+export interface FoundFile {
+  path: string;
+  size: number;
+  modified: number;
+}
+
 export interface FileEntry {
   name: string;
   path: string;

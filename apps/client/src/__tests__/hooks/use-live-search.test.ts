@@ -240,4 +240,63 @@ describe('useLiveSearch', () => {
       expect(result.current.isSearching).toBe(false);
     });
   });
+
+  // ── Search words: kind:, ext:, size:, date: narrow the results; the rest is the name to find ────────────────
+  describe('Search words', () => {
+    const now = Math.floor(Date.now() / 1000);
+    const found = [
+      { path: '/base/report.pdf', size: 5 * 1024 * 1024, modified: now - 3600 }, // 5 MB, an hour ago
+      { path: '/base/report-old.pdf', size: 20 * 1024 * 1024, modified: now - 90 * 86400 }, // 20 MB, 3 months ago
+      { path: '/base/report.png', size: 200 * 1024, modified: now - 3600 }, // 200 KB image
+      { path: '/base/report.ts', size: 2 * 1024, modified: now - 3600 }, // code
+    ];
+
+    const search = async (query: string) => {
+      const spy = vi.spyOn(TauriAPI, 'findFiles').mockResolvedValue(found);
+      const { result } = renderHook(() => useLiveSearch('/base'));
+      act(() => {
+        result.current.setQuery(query);
+      });
+      await act(async () => {
+        vi.advanceTimersByTime(300);
+        await vi.runAllTimersAsync();
+      });
+      return { result, spy };
+    };
+    const names = (r: { current: { results: { file: { name: string } }[] } }) =>
+      r.current.results.map((x) => x.file.name).sort();
+
+    it('searches the name without the words, and shows them as chips', async () => {
+      const { result, spy } = await search('report kind:document');
+      expect(spy).toHaveBeenCalledWith('report', '/base');
+      expect(result.current.tokens.map((t) => `${t.key}:${t.rawValue}`)).toEqual(['kind:document']);
+    });
+
+    it('kind: keeps that kind of file', async () => {
+      const { result } = await search('report kind:document');
+      expect(names(result)).toEqual(['report-old.pdf', 'report.pdf']);
+    });
+
+    it('size: keeps files above or below a size', async () => {
+      expect(names((await search('report size:>10mb')).result)).toEqual(['report-old.pdf']);
+      expect(names((await search('report size:<1mb')).result)).toEqual(['report.png', 'report.ts']);
+    });
+
+    it('date: keeps recently changed files', async () => {
+      const { result } = await search('report date:week');
+      expect(names(result)).toEqual(['report.pdf', 'report.png', 'report.ts']);
+    });
+
+    it('words combine, and work with no name at all', async () => {
+      expect(names((await search('kind:document date:month')).result)).toEqual(['report.pdf']);
+    });
+
+    it('removing a chip takes the word out of the query', async () => {
+      const { result } = await search('report kind:document size:>10mb');
+      act(() => {
+        result.current.removeToken(result.current.tokens[0]);
+      });
+      expect(result.current.query).toBe('report size:>10mb');
+    });
+  });
 });

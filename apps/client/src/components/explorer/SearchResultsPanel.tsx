@@ -1,4 +1,4 @@
-import { SearchField } from '@chris/ui';
+import { Badge, SearchField } from '@chris/ui';
 import React, { useRef, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -52,6 +52,8 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
     const {
       query: localQuery,
       setQuery: setLocalQuery,
+      tokens,
+      removeToken,
       groupedResults,
       isSearching: isLocalSearching,
       resultCount: localResultCount,
@@ -217,6 +219,21 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
           onKeyDown={handleInputKeyDown}
           inputRef={inputRef}
         />
+
+        {/* search words in the query (kind:, ext:, size:, date:), each removable */}
+        {searchMode === 'local' && tokens.length > 0 && (
+          <div className="flex flex-wrap gap-1 px-2 pb-1.5" aria-label="Search filters">
+            {tokens.map((chip) => (
+              <Badge
+                key={`${chip.key}:${chip.rawValue}`}
+                onRemove={() => removeToken(chip)}
+                removeLabel={`Remove ${chip.key}:${chip.rawValue}`}
+              >
+                {chip.key}:{chip.rawValue}
+              </Badge>
+            ))}
+          </div>
+        )}
 
         {/* AI search info */}
         {searchMode === 'ai' && !noQuery && (

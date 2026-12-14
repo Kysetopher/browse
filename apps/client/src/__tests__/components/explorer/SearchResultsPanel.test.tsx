@@ -11,6 +11,8 @@ const mockClearSearch = vi.fn();
 vi.mock('@/hooks/use-live-search', () => ({
   useLiveSearch: vi.fn(() => ({
     query: '',
+    tokens: [],
+    removeToken: vi.fn(),
     setQuery: mockSetQuery,
     groupedResults: [],
     isSearching: false,
@@ -84,6 +86,8 @@ describe('SearchResultsPanel', () => {
       const { useLiveSearch } = await import('@/hooks/use-live-search');
       (useLiveSearch as unknown).mockReturnValue({
         query: 'test',
+        tokens: [],
+        removeToken: vi.fn(),
         setQuery: mockSetQuery,
         groupedResults: [
           {

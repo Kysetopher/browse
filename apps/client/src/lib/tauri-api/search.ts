@@ -5,11 +5,12 @@ import type {
   TokenIndex,
   TokenizerSettings,
   GrepSearchMatch,
+  FoundFile,
 } from '../tauri-api-types';
 
 // ── Basic search ────────────────────────────────────────────────────────────
 
-export const findFiles = async (pattern: string, searchPath: string): Promise<string[]> =>
+export const findFiles = async (pattern: string, searchPath: string): Promise<FoundFile[]> =>
   await transport('find_files', { pattern, searchPath });
 
 export const grepSearch = async (

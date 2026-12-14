@@ -886,8 +886,17 @@ mod tests {
     }
 }
 
+/// A file whose name matched a search: where it is, its size and when it changed (seconds), so the search box's
+/// `size:` and `date:` words can narrow the results.
+#[derive(serde::Serialize)]
+pub struct FoundFile {
+    pub path: String,
+    pub size: u64,
+    pub modified: u64,
+}
+
 #[command]
-pub async fn find_files(pattern: String, search_path: String) -> Result<Vec<String>, String> {
+pub async fn find_files(pattern: String, search_path: String) -> Result<Vec<FoundFile>, String> {
     validate_file_path(&search_path)?;
     let root = PathBuf::from(&search_path);
     if !root.exists() || !root.is_dir() {
@@ -903,11 +912,19 @@ pub async fn find_files(pattern: String, search_path: String) -> Result<Vec<Stri
             .into_iter()
             .filter_map(|p| {
                 let name = p.file_name()?.to_string_lossy().to_lowercase();
-                if name.contains(&pattern_lower) {
-                    Some(p.to_string_lossy().to_string())
-                } else {
-                    None
+                if !name.contains(&pattern_lower) {
+                    return None;
                 }
+                // size and time only for matches (the walk itself stays as cheap as before)
+                let meta = std::fs::metadata(&p).ok();
+                Some(FoundFile {
+                    path: p.to_string_lossy().to_string(),
+                    size: meta.as_ref().map(|m| m.len()).unwrap_or(0),
+                    modified: meta
+                        .and_then(|m| m.modified().ok())
+                        .map(crate::operations::types::system_time_to_timestamp)
+                        .unwrap_or(0),
+                })
             })
             .collect())
     })
