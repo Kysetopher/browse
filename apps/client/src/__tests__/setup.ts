@@ -17,30 +17,6 @@ vi.mock('react-i18next', () => ({
   initReactI18next: { type: '3rdParty', init: vi.fn() },
 }));
 
-// Mock lucide-react with a Proxy that auto-generates mock icons for any name
-vi.mock('lucide-react', () => {
-  const createMockIcon = (name: string) => {
-    const MockIcon = (props: Record<string, unknown>) =>
-      React.createElement('svg', { 'data-testid': `icon-${name}`, ...props });
-    MockIcon.displayName = name;
-    return MockIcon;
-  };
-
-  // Not a thenable: vitest awaits mock modules, and a `then` export would hang every import.
-  return new Proxy({} as Record<string, unknown>, {
-    has: (_target, prop) => prop !== 'then',
-    get: (_target, prop: string) => {
-      if (prop === 'then') return undefined;
-      if (prop === '__esModule') return true;
-      if (prop === 'default') return {};
-      if (prop === 'createLucideIcon') {
-        return (name: string) => createMockIcon(name);
-      }
-      return createMockIcon(prop);
-    },
-  });
-});
-
 // Prevent any Tauri API access during tests by setting up global environment
 (global as unknown).__TAURI__ = undefined;
 (window as unknown as Record<string, unknown>).__TAURI__ = undefined;

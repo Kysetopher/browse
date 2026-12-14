@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { HardDrive, ArrowUpFromLine, Laptop, Server, Usb, Disc } from 'lucide-react';
-import { SidebarSection } from '@chris/ui';
+import { Icon, type IconName, SidebarSection } from '@chris/ui';
 import ResizeGrip from './ResizeGrip';
 import { TauriAPI } from '@/lib/tauri-api';
 import type { DriveEntry } from '@/lib/tauri-api/system';
@@ -12,12 +11,12 @@ type Drive = DriveEntry;
 
 /** One icon per kind of drive: the system disk, internal SSD/NVMe, spinning disk, USB stick, disc. */
 const KIND_ICONS = {
-  system: Laptop,
-  nvme: Server,
-  ssd: Server,
-  hdd: HardDrive,
-  usb: Usb,
-  optical: Disc,
+  system: 'laptop',
+  nvme: 'server',
+  ssd: 'server',
+  hdd: 'hard-drive',
+  usb: 'usb',
+  optical: 'disc',
 } as const;
 const KIND_NAMES: Record<string, string> = {
   system: 'System disk',
@@ -135,10 +134,11 @@ const SidebarDrives = ({
             >
               <div className="flex items-center">
                 {(() => {
-                  const KindIcon = KIND_ICONS[drive.kind as keyof typeof KIND_ICONS] ?? HardDrive;
+                  const kindIcon: IconName =
+                    KIND_ICONS[drive.kind as keyof typeof KIND_ICONS] ?? 'hard-drive';
                   return (
-                    <KindIcon
-                      size={15}
+                    <Icon
+                      name={kindIcon}
                       className="text-muted-foreground mr-2.5 flex-shrink-0"
                       aria-hidden="true"
                     />
@@ -178,7 +178,7 @@ const SidebarDrives = ({
                   title={t('drives.eject')}
                   aria-label={t('drives.eject')}
                 >
-                  <ArrowUpFromLine size={12} />
+                  <Icon name="arrow-up-from-line" size="sm" />
                 </button>
               )}
           </div>

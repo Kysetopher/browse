@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { HardDrive } from 'lucide-react';
-import { SidebarSection, Spinner } from '@chris/ui';
+import { Icon, SidebarSection, Spinner } from '@chris/ui';
 import { FileEntry, TauriAPI } from '@/lib/tauri-api';
 import { PATH_SEPARATOR, ROOT_PATH } from '@/lib/constants';
 import { useTranslation } from 'react-i18next';
@@ -269,7 +268,11 @@ const SidebarFileTree = ({
                   />
                 </svg>
               </button>
-              <HardDrive size={14} className="text-muted-foreground mr-1 flex-shrink-0" />
+              <Icon
+                name="hard-drive"
+                size="sm"
+                className="text-muted-foreground mr-1 flex-shrink-0"
+              />
               <span className="truncate">{rootPath}</span>
             </div>
 

@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, X, Pin, Maximize2, Minimize2, Link, Unlink } from 'lucide-react';
 import type { TabItem } from '@/types/split-view';
 import type { CrossTabSelection } from '@/hooks/use-cross-tab-selection';
 import { useCrossTabSelectionContext } from '@/contexts/CrossTabSelectionContext';
 import { getTabIcon } from '@/lib/tab-utils';
 import type { PaneSyncMode } from '@/hooks/use-pane-sync';
+import { Icon } from '@chris/ui';
 
 interface PaneTabBarProps {
   groupId: string;
@@ -458,7 +458,7 @@ const PaneTabBar = ({
       {/* Tabs */}
       <div style={{ flex: 1, display: 'flex', overflowX: 'auto', minWidth: 0 }}>
         {sortedTabs.map((tab, index) => {
-          const TabIcon = getTabIcon(tab);
+          const tabIcon = getTabIcon(tab);
           const isActive = activeTabId === tab.id;
           const isPinned = !!tab.isPinned;
           const isDropTarget = dropIndex === index && dragIndex !== null && dragIndex !== index;
@@ -546,10 +546,11 @@ const PaneTabBar = ({
               )}
 
               {/* Pin icon for pinned tabs */}
-              {isPinned && <Pin size={10} style={pinIconStyle} />}
+              {isPinned && <Icon name="pin" size="sm" style={pinIconStyle} />}
 
-              <TabIcon
-                size={13}
+              <Icon
+                name={tabIcon}
+                size="sm"
                 style={{
                   marginRight: 6,
                   flexShrink: 0,
@@ -618,7 +619,7 @@ const PaneTabBar = ({
                     (e.currentTarget as HTMLElement).style.color = 'var(--color-muted-foreground)';
                   }}
                 >
-                  <X size={12} />
+                  <Icon name="x" size="sm" />
                 </button>
               )}
             </div>
@@ -652,7 +653,7 @@ const PaneTabBar = ({
           }}
           title={t('splitView.newTab')}
         >
-          <Plus size={14} />
+          <Icon name="plus" size="sm" />
         </button>
         {/* Sync navigation toggle — only shown when multiple panes exist */}
         {hasMultiplePanes && onTogglePaneSync && (
@@ -703,7 +704,7 @@ const PaneTabBar = ({
                 : t('splitView.syncNavOffTitle')
             }
           >
-            {paneSyncEnabled ? <Link size={14} /> : <Unlink size={14} />}
+            {paneSyncEnabled ? <Icon name="link" size="sm" /> : <Icon name="unlink" size="sm" />}
           </button>
         )}
         {canClose && (
@@ -731,7 +732,11 @@ const PaneTabBar = ({
             }}
             title={isMaximized ? t('splitView.restorePane') : t('splitView.maximizePane')}
           >
-            {isMaximized ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+            {isMaximized ? (
+              <Icon name="minimize-2" size="sm" />
+            ) : (
+              <Icon name="maximize-2" size="sm" />
+            )}
           </button>
         )}
         {canClose && (
@@ -758,7 +763,7 @@ const PaneTabBar = ({
             }}
             title={t('splitView.closePane')}
           >
-            <X size={14} />
+            <Icon name="x" size="sm" />
           </button>
         )}
       </div>

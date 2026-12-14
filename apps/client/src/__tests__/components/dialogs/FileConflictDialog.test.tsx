@@ -3,12 +3,6 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { FileConflictDialog } from '@/components/dialogs/FileConflictDialog';
 
-vi.mock('lucide-react', () => ({
-  Replace: ({ className }: { className?: string }) => (
-    <span data-testid="replace-icon" className={className} />
-  ),
-}));
-
 // Icons come from @chris/ui's <Icon name>; stub it so tests can see which one rendered.
 vi.mock('@chris/ui', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@chris/ui')>()),

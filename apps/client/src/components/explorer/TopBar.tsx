@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
-import { X } from 'lucide-react';
 import type { TabItem } from '@/types/split-view';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '@chris/ui';
 
 export interface TopBarHandle {
   // Retained for API compatibility — search now lives in the sidebar
@@ -172,7 +172,7 @@ const TopBar = React.memo(
                   }}
                   title={t('topBar.clearSelectionDesc')}
                 >
-                  <X size={12} />
+                  <Icon name="x" size="sm" />
                   {t('topBar.clearSelection')}
                 </button>
               )}

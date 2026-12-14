@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { LayoutGrid, Eye, FileText, FolderOpen } from 'lucide-react';
 import { Toggle, SelectField, SettingRow, SectionTitle, Divider, type AppSettings } from './shared';
 
 interface ExplorerSettingsProps {
@@ -20,7 +19,7 @@ const ExplorerSettings = ({ settings, updateSetting }: ExplorerSettingsProps) =>
     <div className="space-y-1">
       <SectionTitle title={t('settings.explorer.display')} />
       <SettingRow
-        icon={LayoutGrid}
+        icon={'layout-grid'}
         label={t('settings.explorer.defaultView')}
         description={t('settings.explorer.defaultViewDesc')}
       >
@@ -32,7 +31,7 @@ const ExplorerSettings = ({ settings, updateSetting }: ExplorerSettingsProps) =>
         />
       </SettingRow>
       <SettingRow
-        icon={Eye}
+        icon={'eye'}
         label={t('settings.explorer.showHidden')}
         description={t('settings.explorer.showHiddenDesc')}
       >
@@ -44,7 +43,7 @@ const ExplorerSettings = ({ settings, updateSetting }: ExplorerSettingsProps) =>
         />
       </SettingRow>
       <SettingRow
-        icon={FileText}
+        icon={'file-text'}
         label={t('settings.explorer.fileExtensions')}
         description={t('settings.explorer.fileExtensionsDesc')}
       >
@@ -56,7 +55,7 @@ const ExplorerSettings = ({ settings, updateSetting }: ExplorerSettingsProps) =>
         />
       </SettingRow>
       <SettingRow
-        icon={FolderOpen}
+        icon={'folder-open'}
         label={t('settings.explorer.autoFolderSizes')}
         description={t('settings.explorer.autoFolderSizesDesc')}
       >
@@ -71,7 +70,7 @@ const ExplorerSettings = ({ settings, updateSetting }: ExplorerSettingsProps) =>
       <Divider />
       <SectionTitle title={t('settings.explorer.preview')} />
       <SettingRow
-        icon={FileText}
+        icon={'file-text'}
         label={t('settings.explorer.markdownPreview')}
         description={t('settings.explorer.markdownPreviewDesc')}
       >

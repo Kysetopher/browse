@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { FolderInput, ShieldAlert } from 'lucide-react';
 import type { FileEntry } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
 import {
@@ -41,8 +40,10 @@ type OpIcon = IconName | 'folder-input' | 'shield-alert';
 
 const OpIconView = ({ icon, className }: { icon: OpIcon; className?: string }) => {
   // "folder-input" and "shield-alert" are not in @chris/ui's icon set.
-  if (icon === 'folder-input') return <FolderInput className={`size-icon ${className ?? ''}`} />;
-  if (icon === 'shield-alert') return <ShieldAlert className={`size-icon ${className ?? ''}`} />;
+  if (icon === 'folder-input')
+    {return <Icon name="folder-input" className={`size-icon ${className ?? ''}`} />;}
+  if (icon === 'shield-alert')
+    {return <Icon name="shield-alert" className={`size-icon ${className ?? ''}`} />;}
   return <Icon name={icon} className={className} />;
 };
 

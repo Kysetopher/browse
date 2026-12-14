@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useToast } from '@/hooks/use-toast';
 import { TauriAPI, type ExtractionOptions, type ArchiveInfo } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
-import { FolderOpen } from 'lucide-react';
 import {
   Button,
   Checkbox,
@@ -375,7 +374,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
                     aria-label={t('dialogs.extract.outputDir')}
                   >
                     {/* "folder-open" is not in @chris/ui's icon set. */}
-                    <FolderOpen className="size-icon" />
+                    <Icon name="folder-open" className="size-icon" />
                   </Button>
                 </div>
               </div>

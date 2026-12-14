@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileTag, type FileNote } from '@/lib/tauri-api';
-import { StickyNote, Tag } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -10,6 +9,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  Icon,
   ProgressBar,
   Spinner,
   Tabs,
@@ -322,7 +322,7 @@ const BatchMetadataDialog = React.memo(
           <DialogHeader>
             <div className="flex items-center gap-2">
               {/* "tag" is not in @chris/ui's icon set. */}
-              <Tag className="size-icon text-muted-foreground" aria-hidden />
+              <Icon name="tag" className="size-icon text-muted-foreground" aria-hidden />
               <div>
                 <DialogTitle className="text-base">{t('dialogs.batchMetadata.title')}</DialogTitle>
                 <DialogDescription className="text-muted-foreground text-xs">
@@ -378,12 +378,12 @@ const BatchMetadataDialog = React.memo(
               <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as ActiveTab)}>
                 <TabsList>
                   <TabsTrigger value="tags">
-                    <Tag className="size-icon-sm" aria-hidden />
+                    <Icon name="tag" className="size-icon-sm" aria-hidden />
                     {t('dialogs.batchMetadata.tabTags')}
                   </TabsTrigger>
                   <TabsTrigger value="notes">
                     {/* "sticky-note" is not in @chris/ui's icon set. */}
-                    <StickyNote className="size-icon-sm" aria-hidden />
+                    <Icon name="sticky-note" className="size-icon-sm" aria-hidden />
                     {t('dialogs.batchMetadata.tabNotes')}
                   </TabsTrigger>
                 </TabsList>

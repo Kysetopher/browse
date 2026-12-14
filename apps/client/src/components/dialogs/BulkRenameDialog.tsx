@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { ListEnd } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -9,6 +8,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  Icon,
 } from '@chris/ui';
 import type { FileEntry } from '@/lib/tauri-api';
 import { useBulkRename } from '@/hooks/use-bulk-rename';
@@ -42,7 +42,7 @@ const BulkRenameDialog = ({ isOpen, onClose, files, onComplete }: BulkRenameDial
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {/* "list-end" is not in @chris/ui's icon set. */}
-            <ListEnd className="size-icon text-foreground" />
+            <Icon name="list-end" className="size-icon text-foreground" />
             {t('dialogs.bulkRename.title')}
           </DialogTitle>
           <DialogDescription>

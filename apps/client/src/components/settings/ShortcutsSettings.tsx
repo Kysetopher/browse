@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard } from 'lucide-react';
 import KeyboardShortcutsSettings from '@/components/KeyboardShortcutsSettings';
 import {
   isVimModeEnabled,
@@ -30,7 +29,7 @@ const ShortcutsSettingsPanel = () => {
     <div className="space-y-1">
       <SectionTitle title={t('settings.shortcuts.inputMode')} />
       <SettingRow
-        icon={Keyboard}
+        icon={'keyboard'}
         label={t('settings.shortcuts.vimMode')}
         description={t('settings.shortcuts.vimModeDesc')}
       >
@@ -39,7 +38,7 @@ const ShortcutsSettingsPanel = () => {
       {vimModeEnabled && (
         <>
           <SettingRow
-            icon={Keyboard}
+            icon={'keyboard'}
             label={t('settings.shortcuts.vimLearningMode')}
             description={t('settings.shortcuts.vimLearningModeDesc')}
           >

@@ -3,16 +3,6 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import NavigationBar from '@/components/explorer/NavigationBar';
 
-// Mock lucide-react icons - use non-conflicting text in icon mocks
-vi.mock('lucide-react', () => ({
-  ChevronRight: () => <span data-testid="chevron-right">&gt;</span>,
-  Pencil: () => <span data-testid="pencil-icon" />,
-  HardDrive: () => <span data-testid="hard-drive-icon" />,
-  Home: () => <span data-testid="home-icon" />,
-  Trash2: () => <span data-testid="trash-icon" />,
-  Folder: () => <span data-testid="folder-icon" />,
-}));
-
 vi.mock('@/lib/constants', () => ({
   PATH_SEPARATOR: '\\',
   isWindows: true,

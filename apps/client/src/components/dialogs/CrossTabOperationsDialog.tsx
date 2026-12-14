@@ -1,6 +1,5 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Move } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -237,7 +236,7 @@ const CrossTabOperationsDialog = ({
         <DialogFooter className="flex-wrap justify-start">
           <Button variant="primary" onClick={handleMoveAll} disabled={destDisabled}>
             {/* "move" is not in @chris/ui's icon set. */}
-            <Move className="size-icon" aria-hidden />
+            <Icon name="move" className="size-icon" aria-hidden />
             {t('dialogs.crossTab.moveAll')}
           </Button>
           <Button icon="copy" onClick={handleCopyAll} disabled={destDisabled}>

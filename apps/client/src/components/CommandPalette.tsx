@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo, useDeferredValue } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { TauriAPI, SearchResult, RecentFile } from '@/lib/tauri-api';
-import { File, Folder } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Kbd } from '@chris/ui';
+import { Icon, Kbd } from '@chris/ui';
 import {
   loadHistory,
   addToHistory,
@@ -618,7 +617,9 @@ const CommandPaletteInner = ({
             onClick={() => executeItem(row.itemIndex)}
             onMouseEnter={() => setSelectedIndex(row.itemIndex)}
           >
-            <span style={iconWrapStyle}>{isDir ? <Folder size={14} /> : <File size={14} />}</span>
+            <span style={iconWrapStyle}>
+              {isDir ? <Icon name="folder" size="sm" /> : <Icon name="file" size="sm" />}
+            </span>
             <span style={fileNameContainerStyle}>
               <span style={fileNameStyle}>{rf.name}</span>
               <span style={filePathStyle}>{parentPath}</span>
@@ -641,7 +642,9 @@ const CommandPaletteInner = ({
             onClick={() => executeItem(row.itemIndex)}
             onMouseEnter={() => setSelectedIndex(row.itemIndex)}
           >
-            <span style={iconWrapStyle}>{isDir ? <Folder size={14} /> : <File size={14} />}</span>
+            <span style={iconWrapStyle}>
+              {isDir ? <Icon name="folder" size="sm" /> : <Icon name="file" size="sm" />}
+            </span>
             <span style={fileNameContainerStyle}>
               <span style={fileNameStyle}>{result.filename}</span>
               <span style={filePathStyle}>{parentPath}</span>

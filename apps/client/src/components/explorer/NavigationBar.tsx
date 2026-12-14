@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { PathBar, type PathBarStatus, type PathSuggestion } from '@chris/ui';
-import { ArrowLeft, ArrowRight, ArrowUp, Home, Trash2, HardDrive } from 'lucide-react';
+import { Icon, PathBar, type PathBarStatus, type PathSuggestion } from '@chris/ui';
 import { PATH_SEPARATOR, isWindows } from '@/lib/constants';
 import { TauriAPI } from '@/lib/tauri-api';
 import { useTranslation } from 'react-i18next';
@@ -24,8 +23,8 @@ const SPECIAL_PATHS_CONFIG: Record<
   string,
   { labelKey: string; label?: string; icon: React.ReactNode }
 > = {
-  'browse://home': { labelKey: 'navigation.home', icon: <Home size={14} /> },
-  'browse://trash': { labelKey: 'navigation.trash', icon: <Trash2 size={14} /> },
+  'browse://home': { labelKey: 'navigation.home', icon: <Icon name="home" size="sm" /> },
+  'browse://trash': { labelKey: 'navigation.trash', icon: <Icon name="trash-2" size="sm" /> },
 };
 
 const AUTOCOMPLETE_DEBOUNCE_MS = 200;
@@ -204,7 +203,7 @@ const NavigationBar = ({
       ? {
           labelKey: '',
           label: currentPath.slice('browse://drive/'.length),
-          icon: <HardDrive size={14} />,
+          icon: <Icon name="hard-drive" size="sm" />,
         }
       : undefined);
 
@@ -243,7 +242,7 @@ const NavigationBar = ({
           title={t('topBar.goBack')}
           aria-label={t('topBar.goBack')}
         >
-          <ArrowLeft size={14} />
+          <Icon name="arrow-left" size="sm" />
         </button>
       )}
       {onForward && (
@@ -254,7 +253,7 @@ const NavigationBar = ({
           title={t('topBar.goForward')}
           aria-label={t('topBar.goForward')}
         >
-          <ArrowRight size={14} />
+          <Icon name="arrow-right" size="sm" />
         </button>
       )}
       {onUp && (
@@ -264,7 +263,7 @@ const NavigationBar = ({
           title={t('topBar.goUp')}
           aria-label={t('topBar.goUp')}
         >
-          <ArrowUp size={14} />
+          <Icon name="arrow-up" size="sm" />
         </button>
       )}
       <PathBar

@@ -44,6 +44,7 @@ Do NOT run the full test suite unless asked. Prefer running single test files fo
 - **State**: React hooks + localStorage (`xplorer:settings` key). No Redux/Zustand.
 - **Routing**: wouter (not react-router). Protocol URLs: `xplorer://home`, `xplorer://trash`, etc.
 - **No extension system**: there are no plug-ins; features are built directly into the app.
+- **Shared components**: use `@chris/ui` (Button, Menu, Input, Slider, Kbd, Spinner, …) instead of hand-building one. Icons are `<Icon name="folder" />` from `@chris/ui` (Lucide names, never `lucide-react`); a name the library doesn't bundle yet goes in `~/src/ui/scripts/icons.txt` (`npm run icons` there).
 
 ## Code style
 
@@ -83,9 +84,8 @@ Do NOT run the full test suite unless asked. Prefer running single test files fo
 ## Testing
 
 - Vitest + jsdom. Tests in `apps/client/src/__tests__/`.
-- Setup at `apps/client/src/__tests__/setup.ts` mocks Tauri APIs, lucide-react, wouter, react-i18next.
+- Setup at `apps/client/src/__tests__/setup.ts` mocks Tauri APIs, wouter, react-i18next.
 - Mock `t()` returns last dot-segment of key: `t('sidebar.home')` -> `"home"`.
-- When adding new lucide-react icons to components, add them to the mock in setup.ts.
 
 ## Commits
 

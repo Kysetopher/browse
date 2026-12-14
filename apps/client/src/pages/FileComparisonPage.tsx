@@ -6,7 +6,7 @@ import {
   type ComparisonOptions,
   type SideBySideLine,
 } from '@/lib/file-comparison';
-import { RefreshCw, AlertTriangle } from 'lucide-react';
+import { Icon } from '@chris/ui';
 import {
   getLanguageFromPath,
   detectHunks,
@@ -176,7 +176,8 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-          <RefreshCw
+          <Icon
+            name="refresh-cw"
             style={{
               width: 24,
               height: 24,
@@ -203,7 +204,8 @@ const FileComparisonPage = ({ file1Path, file2Path, onError }: FileComparisonPag
         }}
       >
         <div style={{ textAlign: 'center' }}>
-          <AlertTriangle
+          <Icon
+            name="alert-triangle"
             style={{
               width: 40,
               height: 40,

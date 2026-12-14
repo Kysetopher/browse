@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/hooks/use-toast';
 import { TauriAPI } from '@/lib/tauri-api';
-import { Link2 } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -123,7 +122,7 @@ const CreateSymlinkDialog = ({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {/* "link-2" is not in @chris/ui's icon set. */}
-            <Link2 className="size-icon text-foreground" />
+            <Icon name="link-2" className="size-icon text-foreground" />
             {t('dialogs.symlink.title')}
           </DialogTitle>
           <DialogDescription className="truncate text-xs" title={targetPath}>

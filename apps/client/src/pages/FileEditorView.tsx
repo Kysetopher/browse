@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { transport } from '@/lib/transport';
 import { TauriAPI } from '@/lib/tauri-api';
 import { getFileExtension } from '@/lib/editable-files';
-import { Save, RotateCcw, WrapText, Copy, Check } from 'lucide-react';
 import { COPY_FEEDBACK_MS } from '@/lib/constants';
+import { Icon } from '@chris/ui';
 
 interface FileEditorViewProps {
   filePath: string;
@@ -197,7 +197,11 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
             className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed rounded p-1.5 transition-colors active:transition-none"
             title={t('pages.editor.titleCopyContents')}
           >
-            {copied ? <Check size={15} className="text-muted-foreground" /> : <Copy size={15} />}
+            {copied ? (
+              <Icon name="check" className="text-muted-foreground" />
+            ) : (
+              <Icon name="copy" />
+            )}
           </button>
           <button
             onClick={() => setWordWrap(!wordWrap)}
@@ -208,7 +212,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
             }`}
             title={t('pages.editor.titleToggleWordWrap')}
           >
-            <WrapText size={15} />
+            <Icon name="wrap-text" />
           </button>
           <button
             onClick={handleRevert}
@@ -216,7 +220,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
             className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed rounded p-1.5 transition-colors active:transition-none disabled:opacity-30"
             title={t('pages.editor.titleRevertChanges')}
           >
-            <RotateCcw size={15} />
+            <Icon name="rotate-ccw" />
           </button>
           <button
             onClick={handleSave}
@@ -224,7 +228,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
             className="hover:bg-hover text-muted-foreground hover:text-foreground active:bg-pressed rounded p-1.5 transition-colors active:transition-none disabled:opacity-30"
             title={t('pages.editor.titleSave')}
           >
-            <Save size={15} />
+            <Icon name="save" />
           </button>
         </div>
       </div>

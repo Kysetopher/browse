@@ -1,3 +1,4 @@
+import { Icon, type IconName } from '@chris/ui';
 import React from 'react';
 import i18n from '@/i18n';
 import { FileEntry, TauriAPI } from '@/lib/tauri-api';
@@ -9,64 +10,11 @@ import { toast } from '@/hooks/use-toast';
 import { getRecentEntries, type ClipboardEntry } from '@/hooks/use-clipboard-history';
 import type { SortField } from '@/lib/utils';
 import { shouldShowMenuItem } from '@/lib/context-menu-rules';
-import {
-  FolderOpen,
-  ExternalLink,
-  Wrench,
-  Copy,
-  Scissors,
-  Clipboard,
-  Pencil,
-  PencilLine,
-  Trash2,
-  Package,
-  Scale,
-  Bookmark,
-  BarChart3,
-  MapPin,
-  Terminal,
-  Tag,
-  StickyNote,
-  MessageSquare,
-  Database,
-  Settings,
-  Eye,
-  LayoutGrid,
-  Grid3X3,
-  Grid2X2,
-  List,
-  Table,
-  ArrowUpDown,
-  ArrowDownAZ,
-  ArrowUpAZ,
-  Calendar,
-  HardDrive,
-  RefreshCw,
-  Plus,
-  FolderClosed,
-  FileText,
-  CheckSquare,
-  RotateCcw,
-  Lock,
-  Unlock,
-  ShieldAlert,
-  CopyPlus,
-  ClipboardCopy,
-  Pin,
-  FilePlus2,
-  ClipboardList,
-  Link2,
-  FileCode2,
-  FolderSync,
-  MoreHorizontal,
-  Fingerprint,
-  type LucideIcon,
-} from 'lucide-react';
 export type { ContextMenuItem } from '@/components/ui/ContextMenu';
 
 // Helper to create a context menu icon element
-const mi = (Icon: LucideIcon): React.ReactNode =>
-  React.createElement(Icon, { size: 14, className: 'inline-block' });
+const mi = (name: IconName): React.ReactNode =>
+  React.createElement(Icon, { name, size: 'sm', className: 'inline-block' });
 
 export interface ContextMenuAction {
   openInNewTab: (file: FileEntry) => void;
@@ -204,7 +152,7 @@ export class ContextMenuFactory {
       return {
         id: `paste-history-${entry.id}`,
         label,
-        icon: entry.operation === 'cut' ? mi(Scissors) : mi(Copy),
+        icon: entry.operation === 'cut' ? mi('scissors') : mi('copy'),
         action: () => {
           if (this.actions.pasteFromHistory) {
             this.actions.pasteFromHistory(targetPath, entry);
@@ -216,7 +164,7 @@ export class ContextMenuFactory {
     return {
       id: 'paste-recent',
       label: i18n.t('contextMenu.pasteRecent'),
-      icon: mi(ClipboardList),
+      icon: mi('clipboard-list'),
       submenu,
     };
   }
@@ -239,7 +187,7 @@ export class ContextMenuFactory {
       items.push({
         id: 'open',
         label: i18n.t('contextMenu.open'),
-        icon: mi(FolderOpen),
+        icon: mi('folder-open'),
         action: () => this.actions.openFile(file),
       });
 
@@ -248,7 +196,7 @@ export class ContextMenuFactory {
         items.push({
           id: 'open-default-app',
           label: i18n.t('contextMenu.openInDefaultApp'),
-          icon: mi(ExternalLink),
+          icon: mi('external-link'),
           action: () => {
             TauriAPI.openFile(file.path).catch((error) =>
               toast({
@@ -266,7 +214,7 @@ export class ContextMenuFactory {
         items.push({
           id: 'open-new-tab',
           label: i18n.t('contextMenu.openInNewTab'),
-          icon: mi(ExternalLink),
+          icon: mi('external-link'),
           action: () => this.actions.openInNewTab(file),
         });
       }
@@ -275,7 +223,7 @@ export class ContextMenuFactory {
         items.push({
           id: 'open-in-editor',
           label: i18n.t('contextMenu.edit'),
-          icon: mi(Pencil),
+          icon: mi('pencil'),
           action: () => this.actions.openInEditor(file),
         });
       }
@@ -289,7 +237,7 @@ export class ContextMenuFactory {
       label: isMultiSelect
         ? i18n.t('contextMenu.cutItems', { count: selectedFiles.size })
         : i18n.t('contextMenu.cut'),
-      icon: mi(Scissors),
+      icon: mi('scissors'),
       shortcut: 'Ctrl+X',
       action: () => {
         const filesToCut = isMultiSelect ? selectedFilesList.map(entryFromPath) : [file];
@@ -303,7 +251,7 @@ export class ContextMenuFactory {
       label: isMultiSelect
         ? i18n.t('contextMenu.copyItems', { count: selectedFiles.size })
         : i18n.t('contextMenu.copy'),
-      icon: mi(Copy),
+      icon: mi('copy'),
       shortcut: 'Ctrl+C',
       action: () => {
         const filesToCopy = isMultiSelect ? selectedFilesList.map(entryFromPath) : [file];
@@ -315,7 +263,7 @@ export class ContextMenuFactory {
     items.push({
       id: 'paste',
       label: i18n.t('contextMenu.paste'),
-      icon: mi(Clipboard),
+      icon: mi('clipboard'),
       shortcut: 'Ctrl+V',
       disabled: !currentClipboard || currentClipboard.files.length === 0,
       action: () => {
@@ -341,7 +289,7 @@ export class ContextMenuFactory {
       label: isMultiSelect
         ? i18n.t('contextMenu.duplicateItems', { count: selectedFiles.size })
         : i18n.t('contextMenu.duplicate'),
-      icon: mi(CopyPlus),
+      icon: mi('copy-plus'),
       shortcut: 'Ctrl+D',
       action: () => {
         const filesToDuplicate = isMultiSelect ? selectedFilesList.map(entryFromPath) : [file];
@@ -356,7 +304,7 @@ export class ContextMenuFactory {
       items.push({
         id: 'rename',
         label: i18n.t('contextMenu.rename'),
-        icon: mi(Pencil),
+        icon: mi('pencil'),
         shortcut: 'F2',
         action: () => this.actions.rename(file),
       });
@@ -366,7 +314,7 @@ export class ContextMenuFactory {
       items.push({
         id: 'bulk-rename',
         label: i18n.t('contextMenu.bulkRename', { count: selectedFiles.size }),
-        icon: mi(PencilLine),
+        icon: mi('pencil-line'),
         action: () => {
           const filesToRename = selectedFilesList.map(entryFromPath);
           this.actions.bulkRename(filesToRename);
@@ -376,7 +324,7 @@ export class ContextMenuFactory {
       items.push({
         id: 'paste-rename',
         label: i18n.t('contextMenu.pasteAndRename', { count: selectedFiles.size }),
-        icon: mi(ClipboardList),
+        icon: mi('clipboard-list'),
         action: () => {
           const filesToRename = selectedFilesList.map(entryFromPath);
           this.actions.openPasteRename(filesToRename);
@@ -389,7 +337,7 @@ export class ContextMenuFactory {
       label: isMultiSelect
         ? i18n.t('contextMenu.deleteItems', { count: selectedFiles.size })
         : i18n.t('contextMenu.delete'),
-      icon: mi(Trash2),
+      icon: mi('trash-2'),
       shortcut: 'Delete',
       action: () => {
         const filesToDelete = isMultiSelect ? selectedFilesList.map(entryFromPath) : [file];
@@ -413,7 +361,7 @@ export class ContextMenuFactory {
           archiveSubmenu.push({
             id: 'compress',
             label: i18n.t('contextMenu.addToArchive'),
-            icon: mi(Package),
+            icon: mi('package'),
             action: () => {
               const filesToCompress = isMultiSelect ? selectedFilesList.map(entryFromPath) : [file];
               this.actions.compressTo(filesToCompress);
@@ -424,14 +372,14 @@ export class ContextMenuFactory {
           archiveSubmenu.push({
             id: 'extract',
             label: i18n.t('contextMenu.extractHere'),
-            icon: mi(FolderOpen),
+            icon: mi('folder-open'),
             action: () => this.actions.extractHere(file),
           });
         }
         items.push({
           id: 'archive',
           label: i18n.t('contextMenu.archive'),
-          icon: mi(Package),
+          icon: mi('package'),
           submenu: archiveSubmenu,
         });
       }
@@ -445,7 +393,7 @@ export class ContextMenuFactory {
       moreItems.push({
         id: 'open-with',
         label: i18n.t('contextMenu.openWith'),
-        icon: mi(Wrench),
+        icon: mi('wrench'),
         action: () => this.actions.openWith(file),
       });
     }
@@ -455,7 +403,7 @@ export class ContextMenuFactory {
       moreItems.push({
         id: 'create-symlink',
         label: i18n.t('contextMenu.createLink'),
-        icon: mi(Link2),
+        icon: mi('link-2'),
         action: () => this.actions.createSymlink(file),
       });
     }
@@ -466,7 +414,7 @@ export class ContextMenuFactory {
       label: isMultiSelect
         ? i18n.t('contextMenu.secureDeleteItems', { count: selectedFiles.size })
         : i18n.t('contextMenu.secureDelete'),
-      icon: mi(ShieldAlert),
+      icon: mi('shield-alert'),
       action: () => {
         const filesToSecureDelete = isMultiSelect ? selectedFilesList.map(entryFromPath) : [file];
         this.actions.secureDelete(filesToSecureDelete);
@@ -480,14 +428,14 @@ export class ContextMenuFactory {
         moreItems.push({
           id: 'decrypt',
           label: i18n.t('contextMenu.decrypt'),
-          icon: mi(Unlock),
+          icon: mi('unlock'),
           action: () => this.actions.decryptFile(file),
         });
       } else {
         moreItems.push({
           id: 'encrypt',
           label: i18n.t('contextMenu.encrypt'),
-          icon: mi(Lock),
+          icon: mi('lock'),
           action: () => this.actions.encryptFile(file),
         });
       }
@@ -500,7 +448,7 @@ export class ContextMenuFactory {
           moreItems.push({
             id: 'unlock-file',
             label: i18n.t('contextMenu.unlockFile'),
-            icon: mi(Unlock),
+            icon: mi('unlock'),
             action: () => this.actions.unlockFile!(file),
           });
         }
@@ -509,7 +457,7 @@ export class ContextMenuFactory {
           moreItems.push({
             id: 'lock-file',
             label: i18n.t('contextMenu.lockFile'),
-            icon: mi(Lock),
+            icon: mi('lock'),
             action: () => this.actions.lockFile!(file),
           });
         }
@@ -527,7 +475,7 @@ export class ContextMenuFactory {
           compareSubmenu.push({
             id: 'compare-selected',
             label: i18n.t('contextMenu.compareSelected'),
-            icon: mi(Scale),
+            icon: mi('scale'),
             action: () => {
               const filesList = selectedFilesList.map(entryFromPath);
               this.actions.compareFiles(filesList[0], filesList[1]);
@@ -538,7 +486,7 @@ export class ContextMenuFactory {
             compareSubmenu.push({
               id: 'compare-with-marked',
               label: i18n.t('contextMenu.compareWith', { name: this.markedForComparison.name }),
-              icon: mi(Scale),
+              icon: mi('scale'),
               action: () => {
                 this.actions.compareFiles(file, this.markedForComparison!);
                 this.clearComparisonMark();
@@ -552,7 +500,7 @@ export class ContextMenuFactory {
               this.markedForComparison?.path === file.path
                 ? i18n.t('contextMenu.unmarkForComparison')
                 : i18n.t('contextMenu.markForComparison'),
-            icon: mi(Bookmark),
+            icon: mi('bookmark'),
             action: () => {
               if (this.markedForComparison?.path === file.path) {
                 this.clearComparisonMark();
@@ -566,7 +514,7 @@ export class ContextMenuFactory {
           compareSubmenu.push({
             id: 'compare-with-other',
             label: i18n.t('contextMenu.compareWithOther'),
-            icon: mi(BarChart3),
+            icon: mi('bar-chart-3'),
             action: () => this.actions.compareFiles(file),
           });
         }
@@ -574,7 +522,7 @@ export class ContextMenuFactory {
         moreItems.push({
           id: 'compare',
           label: i18n.t('contextMenu.compare'),
-          icon: mi(Scale),
+          icon: mi('scale'),
           submenu: compareSubmenu,
         });
       }
@@ -585,7 +533,7 @@ export class ContextMenuFactory {
       moreItems.push({
         id: 'open-terminal',
         label: i18n.t('contextMenu.openInTerminal'),
-        icon: mi(Terminal),
+        icon: mi('terminal'),
         action: () => this.actions.openInTerminal(file.path),
       });
 
@@ -593,7 +541,7 @@ export class ContextMenuFactory {
         moreItems.push({
           id: 'calculate-folder-size',
           label: i18n.t('contextMenu.calculateFolderSize'),
-          icon: mi(HardDrive),
+          icon: mi('hard-drive'),
           action: () => this.actions.calculateFolderSize!(file),
         });
       }
@@ -605,7 +553,7 @@ export class ContextMenuFactory {
           moreItems.push({
             id: 'compare-folders',
             label: i18n.t('contextMenu.compareSelectedFolders'),
-            icon: mi(FolderSync),
+            icon: mi('folder-sync'),
             action: () => {
               this.actions.compareFolders!(selectedPaths[0], selectedPaths[1]);
             },
@@ -614,7 +562,7 @@ export class ContextMenuFactory {
           moreItems.push({
             id: 'compare-folders',
             label: i18n.t('contextMenu.compareFolders'),
-            icon: mi(FolderSync),
+            icon: mi('folder-sync'),
             action: () => {
               this.actions.compareFolders!(file.path, '');
             },
@@ -628,24 +576,24 @@ export class ContextMenuFactory {
       moreItems.push({
         id: 'file-details',
         label: i18n.t('contextMenu.fileDetails'),
-        icon: mi(FileText),
+        icon: mi('file-text'),
         submenu: [
           {
             id: 'details-notes',
             label: i18n.t('contextMenu.notes'),
-            icon: mi(StickyNote),
+            icon: mi('sticky-note'),
             action: () => this.actions.openFileDetails(file, 'notes'),
           },
           {
             id: 'details-annotations',
             label: i18n.t('contextMenu.annotations'),
-            icon: mi(MessageSquare),
+            icon: mi('message-square'),
             action: () => this.actions.openFileDetails(file, 'annotations'),
           },
           {
             id: 'details-metadata',
             label: i18n.t('contextMenu.metadata'),
-            icon: mi(Database),
+            icon: mi('database'),
             action: () => this.actions.openFileDetails(file, 'metadata'),
           },
         ],
@@ -654,21 +602,21 @@ export class ContextMenuFactory {
       moreItems.push({
         id: 'manage-tags',
         label: i18n.t('contextMenu.tags'),
-        icon: mi(Tag),
+        icon: mi('tag'),
         action: () => this.actions.manageTags(file),
       });
 
       moreItems.push({
         id: 'copy-path',
         label: i18n.t('contextMenu.copyPath'),
-        icon: mi(MapPin),
+        icon: mi('map-pin'),
         action: () => this.actions.copyPath(file),
       });
 
       moreItems.push({
         id: 'copy-name',
         label: i18n.t('contextMenu.copyName'),
-        icon: mi(ClipboardCopy),
+        icon: mi('clipboard-copy'),
         action: () => this.actions.copyName(file),
       });
 
@@ -712,7 +660,7 @@ export class ContextMenuFactory {
           moreItems.push({
             id: 'word-count',
             label: 'Word Count',
-            icon: mi(FileText),
+            icon: mi('file-text'),
             action: async () => {
               try {
                 const content = await TauriAPI.readTextFile(file.path);
@@ -735,7 +683,7 @@ export class ContextMenuFactory {
         moreItems.push({
           id: 'calculate-hash',
           label: 'Calculate Hash',
-          icon: mi(Fingerprint),
+          icon: mi('fingerprint'),
           action: async () => {
             try {
               const data = await TauriAPI.readBinaryFile(file.path);
@@ -759,7 +707,7 @@ export class ContextMenuFactory {
         moreItems.push({
           id: 'open-terminal',
           label: i18n.t('contextMenu.openInTerminal'),
-          icon: mi(Terminal),
+          icon: mi('terminal'),
           action: () => {
             const parentDir = file.path.split(/[\\/]/).slice(0, -1).join(PATH_SEPARATOR);
             this.actions.openInTerminal(parentDir);
@@ -774,7 +722,7 @@ export class ContextMenuFactory {
       moreItems.push({
         id: 'batch-metadata',
         label: i18n.t('contextMenu.editMetadata'),
-        icon: mi(Tag),
+        icon: mi('tag'),
         action: () => this.actions.openBatchMetadata!(batchFiles),
       });
     }
@@ -784,7 +732,7 @@ export class ContextMenuFactory {
       moreItems.push({
         id: 'pin-to-sidebar',
         label: i18n.t('contextMenu.pinToSidebar'),
-        icon: mi(Pin),
+        icon: mi('pin'),
         action: () => this.actions.pinToSidebar(file),
       });
     }
@@ -793,7 +741,7 @@ export class ContextMenuFactory {
     moreItems.push({
       id: 'properties',
       label: i18n.t('common.properties'),
-      icon: mi(Settings),
+      icon: mi('settings'),
       shortcut: 'Alt+Enter',
       action: () => this.actions.properties(file),
     });
@@ -803,7 +751,7 @@ export class ContextMenuFactory {
       items.push({
         id: 'more',
         label: i18n.t('contextMenu.more'),
-        icon: mi(MoreHorizontal),
+        icon: mi('more-horizontal'),
         submenu: moreItems,
       });
     }
@@ -830,36 +778,36 @@ export class ContextMenuFactory {
     items.push({
       id: 'view',
       label: i18n.t('contextMenu.view'),
-      icon: mi(Eye),
+      icon: mi('eye'),
       submenu: [
         {
           id: 'view-large',
           label: i18n.t('contextMenu.largeIcons'),
-          icon: mi(LayoutGrid),
+          icon: mi('layout-grid'),
           action: () => this.actions.setViewMode('large'),
         },
         {
           id: 'view-medium',
           label: i18n.t('contextMenu.mediumIcons'),
-          icon: mi(Grid3X3),
+          icon: mi('grid-3x3'),
           action: () => this.actions.setViewMode('medium'),
         },
         {
           id: 'view-small',
           label: i18n.t('contextMenu.smallIcons'),
-          icon: mi(Grid2X2),
+          icon: mi('grid-2x2'),
           action: () => this.actions.setViewMode('small'),
         },
         {
           id: 'view-list',
           label: i18n.t('contextMenu.list'),
-          icon: mi(List),
+          icon: mi('list'),
           action: () => this.actions.setViewMode('list'),
         },
         {
           id: 'view-details',
           label: i18n.t('contextMenu.details'),
-          icon: mi(Table),
+          icon: mi('table'),
           action: () => this.actions.setViewMode('details'),
         },
       ],
@@ -868,43 +816,43 @@ export class ContextMenuFactory {
     items.push({
       id: 'sort',
       label: i18n.t('contextMenu.sortBy'),
-      icon: mi(ArrowUpDown),
+      icon: mi('arrow-up-down'),
       submenu: [
         {
           id: 'sort-name',
           label: i18n.t('contextMenu.name'),
-          icon: mi(ArrowDownAZ),
+          icon: mi('arrow-down-az'),
           action: () => this.actions.setSortBy('name'),
         },
         {
           id: 'sort-date',
           label: i18n.t('contextMenu.dateModified'),
-          icon: mi(Calendar),
+          icon: mi('calendar'),
           action: () => this.actions.setSortBy('dateModified'),
         },
         {
           id: 'sort-size',
           label: i18n.t('contextMenu.size'),
-          icon: mi(HardDrive),
+          icon: mi('hard-drive'),
           action: () => this.actions.setSortBy('size'),
         },
         {
           id: 'sort-type',
           label: i18n.t('contextMenu.type'),
-          icon: mi(Tag),
+          icon: mi('tag'),
           action: () => this.actions.setSortBy('type'),
         },
         { id: 'sort-sep', label: '', separator: true },
         {
           id: 'sort-asc',
           label: i18n.t('contextMenu.ascending'),
-          icon: mi(ArrowUpAZ),
+          icon: mi('arrow-up-az'),
           action: () => this.actions.setSortOrder('asc'),
         },
         {
           id: 'sort-desc',
           label: i18n.t('contextMenu.descending'),
-          icon: mi(ArrowDownAZ),
+          icon: mi('arrow-down-az'),
           action: () => this.actions.setSortOrder('desc'),
         },
       ],
@@ -913,7 +861,7 @@ export class ContextMenuFactory {
     items.push({
       id: 'refresh',
       label: i18n.t('common.refresh'),
-      icon: mi(RefreshCw),
+      icon: mi('refresh-cw'),
       shortcut: 'F5',
       action: () => this.actions.refresh(),
     });
@@ -924,7 +872,7 @@ export class ContextMenuFactory {
     items.push({
       id: 'paste',
       label: i18n.t('contextMenu.paste'),
-      icon: mi(Clipboard),
+      icon: mi('clipboard'),
       shortcut: 'Ctrl+V',
       disabled: !currentClipboard || currentClipboard.files.length === 0,
       action: () => this.actions.paste(currentPath),
@@ -943,26 +891,26 @@ export class ContextMenuFactory {
       {
         id: 'new-folder',
         label: i18n.t('contextMenu.newFolder'),
-        icon: mi(FolderClosed),
+        icon: mi('folder-closed'),
         shortcut: 'Ctrl+Shift+N',
         action: () => this.actions.createFolder(currentPath),
       },
       {
         id: 'new-text-file',
         label: i18n.t('contextMenu.textFile'),
-        icon: mi(FileText),
+        icon: mi('file-text'),
         action: () => this.actions.createNewTextFile(currentPath),
       },
       {
         id: 'new-file',
         label: i18n.t('contextMenu.newFile'),
-        icon: mi(FilePlus2),
+        icon: mi('file-plus-2'),
         action: () => this.actions.createNewFile(currentPath),
       },
       {
         id: 'new-from-template',
         label: i18n.t('contextMenu.fromTemplate'),
-        icon: mi(FileCode2),
+        icon: mi('file-code-2'),
         action: () => this.actions.openTemplatePicker(currentPath),
       },
     ];
@@ -970,7 +918,7 @@ export class ContextMenuFactory {
     items.push({
       id: 'new',
       label: i18n.t('common.new'),
-      icon: mi(Plus),
+      icon: mi('plus'),
       submenu: newSubmenu,
     });
 
@@ -980,7 +928,7 @@ export class ContextMenuFactory {
     items.push({
       id: 'select-all',
       label: i18n.t('contextMenu.selectAll'),
-      icon: mi(CheckSquare),
+      icon: mi('check-square'),
       shortcut: 'Ctrl+A',
       action: () => this.actions.selectAll(),
     });
@@ -988,7 +936,7 @@ export class ContextMenuFactory {
     items.push({
       id: 'invert-selection',
       label: i18n.t('contextMenu.invertSelection'),
-      icon: mi(RotateCcw),
+      icon: mi('rotate-ccw'),
       shortcut: 'Ctrl+Shift+A',
       action: () => this.actions.invertSelection(),
     });
@@ -997,7 +945,7 @@ export class ContextMenuFactory {
       items.push({
         id: 'advanced-selection',
         label: i18n.t('contextMenu.selectBy'),
-        icon: mi(Settings),
+        icon: mi('settings'),
         action: () => this.actions.openAdvancedSelection(),
       });
     }
@@ -1009,7 +957,7 @@ export class ContextMenuFactory {
       items.push({
         id: 'open-terminal',
         label: i18n.t('contextMenu.openInTerminal'),
-        icon: mi(Terminal),
+        icon: mi('terminal'),
         action: () => this.actions.openInTerminal(currentPath),
       });
     }
@@ -1018,7 +966,7 @@ export class ContextMenuFactory {
     items.push({
       id: 'open-recycle-bin',
       label: i18n.t('contextMenu.openRecycleBin'),
-      icon: mi(Trash2),
+      icon: mi('trash-2'),
       action: () => this.actions.openRecycleBin(),
     });
 

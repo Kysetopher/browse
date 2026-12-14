@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { FileCode, Trash2 } from 'lucide-react';
 import { useOpenWithPrefs, type OpenHandler } from '@/hooks/use-open-with-prefs';
 import { SectionTitle, Divider } from './shared';
+import { Icon } from '@chris/ui';
 
 const HANDLER_LABELS: Record<OpenHandler, string> = {
   'browse-editor': 'openWith.browseEditor',
@@ -35,7 +35,7 @@ const FileAssociationsSettings = () => {
                 className="hover:bg-hover/50 active:bg-pressed flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors active:transition-none"
               >
                 <div className="flex items-center gap-3">
-                  <FileCode size={16} className="text-muted-foreground shrink-0" />
+                  <Icon name="file-code" className="text-muted-foreground shrink-0" />
                   <div>
                     <span className="text-foreground text-sm font-medium">.{ext}</span>
                     <span className="text-muted-foreground ml-2 text-xs">
@@ -49,7 +49,7 @@ const FileAssociationsSettings = () => {
                   title={t('settings.fileAssociations.reset')}
                   aria-label={t('settings.fileAssociations.resetExt', { ext })}
                 >
-                  <Trash2 size={14} />
+                  <Icon name="trash-2" size="sm" />
                 </button>
               </div>
             ))}

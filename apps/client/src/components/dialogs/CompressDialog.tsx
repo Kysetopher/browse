@@ -9,7 +9,6 @@ import {
   type FileEntry,
 } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
-import { FolderOpen } from 'lucide-react';
 import {
   Button,
   Checkbox,
@@ -307,7 +306,7 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
                     aria-label={t('dialogs.compress.browseOutputDir')}
                   >
                     {/* "folder-open" is not in @chris/ui's icon set. */}
-                    <FolderOpen className="size-icon" />
+                    <Icon name="folder-open" className="size-icon" />
                   </Button>
                 </div>
               </div>

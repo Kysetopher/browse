@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Bookmark, Pin } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -139,7 +138,7 @@ const PathBookmarksDialog = React.memo(
           <DialogHeader>
             <div className="flex items-center gap-2">
               {/* "bookmark" is not in @chris/ui's icon set. */}
-              <Bookmark className="size-icon text-muted-foreground" aria-hidden />
+              <Icon name="bookmark" className="size-icon text-muted-foreground" aria-hidden />
               <DialogTitle className="text-base">Path Bookmarks</DialogTitle>
             </div>
             <DialogDescription className="sr-only">
@@ -248,7 +247,7 @@ const PathBookmarksDialog = React.memo(
                   id: 'assign',
                   label: 'Assign Current Path',
                   // "pin" is not in @chris/ui's icon set.
-                  icon: <Pin className="size-icon" aria-hidden />,
+                  icon: <Icon name="pin" className="size-icon" aria-hidden />,
                   onSelect: () => handleAssignCurrent(contextMenu.slot),
                 },
                 {

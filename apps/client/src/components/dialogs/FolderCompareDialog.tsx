@@ -4,7 +4,6 @@ import { useToast } from '@/hooks/use-toast';
 import { TauriAPI } from '@/lib/tauri-api';
 import { formatFileSize, formatDate } from '@/lib/utils';
 import { compareFolders, type FolderCompareResult } from '@/lib/folder-compare';
-import { FolderOpen } from 'lucide-react';
 import {
   Badge,
   Button,
@@ -386,7 +385,7 @@ const FolderCompareDialog = ({
             )}
           >
             {/* "folder-open" is not in @chris/ui's icon set; size-icon keeps it at the token size. */}
-            <FolderOpen className="size-icon" aria-hidden />
+            <Icon name="folder-open" className="size-icon" aria-hidden />
           </Button>
         </div>
       </div>

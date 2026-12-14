@@ -5,8 +5,8 @@ import { isEditableFile } from '@/lib/editable-files';
 import type { TabItem } from '@/types/split-view';
 import type { VimModeState } from '@/hooks/use-vim-mode';
 import VimModeIndicator from '@/components/explorer/VimModeIndicator';
-import { GitBranch } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '@chris/ui';
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -426,7 +426,7 @@ const StatusBar = ({ files, selectedFiles, currentPath, activeTab, vimState }: S
               title={gitTooltip || gitInfo.branch}
               aria-label={gitTooltip || gitInfo.branch}
             >
-              <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+              <Icon name="git-branch" className="h-3.5 w-3.5" aria-hidden="true" />
               {gitInfo.branch}
               {totalGitChanges > 0 && (
                 <span

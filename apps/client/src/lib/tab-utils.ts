@@ -1,16 +1,16 @@
-import { FolderClosed, File, FileCode, GitCompareArrows } from 'lucide-react';
+import type { IconName } from '@chris/ui';
 import type { TabItem } from '@/types/split-view';
 
-/** Return the appropriate lucide icon component for a given tab type. */
-export const getTabIcon = (tab: TabItem) => {
+/** The icon (a Lucide name, for the library's Icon) for a given tab type. */
+export const getTabIcon = (tab: TabItem): IconName => {
   switch (tab.type) {
     case 'editor':
-      return FileCode;
+      return 'file-code';
     case 'comparison':
-      return GitCompareArrows;
+      return 'git-compare-arrows';
     case 'folder':
-      return FolderClosed;
+      return 'folder-closed';
     default:
-      return File;
+      return 'file';
   }
 };

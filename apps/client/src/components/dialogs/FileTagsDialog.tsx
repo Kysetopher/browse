@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Tag } from 'lucide-react';
 import { TauriAPI, type FileTag } from '@/lib/tauri-api';
 import {
   Button,
@@ -103,7 +102,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base">
             {/* "tag" is not in @chris/ui's icon set. */}
-            <Tag className="size-icon text-muted-foreground" />
+            <Icon name="tag" className="size-icon text-muted-foreground" />
             {t('dialogs.tags.title')}
           </DialogTitle>
           <DialogDescription className="truncate text-xs" title={filePath}>

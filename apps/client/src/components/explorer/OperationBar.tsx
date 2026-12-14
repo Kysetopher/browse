@@ -1,7 +1,6 @@
 import React from 'react';
-import { Menu } from '@chris/ui';
+import { Icon, Menu } from '@chris/ui';
 import { TauriAPI } from '@/lib/tauri-api';
-import { ChevronDown, BarChart3, Copy, Scissors, Clipboard, Trash2, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { SortField } from '@/lib/utils';
 
@@ -100,7 +99,7 @@ const OperationBar = ({
               title={t('topBar.refresh')}
               aria-label={t('topBar.refresh')}
             >
-              <RefreshCw size={14} />
+              <Icon name="refresh-cw" size="sm" />
             </button>
           )}
           {/* Sort menu */}
@@ -141,7 +140,7 @@ const OperationBar = ({
                 })}
               >
                 <span className="whitespace-nowrap">{sortOptions?.[sortBy]?.name || 'Name'}</span>
-                <ChevronDown size={12} className="opacity-60" />
+                <Icon name="chevron-down" size="sm" className="opacity-60" />
               </button>
             </Menu>
           ) : (
@@ -169,7 +168,7 @@ const OperationBar = ({
             >
               <span className="text-sm">{viewModes[viewMode]?.icon}</span>
               <span className="whitespace-nowrap">{viewModes[viewMode]?.name || 'Grid'}</span>
-              <ChevronDown size={12} className="opacity-60" />
+              <Icon name="chevron-down" size="sm" className="opacity-60" />
             </button>
           </Menu>
           {/* Copy / Cut / Paste / Delete — icon-only, Finder-style */}
@@ -180,7 +179,7 @@ const OperationBar = ({
               className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed rounded p-1 transition-colors active:transition-none disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.copy')}
             >
-              <Copy size={15} />
+              <Icon name="copy" />
             </button>
           )}
           {onCut && (
@@ -190,7 +189,7 @@ const OperationBar = ({
               className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed rounded p-1 transition-colors active:transition-none disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.cut')}
             >
-              <Scissors size={15} />
+              <Icon name="scissors" />
             </button>
           )}
           {onPaste && (
@@ -200,7 +199,7 @@ const OperationBar = ({
               className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed rounded p-1 transition-colors active:transition-none disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.paste')}
             >
-              <Clipboard size={15} />
+              <Icon name="clipboard" />
             </button>
           )}
           <button
@@ -209,7 +208,7 @@ const OperationBar = ({
             className="text-muted-foreground hover:text-bad hover:bg-bad/10 rounded p-1 transition-colors active:opacity-80 active:transition-none disabled:pointer-events-none disabled:opacity-30"
             title={t('contextMenu.delete')}
           >
-            <Trash2 size={15} />
+            <Icon name="trash-2" />
           </button>
 
           {/* Separator */}
@@ -236,7 +235,7 @@ const OperationBar = ({
               }
               aria-pressed={showSizeBadges}
             >
-              <BarChart3 size={14} />
+              <Icon name="bar-chart-3" size="sm" />
               <span className="whitespace-nowrap">{t('operationBar.sizeMap')}</span>
             </button>
           )}

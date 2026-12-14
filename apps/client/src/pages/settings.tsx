@@ -12,7 +12,6 @@ import {
 } from '@chris/ui';
 import { useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, Settings2, FileCode } from 'lucide-react';
 import ShortcutsSettingsPanel from '@/components/settings/ShortcutsSettings';
 import GeneralSettings from '@/components/settings/GeneralSettings';
 import ExplorerSettings from '@/components/settings/ExplorerSettings';
@@ -40,25 +39,25 @@ export const settingsSectionOf = (path: string): SettingsTab => {
   return (SETTINGS_SECTIONS.some((x) => x.id === id) ? id : 'general') as SettingsTab;
 };
 
-type TabDef = { id: SettingsTab; label: string; icon: React.ElementType; description: string };
+type TabDef = { id: SettingsTab; label: string; icon: IconName; description: string };
 
 const buildTabs = (t: (key: string) => string): TabDef[] => [
   {
     id: 'general',
     label: t('settings.tabs.general'),
-    icon: Settings2,
+    icon: 'settings-2',
     description: t('settings.tabs.generalDesc'),
   },
   {
     id: 'file-associations',
     label: t('settings.tabs.fileAssociations'),
-    icon: FileCode,
+    icon: 'file-code',
     description: t('settings.tabs.fileAssociationsDesc'),
   },
   {
     id: 'shortcuts',
     label: t('settings.tabs.shortcuts'),
-    icon: Keyboard,
+    icon: 'keyboard',
     description: t('settings.tabs.shortcutsDesc'),
   },
 ];

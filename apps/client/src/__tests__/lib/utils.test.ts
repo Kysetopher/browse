@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import type { FileEntry, FolderSizeInfo } from '@/lib/tauri-api';
 
 // The global setup.ts mocks @/lib/utils. We need to unmock it so we can test
-// the real implementation. We still need lucide-react mocked (done in setup.ts).
+// the real implementation.
 vi.unmock('@/lib/utils');
 
 import {

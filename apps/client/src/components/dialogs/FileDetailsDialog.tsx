@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, StickyNote } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -128,14 +127,14 @@ const TabBar = ({
       id: 'notes',
       label: 'Notes',
       // "sticky-note" is not in @chris/ui's icon set.
-      icon: <StickyNote className="size-icon-sm" aria-hidden />,
+      icon: <Icon name="sticky-note" className="size-icon-sm" aria-hidden />,
       count: counts.notes,
     },
     {
       id: 'annotations',
       label: 'Annotations',
       // "message-square" is not in @chris/ui's icon set.
-      icon: <MessageSquare className="size-icon-sm" aria-hidden />,
+      icon: <Icon name="message-square" className="size-icon-sm" aria-hidden />,
       count: counts.annotations,
     },
     {

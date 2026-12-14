@@ -15,7 +15,7 @@ export interface PathBookmark {
   path: string;
   /** Optional custom label; defaults to the trailing folder name. */
   label?: string;
-  /** Optional lucide-react icon name for the bookmark (e.g. "Folder", "Star"). */
+  /** Optional text (e.g. an emoji) shown in place of the folder icon. */
   icon?: string;
   /** Epoch-ms timestamp when the bookmark was assigned. */
   assignedAt: number;

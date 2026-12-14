@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/hooks/use-toast';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
-import { ShieldAlert } from 'lucide-react';
 import {
   Button,
   Checkbox,
@@ -154,7 +153,7 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {/* "shield-alert" is not in @chris/ui's icon set. */}
-            <ShieldAlert className="size-icon text-bad" />
+            <Icon name="shield-alert" className="size-icon text-bad" />
             {t('dialogs.secureDelete.title')}
           </DialogTitle>
         </DialogHeader>

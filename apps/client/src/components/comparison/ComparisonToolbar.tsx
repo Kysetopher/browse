@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshCw, FileIcon, Columns, Rows, ChevronsDown, ChevronsUp } from 'lucide-react';
 import type { DiffHunk, ViewMode } from '@/pages/file-comparison-helpers';
+import { Icon } from '@chris/ui';
 
 // ─── Statistics header ───────────────────────────────────────────────────
 interface StatsHeaderProps {
@@ -223,7 +223,7 @@ export const DiffToolbar = ({
           onClick={() => onViewModeChange('side-by-side')}
           title={t('comparison.sideBySideViewTitle')}
         >
-          <Columns style={{ width: 13, height: 13, marginRight: 4 }} />
+          <Icon name="columns" style={{ width: 13, height: 13, marginRight: 4 }} />
           {t('comparison.sideBySide')}
         </button>
         <button
@@ -231,7 +231,7 @@ export const DiffToolbar = ({
           onClick={() => onViewModeChange('unified')}
           title={t('comparison.unifiedViewTitle')}
         >
-          <Rows style={{ width: 13, height: 13, marginRight: 4 }} />
+          <Icon name="rows" style={{ width: 13, height: 13, marginRight: 4 }} />
           {t('comparison.unified')}
         </button>
       </div>
@@ -252,7 +252,7 @@ export const DiffToolbar = ({
             disabled={currentHunkIdx <= 0}
             title={t('comparison.prevChangeTitle')}
           >
-            <ChevronsUp style={{ width: 13, height: 13 }} />
+            <Icon name="chevrons-up" style={{ width: 13, height: 13 }} />
           </button>
           <span
             style={{
@@ -281,14 +281,14 @@ export const DiffToolbar = ({
             disabled={currentHunkIdx >= hunks.length - 1}
             title={t('comparison.nextChangeTitle')}
           >
-            <ChevronsDown style={{ width: 13, height: 13 }} />
+            <Icon name="chevrons-down" style={{ width: 13, height: 13 }} />
           </button>
         </div>
       )}
 
       {/* Refresh */}
       <button style={navBtnStyle} onClick={onRefresh} title={t('comparison.refreshTitle')}>
-        <RefreshCw style={{ width: 13, height: 13 }} />
+        <Icon name="refresh-cw" style={{ width: 13, height: 13 }} />
       </button>
     </div>
   );
@@ -328,7 +328,10 @@ export const FileNameBar = ({
           flexShrink: 0,
         }}
       >
-        <FileIcon style={{ width: 14, height: 14, color: 'var(--color-bad)', flexShrink: 0 }} />
+        <Icon
+          name="file"
+          style={{ width: 14, height: 14, color: 'var(--color-bad)', flexShrink: 0 }}
+        />
         <span style={{ color: 'var(--color-foreground)', fontWeight: 500 }} title={file1.path}>
           {file1.name}
         </span>
@@ -336,7 +339,8 @@ export const FileNameBar = ({
         <span style={{ color: 'var(--color-muted-foreground)', margin: '0 4px' }}>
           {t('comparison.vs')}
         </span>
-        <FileIcon
+        <Icon
+          name="file"
           style={{ width: 14, height: 14, color: 'var(--color-muted-foreground)', flexShrink: 0 }}
         />
         <span style={{ color: 'var(--color-foreground)', fontWeight: 500 }} title={file2.path}>
@@ -369,7 +373,10 @@ export const FileNameBar = ({
           minWidth: 0,
         }}
       >
-        <FileIcon style={{ width: 14, height: 14, color: 'var(--color-bad)', flexShrink: 0 }} />
+        <Icon
+          name="file"
+          style={{ width: 14, height: 14, color: 'var(--color-bad)', flexShrink: 0 }}
+        />
         <span
           style={{
             color: 'var(--color-foreground)',
@@ -397,7 +404,8 @@ export const FileNameBar = ({
           minWidth: 0,
         }}
       >
-        <FileIcon
+        <Icon
+          name="file"
           style={{ width: 14, height: 14, color: 'var(--color-muted-foreground)', flexShrink: 0 }}
         />
         <span

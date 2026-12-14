@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type FileOperationProgress } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
-import { X, Square } from 'lucide-react';
+import { Icon } from '@chris/ui';
 
 const formatSpeed = (bytesPerSecond: number): string => {
   if (bytesPerSecond <= 0) return '—';
@@ -143,14 +143,14 @@ const FileOperationProgressDialog = () => {
                     className="text-muted-foreground hover:text-bad p-0.5 transition-colors active:opacity-70 active:transition-none"
                     title={t('dialogs.fileOp.cancelOperation')}
                   >
-                    <Square size={10} />
+                    <Icon name="square" size="sm" />
                   </button>
                 )}
                 <button
                   onClick={() => dismiss(op.operation_id)}
                   className="text-muted-foreground hover:text-foreground p-0.5 transition-colors active:opacity-70 active:transition-none"
                 >
-                  <X size={12} />
+                  <Icon name="x" size="sm" />
                 </button>
               </div>
             </div>

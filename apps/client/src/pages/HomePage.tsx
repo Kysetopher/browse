@@ -1,9 +1,8 @@
-import { Page } from '@chris/ui';
+import { Icon, type IconName, Page } from '@chris/ui';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TauriAPI, type RecentFile } from '@/lib/tauri-api';
 import { formatFileSize, applyTheme } from '@/lib/utils';
-import { Github as GitHubIcon, Monitor as MonitorIcon, Code as CodeIcon } from 'lucide-react';
 import { isWindows, PATH_SEPARATOR } from '@/lib/constants';
 import { useAllThemes } from '@/lib/theme-registry';
 import { useToast } from '@/hooks/use-toast';
@@ -32,94 +31,6 @@ interface HomePageProps {
 }
 
 // Solid SVG Icon components — filled style for crisp rendering at small sizes
-const FolderIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M19.5 21a3 3 0 003-3v-4.5a3 3 0 00-3-3h-15a3 3 0 00-3 3V18a3 3 0 003 3h15zM1.5 10.146V6a3 3 0 013-3h5.379a2.25 2.25 0 011.59.659l2.122 2.121c.14.141.331.22.53.22H19.5a3 3 0 013 3v1.146A4.483 4.483 0 0019.5 9h-15a4.483 4.483 0 00-3 1.146z" />
-  </svg>
-);
-
-const DocumentIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0016.5 9h-1.875a1.875 1.875 0 01-1.875-1.875V5.25A3.75 3.75 0 009 1.5H5.625zM7.5 15a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5A.75.75 0 017.5 15zm.75 2.25a.75.75 0 000 1.5H12a.75.75 0 000-1.5H8.25z"
-      clipRule="evenodd"
-    />
-    <path d="M12.971 1.816A5.23 5.23 0 0114.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 013.434 1.279 9.768 9.768 0 00-6.963-6.963z" />
-  </svg>
-);
-
-const DownloadIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M12 2.25a.75.75 0 01.75.75v11.69l3.22-3.22a.75.75 0 111.06 1.06l-4.5 4.5a.75.75 0 01-1.06 0l-4.5-4.5a.75.75 0 111.06-1.06l3.22 3.22V3a.75.75 0 01.75-.75zm-9 13.5a.75.75 0 01.75.75v2.25a1.5 1.5 0 001.5 1.5h13.5a1.5 1.5 0 001.5-1.5V16.5a.75.75 0 011.5 0v2.25a3 3 0 01-3 3H5.25a3 3 0 01-3-3V16.5a.75.75 0 01.75-.75z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
-const _SearchIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M10.5 3.75a6.75 6.75 0 100 13.5 6.75 6.75 0 000-13.5zM2.25 10.5a8.25 8.25 0 1114.59 5.28l4.69 4.69a.75.75 0 11-1.06 1.06l-4.69-4.69A8.25 8.25 0 012.25 10.5z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
-const _TerminalIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M2.25 6a3 3 0 013-3h13.5a3 3 0 013 3v12a3 3 0 01-3 3H5.25a3 3 0 01-3-3V6zm3.97 1.28a.75.75 0 011.06 0l3 3a.75.75 0 010 1.06l-3 3a.75.75 0 01-1.06-1.06l2.47-2.47-2.47-2.47a.75.75 0 010-1.06zm4.28 4.97a.75.75 0 000 1.5h3a.75.75 0 000-1.5h-3z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
-const _ServerIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M4.08 5.227A3 3 0 016.979 3h10.042a3 3 0 012.899 2.227l2.747 10.11A6.017 6.017 0 0019.5 15H4.5c-1.16 0-2.24.329-3.157.338L4.08 5.227z" />
-    <path
-      fillRule="evenodd"
-      d="M1.5 16.5A3 3 0 014.5 13.5h15a3 3 0 013 3v.75a3 3 0 01-3 3h-15a3 3 0 01-3-3v-.75zm15.75 0a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a.75.75 0 111.5 0 .75.75 0 01-1.5 0z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
-const _ArrowRightIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 20 20" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
-const ClockIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 6a.75.75 0 00-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 000-1.5h-3.75V6z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
-const _CheckCircleIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path
-      fillRule="evenodd"
-      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
 /** Returns a human-readable relative time string using i18n. */
 const relativeTime = (
   timestampMs: number,
@@ -183,17 +94,13 @@ const recentFileGradient = (fileType: string): string => {
 };
 
 /** Simple SVG icon for recent files based on type. */
-const RecentFileTypeIcon = ({
-  fileType,
-  className = 'w-3.5 h-3.5',
-}: {
-  fileType: string;
-  className?: string;
-}) => {
-  const t = fileType.toLowerCase();
-  if (t === 'folder') return <FolderIcon className={className} />;
-  return <DocumentIcon className={className} />;
-};
+const RecentFileTypeIcon = ({ fileType, className }: { fileType: string; className?: string }) => (
+  <Icon
+    name={fileType.toLowerCase() === 'folder' ? 'folder' : 'file-text'}
+    size="sm"
+    className={className}
+  />
+);
 
 const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
   const { t } = useTranslation();
@@ -335,20 +242,20 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
   };
 
   // Chris's quick access: GitHub, System (~/system), src (~/src), Downloads
-  const quickAccessFolders = userDirectories
+  const quickAccessFolders: { name: string; path: string; icon: IconName }[] = userDirectories
     ? [
         {
           name: 'GitHub',
           path: `${userDirectories.home + PATH_SEPARATOR}GitHub`,
-          icon: GitHubIcon,
+          icon: 'github',
         },
         {
           name: 'System',
           path: `${userDirectories.home + PATH_SEPARATOR}system`,
-          icon: MonitorIcon,
+          icon: 'monitor',
         },
-        { name: 'src', path: `${userDirectories.home + PATH_SEPARATOR}src`, icon: CodeIcon },
-        { name: t('sidebar.downloads'), path: userDirectories.downloads, icon: DownloadIcon },
+        { name: 'src', path: `${userDirectories.home + PATH_SEPARATOR}src`, icon: 'code' },
+        { name: t('sidebar.downloads'), path: userDirectories.downloads, icon: 'download' },
       ]
     : [];
 
@@ -359,14 +266,13 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
         <div className="mb-6">
           <div className="flex flex-wrap gap-2">
             {quickAccessFolders.map((folder) => {
-              const Icon = folder.icon;
               return (
                 <button
                   key={folder.name}
                   onClick={() => handleNavigate(folder.path)}
                   className="bg-surface-dim/50 border-border hover:border-text-dim hover:bg-surface-dim group active:bg-pressed flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 transition-all duration-150 active:transition-none"
                 >
-                  <Icon className="text-muted-foreground h-4 w-4 flex-shrink-0" />
+                  <Icon name={folder.icon} className="text-muted-foreground flex-shrink-0" />
                   <span className="text-foreground text-sm font-medium">{folder.name}</span>
                 </button>
               );
@@ -385,7 +291,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                     className="bg-surface/40 border-border hover:border-text-dim group flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs transition-colors active:opacity-70 active:transition-none"
                     title={path}
                   >
-                    <FolderIcon className="text-foreground h-3 w-3 flex-shrink-0" />
+                    <Icon name="folder" size="sm" className="text-foreground flex-shrink-0" />
                     <span className="text-muted-foreground group-hover:text-foreground max-w-[140px] truncate">
                       {name}
                     </span>
@@ -401,7 +307,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
           <div className="mb-6">
             <div className="mb-2 flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <ClockIcon />
+                <Icon name="clock" size="sm" />
                 <span className="text-foreground text-sm font-medium">{t('home.recentFiles')}</span>
               </div>
               <button

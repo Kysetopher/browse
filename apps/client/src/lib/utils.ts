@@ -1,63 +1,33 @@
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { FileEntry, FolderSizeInfo } from '@/lib/tauri-api';
+import { Icon, type IconName } from '@chris/ui';
 import React from 'react';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
-import {
-  FolderClosed,
-  FileText,
-  FileCode,
-  Globe,
-  FileJson,
-  Image as ImageIcon,
-  Film,
-  Music,
-  BookOpen,
-  Package,
-  Settings,
-  File as FileIcon,
-  Zap,
-  FileSpreadsheet,
-  Presentation,
-  ArrowDownAZ,
-  Calendar,
-  HardDrive,
-  Tag,
-  LayoutGrid,
-  Grid3X3,
-  Grid2X2,
-  LayoutPanelTop,
-  List,
-  Table,
-  FolderTree,
-  GalleryHorizontal,
-  Columns,
-  type LucideIcon,
-} from 'lucide-react';
 
 export const cn = (...inputs: ClassValue[]) => {
   return twMerge(clsx(inputs));
 };
 
 // Helper to create a file icon element
-const icon = (Icon: LucideIcon, color: string): React.ReactNode =>
-  React.createElement(Icon, { size: '1em', className: `inline-block ${color}` });
+const icon = (name: IconName, color: string): React.ReactNode =>
+  React.createElement(Icon, { name, className: `inline-block size-[1em] ${color}` });
 
 // File icon mapping utility
 export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
-  if (fileEntry.is_dir) return icon(FolderClosed, 'text-foreground');
+  if (fileEntry.is_dir) return icon('folder-closed', 'text-foreground');
 
   const ext = fileEntry.name.split('.').pop()?.toLowerCase();
   switch (ext) {
     case 'txt':
     case 'md':
     case 'log':
-      return icon(FileText, 'text-muted-foreground');
+      return icon('file-text', 'text-muted-foreground');
     case 'js':
     case 'ts':
     case 'jsx':
     case 'tsx':
-      return icon(FileCode, 'text-muted-foreground');
+      return icon('file-code', 'text-muted-foreground');
     case 'py':
     case 'rb':
     case 'go':
@@ -66,18 +36,18 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
     case 'c':
     case 'cpp':
     case 'cs':
-      return icon(FileCode, 'text-muted-foreground');
+      return icon('file-code', 'text-muted-foreground');
     case 'html':
     case 'css':
     case 'scss':
     case 'sass':
-      return icon(Globe, 'text-muted-foreground');
+      return icon('globe', 'text-muted-foreground');
     case 'json':
     case 'xml':
     case 'yaml':
     case 'yml':
     case 'toml':
-      return icon(FileJson, 'text-muted-foreground');
+      return icon('file-json', 'text-muted-foreground');
     case 'jpg':
     case 'jpeg':
     case 'png':
@@ -85,51 +55,51 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
     case 'svg':
     case 'webp':
     case 'ico':
-      return icon(ImageIcon, 'text-muted-foreground');
+      return icon('image', 'text-muted-foreground');
     case 'mp4':
     case 'avi':
     case 'mkv':
     case 'mov':
     case 'webm':
-      return icon(Film, 'text-bad');
+      return icon('film', 'text-bad');
     case 'mp3':
     case 'wav':
     case 'flac':
     case 'ogg':
     case 'aac':
-      return icon(Music, 'text-muted-foreground');
+      return icon('music', 'text-muted-foreground');
     case 'pdf':
-      return icon(BookOpen, 'text-bad');
+      return icon('book-open', 'text-bad');
     case 'doc':
     case 'docx':
-      return icon(FileText, 'text-foreground');
+      return icon('file-text', 'text-foreground');
     case 'xls':
     case 'xlsx':
     case 'csv':
-      return icon(FileSpreadsheet, 'text-muted-foreground');
+      return icon('file-spreadsheet', 'text-muted-foreground');
     case 'ppt':
     case 'pptx':
-      return icon(Presentation, 'text-muted-foreground');
+      return icon('presentation', 'text-muted-foreground');
     case 'zip':
     case 'rar':
     case '7z':
     case 'tar':
     case 'gz':
     case 'bz2':
-      return icon(Package, 'text-muted-foreground');
+      return icon('package', 'text-muted-foreground');
     case 'exe':
     case 'msi':
     case 'dmg':
     case 'app':
-      return icon(Settings, 'text-muted-foreground');
+      return icon('settings', 'text-muted-foreground');
     case 'sh':
     case 'bash':
     case 'zsh':
     case 'bat':
     case 'cmd':
-      return icon(Zap, 'text-muted-foreground');
+      return icon('zap', 'text-muted-foreground');
     default:
-      return icon(FileIcon, 'text-muted-foreground');
+      return icon('file', 'text-muted-foreground');
   }
 };
 
@@ -351,34 +321,34 @@ export const themes: Record<string, ThemeDef> = {
 };
 
 // Helper to create a config icon
-const cfgIcon = (Icon: LucideIcon): React.ReactNode =>
-  React.createElement(Icon, { size: '1em', className: 'inline-block' });
+const cfgIcon = (name: IconName): React.ReactNode =>
+  React.createElement(Icon, { name, className: 'inline-block size-[1em]' });
 
 // Sort options configuration
 export const sortOptions: Record<
   SortField,
   { id: SortField; name: string; icon: React.ReactNode }
 > = {
-  name: { id: 'name', name: 'Name', icon: cfgIcon(ArrowDownAZ) },
-  dateModified: { id: 'dateModified', name: 'Date Modified', icon: cfgIcon(Calendar) },
-  dateCreated: { id: 'dateCreated', name: 'Date Created', icon: cfgIcon(Calendar) },
-  size: { id: 'size', name: 'Size', icon: cfgIcon(HardDrive) },
-  type: { id: 'type', name: 'Type', icon: cfgIcon(Tag) },
-  extension: { id: 'extension', name: 'Extension', icon: cfgIcon(FileText) },
+  name: { id: 'name', name: 'Name', icon: cfgIcon('arrow-down-az') },
+  dateModified: { id: 'dateModified', name: 'Date Modified', icon: cfgIcon('calendar') },
+  dateCreated: { id: 'dateCreated', name: 'Date Created', icon: cfgIcon('calendar') },
+  size: { id: 'size', name: 'Size', icon: cfgIcon('hard-drive') },
+  type: { id: 'type', name: 'Type', icon: cfgIcon('tag') },
+  extension: { id: 'extension', name: 'Extension', icon: cfgIcon('file-text') },
 };
 
 // View modes configuration
 export const viewModes = {
-  large: { id: 'large', name: 'Large Icons', icon: cfgIcon(LayoutGrid) },
-  medium: { id: 'medium', name: 'Medium Icons', icon: cfgIcon(Grid3X3) },
-  small: { id: 'small', name: 'Small Icons', icon: cfgIcon(Grid2X2) },
-  tiles: { id: 'tiles', name: 'Tiles', icon: cfgIcon(LayoutPanelTop) },
-  content: { id: 'content', name: 'Content View', icon: cfgIcon(FileText) },
-  list: { id: 'list', name: 'List View', icon: cfgIcon(List) },
-  details: { id: 'details', name: 'Details View', icon: cfgIcon(Table) },
-  tree: { id: 'tree', name: 'Tree View', icon: cfgIcon(FolderTree) },
-  gallery: { id: 'gallery', name: 'Gallery', icon: cfgIcon(GalleryHorizontal) },
-  column: { id: 'column', name: 'Column View', icon: cfgIcon(Columns) },
+  large: { id: 'large', name: 'Large Icons', icon: cfgIcon('layout-grid') },
+  medium: { id: 'medium', name: 'Medium Icons', icon: cfgIcon('grid-3x3') },
+  small: { id: 'small', name: 'Small Icons', icon: cfgIcon('grid-2x2') },
+  tiles: { id: 'tiles', name: 'Tiles', icon: cfgIcon('layout-panel-top') },
+  content: { id: 'content', name: 'Content View', icon: cfgIcon('file-text') },
+  list: { id: 'list', name: 'List View', icon: cfgIcon('list') },
+  details: { id: 'details', name: 'Details View', icon: cfgIcon('table') },
+  tree: { id: 'tree', name: 'Tree View', icon: cfgIcon('folder-tree') },
+  gallery: { id: 'gallery', name: 'Gallery', icon: cfgIcon('gallery-horizontal') },
+  column: { id: 'column', name: 'Column View', icon: cfgIcon('columns') },
 };
 
 // Font size utility functions

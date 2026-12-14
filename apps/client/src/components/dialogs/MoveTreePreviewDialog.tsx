@@ -7,7 +7,6 @@
  */
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { FolderInput, FolderOpen } from 'lucide-react';
 import {
   Badge,
   Button,
@@ -148,7 +147,7 @@ const DestTreeNode = React.memo(
           {node.isDir ? (
             isExpanded ? (
               // "folder-open" is not in @chris/ui's icon set; size-icon keeps it at the token size.
-              <FolderOpen className="text-foreground size-icon shrink-0" aria-hidden />
+              <Icon name="folder-open" className="text-foreground size-icon shrink-0" aria-hidden />
             ) : (
               <Icon name="folder" className="text-foreground" />
             )
@@ -311,7 +310,7 @@ const MoveTreePreviewDialog = ({
   const opIcon = isCopy ? (
     <Icon name="copy" />
   ) : (
-    <FolderInput className="size-icon shrink-0" aria-hidden />
+    <Icon name="folder-input" className="size-icon shrink-0" aria-hidden />
   );
 
   return (

@@ -1,4 +1,4 @@
-import { SearchField, Spinner } from '@chris/ui';
+import { Icon, type IconName, SearchField, Spinner } from '@chris/ui';
 import { useState, useEffect, useCallback } from 'react';
 import { TauriAPI, ShortcutBinding } from '@/lib/tauri-api';
 import {
@@ -7,36 +7,21 @@ import {
   getCategoryForAction,
   getLabelForAction,
 } from '@/lib/shortcut-utils';
-import {
-  Search,
-  FileText,
-  Navigation,
-  CheckSquare,
-  LayoutGrid,
-  Settings2,
-  Terminal,
-  Puzzle,
-  RotateCcw,
-  AlertTriangle,
-  ChevronDown,
-  ChevronRight,
-  Keyboard,
-} from 'lucide-react';
 
 interface CategoryDef {
   label: string;
-  icon: React.ElementType;
+  icon: IconName;
 }
 
 const CATEGORIES: Record<string, CategoryDef> = {
-  'file-operations': { label: 'File Operations', icon: FileText },
-  navigation: { label: 'Navigation', icon: Navigation },
-  selection: { label: 'Selection', icon: CheckSquare },
-  search: { label: 'Search & Filter', icon: Search },
-  view: { label: 'View & Layout', icon: LayoutGrid },
-  application: { label: 'Application', icon: Settings2 },
-  terminal: { label: 'Terminal', icon: Terminal },
-  extensions: { label: 'Extensions', icon: Puzzle },
+  'file-operations': { label: 'File Operations', icon: 'file-text' },
+  navigation: { label: 'Navigation', icon: 'navigation' },
+  selection: { label: 'Selection', icon: 'check-square' },
+  search: { label: 'Search & Filter', icon: 'search' },
+  view: { label: 'View & Layout', icon: 'layout-grid' },
+  application: { label: 'Application', icon: 'settings-2' },
+  terminal: { label: 'Terminal', icon: 'terminal' },
+  extensions: { label: 'Extensions', icon: 'puzzle' },
 };
 
 const KeyboardShortcutsSettings = () => {
@@ -211,8 +196,10 @@ const KeyboardShortcutsSettings = () => {
       {/* Category groups */}
       <div className="space-y-2">
         {sortedCategories.map((cat) => {
-          const def = CATEGORIES[cat] || { label: cat, icon: Keyboard };
-          const Icon = def.icon;
+          const def: { label: string; icon: IconName } = CATEGORIES[cat] || {
+            label: cat,
+            icon: 'keyboard',
+          };
           const items = grouped.get(cat)!;
           const isCollapsed = collapsedCategories.has(cat);
 
@@ -223,8 +210,12 @@ const KeyboardShortcutsSettings = () => {
                 onClick={() => toggleCategory(cat)}
                 className="bg-surface-dim/50 hover:bg-surface-dim active:bg-pressed flex w-full items-center gap-2 px-4 py-2.5 text-left transition-colors active:transition-none"
               >
-                {isCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
-                <Icon size={15} className="text-muted-foreground" />
+                {isCollapsed ? (
+                  <Icon name="chevron-right" size="sm" />
+                ) : (
+                  <Icon name="chevron-down" size="sm" />
+                )}
+                <Icon name={def.icon} className="text-muted-foreground" />
                 <span className="text-foreground text-sm font-medium">{def.label}</span>
                 <span className="text-muted-foreground ml-auto text-xs">{items.length}</span>
               </button>
@@ -255,7 +246,7 @@ const KeyboardShortcutsSettings = () => {
                             </span>
                             {isExtension && (
                               <span className="bg-muted-foreground/15 text-muted-foreground inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium">
-                                <Puzzle size={10} />
+                                <Icon name="puzzle" size="sm" />
                                 {extensionName}
                               </span>
                             )}
@@ -320,7 +311,7 @@ const KeyboardShortcutsSettings = () => {
                               title="Reset to default"
                               className="text-muted-foreground/40 hover:text-muted-foreground shrink-0 rounded p-1 transition-colors active:opacity-70 active:transition-none"
                             >
-                              <RotateCcw size={13} />
+                              <Icon name="rotate-ccw" size="sm" />
                             </button>
                           )
                         )}
@@ -337,7 +328,7 @@ const KeyboardShortcutsSettings = () => {
       {/* Conflict warning (shown when editing) */}
       {editingId && conflict && (
         <div className="border-muted-foreground/30 bg-muted-foreground/5 flex items-center gap-2 rounded-md border px-4 py-2.5 text-sm">
-          <AlertTriangle size={16} className="text-muted-foreground shrink-0" />
+          <Icon name="alert-triangle" className="text-muted-foreground shrink-0" />
           <span className="text-foreground">
             Conflicts with:{' '}
             <span className="font-medium">{conflict.description || conflict.id}</span>
@@ -358,7 +349,7 @@ const KeyboardShortcutsSettings = () => {
           onClick={handleResetAll}
           className="text-muted-foreground hover:text-bad hover:bg-bad/5 flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors active:opacity-80 active:transition-none"
         >
-          <RotateCcw size={14} />
+          <Icon name="rotate-ccw" size="sm" />
           Reset all shortcuts to defaults
         </button>
       </div>

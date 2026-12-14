@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { ClipboardList, GripVertical } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -306,7 +305,11 @@ const PasteRenameDialog = React.memo(
           {/* Header */}
           <DialogHeader className="flex-row items-center gap-2.5">
             {/* "clipboard-list" is not in @chris/ui's icon set; size-icon keeps it at the token size. */}
-            <ClipboardList className="text-foreground size-icon shrink-0" aria-hidden />
+            <Icon
+              name="clipboard-list"
+              className="text-foreground size-icon shrink-0"
+              aria-hidden
+            />
             <div className="flex flex-col gap-1">
               <DialogTitle className="text-base">
                 Paste &amp; Rename — {orderedFiles.length} files
@@ -434,7 +437,11 @@ const PasteRenameDialog = React.memo(
                             {/* Row number / drag handle */}
                             <span className="text-muted-foreground flex items-center gap-0.5 text-xs">
                               {/* "grip-vertical" is not in @chris/ui's icon set. */}
-                              <GripVertical className="size-icon-sm opacity-40" aria-hidden />
+                              <Icon
+                                name="grip-vertical"
+                                className="size-icon-sm opacity-40"
+                                aria-hidden
+                              />
                               {index + 1}
                             </span>
 

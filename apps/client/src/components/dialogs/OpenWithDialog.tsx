@@ -1,6 +1,5 @@
 import { useState, useCallback, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileCode } from 'lucide-react';
 import {
   Button,
   Checkbox,
@@ -41,7 +40,7 @@ const HANDLER_OPTIONS: HandlerOption[] = [
     labelKey: 'openWith.browseEditor',
     descriptionKey: 'openWith.browseEditorDesc',
     // "file-code" is not in @chris/ui's icon set; size-icon keeps it at the token size.
-    icon: <FileCode className="size-icon" aria-hidden />,
+    icon: <Icon name="file-code" className="size-icon" aria-hidden />,
   },
   {
     id: 'vscode',

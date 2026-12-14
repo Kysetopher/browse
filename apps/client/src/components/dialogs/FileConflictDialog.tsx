@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { Replace } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -184,7 +183,7 @@ export const FileConflictDialog = ({
             className="hover:bg-bad/15 hover:border-bad/40 active:opacity-80 active:transition-none"
             aria-label="Replace existing file"
             // "replace" is not in @chris/ui's icon set; size-icon keeps it at the token size.
-            icon={<Replace className="text-bad size-icon shrink-0" aria-hidden />}
+            icon={<Icon name="replace" className="text-bad size-icon shrink-0" aria-hidden />}
             title="Replace"
             detail={`Overwrite the existing ${kind}`}
           />

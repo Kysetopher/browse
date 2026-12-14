@@ -25,20 +25,6 @@ vi.mock('@/lib/transport', () => ({
   listenToEvent: vi.fn(() => Promise.resolve(() => {})),
 }));
 
-vi.mock('lucide-react', () => ({
-  ShieldAlert: ({ size: _size, className }: { size?: number; className?: string }) => (
-    <span data-testid="shield-icon" className={className}>
-      Shield
-    </span>
-  ),
-  AlertTriangle: ({ size: _size, className }: { size?: number; className?: string }) => (
-    <span data-testid="alert-icon" className={className}>
-      Alert
-    </span>
-  ),
-  Trash2: ({ size: _size }: { size?: number }) => <span data-testid="trash-icon">Trash</span>,
-}));
-
 // Icons from @chris/ui render as test ids (the trash icon on the delete button).
 vi.mock('@chris/ui', async (orig) => ({
   ...(await orig<typeof import('@chris/ui')>()),

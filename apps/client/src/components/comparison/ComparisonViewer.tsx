@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
-import { ChevronDown } from 'lucide-react';
 import type { SideBySideLine } from '@/lib/file-comparison';
 import { tokenizeLine, type DiffSegment } from '@/pages/file-comparison-helpers';
+import { Icon } from '@chris/ui';
 
 // ─── Side-by-side view ───────────────────────────────────────────────────
 interface SideBySideViewProps {
@@ -395,7 +395,8 @@ const CollapsedSection = ({ count, onExpand }: { count: number; onExpand: () => 
       }}
       title={`Click to expand ${count} unchanged lines`}
     >
-      <ChevronDown
+      <Icon
+        name="chevron-down"
         style={{ width: 12, height: 12, color: 'var(--color-foreground)', marginRight: 6 }}
       />
       <span style={{ fontSize: 11, color: 'var(--color-foreground)', userSelect: 'none' }}>

@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button, Input, Badge } from '@chris/ui';
+import { Badge, Button, Icon, Input } from '@chris/ui';
 import { Label } from '@/components/ui/label';
-import { AlertTriangle, FileIcon, FolderIcon, Scale, X } from 'lucide-react';
 import { TauriAPI } from '@/lib/tauri-api';
 import { formatFileSize } from '@/lib/utils';
 
@@ -142,7 +141,7 @@ const CompareFilesDialog = ({
     if (info.isDir) {
       return (
         <Badge tone="neutral" className="gap-1 text-xs">
-          <FolderIcon className="h-3 w-3" />
+          <Icon name="folder" className="h-3 w-3" />
           {t('dialogs.compareFiles.directoryNotSupported')}
         </Badge>
       );
@@ -150,7 +149,7 @@ const CompareFilesDialog = ({
 
     return (
       <Badge tone="neutral" className="gap-1 text-xs">
-        <FileIcon className="h-3 w-3" />
+        <Icon name="file" className="h-3 w-3" />
         {formatFileSize(info.size)}
       </Badge>
     );
@@ -162,11 +161,11 @@ const CompareFilesDialog = ({
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-2">
-              <Scale className="h-5 w-5" />
+              <Icon name="scale" className="h-5 w-5" />
               {t('dialogs.compareFiles.title')}
             </DialogTitle>
             <Button variant="ghost" onClick={onClose}>
-              <X className="h-4 w-4" />
+              <Icon name="x" className="h-4 w-4" />
             </Button>
           </div>
         </DialogHeader>
@@ -229,7 +228,7 @@ const CompareFilesDialog = ({
           {file1Path && file2Path && file1Path === file2Path && (
             <div className="border-warn bg-warn rounded-lg border p-3">
               <div className="text-warn text-sm">
-                <AlertTriangle size={14} className="mr-1 inline-block" />{' '}
+                <Icon name="alert-triangle" size="sm" className="mr-1 inline-block" />{' '}
                 {t('dialogs.compareFiles.sameFileWarning')}
               </div>
             </div>
@@ -251,7 +250,7 @@ const CompareFilesDialog = ({
             disabled={!canCompare || file1Path === file2Path}
             className="gap-2"
           >
-            <Scale className="h-4 w-4" />
+            <Icon name="scale" className="h-4 w-4" />
             {t('dialogs.compareFiles.compareButton')}
           </Button>
         </div>

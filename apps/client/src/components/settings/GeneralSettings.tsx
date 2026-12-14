@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { Bell, Save, RotateCcw } from 'lucide-react';
 import {
   Toggle,
   SettingRow,
@@ -9,6 +8,7 @@ import {
   type AppSettings,
   DEFAULT_SETTINGS,
 } from './shared';
+import { Icon } from '@chris/ui';
 
 interface GeneralSettingsProps {
   settings: AppSettings;
@@ -23,7 +23,7 @@ const GeneralSettings = ({ settings, updateSetting, setSettings }: GeneralSettin
     <div className="space-y-1">
       <SectionTitle title={t('settings.general.system')} />
       <SettingRow
-        icon={Bell}
+        icon={'bell'}
         label={t('settings.general.notifications')}
         description={t('settings.general.notificationsDesc')}
       >
@@ -35,7 +35,7 @@ const GeneralSettings = ({ settings, updateSetting, setSettings }: GeneralSettin
         />
       </SettingRow>
       <SettingRow
-        icon={Save}
+        icon={'save'}
         label={t('settings.general.autoSave')}
         description={t('settings.general.autoSaveDesc')}
       >
@@ -57,7 +57,7 @@ const GeneralSettings = ({ settings, updateSetting, setSettings }: GeneralSettin
           onClick={() => setSettings(DEFAULT_SETTINGS)}
           className="text-bad hover:bg-bad/10 flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors active:opacity-80 active:transition-none"
         >
-          <RotateCcw size={14} />
+          <Icon name="rotate-ccw" size="sm" />
           {t('settings.resetAll')}
         </button>
       </div>

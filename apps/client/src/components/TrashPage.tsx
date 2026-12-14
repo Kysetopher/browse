@@ -4,9 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { TauriAPI, type TrashItem } from '@/lib/tauri-api';
 import { useToast } from '@/hooks/use-toast';
 import { getFileIcon, formatFileSize, formatDate } from '@/lib/utils';
-import { Trash2 } from 'lucide-react';
 import { showConfirmationToast } from '@/components/ui/Toast';
-import { ScrollArea } from '@chris/ui';
+import { Icon, ScrollArea } from '@chris/ui';
 
 interface RecycleBinProps {
   onClose?: () => void;
@@ -223,7 +222,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
       {/* Header */}
       <div className="border-border flex items-center justify-between border-b p-4">
         <h2 className="text-foreground flex items-center gap-2 text-xl font-semibold">
-          <Trash2 size={20} /> {t('pages.trash.title')}
+          <Icon name="trash-2" /> {t('pages.trash.title')}
         </h2>
         <div className="flex items-center space-x-2">
           <button
@@ -287,7 +286,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                 <div className="flex h-full items-center justify-center">
                   <div className="text-muted-foreground text-center">
                     <div className="mb-4 text-4xl">
-                      <Trash2 size="1em" className="text-muted-foreground inline-block" />
+                      <Icon name="trash-2" className="text-muted-foreground inline-block" />
                     </div>
                     <div className="text-lg">{t('pages.trash.empty')}</div>
                     <div className="mt-2 text-sm">{t('pages.trash.emptyHint')}</div>

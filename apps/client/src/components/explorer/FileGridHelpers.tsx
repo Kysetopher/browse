@@ -1,6 +1,6 @@
 import React from 'react';
 import { FileEntry, FileTag } from '@/lib/tauri-api';
-import { Lock } from 'lucide-react';
+import { Icon } from '@chris/ui';
 
 export const IMAGE_EXTENSIONS = new Set([
   'jpg',
@@ -79,7 +79,7 @@ export const LockBadge = ({ isReadonly }: { isReadonly: boolean }) => {
       title="Read-only"
       aria-label="Read-only"
     >
-      <Lock size={10} className="text-muted-foreground opacity-70" />
+      <Icon name="lock" size="sm" className="text-muted-foreground opacity-70" />
     </span>
   );
 };

@@ -5,18 +5,7 @@ import {
   ContextMenuItem,
   contextMenuRegistry,
 } from '@/lib/context-menu-factory';
-import {
-  Link,
-  Sparkles,
-  FileText,
-  Calendar,
-  BarChart3,
-  RotateCcw,
-  Image as ImageIcon,
-  StickyNote,
-  Film,
-  Music,
-} from 'lucide-react';
+import { Icon } from '@chris/ui';
 import { SelectByExtensionDialog } from './SelectByExtensionDialog';
 import { SelectByDateDialog } from './SelectByDateDialog';
 import { SelectBySizeDialog } from './SelectBySizeDialog';
@@ -175,7 +164,7 @@ export const AdvancedSelectionExtension = ({
         items.push({
           id: 'select-similar',
           label: `Select Similar Files`,
-          icon: <Link size={14} className="inline-block" />,
+          icon: <Icon name="link" size="sm" className="inline-block" />,
           action: () => handleSelectSimilar(file),
         });
 
@@ -189,24 +178,24 @@ export const AdvancedSelectionExtension = ({
         items.push({
           id: 'advanced-selection',
           label: 'Advanced Selection',
-          icon: <Sparkles size={14} className="inline-block" />,
+          icon: <Icon name="sparkles" size="sm" className="inline-block" />,
           submenu: [
             {
               id: 'select-by-extension',
               label: 'Select by File Type...',
-              icon: <FileText size={14} className="inline-block" />,
+              icon: <Icon name="file-text" size="sm" className="inline-block" />,
               action: () => setExtensionDialogOpen(true),
             },
             {
               id: 'select-by-date',
               label: 'Select by Date...',
-              icon: <Calendar size={14} className="inline-block" />,
+              icon: <Icon name="calendar" size="sm" className="inline-block" />,
               action: () => setDateDialogOpen(true),
             },
             {
               id: 'select-by-size',
               label: 'Select by Size...',
-              icon: <BarChart3 size={14} className="inline-block" />,
+              icon: <Icon name="bar-chart-3" size="sm" className="inline-block" />,
               action: () => setSizeDialogOpen(true),
             },
             {
@@ -217,7 +206,7 @@ export const AdvancedSelectionExtension = ({
             {
               id: 'invert-selection',
               label: 'Invert Selection',
-              icon: <RotateCcw size={14} className="inline-block" />,
+              icon: <Icon name="rotate-ccw" size="sm" className="inline-block" />,
               shortcut: 'Ctrl+I',
               action: handleInvertSelection,
             },
@@ -229,27 +218,27 @@ export const AdvancedSelectionExtension = ({
             {
               id: 'select-all-images',
               label: 'Select All Images',
-              icon: <ImageIcon size={14} className="inline-block" />,
+              icon: <Icon name="image" size="sm" className="inline-block" />,
               action: () =>
                 handleSelectByExtension(['jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg', 'webp']),
             },
             {
               id: 'select-all-documents',
               label: 'Select All Documents',
-              icon: <StickyNote size={14} className="inline-block" />,
+              icon: <Icon name="sticky-note" size="sm" className="inline-block" />,
               action: () => handleSelectByExtension(['doc', 'docx', 'pdf', 'txt', 'rtf', 'odt']),
             },
             {
               id: 'select-all-videos',
               label: 'Select All Videos',
-              icon: <Film size={14} className="inline-block" />,
+              icon: <Icon name="film" size="sm" className="inline-block" />,
               action: () =>
                 handleSelectByExtension(['mp4', 'avi', 'mkv', 'mov', 'wmv', 'flv', 'webm']),
             },
             {
               id: 'select-all-audio',
               label: 'Select All Audio',
-              icon: <Music size={14} className="inline-block" />,
+              icon: <Icon name="music" size="sm" className="inline-block" />,
               action: () =>
                 handleSelectByExtension(['mp3', 'wav', 'flac', 'aac', 'ogg', 'wma', 'm4a']),
             },

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/hooks/use-toast';
 import { TauriAPI } from '@/lib/tauri-api';
-import { Unlock } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -144,7 +143,7 @@ const EncryptionDialog = ({
               <Icon name="lock" className="text-foreground" />
             ) : (
               // "unlock" is not in @chris/ui's icon set.
-              <Unlock className="size-icon text-muted-foreground" />
+              <Icon name="unlock" className="size-icon text-muted-foreground" />
             )}
             {isEncrypt
               ? t('dialogs.encryption.titleEncrypt')

@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
-import { Monitor, FolderOpen, AlertTriangle } from 'lucide-react';
 import {
   Select,
   SelectTrigger,
@@ -9,7 +8,7 @@ import {
   SelectItem,
 } from '@/components/ui/select';
 import { TauriAPI } from '@/lib/tauri-api';
-import { Input, Switch } from '@chris/ui';
+import { Icon, type IconName, Input, Switch } from '@chris/ui';
 
 /** A toggle switch: the shared @chris/ui Switch. */
 export const Toggle = ({
@@ -52,19 +51,19 @@ export const SelectField = ({
 
 /** A single setting row: icon + label/desc on the left, control on the right. */
 export const SettingRow = ({
-  icon: Icon,
+  icon,
   label,
   description,
   children,
 }: {
-  icon?: React.ElementType;
+  icon?: IconName;
   label: string;
   description?: string;
   children: React.ReactNode;
 }) => (
   <div className="hover:bg-hover/50 group active:bg-pressed flex items-center justify-between gap-4 rounded-lg px-4 py-3 transition-colors active:transition-none">
     <div className="flex min-w-0 items-center gap-3">
-      {Icon && <Icon size={18} className="text-muted-foreground shrink-0" />}
+      {icon && <Icon name={icon} className="text-muted-foreground shrink-0" />}
       <div className="min-w-0">
         <div className="text-foreground text-sm font-medium">{label}</div>
         {description && (
@@ -162,7 +161,7 @@ export const SystemIntegrationSettings = () => {
   return (
     <>
       <SettingRow
-        icon={Monitor}
+        icon={'monitor'}
         label="Default File Explorer"
         description="Double-clicking folders opens browse instead of Windows Explorer"
       >
@@ -184,7 +183,7 @@ export const SystemIntegrationSettings = () => {
         />
       </SettingRow>
       <SettingRow
-        icon={FolderOpen}
+        icon={'folder-open'}
         label="Folder Context Menu"
         description="Add 'Open with browse' to folder right-click menu"
       >
@@ -212,7 +211,7 @@ export const SystemIntegrationSettings = () => {
       </SettingRow>
       {isDefaultHandler && (
         <div className="text-warn flex items-center gap-2 px-4 py-2 text-xs">
-          <AlertTriangle size={12} />
+          <Icon name="alert-triangle" size="sm" />
           Folders will open in browse. Disable to restore Windows Explorer.
         </div>
       )}

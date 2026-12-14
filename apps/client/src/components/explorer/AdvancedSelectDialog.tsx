@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileEntry } from '@/lib/tauri-api';
-import { Funnel } from 'lucide-react';
 import {
   Badge,
   Button,
@@ -13,6 +12,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  Icon,
   Input,
   Label,
   Segmented,
@@ -335,7 +335,7 @@ const AdvancedSelectDialog = ({
         {/* Header */}
         <DialogHeader className="flex-row items-center gap-2">
           {/* "funnel" is not in @chris/ui's icon set; size-icon keeps it at the token size. */}
-          <Funnel className="text-foreground size-icon shrink-0" aria-hidden />
+          <Icon name="funnel" className="text-foreground size-icon shrink-0" aria-hidden />
           <DialogTitle>{t('explorer.advancedSelect.title')}</DialogTitle>
           <DialogDescription className="sr-only">
             {t('explorer.advancedSelect.selectionMode')}
