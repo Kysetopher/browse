@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useDialogs, type DialogState, type PasswordPromptData } from '@/hooks/use-dialogs';
+import { useDialogs, type DialogState } from '@/hooks/use-dialogs';
 import type { TabItem } from '@/types/split-view';
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -16,8 +16,6 @@ interface UseDialogManagerDeps {
 }
 
 export interface DialogManagerResult extends DialogState {
-  handlePasswordPromptSubmit: (password: string, remember: boolean) => Promise<void>;
-  handlePasswordPromptClose: () => void;
   handleComparisonFromDialog: (file1Path: string, file2Path: string) => void;
 }
 
@@ -26,20 +24,6 @@ export interface DialogManagerResult extends DialogState {
 export const useDialogManager = (deps: UseDialogManagerDeps): DialogManagerResult => {
   const { splitLayout, activeGroupId, fileComparison, refetch: _refetch } = deps;
   const dialogs = useDialogs();
-
-  const handlePasswordPromptSubmit = useCallback(
-    async (password: string, _remember: boolean) => {
-      if (dialogs.passwordPromptData?.onSuccess) {
-        await dialogs.passwordPromptData.onSuccess(password);
-      }
-      dialogs.closePasswordPrompt();
-    },
-    [dialogs],
-  );
-
-  const handlePasswordPromptClose = useCallback(() => {
-    dialogs.closePasswordPrompt();
-  }, [dialogs]);
 
   const handleComparisonFromDialog = useCallback(
     (file1Path: string, file2Path: string) => {
@@ -62,10 +46,6 @@ export const useDialogManager = (deps: UseDialogManagerDeps): DialogManagerResul
 
   return {
     ...dialogs,
-    handlePasswordPromptSubmit,
-    handlePasswordPromptClose,
     handleComparisonFromDialog,
   };
 };
-
-export type { PasswordPromptData };

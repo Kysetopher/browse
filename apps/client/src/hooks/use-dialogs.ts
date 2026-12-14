@@ -53,10 +53,6 @@ export interface DialogState {
   closeExtractDialog: () => void;
 
   // Password Prompt
-  passwordPromptOpen: boolean;
-  passwordPromptData: PasswordPromptData | null;
-  openPasswordPrompt: (data: PasswordPromptData) => void;
-  closePasswordPrompt: () => void;
 
   // Encryption
   encryptionDialogOpen: boolean;
@@ -147,15 +143,6 @@ export interface DialogState {
   setShowChangeSummaryToast: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export interface PasswordPromptData {
-  title: string;
-  description: string;
-  connectionId?: string;
-  operation?: string;
-  operationData?: Record<string, unknown>;
-  onSuccess?: (password: string) => void;
-}
-
 export const useDialogs = (): DialogState => {
   // Properties
   const [propertiesDialogOpen, setPropertiesDialogOpen] = useState(false);
@@ -229,15 +216,6 @@ export const useDialogs = (): DialogState => {
     setExtractDialogOpen(true);
   }, []);
   const closeExtractDialog = useCallback(() => setExtractDialogOpen(false), []);
-
-  // Password Prompt
-  const [passwordPromptOpen, setPasswordPromptOpen] = useState(false);
-  const [passwordPromptData, setPasswordPromptData] = useState<PasswordPromptData | null>(null);
-  const openPasswordPrompt = useCallback((data: PasswordPromptData) => {
-    setPasswordPromptData(data);
-    setPasswordPromptOpen(true);
-  }, []);
-  const closePasswordPrompt = useCallback(() => setPasswordPromptOpen(false), []);
 
   // Encryption
   const [encryptionDialogOpen, setEncryptionDialogOpen] = useState(false);
@@ -413,10 +391,6 @@ export const useDialogs = (): DialogState => {
     extractDialogFile,
     openExtractDialog,
     closeExtractDialog,
-    passwordPromptOpen,
-    passwordPromptData,
-    openPasswordPrompt,
-    closePasswordPrompt,
     encryptionDialogOpen,
     encryptionDialogFile,
     encryptionDialogMode,

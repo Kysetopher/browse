@@ -3,11 +3,6 @@ import { renderHook, act } from '@testing-library/react';
 import { useDialogManager } from '@/hooks/use-dialog-manager';
 
 // Mock use-dialogs to control dialog state
-const mockClosePasswordPrompt = vi.fn();
-const mockPasswordPromptData = {
-  current: null as { archivePath: string; resolve: (password: string | null) => void } | null,
-};
-
 vi.mock('@/hooks/use-dialogs', () => ({
   useDialogs: () => ({
     // Simulated dialog state
@@ -15,10 +10,6 @@ vi.mock('@/hooks/use-dialogs', () => ({
     propertiesDialogFile: '',
     openPropertiesDialog: vi.fn(),
     closePropertiesDialog: vi.fn(),
-    passwordPromptOpen: false,
-    passwordPromptData: mockPasswordPromptData.current,
-    openPasswordPrompt: vi.fn(),
-    closePasswordPrompt: mockClosePasswordPrompt,
     compressDialogOpen: false,
     compressDialogFiles: [],
     openCompressDialog: vi.fn(),
@@ -99,7 +90,6 @@ const makeDeps = (overrides: Record<string, unknown> = {}) => {
 describe('useDialogManager', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockPasswordPromptData.current = null;
   });
 
   describe('initial state', () => {
@@ -109,8 +99,6 @@ describe('useDialogManager', () => {
         useDialogManager(deps as Parameters<typeof useDialogManager>[0]),
       );
 
-      expect(typeof result.current.handlePasswordPromptSubmit).toBe('function');
-      expect(typeof result.current.handlePasswordPromptClose).toBe('function');
       expect(typeof result.current.handleComparisonFromDialog).toBe('function');
     });
 
@@ -124,77 +112,6 @@ describe('useDialogManager', () => {
       expect(result.current.propertiesDialogOpen).toBe(false);
       expect(result.current.compressDialogOpen).toBe(false);
       expect(result.current.extractDialogOpen).toBe(false);
-    });
-  });
-
-  describe('handlePasswordPromptSubmit', () => {
-    it('calls onSuccess callback with password', async () => {
-      const onSuccess = vi.fn();
-      mockPasswordPromptData.current = {
-        title: 'Enter password',
-        description: 'Decrypt file',
-        onSuccess,
-      };
-
-      const deps = makeDeps();
-      const { result } = renderHook(() =>
-        useDialogManager(deps as Parameters<typeof useDialogManager>[0]),
-      );
-
-      await act(async () => {
-        await result.current.handlePasswordPromptSubmit('mypassword', true);
-      });
-
-      expect(onSuccess).toHaveBeenCalledWith('mypassword');
-      expect(mockClosePasswordPrompt).toHaveBeenCalled();
-    });
-
-    it('closes prompt even without onSuccess', async () => {
-      mockPasswordPromptData.current = {
-        title: 'Enter password',
-        description: 'No callback',
-      };
-
-      const deps = makeDeps();
-      const { result } = renderHook(() =>
-        useDialogManager(deps as Parameters<typeof useDialogManager>[0]),
-      );
-
-      await act(async () => {
-        await result.current.handlePasswordPromptSubmit('pass', false);
-      });
-
-      expect(mockClosePasswordPrompt).toHaveBeenCalled();
-    });
-
-    it('handles null passwordPromptData gracefully', async () => {
-      mockPasswordPromptData.current = null;
-
-      const deps = makeDeps();
-      const { result } = renderHook(() =>
-        useDialogManager(deps as Parameters<typeof useDialogManager>[0]),
-      );
-
-      await act(async () => {
-        await result.current.handlePasswordPromptSubmit('pass', false);
-      });
-
-      expect(mockClosePasswordPrompt).toHaveBeenCalled();
-    });
-  });
-
-  describe('handlePasswordPromptClose', () => {
-    it('closes the password prompt', () => {
-      const deps = makeDeps();
-      const { result } = renderHook(() =>
-        useDialogManager(deps as Parameters<typeof useDialogManager>[0]),
-      );
-
-      act(() => {
-        result.current.handlePasswordPromptClose();
-      });
-
-      expect(mockClosePasswordPrompt).toHaveBeenCalled();
     });
   });
 

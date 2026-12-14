@@ -52,10 +52,6 @@ export interface DialogsOverlayProps {
     fileDetailsDialogOpen: boolean;
     closeFileDetailsDialog: () => void;
     fileDetailsDialogFile: string;
-    passwordPromptOpen: boolean;
-    handlePasswordPromptClose: () => void;
-    handlePasswordPromptSubmit: (password: string, remember: boolean) => void;
-    passwordPromptData: { title?: string; description?: string } | null;
     encryptionDialogOpen: boolean;
     encryptionDialogFile: string;
     encryptionDialogMode: EncryptionMode;

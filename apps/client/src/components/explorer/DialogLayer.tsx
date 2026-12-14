@@ -23,11 +23,6 @@ const FileTagsDialog = React.lazy(() => import('@/components/dialogs/FileTagsDia
 const FileDetailsDialog = React.lazy(() => import('@/components/dialogs/FileDetailsDialog'));
 const EncryptionDialog = React.lazy(() => import('@/components/dialogs/EncryptionDialog'));
 const SecureDeleteDialog = React.lazy(() => import('@/components/dialogs/SecureDeleteDialog'));
-const PasswordPromptDialog = React.lazy(() =>
-  import('@/components/dialogs/PasswordPromptDialog').then((m) => ({
-    default: m.PasswordPromptDialog,
-  })),
-);
 const CreateSymlinkDialog = React.lazy(() => import('@/components/dialogs/CreateSymlinkDialog'));
 const PasteRenameDialog = React.lazy(() => import('@/components/dialogs/PasteRenameDialog'));
 const BatchMetadataDialog = React.lazy(() => import('@/components/dialogs/BatchMetadataDialog'));
@@ -56,10 +51,6 @@ export interface DialogLayerProps {
     fileDetailsDialogOpen: boolean;
     closeFileDetailsDialog: () => void;
     fileDetailsDialogFile: string;
-    passwordPromptOpen: boolean;
-    handlePasswordPromptClose: () => void;
-    handlePasswordPromptSubmit: (password: string, remember: boolean) => void;
-    passwordPromptData: { title?: string; description?: string } | null;
     encryptionDialogOpen: boolean;
     encryptionDialogFile: string;
     encryptionDialogMode: EncryptionMode;
@@ -249,23 +240,6 @@ const DialogLayer = ({
             onClose={dialogManager.closePasteRenameDialog}
             files={dialogManager.pasteRenameDialogFiles}
             onComplete={() => refetch()}
-          />
-        </React.Suspense>
-      </ErrorBoundary>
-
-      {/* Password Prompt Dialog (stays built-in — core infrastructure) */}
-      <ErrorBoundary>
-        <React.Suspense fallback={null}>
-          <PasswordPromptDialog
-            isOpen={dialogManager.passwordPromptOpen}
-            onClose={dialogManager.handlePasswordPromptClose}
-            onSubmit={dialogManager.handlePasswordPromptSubmit}
-            title={dialogManager.passwordPromptData?.title || 'Password Required'}
-            description={
-              dialogManager.passwordPromptData?.description ||
-              'Please enter your password to continue.'
-            }
-            showRememberOption={true}
           />
         </React.Suspense>
       </ErrorBoundary>
