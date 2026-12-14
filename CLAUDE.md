@@ -92,6 +92,9 @@ Do NOT run the full test suite unless asked. Prefer running single test files fo
 ## Commits
 
 - Do NOT include Co-Authored-By tags.
+- No commit hooks (husky was removed 2026-12-14): before committing, run `npx prettier --write` on the changed files
+  and `npm run lint`. The build type-checks (`tsc --noEmit` in `frontend:build`); tests and lint before every build are
+  planned in the build service (planner: "Tests and lint before every app build").
 - Concise commit messages focused on the "why", not the "what".
 - Use conventional style: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
 

@@ -29,8 +29,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "prepare": "husky"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@chris/tokens": "https://github.com/Kysetopher/design-system/archive/582b76fbf1506619784409a7ad6d75c860b40f5a.tar.gz",
@@ -57,18 +56,6 @@
     "tailwind-merge": "^2.6.0",
     "wouter": "^3.3.5"
   },
-  "lint-staged": {
-    "apps/client/src/**/*.{ts,tsx}": [
-      "prettier --write",
-      "eslint --fix --no-warn-ignored"
-    ],
-    "apps/client/src/**/*.css": [
-      "prettier --write"
-    ],
-    "*.{json,md,yml,yaml}": [
-      "prettier --write"
-    ]
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/typography": "^0.5.15",
@@ -94,9 +81,7 @@
     "eslint": "^10.0.3",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "husky": "^9.1.7",
     "jsdom": "^25.0.0",
-    "lint-staged": "^16.4.0",
     "prettier": "^3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4.3.5",
