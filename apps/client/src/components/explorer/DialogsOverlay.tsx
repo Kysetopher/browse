@@ -4,7 +4,6 @@ import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog
 import type { Toast } from '@/hooks/use-toast';
 import type { FileChangeSet } from '@/hooks/use-focus-change-tracker';
 import type { CrossTabSelection } from '@/hooks/use-cross-tab-selection';
-import type { Command } from '@/components/CommandPalette';
 import type { EncryptionMode } from '@/components/dialogs/EncryptionDialog';
 import type { FileDetailsTab } from '@/components/dialogs/FileDetailsDialog';
 import type { BatchOperationType } from '@/components/dialogs/BatchConfirmDialog';
@@ -21,7 +20,6 @@ const PathBookmarksDialog = React.lazy(() => import('@/components/dialogs/PathBo
 const CrossTabOperationsDialog = React.lazy(
   () => import('@/components/dialogs/CrossTabOperationsDialog'),
 );
-const CommandPalette = React.lazy(() => import('@/components/CommandPalette'));
 const FileOperationProgressDialog = React.lazy(
   () => import('@/components/dialogs/FileOperationProgressDialog'),
 );
@@ -122,10 +120,6 @@ export interface DialogsOverlayProps {
   folderComparePaths: { left: string; right: string };
 
   // ── Command Palette ──────────────────────────────────────────────────────
-  commandPaletteOpen: boolean;
-  onCloseCommandPalette: () => void;
-  commandPaletteCommands: Command[];
-  onCommandPaletteFileSelect: (filePath: string, isDir: boolean) => void;
 
   // ── Change Summary Toast ─────────────────────────────────────────────────
   showChangeSummaryToast: boolean;
@@ -182,10 +176,6 @@ const DialogsOverlay = ({
   onCloseFolderCompare,
   folderComparePaths,
   // Command Palette
-  commandPaletteOpen,
-  onCloseCommandPalette,
-  commandPaletteCommands,
-  onCommandPaletteFileSelect,
   // Change Summary Toast
   showChangeSummaryToast,
   fileChanges,
@@ -252,15 +242,6 @@ const DialogsOverlay = ({
         )}
 
         {/* Command Palette */}
-        {commandPaletteOpen && (
-          <CommandPalette
-            isOpen={commandPaletteOpen}
-            onClose={onCloseCommandPalette}
-            commands={commandPaletteCommands}
-            currentPath={currentPath}
-            onFileSelect={onCommandPaletteFileSelect}
-          />
-        )}
 
         {/* Path Bookmarks Dialog */}
         {pathBookmarksDialogOpen && (

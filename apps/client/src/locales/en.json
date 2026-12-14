@@ -432,7 +432,6 @@
       "vimFirstFile": "First file",
       "vimLastFile": "Last file",
       "vimFocusSearch": "Focus search",
-      "vimCommandPalette": "Command palette",
       "vimInsertMode": "Insert mode",
       "vimDelete": "Delete",
       "vimCopy": "Copy (yank)",
@@ -563,23 +562,6 @@
       "sponsorButton": "Sponsor on GitHub",
       "license": "Licensed under AGPL-3.0. Made with love."
     }
-  },
-  "commandPalette": {
-    "placeholder": "Type to search files, or > for commands...",
-    "noResults": "No matching commands or files",
-    "searchingFiles": "Searching files...",
-    "navigate": "navigate",
-    "selectAction": "select",
-    "closeAction": "close",
-    "favorite": "favorite",
-    "addToFavorites": "Add to favorites",
-    "removeFromFavorites": "Remove from favorites",
-    "favorites": "Favorites",
-    "recentCommands": "Recent Commands",
-    "recentFiles": "Recent Files",
-    "allCommands": "All Commands",
-    "commands": "Commands",
-    "filesAndFolders": "Files & Folders"
   },
   "operationBar": {
     "groupByDate": "Group by Date",

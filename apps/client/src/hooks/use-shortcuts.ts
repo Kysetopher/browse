@@ -254,7 +254,7 @@ export const useShortcuts = (handlers: ShortcutHandlers, context: string = 'file
         return;
       }
       // Ignore if a modal dialog or command palette is open
-      if (target.closest('[role="dialog"]') || document.querySelector('[data-command-palette]')) {
+      if (target.closest('[role="dialog"]')) {
         return;
       }
 

@@ -73,9 +73,6 @@ const ShortcutsSettingsPanel = () => {
                 <Kbd>/</Kbd> {t('settings.shortcuts.vimFocusSearch')}
               </span>
               <span>
-                <Kbd>:</Kbd> {t('settings.shortcuts.vimCommandPalette')}
-              </span>
-              <span>
                 <Kbd>i</Kbd> {t('settings.shortcuts.vimInsertMode')}
               </span>
               <span>

@@ -15,7 +15,6 @@ import type { VimModeState } from '@/hooks/use-vim-mode';
 import type { CrossTabSelectionState } from '@/hooks/use-cross-tab-selection';
 import type { PaneSyncState } from '@/hooks/use-pane-sync';
 import type { Toast } from '@/hooks/use-toast';
-import type { Command } from '@/components/CommandPalette';
 import type { FileChangeSet } from '@/hooks/use-focus-change-tracker';
 import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog';
 
@@ -140,10 +139,6 @@ export interface MainLayoutProps {
   folderCompareOpen: boolean;
   handleCloseFolderCompare: () => void;
   folderComparePaths: { left: string; right: string };
-  commandPaletteOpen: boolean;
-  handleCloseCommandPalette: () => void;
-  commandPaletteCommands: Command[];
-  handleCommandPaletteFileSelect: (filePath: string, isDir: boolean) => void;
   showChangeSummaryToast: boolean;
   fileChanges: FileChangeSet | null;
   handleDismissChangesToast: () => void;
@@ -219,10 +214,6 @@ const MainLayout = (props: MainLayoutProps) => {
     folderCompareOpen,
     handleCloseFolderCompare,
     folderComparePaths,
-    commandPaletteOpen,
-    handleCloseCommandPalette,
-    commandPaletteCommands,
-    handleCommandPaletteFileSelect,
     showChangeSummaryToast,
     fileChanges,
     handleDismissChangesToast,
@@ -471,10 +462,6 @@ const MainLayout = (props: MainLayoutProps) => {
             folderCompareOpen={folderCompareOpen}
             onCloseFolderCompare={handleCloseFolderCompare}
             folderComparePaths={folderComparePaths}
-            commandPaletteOpen={commandPaletteOpen}
-            onCloseCommandPalette={handleCloseCommandPalette}
-            commandPaletteCommands={commandPaletteCommands}
-            onCommandPaletteFileSelect={handleCommandPaletteFileSelect}
             showChangeSummaryToast={showChangeSummaryToast}
             fileChanges={fileChanges}
             onDismissChangesToast={handleDismissChangesToast}

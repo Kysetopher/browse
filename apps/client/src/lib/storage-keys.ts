@@ -13,8 +13,6 @@ export const STORAGE_KEYS = {
 
   // Search
   SEARCH_SCOPE: 'browse:search-scope',
-  COMMAND_HISTORY: 'browse:command-history',
-  COMMAND_FAVORITES: 'browse:command-favorites',
 
   // Explorer UI
   SIDEBAR_SECTIONS: 'browse-sidebar-sections',

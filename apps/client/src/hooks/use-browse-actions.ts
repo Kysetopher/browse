@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { opensInPreview } from '@/lib/open-in-preview';
 import { TauriAPI, type FileEntry, type ConflictFileInfo } from '@/lib/tauri-api';
-import { PATH_SEPARATOR, detectSep } from '@/lib/constants';
+import { PATH_SEPARATOR } from '@/lib/constants';
 import { formatError } from '@/lib/file-operation-helpers';
 import { showConfirmationToast, showInputToast } from '@/components/ui/Toast';
 import type { TabItem, EditorGroup } from '@/types/split-view';
@@ -27,7 +27,6 @@ export interface BrowseActionsDeps {
   selectedFiles: Set<string>;
   setSelectedFiles: React.Dispatch<React.SetStateAction<Set<string>>>;
   setSelectedFile: React.Dispatch<React.SetStateAction<FileEntry | null>>;
-  files: FileEntry[];
   refetch: () => void;
   toast: (opts: Toast) => void;
   fileOps: {
@@ -48,7 +47,6 @@ export interface BrowseActionsDeps {
   handleQuickLook: (file: FileEntry) => void;
   setPaneFiles: React.Dispatch<React.SetStateAction<FileEntry[]>>;
   paneRefetchRef: React.MutableRefObject<() => void>;
-  pendingSelectRef: React.MutableRefObject<string | null>;
   topBarRef: React.RefObject<TopBarHandle | null>;
   leftSidebarRef: React.RefObject<LeftSidebarHandle | null>;
   dismissFileChanges: () => void;
@@ -77,7 +75,6 @@ export interface BrowseActionsDeps {
   setTemplatePickerOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setFolderCompareOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setFolderComparePaths: React.Dispatch<React.SetStateAction<{ left: string; right: string }>>;
-  setCommandPaletteOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setQuickLookFile: React.Dispatch<React.SetStateAction<FileEntry | null>>;
   setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setCrossTabDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -92,7 +89,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
     selectedFiles: _selectedFiles,
     setSelectedFiles,
     setSelectedFile,
-    files,
     refetch,
     toast,
     fileOps,
@@ -104,7 +100,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
     handleQuickLook,
     setPaneFiles,
     paneRefetchRef,
-    pendingSelectRef,
     topBarRef: _topBarRef,
     leftSidebarRef,
     dismissFileChanges,
@@ -113,7 +108,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
     setTemplatePickerOpen,
     setFolderCompareOpen,
     setFolderComparePaths: _setFolderComparePaths,
-    setCommandPaletteOpen,
     setQuickLookFile,
     setPathBookmarksDialogOpen,
     setCrossTabDialogOpen,
@@ -179,33 +173,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
   const handleCloseFolderCompare = useCallback(
     () => setFolderCompareOpen(false),
     [setFolderCompareOpen],
-  );
-  const handleCloseCommandPalette = useCallback(
-    () => setCommandPaletteOpen(false),
-    [setCommandPaletteOpen],
-  );
-  const handleCommandPaletteFileSelect = useCallback(
-    (filePath: string, isDir: boolean) => {
-      if (isDir) {
-        navigation.navigateWithHistory(filePath);
-      } else {
-        const sep = detectSep(filePath);
-        const parts = filePath.split(sep);
-        const parentDir = parts.slice(0, -1).join(sep) + (parts.length > 2 ? '' : sep);
-        pendingSelectRef.current = filePath;
-        if (parentDir && parentDir !== currentPath) {
-          navigation.navigateWithHistory(parentDir);
-        } else {
-          const file = files.find((f) => f.path === filePath);
-          if (file) {
-            setSelectedFile(file);
-            setSelectedFiles(new Set([file.path]));
-          }
-          pendingSelectRef.current = null;
-        }
-      }
-    },
-    [navigation, currentPath, files, pendingSelectRef, setSelectedFile, setSelectedFiles],
   );
   const handleCloseQuickLook = useCallback(() => setQuickLookFile(null), [setQuickLookFile]);
   const handleClosePathBookmarks = useCallback(
@@ -464,8 +431,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
     // Dialog callbacks
     handleCloseTemplatePicker,
     handleCloseFolderCompare,
-    handleCloseCommandPalette,
-    handleCommandPaletteFileSelect,
     handleCloseQuickLook,
     handleClosePathBookmarks,
     handleCloseCrossTabDialog,

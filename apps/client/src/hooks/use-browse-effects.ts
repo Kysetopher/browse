@@ -14,7 +14,6 @@ import {
 } from '@/lib/path-bookmarks';
 import { useShortcuts } from '@/hooks/use-shortcuts';
 import { useVimMode, isVimModeEnabled, type VimModeActions } from '@/hooks/use-vim-mode';
-import { useCommandPaletteCommands } from '@/hooks/use-command-palette-commands';
 import type { TabItem, EditorGroup } from '@/types/split-view';
 import type { SortField } from '@/lib/utils';
 import type { SplitLayoutHook } from '@/hooks/use-split-layout';
@@ -74,8 +73,6 @@ export interface BrowseEffectsDeps {
   activeTabObj: TabItem | undefined;
   tabs: TabItem[];
   activeTab: string | null;
-  pathHistory: string[];
-  historyIndex: number;
 
   // Layout state
   viewMode: string;
@@ -93,8 +90,6 @@ export interface BrowseEffectsDeps {
   theme: string;
 
   // Dialog state setters
-  setCommandPaletteOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  commandPaletteOpen: boolean;
   setPathBookmarksDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShowChangeSummaryToast: React.Dispatch<React.SetStateAction<boolean>>;
@@ -146,8 +141,6 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
     activeTabObj,
     tabs,
     activeTab,
-    pathHistory,
-    historyIndex,
     viewMode,
     setViewMode,
     leftSidebarCollapsed,
@@ -161,8 +154,6 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
     sortBy,
     sortOrder,
     theme,
-    setCommandPaletteOpen,
-    commandPaletteOpen,
     setPathBookmarksDialogOpen,
     setShortcutsDialogOpen,
     setShowChangeSummaryToast,
@@ -313,7 +304,8 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
         leftSidebarRef?.current?.focusSearch();
       },
       onQuickSearch: () => {
-        setCommandPaletteOpen(true);
+        setLeftSidebarCollapsed(false);
+        setTimeout(() => leftSidebarRef?.current?.focusSearch(), 50);
       },
       onNaturalLanguageSearch: () => {
         leftSidebarRef?.current?.focusSearch();
@@ -363,11 +355,6 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
       const target = e.target as HTMLElement;
       const isInput =
         target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') {
-        e.preventDefault();
-        setCommandPaletteOpen((prev) => !prev);
-        return;
-      }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'f') {
         e.preventDefault();
         setLeftSidebarCollapsed(false);
@@ -414,7 +401,7 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
           });
         return;
       }
-      if (e.key === ' ' && !isInput && !commandPaletteOpen) {
+      if (e.key === ' ' && !isInput) {
         e.preventDefault();
         if (selectedFile) {
           if (!rightSidebarCollapsed && rightPanelTab === 'preview') {
@@ -429,13 +416,11 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
     document.addEventListener('keydown', handleGlobalKeys, true);
     return () => document.removeEventListener('keydown', handleGlobalKeys, true);
   }, [
-    commandPaletteOpen,
     selectedFile,
     rightSidebarCollapsed,
     rightPanelTab,
     toast,
     refetch,
-    setCommandPaletteOpen,
     leftSidebarRef,
     setLeftSidebarCollapsed,
     setShortcutsDialogOpen,
@@ -641,26 +626,8 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
     [navigateWithHistory],
   );
 
-  // ── Command Palette commands ──────────────────────────────────────────────
-  const commandPaletteCommands = useCommandPaletteCommands({
-    currentPath,
-    pathHistory,
-    historyIndex,
-    files,
-    navigateWithHistory,
-    refetch,
-    setViewMode,
-    setRightSidebarCollapsed,
-    setLeftSidebarCollapsed,
-    setSelectedFiles,
-    setShortcutsDialogOpen,
-    handleCreateFolder: fileOps.handleCreateFolder,
-    handleDelete: fileOps.handleDelete,
-  });
-
   return {
     vimState,
     vimEnabled,
-    commandPaletteCommands,
   };
 };

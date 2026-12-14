@@ -45,8 +45,6 @@ const ExplorerUnified = () => {
   const tabs = activeGroup.tabs;
   const activeTab = activeGroup.activeTabId;
   const activeTabObj = tabs.find((t) => t.id === activeTab);
-  const pathHistory = activeGroup.pathHistory;
-  const historyIndex = activeGroup.historyIndex;
 
   // Per-pane selection
   const [selectedFiles, setSelectedFiles] = useState<Set<string>>(new Set());
@@ -180,7 +178,6 @@ const ExplorerUnified = () => {
     selectedFiles,
     setSelectedFiles,
     setSelectedFile,
-    files,
     refetch,
     toast,
     fileOps,
@@ -192,7 +189,6 @@ const ExplorerUnified = () => {
     handleQuickLook: dialogManager.handleQuickLook,
     setPaneFiles,
     paneRefetchRef,
-    pendingSelectRef,
     topBarRef,
     leftSidebarRef,
     dismissFileChanges,
@@ -207,7 +203,6 @@ const ExplorerUnified = () => {
     setTemplatePickerOpen: dialogManager.setTemplatePickerOpen,
     setFolderCompareOpen: dialogManager.setFolderCompareOpen,
     setFolderComparePaths: dialogManager.setFolderComparePaths,
-    setCommandPaletteOpen: dialogManager.setCommandPaletteOpen,
     setQuickLookFile: dialogManager.setQuickLookFile,
     setPathBookmarksDialogOpen: dialogManager.setPathBookmarksDialogOpen,
     setCrossTabDialogOpen: dialogManager.setCrossTabDialogOpen,
@@ -241,8 +236,6 @@ const ExplorerUnified = () => {
     activeTabObj,
     tabs,
     activeTab,
-    pathHistory,
-    historyIndex,
     viewMode: layout.viewMode,
     setViewMode: layout.setViewMode,
     leftSidebarCollapsed: layout.leftSidebarCollapsed,
@@ -256,8 +249,6 @@ const ExplorerUnified = () => {
     sortBy: layout.sortBy,
     sortOrder: layout.sortOrder,
     theme,
-    setCommandPaletteOpen: dialogManager.setCommandPaletteOpen,
-    commandPaletteOpen: dialogManager.commandPaletteOpen,
     setPathBookmarksDialogOpen: dialogManager.setPathBookmarksDialogOpen,
     setShortcutsDialogOpen: dialogManager.setShortcutsDialogOpen,
     setShowChangeSummaryToast: dialogManager.setShowChangeSummaryToast,
@@ -330,10 +321,6 @@ const ExplorerUnified = () => {
       folderCompareOpen={dialogManager.folderCompareOpen}
       handleCloseFolderCompare={actions.handleCloseFolderCompare}
       folderComparePaths={dialogManager.folderComparePaths}
-      commandPaletteOpen={dialogManager.commandPaletteOpen}
-      handleCloseCommandPalette={actions.handleCloseCommandPalette}
-      commandPaletteCommands={effects.commandPaletteCommands}
-      handleCommandPaletteFileSelect={actions.handleCommandPaletteFileSelect}
       showChangeSummaryToast={dialogManager.showChangeSummaryToast}
       fileChanges={fileChanges}
       handleDismissChangesToast={actions.handleDismissChangesToast}
