@@ -23,9 +23,6 @@ const FileOperationProgressDialog = React.lazy(
   () => import('@/components/dialogs/FileOperationProgressDialog'),
 );
 const QuickLookOverlay = React.lazy(() => import('@/components/QuickLookOverlay'));
-const KeyboardShortcutsDialog = React.lazy(
-  () => import('@/components/dialogs/KeyboardShortcutsDialog'),
-);
 const FolderCompareDialog = React.lazy(() => import('@/components/dialogs/FolderCompareDialog'));
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -145,9 +142,6 @@ export interface DialogsOverlayProps {
   onCrossTabPickFolder: () => Promise<string | null>;
 
   // ── Keyboard Shortcuts ───────────────────────────────────────────────────
-  shortcutsDialogOpen: boolean;
-  onCloseShortcutsDialog: () => void;
-  onOpenSettings: () => void;
 }
 
 // ── Component ────────────────────────────────────────────────────────────────
@@ -192,9 +186,6 @@ const DialogsOverlay = ({
   onCrossTabDeleteAll,
   onCrossTabPickFolder,
   // Keyboard Shortcuts
-  shortcutsDialogOpen,
-  onCloseShortcutsDialog,
-  onOpenSettings,
 }: DialogsOverlayProps) => {
   return (
     <>
@@ -254,13 +245,6 @@ const DialogsOverlay = ({
         )}
 
         {/* Keyboard Shortcuts Dialog */}
-        {shortcutsDialogOpen && (
-          <KeyboardShortcutsDialog
-            isOpen={shortcutsDialogOpen}
-            onClose={onCloseShortcutsDialog}
-            onOpenSettings={onOpenSettings}
-          />
-        )}
 
         {/* Quick Look Overlay (pulls in react-syntax-highlighter) */}
         {quickLookFile && <QuickLookOverlay file={quickLookFile} onClose={onCloseQuickLook} />}

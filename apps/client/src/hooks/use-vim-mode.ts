@@ -452,19 +452,6 @@ export const useVimMode = (options: UseVimModeOptions): VimModeState => {
           break;
         }
 
-        // ":" enters command mode (opens command palette)
-        case ':': {
-          e.preventDefault();
-          setMode('command');
-          // Dispatch a custom event that the command palette can listen for
-          window.dispatchEvent(new CustomEvent('vim-command-mode'));
-          // Return to normal mode after a short delay (command palette takes over)
-          setTimeout(() => {
-            setMode('normal');
-          }, 200);
-          break;
-        }
-
         case 'j': {
           e.preventDefault();
           executeAction('move_down');

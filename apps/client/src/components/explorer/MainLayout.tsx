@@ -152,9 +152,6 @@ export interface MainLayoutProps {
   handleCrossTabCompressAll: (destination: string) => Promise<void>;
   handleCrossTabDeleteAll: () => Promise<void>;
   handleCrossTabPickFolder: () => Promise<string | null>;
-  shortcutsDialogOpen: boolean;
-  handleCloseShortcutsDialog: () => void;
-  handleOpenSettings: () => void;
   handleDismissAllChanges: () => void;
 }
 
@@ -225,9 +222,6 @@ const MainLayout = (props: MainLayoutProps) => {
     handleCrossTabCompressAll,
     handleCrossTabDeleteAll,
     handleCrossTabPickFolder,
-    shortcutsDialogOpen,
-    handleCloseShortcutsDialog,
-    handleOpenSettings,
   } = props;
 
   const activeTabObj = activeGroup.tabs.find((t: TabItem) => t.id === activeGroup.activeTabId);
@@ -474,9 +468,6 @@ const MainLayout = (props: MainLayoutProps) => {
             onCrossTabCompressAll={handleCrossTabCompressAll}
             onCrossTabDeleteAll={handleCrossTabDeleteAll}
             onCrossTabPickFolder={handleCrossTabPickFolder}
-            shortcutsDialogOpen={shortcutsDialogOpen}
-            onCloseShortcutsDialog={handleCloseShortcutsDialog}
-            onOpenSettings={handleOpenSettings}
           />
         </div>
       </CrossTabSelectionProvider>

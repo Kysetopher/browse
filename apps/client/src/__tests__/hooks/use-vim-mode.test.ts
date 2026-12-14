@@ -423,22 +423,6 @@ describe('useVimMode hook', () => {
     });
   });
 
-  describe(': enters command mode', () => {
-    it('dispatches vim-command-mode event', () => {
-      const opts = makeOptions();
-      renderHook(() => useVimMode(opts));
-      const eventSpy = vi.fn();
-      window.addEventListener('vim-command-mode', eventSpy);
-
-      act(() => {
-        pressKey(':');
-      });
-
-      expect(eventSpy).toHaveBeenCalled();
-      window.removeEventListener('vim-command-mode', eventSpy);
-    });
-  });
-
   describe('disabled state', () => {
     it('does not respond to keys when disabled', () => {
       const actions = makeActions();

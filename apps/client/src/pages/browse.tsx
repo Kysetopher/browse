@@ -205,7 +205,6 @@ const ExplorerUnified = () => {
     setFolderComparePaths: dialogManager.setFolderComparePaths,
     setQuickLookFile: dialogManager.setQuickLookFile,
     setCrossTabDialogOpen: dialogManager.setCrossTabDialogOpen,
-    setShortcutsDialogOpen: dialogManager.setShortcutsDialogOpen,
   });
 
   // ── Effects ───────────────────────────────────────────────────────────────
@@ -248,7 +247,6 @@ const ExplorerUnified = () => {
     sortBy: layout.sortBy,
     sortOrder: layout.sortOrder,
     theme,
-    setShortcutsDialogOpen: dialogManager.setShortcutsDialogOpen,
     setShowChangeSummaryToast: dialogManager.setShowChangeSummaryToast,
     fileOps,
     fileChanges,
@@ -332,9 +330,6 @@ const ExplorerUnified = () => {
       handleCrossTabCompressAll={actions.handleCrossTabCompressAll}
       handleCrossTabDeleteAll={actions.handleCrossTabDeleteAll}
       handleCrossTabPickFolder={actions.handleCrossTabPickFolder}
-      shortcutsDialogOpen={dialogManager.shortcutsDialogOpen}
-      handleCloseShortcutsDialog={actions.handleCloseShortcutsDialog}
-      handleOpenSettings={actions.handleOpenSettings}
       handleDismissAllChanges={actions.handleDismissAllChanges}
     />
   );

@@ -132,8 +132,6 @@ export interface DialogState {
   setFolderComparePaths: React.Dispatch<React.SetStateAction<{ left: string; right: string }>>;
 
   // Keyboard Shortcuts dialog
-  shortcutsDialogOpen: boolean;
-  setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
   // Cross-tab batch operations dialog
   crossTabDialogOpen: boolean;
@@ -357,7 +355,6 @@ export const useDialogs = (): DialogState => {
   });
 
   // Keyboard Shortcuts dialog
-  const [shortcutsDialogOpen, setShortcutsDialogOpen] = useState(false);
 
   // Cross-tab batch operations dialog
   const [crossTabDialogOpen, setCrossTabDialogOpen] = useState(false);
@@ -381,7 +378,6 @@ export const useDialogs = (): DialogState => {
       setTemplatePickerOpen,
       setFolderCompareOpen,
       setFolderComparePaths,
-      setShortcutsDialogOpen,
       setCrossTabDialogOpen,
     };
   }
@@ -462,8 +458,6 @@ export const useDialogs = (): DialogState => {
     setFolderCompareOpen,
     folderComparePaths,
     setFolderComparePaths,
-    shortcutsDialogOpen,
-    setShortcutsDialogOpen,
     crossTabDialogOpen,
     setCrossTabDialogOpen,
     quickLookFile,

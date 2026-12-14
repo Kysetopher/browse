@@ -77,7 +77,6 @@ export interface BrowseActionsDeps {
   setFolderComparePaths: React.Dispatch<React.SetStateAction<{ left: string; right: string }>>;
   setQuickLookFile: React.Dispatch<React.SetStateAction<FileEntry | null>>;
   setCrossTabDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const useXplorerActions = (deps: BrowseActionsDeps) => {
@@ -109,7 +108,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
     setFolderComparePaths: _setFolderComparePaths,
     setQuickLookFile,
     setCrossTabDialogOpen,
-    setShortcutsDialogOpen,
   } = deps;
 
   // Refs for splitLayout and activeGroup so callbacks stay stable
@@ -176,14 +174,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
   const handleCloseCrossTabDialog = useCallback(
     () => setCrossTabDialogOpen(false),
     [setCrossTabDialogOpen],
-  );
-  const handleCloseShortcutsDialog = useCallback(
-    () => setShortcutsDialogOpen(false),
-    [setShortcutsDialogOpen],
-  );
-  const handleOpenSettings = useCallback(
-    () => navigation.navigateWithHistory('browse://settings'),
-    [navigation],
   );
 
   // ── Shared actions bag for split panes ─────────────────────────────────────
@@ -427,8 +417,6 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
     handleCloseFolderCompare,
     handleCloseQuickLook,
     handleCloseCrossTabDialog,
-    handleCloseShortcutsDialog,
-    handleOpenSettings,
 
     // Shared actions for panes
     sharedActions,

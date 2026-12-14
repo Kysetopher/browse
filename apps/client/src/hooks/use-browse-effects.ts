@@ -85,7 +85,6 @@ export interface BrowseEffectsDeps {
   theme: string;
 
   // Dialog state setters
-  setShortcutsDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setShowChangeSummaryToast: React.Dispatch<React.SetStateAction<boolean>>;
 
   // File operations
@@ -148,7 +147,6 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
     sortBy,
     sortOrder,
     theme,
-    setShortcutsDialogOpen,
     setShowChangeSummaryToast,
     fileOps,
     fileChanges,
@@ -356,12 +354,12 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
       }
       if ((e.ctrlKey || e.metaKey) && e.key === '/') {
         e.preventDefault();
-        setShortcutsDialogOpen((prev) => !prev);
+        navigateWithHistory('browse://settings/shortcuts'); // one place for shortcuts: Settings → Shortcuts
         return;
       }
       if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?' && !isInput) {
         e.preventDefault();
-        setShortcutsDialogOpen((prev) => !prev);
+        navigateWithHistory('browse://settings/shortcuts'); // one place for shortcuts: Settings → Shortcuts
         return;
       }
       if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !isInput) {
@@ -416,9 +414,9 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
     refetch,
     leftSidebarRef,
     setLeftSidebarCollapsed,
-    setShortcutsDialogOpen,
     setRightSidebarCollapsed,
     setRightPanelTab,
+    navigateWithHistory,
   ]);
 
   // ── File watcher ──────────────────────────────────────────────────────────
