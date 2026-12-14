@@ -85,7 +85,6 @@ export const FileGridSkeleton = ({ count = 12, viewMode = 'medium' }: FileGridSk
             flexDirection: 'column',
             alignItems: 'center',
             gap: 8,
-            borderRadius: 8,
             border: '1px solid var(--color-border)',
             backgroundColor: 'transparent',
           }}
@@ -123,7 +122,6 @@ export const FileListSkeleton = ({ count = 10 }: FileListSkeletonProps) => {
             alignItems: 'center',
             gap: 10,
             padding: '6px 8px',
-            borderRadius: 6,
           }}
         >
           {/* Icon */}

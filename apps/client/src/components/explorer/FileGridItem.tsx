@@ -51,12 +51,10 @@ const SizeBadge = ({
         right: 4,
         width: 12,
         height: 12,
-        borderRadius: '50%',
         backgroundColor: info.color,
         border: '1.5px solid var(--color-border)',
         zIndex: 5,
         cursor: 'default',
-        boxShadow: '0 1px 3px rgba(0,0,0,0.3)',
         transition: 'transform 0.15s ease',
       }}
       onMouseEnter={(e) => {
@@ -256,6 +254,7 @@ const InlineRenameInput = React.memo(
           onBlur={handleBlur}
           title={validation.message || undefined}
           aria-label="Rename file"
+          className="rounded-md"
           aria-invalid={!validation.valid}
           style={{
             flex: 1,
@@ -267,10 +266,8 @@ const InlineRenameInput = React.memo(
             color: 'var(--color-foreground)',
             background: 'var(--color-surface-dim)',
             border: `2px solid ${borderColor}`,
-            borderRadius: 4,
             outline: 'none',
-            boxShadow: `0 0 6px ${borderColor}40`,
-            transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
+            transition: 'border-color 0.15s ease',
           }}
         />
         <ValidationIcon valid={validation.valid} warning={validation.warning} />
@@ -291,7 +288,6 @@ const InlineRenameInput = React.memo(
               })(),
               background: 'var(--color-surface-dim)',
               border: '1px solid var(--color-border)',
-              borderRadius: 3,
               whiteSpace: 'nowrap',
               zIndex: 20,
               pointerEvents: 'none',
@@ -415,7 +411,7 @@ const FileGridItem = React.memo(
         tabIndex={
           isSelected || (selectedFiles.size === 0 && allFiles[0]?.path === file.path) ? 0 : -1
         }
-        className={`cursor-pointer rounded-lg transition-colors duration-150 ${
+        className={`cursor-pointer transition-colors duration-150 ${
           isSelected
             ? 'bg-selection/20 border-foreground border'
             : 'hover:bg-hover active:bg-pressed border border-transparent active:transition-none'
@@ -451,7 +447,7 @@ const FileGridItem = React.memo(
             {renderNameArea()}
           </div>
           {file.name.endsWith('.chat') && !isRenaming && (
-            <span className="bg-muted-foreground/20 text-muted-foreground mt-0.5 inline-block rounded-full px-1.5 py-0.5 text-[9px]">
+            <span className="bg-muted-foreground/20 text-muted-foreground mt-0.5 inline-block px-1.5 py-0.5 text-[9px]">
               Chat
             </span>
           )}

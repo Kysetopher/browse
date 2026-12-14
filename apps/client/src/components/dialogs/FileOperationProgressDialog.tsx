@@ -124,13 +124,13 @@ const FileOperationProgressDialog = () => {
         return (
           <div
             key={op.operation_id}
-            className="bg-surface-dim border-border shadow-popup rounded-lg border p-3 backdrop-blur-sm"
+            className="bg-surface-dim border-border shadow-popup border p-3"
           >
             {/* Header */}
             <div className="mb-1.5 flex items-center justify-between">
               <div className="flex min-w-0 items-center gap-2">
                 <span
-                  className={`h-2 w-2 flex-shrink-0 rounded-full ${getStatusColor(op.status)} ${isActive ? 'animate-pulse' : ''}`}
+                  className={`h-2 w-2 flex-shrink-0 ${getStatusColor(op.status)} ${isActive ? 'animate-pulse' : ''}`}
                 />
                 <span className="text-foreground truncate text-xs font-medium capitalize">
                   {op.operation_type || t('dialogs.fileOp.fileOperation')}
@@ -164,9 +164,9 @@ const FileOperationProgressDialog = () => {
             </div>
 
             {/* Progress bar */}
-            <div className="bg-surface mb-1.5 h-1.5 w-full overflow-hidden rounded-full">
+            <div className="bg-surface mb-1.5 h-1.5 w-full overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-300 ${getStatusColor(op.status)}`}
+                className={`h-full transition-all duration-300 ${getStatusColor(op.status)}`}
                 style={{ width: `${Math.min(100, op.progress_percentage || 0)}%` }}
               />
             </div>

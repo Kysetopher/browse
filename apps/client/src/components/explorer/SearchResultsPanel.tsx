@@ -245,7 +245,6 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                         fontSize: '10px',
                         opacity: 0.6,
                         padding: '1px 5px',
-                        borderRadius: '3px',
                         background: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
                       }}
                     >
@@ -269,7 +268,6 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                         style={{
                           fontSize: '10px',
                           padding: '1px 5px',
-                          borderRadius: '3px',
                           background: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
                           color: 'var(--color-muted-foreground)',
                         }}
@@ -418,7 +416,6 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                         style={{
                           background: 'none',
                           border: '1px solid var(--color-border)',
-                          borderRadius: '4px',
                           padding: '4px 12px',
                           fontSize: '11px',
                           color: 'var(--color-foreground)',
@@ -733,7 +730,6 @@ const NoResultsState = ({
           color: 'var(--color-foreground)',
           background: 'none',
           border: '1px solid var(--color-border)',
-          borderRadius: '4px',
           padding: '4px 12px',
           cursor: isContentSearching ? 'wait' : 'pointer',
           transition: 'all 0.15s',
@@ -810,7 +806,6 @@ const ContentSearchResults = ({
           style={{
             backgroundColor: 'color-mix(in srgb, var(--color-warn) 30%, transparent)',
             color: 'inherit',
-            borderRadius: '2px',
             padding: '0 1px',
           }}
         >

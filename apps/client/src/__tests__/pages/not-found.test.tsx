@@ -25,7 +25,6 @@ describe('NotFound Page', () => {
     const card = container.querySelector('.max-w-md');
     expect(card).toBeInTheDocument();
     expect(card?.className).toContain('border');
-    expect(card?.className).toContain('rounded-lg');
     expect(card?.className).toContain('p-6');
   });
 });

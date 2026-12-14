@@ -37,11 +37,6 @@ select:focus {
   color: var(--color-surface);
 }
 
-/* Backdrop blur for dropdowns */
-.backdrop-blur-sm {
-  backdrop-filter: blur(4px);
-}
-
 /* Resize handle */
 .cursor-col-resize {
   cursor: col-resize;

@@ -58,7 +58,6 @@ export const ResultRow = React.memo(
           fontSize: '12px',
           lineHeight: '20px',
           gap: '6px',
-          borderRadius: '4px',
           transition: 'background 0.1s',
         }}
         className="hover:bg-hover text-foreground active:bg-pressed active:transition-none"
@@ -172,7 +171,6 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
             flexShrink: 0,
             fontSize: '9px',
             padding: '1px 5px',
-            borderRadius: '8px',
             backgroundColor: `${relevanceBadge.color}20`,
             color: relevanceBadge.color,
             fontWeight: 600,
@@ -185,7 +183,6 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
             flexShrink: 0,
             fontSize: '9px',
             padding: '1px 5px',
-            borderRadius: '8px',
             backgroundColor: 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
             color: 'var(--color-foreground)',
             fontWeight: 600,
@@ -229,7 +226,6 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
               style={{
                 fontSize: '9px',
                 padding: '0 4px',
-                borderRadius: '3px',
                 backgroundColor: 'color-mix(in srgb, var(--color-warn) 15%, transparent)',
                 color: 'var(--color-muted-foreground)',
               }}

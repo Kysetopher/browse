@@ -270,7 +270,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                 <button
                   key={folder.name}
                   onClick={() => handleNavigate(folder.path)}
-                  className="bg-surface-dim/50 border-border hover:border-text-dim hover:bg-surface-dim group active:bg-pressed flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 transition-all duration-150 active:transition-none"
+                  className="bg-surface-dim/50 border-border hover:border-text-dim hover:bg-surface-dim group active:bg-pressed flex items-center gap-2.5 border px-3.5 py-2.5 transition-all duration-150 active:transition-none"
                 >
                   <Icon name={folder.icon} className="text-muted-foreground flex-shrink-0" />
                   <span className="text-foreground text-sm font-medium">{folder.name}</span>
@@ -288,7 +288,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                   <button
                     key={path}
                     onClick={() => handleNavigate(path)}
-                    className="bg-surface/40 border-border hover:border-text-dim group flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs transition-colors active:opacity-70 active:transition-none"
+                    className="bg-surface/40 border-border hover:border-text-dim group flex items-center gap-2 border px-3 py-1.5 text-xs transition-colors active:opacity-70 active:transition-none"
                     title={path}
                   >
                     <Icon name="folder" size="sm" className="text-foreground flex-shrink-0" />
@@ -332,11 +332,11 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                     }}
                     role="button"
                     tabIndex={0}
-                    className="bg-surface-dim/50 border-border hover:border-text-dim hover:bg-surface-dim group active:bg-pressed relative flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-all duration-150 active:transition-none"
+                    className="bg-surface-dim/50 border-border hover:border-text-dim hover:bg-surface-dim group active:bg-pressed relative flex cursor-pointer items-center gap-2.5 border px-3 py-2.5 text-left transition-all duration-150 active:transition-none"
                     title={file.path}
                   >
                     <div
-                      className={`h-7 w-7 rounded-md bg-gradient-to-br ${gradient} flex flex-shrink-0 items-center justify-center`}
+                      className={`h-7 w-7 bg-gradient-to-br ${gradient} flex flex-shrink-0 items-center justify-center`}
                     >
                       <RecentFileTypeIcon
                         fileType={file.file_type}
@@ -352,7 +352,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                     {/* Remove button on hover */}
                     <button
                       onClick={(e) => handleRemoveRecentFile(e, file.path)}
-                      className="hover:bg-bad/20 text-muted-foreground hover:text-bad absolute top-1 right-1 rounded p-0.5 opacity-0 transition-all group-hover:opacity-100 active:opacity-80 active:transition-none"
+                      className="hover:bg-bad/20 text-muted-foreground hover:text-bad absolute top-1 right-1 p-0.5 opacity-0 transition-all group-hover:opacity-100 active:opacity-80 active:transition-none"
                       title={t('home.removeFromRecent')}
                     >
                       <svg

@@ -167,10 +167,8 @@ const TabContextMenu = ({
     minWidth: 180,
     background: 'var(--color-surface-dim)',
     border: '1px solid var(--color-border)',
-    borderRadius: 6,
     padding: '4px 0',
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
-    backdropFilter: 'blur(12px)',
+    boxShadow: 'var(--shadow-popup)',
   };
 
   const itemBaseStyle: React.CSSProperties = {
@@ -429,7 +427,6 @@ const PaneTabBar = ({
     bottom: 2,
     width: 2,
     background: 'var(--color-foreground)',
-    borderRadius: 1,
     zIndex: 10,
     pointerEvents: 'none',
   };
@@ -576,11 +573,9 @@ const PaneTabBar = ({
                   style={{
                     width: 7,
                     height: 7,
-                    borderRadius: '50%',
                     background: 'var(--color-foreground)',
                     flexShrink: 0,
                     marginLeft: 4,
-                    boxShadow: '0 0 4px var(--color-foreground)',
                   }}
                   title={t('splitView.crossTabBadgeTitle')}
                 />
@@ -596,7 +591,6 @@ const PaneTabBar = ({
                   style={{
                     marginLeft: 4,
                     padding: 2,
-                    borderRadius: 3,
                     border: 'none',
                     background: 'transparent',
                     cursor: 'pointer',

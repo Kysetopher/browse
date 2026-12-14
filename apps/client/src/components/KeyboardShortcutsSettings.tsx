@@ -204,7 +204,7 @@ const KeyboardShortcutsSettings = () => {
           const isCollapsed = collapsedCategories.has(cat);
 
           return (
-            <div key={cat} className="border-border/50 overflow-hidden rounded-lg border">
+            <div key={cat} className="border-border/50 overflow-hidden border">
               {/* Category header */}
               <button
                 onClick={() => toggleCategory(cat)}
@@ -245,7 +245,7 @@ const KeyboardShortcutsSettings = () => {
                               {shortcut.description || getLabelForAction(shortcut.action)}
                             </span>
                             {isExtension && (
-                              <span className="bg-muted-foreground/15 text-muted-foreground inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium">
+                              <span className="bg-muted-foreground/15 text-muted-foreground inline-flex shrink-0 items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium">
                                 <Icon name="puzzle" size="sm" />
                                 {extensionName}
                               </span>
@@ -267,7 +267,7 @@ const KeyboardShortcutsSettings = () => {
                             }
                           }}
                           title={isEditing ? 'Cancel editing' : 'Click to edit shortcut'}
-                          className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 font-mono text-xs transition-all ${
+                          className={`inline-flex shrink-0 items-center gap-1 border px-2.5 py-1 font-mono text-xs transition-all ${
                             isEditing
                               ? 'border-foreground bg-foreground/10 text-foreground animate-pulse'
                               : 'border-border bg-surface text-muted-foreground hover:border-muted-foreground hover:text-foreground active:opacity-70 active:transition-none'
@@ -311,7 +311,7 @@ const KeyboardShortcutsSettings = () => {
                             <button
                               onClick={() => handleResetSingle(shortcut.id)}
                               title="Reset to default"
-                              className="text-muted-foreground/40 hover:text-muted-foreground shrink-0 rounded p-1 transition-colors active:opacity-70 active:transition-none"
+                              className="text-muted-foreground/40 hover:text-muted-foreground shrink-0 p-1 transition-colors active:opacity-70 active:transition-none"
                             >
                               <Icon name="rotate-ccw" size="sm" />
                             </button>
@@ -329,7 +329,7 @@ const KeyboardShortcutsSettings = () => {
 
       {/* Conflict warning (shown when editing) */}
       {editingId && conflict && (
-        <div className="border-muted-foreground/30 bg-muted-foreground/5 flex items-center gap-2 rounded-md border px-4 py-2.5 text-sm">
+        <div className="border-muted-foreground/30 bg-muted-foreground/5 flex items-center gap-2 border px-4 py-2.5 text-sm">
           <Icon name="alert-triangle" className="text-muted-foreground shrink-0" />
           <span className="text-foreground">
             Conflicts with:{' '}

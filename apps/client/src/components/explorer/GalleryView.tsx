@@ -45,7 +45,6 @@ const GalleryStripThumb = React.memo(
       fontSize: 7,
       lineHeight: 1,
       padding: '1px 3px',
-      borderRadius: 3,
       background: 'rgba(0,0,0,0.6)',
       color: 'var(--color-primary-foreground)',
       pointerEvents: 'none',
@@ -60,7 +59,7 @@ const GalleryStripThumb = React.memo(
         aria-selected={isSelected}
         aria-label={`${file.name}${file.is_dir ? ', folder' : ', file'}`}
         data-gallery-path={file.path}
-        className={`h-16 w-16 flex-shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition-all ${(() => {
+        className={`h-16 w-16 flex-shrink-0 cursor-pointer overflow-hidden border-2 transition-all ${(() => {
           if (isFocused) return 'border-foreground/70 scale-105';
           if (isSelected) return 'border-foreground/50';
           return 'hover:border-text-dim/30 border-transparent active:opacity-70 active:transition-none';
@@ -245,11 +244,9 @@ const GalleryView = ({
                       right: 8,
                       fontSize: 11,
                       padding: '3px 8px',
-                      borderRadius: 4,
                       background: 'rgba(0,0,0,0.55)',
                       color: 'var(--color-primary-foreground)',
                       pointerEvents: 'none',
-                      backdropFilter: 'blur(4px)',
                       fontVariantNumeric: 'tabular-nums',
                     }}
                   >

@@ -51,16 +51,16 @@ const TextPreview = ({ file, onError, onLoad }: PreviewProps) => {
       <h4 className="text-muted-foreground mb-2 text-xs font-medium">{t('previews.text.title')}</h4>
 
       {loading && (
-        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
           <div className="animate-pulse">
-            <div className="bg-surface mb-2 h-32 w-full rounded" />
+            <div className="bg-surface mb-2 h-32 w-full" />
             <p className="text-xs">{t('previews.text.loading')}</p>
           </div>
         </div>
       )}
 
       {error ? (
-        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
           <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -73,7 +73,7 @@ const TextPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </div>
       ) : null}
       {!error && content && (
-        <ScrollArea className="bg-surface-dim border-border max-h-64 rounded border">
+        <ScrollArea className="bg-surface-dim border-border max-h-64 border">
           <div className="p-3">
             <pre className="text-foreground font-mono text-xs break-words whitespace-pre-wrap">
               {content}

@@ -49,7 +49,7 @@ const ShortcutsSettingsPanel = () => {
               onChange={handleVimLearningModeToggle}
             />
           </SettingRow>
-          <div className="bg-hover/50 text-muted-foreground mx-4 mb-2 space-y-1 rounded-md p-3 text-xs leading-relaxed">
+          <div className="bg-hover/50 text-muted-foreground mx-4 mb-2 space-y-1 p-3 text-xs leading-relaxed">
             <div className="text-foreground mb-1.5 text-sm font-medium">
               {t('settings.shortcuts.vimKeyBindings')}
             </div>

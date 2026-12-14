@@ -32,7 +32,7 @@ export const TagDots = ({ tags }: { tags: FileTag[] }) => {
       {tags.map((tag) => (
         <span
           key={tag.name}
-          className="border-opacity-20 border-background h-2 w-2 flex-shrink-0 rounded-full border"
+          className="border-opacity-20 border-background h-2 w-2 flex-shrink-0 border"
           style={{ backgroundColor: tag.color }}
           title={tag.name}
         />
@@ -61,7 +61,7 @@ export const GitStatusDot = ({ status }: { status: string | null }) => {
 
   return (
     <span
-      className="ml-1 inline-block h-2 w-2 flex-shrink-0 rounded-full"
+      className="ml-1 inline-block h-2 w-2 flex-shrink-0"
       style={{ backgroundColor: color }}
       title={`Git: ${label}`}
     />

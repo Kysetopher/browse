@@ -34,7 +34,7 @@ const ImagePreview = ({ file, onError, onLoad }: PreviewProps) => {
       {loading && <PreviewSkeleton />}
       {!imageError && (
         <div
-          className={`bg-surface-dim border-border flex flex-1 items-center justify-center overflow-hidden rounded border ${loading ? 'hidden' : ''}`}
+          className={`bg-surface-dim border-border flex flex-1 items-center justify-center overflow-hidden border ${loading ? 'hidden' : ''}`}
         >
           <img
             src={imageSrc}
@@ -46,7 +46,7 @@ const ImagePreview = ({ file, onError, onLoad }: PreviewProps) => {
         </div>
       )}
       {imageError && (
-        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center border">
           <div className="text-muted-foreground text-center">
             <svg className="mx-auto mb-2 h-12 w-12" fill="currentColor" viewBox="0 0 20 20">
               <path

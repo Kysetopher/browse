@@ -227,7 +227,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
         <div className="flex items-center space-x-2">
           <button
             onClick={handleSelectAll}
-            className="bg-surface-dim hover:bg-hover border-border active:bg-pressed rounded border px-3 py-1 text-sm active:transition-none"
+            className="bg-surface-dim hover:bg-hover border-border active:bg-pressed border px-3 py-1 text-sm active:transition-none"
             aria-label={
               isAllSelected ? t('pages.trash.ariaDeselectAll') : t('pages.trash.ariaSelectAll')
             }
@@ -300,7 +300,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                   <div
                     key={item.original_path}
                     onClick={(e) => handleSelectItem(item.original_path, e)}
-                    className={`hover:bg-surface-dim flex cursor-pointer items-center rounded p-3 ${
+                    className={`hover:bg-surface-dim flex cursor-pointer items-center p-3 ${
                       selectedItems.has(item.original_path) ? 'bg-foreground bg-opacity-20' : ''
                     }`}
                   >

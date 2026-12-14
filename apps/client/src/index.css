@@ -57,23 +57,6 @@ html.font-xl {
     @apply bg-background text-foreground font-sans antialiased;
   }
 
-  /* Neon Glow Effects */
-  .glow-blue {
-    box-shadow: var(--glow-blue);
-  }
-
-  .glow-purple {
-    box-shadow: var(--glow-purple);
-  }
-
-  .glow-pink {
-    box-shadow: var(--glow-pink);
-  }
-
-  .glow-green {
-    box-shadow: var(--glow-green);
-  }
-
   /* File Icons */
   .file-icon-folder {
     color: var(--color-foreground);
@@ -151,37 +134,6 @@ html.font-xl {
 
   .hljs-variable {
     color: var(--color-muted-foreground) !important;
-  }
-
-  /* Animations */
-  @keyframes glow {
-    0% {
-      box-shadow: 0 0 5px currentColor;
-    }
-    50% {
-      box-shadow: 0 0 20px currentColor;
-    }
-    100% {
-      box-shadow: 0 0 5px currentColor;
-    }
-  }
-
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse-neon {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.7;
-    }
-  }
-
-  .animate-pulse-neon {
-    animation: pulse-neon 2s ease-in-out infinite;
   }
 
   /* 3D View Styles */
@@ -299,11 +251,6 @@ html.font-xl {
   }
 }
 
-.backdrop-blur-custom {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
 /* Custom Grid Layouts for File Explorer Views */
 .grid-cols-auto-fill-large {
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -345,7 +292,6 @@ html.font-xl {
   outline: 2px solid color-mix(in srgb, var(--color-info) 60%, transparent) !important;
   outline-offset: -2px;
   background-color: color-mix(in srgb, var(--color-info) 10%, transparent) !important;
-  border-radius: 6px;
 }
 
 /* Invalid drop target highlight */
@@ -353,7 +299,6 @@ html.font-xl {
   outline: 2px solid color-mix(in srgb, var(--color-bad) 40%, transparent) !important;
   outline-offset: -2px;
   background-color: color-mix(in srgb, var(--color-bad) 5%, transparent) !important;
-  border-radius: 6px;
 }
 
 /* Folder highlight when dragging over a drop-target folder */
@@ -361,7 +306,6 @@ html.font-xl {
   outline: 2px solid var(--color-foreground) !important;
   outline-offset: -2px;
   background-color: var(--color-selection) !important;
-  border-radius: 6px;
 }
 
 /* Drag overlay badge (positioned via inline styles, this adds the animation) */

@@ -89,10 +89,10 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
   return (
     <div className="flex h-full flex-col">
       {loading && (
-        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center border">
           <div className="text-muted-foreground text-center">
             <div className="animate-pulse">
-              <div className="bg-surface mx-auto mb-2 h-16 w-16 rounded" />
+              <div className="bg-surface mx-auto mb-2 h-16 w-16" />
               <p className="text-xs">Loading video...</p>
             </div>
           </div>
@@ -163,7 +163,7 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </>
       )}
       {videoError && (
-        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center border">
           <div className="text-muted-foreground text-center">
             <Icon name="circle-alert" className="mx-auto mb-2 size-12" />
             <p className="text-sm">Cannot preview video</p>

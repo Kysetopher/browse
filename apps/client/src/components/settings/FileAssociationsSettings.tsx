@@ -32,7 +32,7 @@ const FileAssociationsSettings = () => {
             {entries.map(([ext, handler]) => (
               <div
                 key={ext}
-                className="hover:bg-hover/50 active:bg-pressed flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors active:transition-none"
+                className="hover:bg-hover/50 active:bg-pressed flex items-center justify-between px-3 py-2.5 transition-colors active:transition-none"
               >
                 <div className="flex items-center gap-3">
                   <Icon name="file-code" className="text-muted-foreground shrink-0" />

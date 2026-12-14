@@ -92,7 +92,6 @@ const VimModeIndicator = React.memo(
       alignItems: 'center',
       gap: '4px',
       padding: '1px 8px',
-      borderRadius: '3px',
       background: `${color}22`,
       border: `1px solid ${color}66`,
       color,
@@ -114,7 +113,6 @@ const VimModeIndicator = React.memo(
       display: 'inline-flex',
       alignItems: 'center',
       padding: '1px 5px',
-      borderRadius: '3px',
       background: 'var(--color-hover)',
       border: '1px solid var(--color-border)',
       color: 'var(--color-muted-foreground)',
@@ -132,7 +130,6 @@ const VimModeIndicator = React.memo(
       left: 0,
       marginBottom: '6px',
       padding: '4px 8px',
-      borderRadius: '4px',
       background: 'var(--color-surface-dim)',
       border: '1px solid var(--color-border)',
       color: 'var(--color-muted-foreground)',
@@ -142,16 +139,13 @@ const VimModeIndicator = React.memo(
       whiteSpace: 'nowrap',
       pointerEvents: 'none',
       zIndex: 50,
-      backdropFilter: 'blur(8px)',
-      WebkitBackdropFilter: 'blur(8px)',
-      boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+      boxShadow: 'var(--shadow-popup)',
     };
 
     // The dot indicator before the mode label
     const dotStyle: React.CSSProperties = {
       width: '6px',
       height: '6px',
-      borderRadius: '50%',
       background: color,
       flexShrink: 0,
     };

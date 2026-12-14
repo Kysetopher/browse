@@ -72,7 +72,6 @@ const isTextFile = (file: FileEntry): boolean => {
 
 const badgeStyle: React.CSSProperties = {
   padding: '1px 6px',
-  borderRadius: '3px',
   background: 'var(--color-hover)',
   color: 'var(--color-muted-foreground)',
   fontSize: '11px',
@@ -433,7 +432,6 @@ const StatusBar = ({ files, selectedFiles, currentPath, activeTab, vimState }: S
                   style={{
                     marginLeft: '3px',
                     padding: '0 4px',
-                    borderRadius: '8px',
                     fontSize: '10px',
                     lineHeight: '14px',
                     fontWeight: 600,

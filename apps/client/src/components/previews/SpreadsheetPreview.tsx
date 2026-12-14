@@ -84,16 +84,16 @@ const SpreadsheetPreview = ({ file, onError, onLoad }: PreviewProps) => {
       <h4 className="text-muted-foreground mb-2 text-xs font-medium">Spreadsheet Preview</h4>
 
       {loading && (
-        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
           <div className="animate-pulse">
-            <div className="bg-surface mb-2 h-48 w-full rounded" />
+            <div className="bg-surface mb-2 h-48 w-full" />
             <p className="text-xs">Loading spreadsheet...</p>
           </div>
         </div>
       )}
 
       {error ? (
-        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
           <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -114,7 +114,7 @@ const SpreadsheetPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 <button
                   key={sheet.name}
                   onClick={() => setActiveSheet(sheets.indexOf(sheet))}
-                  className={`rounded px-2 py-1 text-xs whitespace-nowrap ${
+                  className={`px-2 py-1 text-xs whitespace-nowrap ${
                     sheets.indexOf(sheet) === activeSheet
                       ? 'bg-selection text-foreground'
                       : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
@@ -127,7 +127,7 @@ const SpreadsheetPreview = ({ file, onError, onLoad }: PreviewProps) => {
           )}
 
           {/* Table */}
-          <div className="bg-surface-dim border-border overflow-hidden rounded border">
+          <div className="bg-surface-dim border-border overflow-hidden border">
             <div className="max-h-64 overflow-auto">
               <table className="w-full text-xs">
                 <tbody>

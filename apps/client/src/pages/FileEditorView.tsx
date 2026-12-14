@@ -183,7 +183,7 @@ const FileEditorView = ({ filePath }: FileEditorViewProps) => {
             {fileName}
           </span>
           {isDirty && (
-            <span className="text-muted-foreground bg-muted-foreground/10 rounded px-1.5 py-0.5 text-xs font-medium">
+            <span className="text-muted-foreground bg-muted-foreground/10 px-1.5 py-0.5 text-xs font-medium">
               {t('pages.editor.modified')}
             </span>
           )}

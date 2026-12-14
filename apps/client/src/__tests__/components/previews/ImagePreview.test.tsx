@@ -92,7 +92,6 @@ describe('ImagePreview', () => {
         'bg-surface-dim',
         'border',
         'border-border',
-        'rounded',
         'overflow-hidden',
       );
     });
@@ -146,7 +145,6 @@ describe('ImagePreview', () => {
         'bg-surface-dim',
         'border',
         'border-border',
-        'rounded',
       );
     });
   });

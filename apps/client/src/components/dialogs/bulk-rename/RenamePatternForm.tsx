@@ -67,7 +67,6 @@ const RenamePatternForm = ({
             title={tmpl.description}
             style={{
               padding: '5px 12px',
-              borderRadius: 6,
               border: `1px solid ${activeTemplateLabel === tmpl.label ? 'var(--color-foreground)' : 'var(--color-border)'}`,
               background:
                 activeTemplateLabel === tmpl.label
@@ -130,7 +129,6 @@ const RenamePatternForm = ({
             disabled={renaming}
             style={{
               padding: '8px 12px',
-              borderRadius: 8,
               border: '1px solid var(--color-border)',
               background: 'var(--color-surface)',
               cursor: renaming ? 'not-allowed' : 'pointer',
@@ -219,7 +217,6 @@ const RenamePatternForm = ({
           style={{
             backgroundColor: 'var(--color-surface)',
             padding: '1px 4px',
-            borderRadius: 3,
             fontSize: 11,
           }}
         >
@@ -230,7 +227,6 @@ const RenamePatternForm = ({
           style={{
             backgroundColor: 'var(--color-surface)',
             padding: '1px 4px',
-            borderRadius: 3,
             fontSize: 11,
           }}
         >
@@ -241,7 +237,6 @@ const RenamePatternForm = ({
           style={{
             backgroundColor: 'var(--color-surface)',
             padding: '1px 4px',
-            borderRadius: 3,
             fontSize: 11,
           }}
         >
@@ -252,7 +247,6 @@ const RenamePatternForm = ({
           style={{
             backgroundColor: 'var(--color-surface)',
             padding: '1px 4px',
-            borderRadius: 3,
             fontSize: 11,
           }}
         >
@@ -266,7 +260,6 @@ const RenamePatternForm = ({
     <div
       style={{
         border: '1px solid var(--color-border)',
-        borderRadius: 8,
         overflow: 'hidden',
       }}
     >
@@ -323,7 +316,6 @@ const RenamePatternForm = ({
                 title={snippet.description}
                 style={{
                   padding: '4px 8px',
-                  borderRadius: 4,
                   border: '1px solid var(--color-border)',
                   backgroundColor: 'var(--color-surface-dim)',
                   color: 'var(--color-muted-foreground)',

@@ -77,16 +77,16 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
       </div>
 
       {loading && (
-        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
           <div className="animate-pulse">
-            <div className="bg-surface mb-2 h-48 w-full rounded" />
+            <div className="bg-surface mb-2 h-48 w-full" />
             <p className="text-xs">Loading CSV...</p>
           </div>
         </div>
       )}
 
       {error ? (
-        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
           <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -100,7 +100,7 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
       ) : null}
       {!error && data.length > 0 && (
         <>
-          <div className="bg-surface-dim border-border overflow-hidden rounded border">
+          <div className="bg-surface-dim border-border overflow-hidden border">
             <div className="max-h-64 overflow-auto">
               <table className="w-full text-xs">
                 <thead className="bg-surface sticky top-0">
@@ -119,7 +119,6 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 </thead>
                 <tbody>
                   {data.map((row, rowIndex) => (
-                     
                     <tr
                       key={rowIndex}
                       className="hover:bg-surface active:bg-pressed active:transition-none"
@@ -149,7 +148,7 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
         </>
       )}
       {!error && data.length === 0 && (
-        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
           <p className="text-xs">No data found in CSV file</p>
         </div>
       )}

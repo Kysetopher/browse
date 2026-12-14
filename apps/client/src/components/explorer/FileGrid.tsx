@@ -585,12 +585,10 @@ const FileGrid = ({
   const crossTabOutlineStyle: React.CSSProperties = {
     position: 'absolute',
     inset: 0,
-    borderRadius: 8,
     border: '2px solid var(--color-foreground)',
     opacity: 0.6,
     pointerEvents: 'none',
     zIndex: 6,
-    boxShadow: '0 0 6px color-mix(in srgb, var(--color-foreground) 40%, transparent)',
   };
 
   const crossTabBadgeStyle: React.CSSProperties = {
@@ -599,11 +597,9 @@ const FileGrid = ({
     left: 2,
     width: 8,
     height: 8,
-    borderRadius: '50%',
     background: 'var(--color-foreground)',
     zIndex: 7,
     pointerEvents: 'none',
-    boxShadow: '0 0 4px var(--color-foreground)',
   };
 
   const renderFileItem = (file: FileEntry) => {
@@ -668,7 +664,7 @@ const FileGrid = ({
         >
           {fileGroups.map((group) => (
             <div key={group.group}>
-              <div className="bg-surface-dim/80 border-border sticky top-0 z-10 border-b px-3 py-2 backdrop-blur-sm">
+              <div className="bg-surface-dim/80 border-border sticky top-0 z-10 border-b px-3 py-2">
                 <span className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
                   {group.group}
                 </span>

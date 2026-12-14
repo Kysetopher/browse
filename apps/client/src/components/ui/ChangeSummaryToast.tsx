@@ -60,9 +60,7 @@ const ChangeSummaryToast = React.memo(
       maxWidth: 420,
       background: 'var(--color-surface-dim)',
       border: '1px solid var(--color-border)',
-      borderRadius: 8,
-      backdropFilter: 'blur(12px)',
-      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+      boxShadow: 'var(--shadow-popup)',
       transform: visible ? 'translateY(0)' : 'translateY(20px)',
       opacity: visible ? 1 : 0,
       transition: 'transform 0.3s ease, opacity 0.3s ease',
@@ -130,7 +128,6 @@ const ChangeSummaryToast = React.memo(
     const typeIndicatorStyle = (color: string): React.CSSProperties => ({
       width: 6,
       height: 6,
-      borderRadius: '50%',
       background: color,
       flexShrink: 0,
     });

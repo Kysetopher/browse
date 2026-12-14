@@ -76,7 +76,6 @@ const RenamePreviewList = ({
       <div
         style={{
           backgroundColor: 'var(--color-surface)',
-          borderRadius: 8,
           border: '1px solid var(--color-border)',
           overflow: 'hidden',
         }}
@@ -168,7 +167,6 @@ const RenamePreviewList = ({
           style={{
             marginTop: 8,
             padding: '8px 12px',
-            borderRadius: 6,
             backgroundColor: 'color-mix(in srgb, var(--color-warn) 10%, transparent)',
             border: '1px solid color-mix(in srgb, var(--color-warn) 30%, transparent)',
             display: 'flex',
@@ -199,7 +197,6 @@ const RenamePreviewList = ({
                   color: 'var(--color-bad)',
                   backgroundColor: 'color-mix(in srgb, var(--color-bad) 8%, transparent)',
                   padding: '4px 10px',
-                  borderRadius: 4,
                 }}
               >
                 <span style={{ fontWeight: 600 }}>{r.original_name}:</span> {r.error}
@@ -262,7 +259,6 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
           display: 'inline-block',
           width: 8,
           height: 8,
-          borderRadius: '50%',
           backgroundColor: 'var(--color-foreground)',
         }}
         title="Will be renamed"

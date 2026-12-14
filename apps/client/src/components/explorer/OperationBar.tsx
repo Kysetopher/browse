@@ -133,7 +133,7 @@ const OperationBar = ({
             >
               <button
                 type="button"
-                className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors active:transition-none"
+                className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed flex items-center gap-1 px-2 py-1 text-xs transition-colors active:transition-none"
                 aria-label={t('operationBar.sortBy', {
                   name: sortOptions?.[sortBy]?.name || 'Name',
                   order: sortOrder === 'asc' ? 'ascending' : 'descending',
@@ -161,7 +161,7 @@ const OperationBar = ({
           >
             <button
               type="button"
-              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors active:transition-none"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover active:bg-pressed flex items-center gap-1 px-2 py-1 text-xs transition-colors active:transition-none"
               aria-label={t('operationBar.viewMode', {
                 name: viewModes[viewMode]?.name || 'Medium Icons',
               })}
@@ -219,7 +219,7 @@ const OperationBar = ({
           {onToggleSizeBadges && (
             <button
               onClick={onToggleSizeBadges}
-              className={`flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors ${
+              className={`flex items-center gap-1 px-2 py-1 text-xs transition-colors ${
                 showSizeBadges
                   ? 'text-foreground bg-selection/10'
                   : 'text-text-dim hover:text-foreground hover:bg-hover active:bg-pressed active:transition-none'
@@ -251,7 +251,7 @@ const OperationBar = ({
           {selectedFiles.size > 0 && (
             <button
               onClick={handleDelete}
-              className="hover:bg-bad/20 text-bad rounded p-1.5 transition-colors active:opacity-80 active:transition-none"
+              className="hover:bg-bad/20 text-bad p-1.5 transition-colors active:opacity-80 active:transition-none"
               title={t('operationBar.deleteItems', { count: selectedFiles.size })}
               aria-label={t('operationBar.deleteItemsAria', { count: selectedFiles.size })}
             >
@@ -269,7 +269,7 @@ const OperationBar = ({
             onClick={() => {
               if (currentPath) TauriAPI.openInTerminal(currentPath).catch(() => {});
             }}
-            className="hover:bg-hover active:bg-pressed rounded p-1.5 transition-colors active:transition-none"
+            className="hover:bg-hover active:bg-pressed p-1.5 transition-colors active:transition-none"
             title={t('operationBar.openTerminal')}
             aria-label={t('operationBar.openTerminal')}
           >

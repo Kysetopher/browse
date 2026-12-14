@@ -394,7 +394,6 @@ const MainLayout = (props: MainLayoutProps) => {
                       zIndex: 50,
                       border: '2px solid var(--color-foreground)',
                       opacity: 0.3,
-                      borderRadius: 4,
                     }}
                   />
                 )}

@@ -226,7 +226,7 @@ const CompareFilesDialog = ({
           </div>
 
           {file1Path && file2Path && file1Path === file2Path && (
-            <div className="border-warn bg-warn rounded-lg border p-3">
+            <div className="border-warn bg-warn border p-3">
               <div className="text-warn text-sm">
                 <Icon name="alert-triangle" size="sm" className="mr-1 inline-block" />{' '}
                 {t('dialogs.compareFiles.sameFileWarning')}

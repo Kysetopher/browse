@@ -65,16 +65,13 @@ const ThumbnailPreview = React.memo(
     const cardStyle: React.CSSProperties = {
       background: 'var(--color-surface-dim)',
       border: '1px solid var(--color-border)',
-      borderRadius: 8,
       padding: 8,
-      boxShadow: '0 8px 24px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.2)',
-      backdropFilter: 'blur(12px)',
+      boxShadow: 'var(--shadow-popup)',
     };
 
     const imgContainerStyle: React.CSSProperties = {
       width: 200,
       height: 200,
-      borderRadius: 4,
       overflow: 'hidden',
       display: 'flex',
       alignItems: 'center',

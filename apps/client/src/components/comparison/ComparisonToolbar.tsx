@@ -116,7 +116,6 @@ export const StatsHeader = ({
           style={{
             fontSize: 10,
             padding: '1px 5px',
-            borderRadius: 3,
             backgroundColor: sizeBgColor,
             color: sizeTextColor,
           }}
@@ -224,7 +223,6 @@ export const DiffToolbar = ({
               fontSize: 10,
               color: 'var(--color-muted-foreground)',
               backgroundColor: 'color-mix(in srgb, var(--color-foreground) 4%, transparent)',
-              borderRadius: 3,
               fontVariantNumeric: 'tabular-nums',
               minWidth: 60,
               textAlign: 'center',

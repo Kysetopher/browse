@@ -124,7 +124,7 @@ const SidebarDrives = ({
           <div key={drive.path} className="group relative">
             <button
               onClick={() => navigateToPath(drive.path)}
-              className={`hover:bg-hover w-full rounded px-2 py-1.5 text-left text-xs transition-colors ${drive.mounted ? '' : 'opacity-60'}`}
+              className={`hover:bg-hover w-full px-2 py-1.5 text-left text-xs transition-colors ${drive.mounted ? '' : 'opacity-60'}`}
               title={`${KIND_NAMES[drive.kind] ?? 'Drive'} · ${
                 drive.mounted ? drive.path : `${drive.device}, not mounted. Opens its health page.`
               }`}
@@ -159,9 +159,9 @@ const SidebarDrives = ({
                 )}
               </div>
               {drive.mounted && totalGB > 0 && (
-                <div className="bg-border mt-1 ml-[25px] h-1 overflow-hidden rounded-full">
+                <div className="bg-border mt-1 ml-[25px] h-1 overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all ${usedPct > 90 ? 'bg-bad' : 'bg-selection text-foreground'}`}
+                    className={`h-full transition-all ${usedPct > 90 ? 'bg-bad' : 'bg-selection text-foreground'}`}
                     style={{ width: `${usedPct}%` }}
                   />
                 </div>

@@ -296,7 +296,6 @@ export const DiffText = ({ spans }: { spans: DiffSpan[] }) => {
                 backgroundColor: 'color-mix(in srgb, var(--color-bad) 25%, transparent)',
                 color: 'var(--color-bad)',
                 textDecoration: 'line-through',
-                borderRadius: 2,
                 padding: '0 1px',
               }}
             >
@@ -312,7 +311,6 @@ export const DiffText = ({ spans }: { spans: DiffSpan[] }) => {
             style={{
               backgroundColor: 'color-mix(in srgb, var(--color-good) 25%, transparent)',
               color: 'var(--color-muted-foreground)',
-              borderRadius: 2,
               padding: '0 1px',
             }}
           >

@@ -66,14 +66,11 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
     // Code blocks
     html = html.replace(
       /```([\s\S]*?)```/g,
-      '<pre class="bg-surface border border-border rounded p-2 my-2 text-xs font-mono overflow-x-auto"><code>$1</code></pre>',
+      '<pre class="bg-surface border border-border p-2 my-2 text-xs font-mono overflow-x-auto"><code>$1</code></pre>',
     );
 
     // Inline code
-    html = html.replace(
-      /`(.*?)`/g,
-      '<code class="bg-surface px-1 rounded text-xs font-mono">$1</code>',
-    );
+    html = html.replace(/`(.*?)`/g, '<code class="bg-surface px-1 text-xs font-mono">$1</code>');
 
     // Links
     html = html.replace(
@@ -113,16 +110,16 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
       <ScrollArea className="min-h-0 flex-1">
         <div className="px-3 pb-3">
           {loading && (
-            <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
+            <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
               <div className="animate-pulse">
-                <div className="bg-surface mb-2 h-48 w-full rounded" />
+                <div className="bg-surface mb-2 h-48 w-full" />
                 <p className="text-xs">Loading markdown...</p>
               </div>
             </div>
           )}
 
           {error ? (
-            <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
+            <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
               <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
                 <path
                   fillRule="evenodd"
@@ -135,7 +132,7 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
             </div>
           ) : null}
           {!error && content && (
-            <div className="bg-surface-dim border-border rounded border p-3">
+            <div className="bg-surface-dim border-border border p-3">
               {viewMode === 'rendered' ? (
                 <div
                   className="text-foreground prose-sm text-xs"

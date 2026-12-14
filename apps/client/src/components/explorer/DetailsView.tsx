@@ -131,7 +131,7 @@ const FileRow = React.memo(
           })()}
         </div>
         <div className="text-muted-foreground col-span-2 text-center text-xs">
-          <span className="bg-surface-dim inline-block rounded px-2 py-1 font-mono text-xs capitalize">
+          <span className="bg-surface-dim inline-block px-2 py-1 font-mono text-xs capitalize">
             {file.is_dir ? t('common.folder') : file.file_type}
           </span>
         </div>

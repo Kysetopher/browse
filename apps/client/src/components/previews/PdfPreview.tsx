@@ -62,10 +62,10 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
   return (
     <div className="flex h-full flex-col">
       {(loading || !pdfLib) && (
-        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center border">
           <div className="text-muted-foreground text-center">
             <div className="animate-pulse">
-              <div className="bg-surface mx-auto mb-2 h-20 w-16 rounded" />
+              <div className="bg-surface mx-auto mb-2 h-20 w-16" />
               <p className="text-xs">Loading PDF...</p>
             </div>
           </div>
@@ -73,7 +73,7 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
       )}
 
       {error ? (
-        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
+        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center border">
           <div className="text-muted-foreground text-center">
             <svg className="mx-auto mb-2 h-12 w-12" fill="currentColor" viewBox="0 0 20 20">
               <path
@@ -90,7 +90,7 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
 
       {!error && pdfLib && Document && Page && (
         <div className="flex flex-1 flex-col">
-          <div className="bg-surface-dim border-border flex flex-1 items-center justify-center overflow-hidden rounded border">
+          <div className="bg-surface-dim border-border flex flex-1 items-center justify-center overflow-hidden border">
             <Document
               file={pdfSrc}
               onLoadSuccess={onDocumentLoadSuccess}
@@ -108,7 +108,7 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
           </div>
 
           {numPages > 0 && (
-            <div className="bg-surface border-border mt-2 flex items-center justify-between rounded border px-2 py-1 text-xs">
+            <div className="bg-surface border-border mt-2 flex items-center justify-between border px-2 py-1 text-xs">
               <Button variant="default" onClick={goToPrevPage} disabled={pageNumber <= 1}>
                 Previous
               </Button>

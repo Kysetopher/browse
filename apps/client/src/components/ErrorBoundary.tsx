@@ -57,7 +57,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
             {this.state.error?.message}
           </p>
           <button
-            className="bg-surface-dim hover:bg-hover border-border active:bg-pressed rounded border px-3 py-1.5 text-xs transition-colors active:transition-none"
+            className="bg-surface-dim hover:bg-hover border-border active:bg-pressed border px-3 py-1.5 text-xs transition-colors active:transition-none"
             onClick={() => this.setState({ hasError: false, error: null })}
           >
             {i18n.t('common.error.tryAgain')}

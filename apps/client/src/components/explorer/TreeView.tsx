@@ -63,7 +63,7 @@ const TreeView = ({
         aria-label={`${file.name}${file.is_dir ? ', folder' : ', file'}`}
         tabIndex={0}
         data-drop-target={file.is_dir ? file.path : undefined}
-        className={`hover:bg-hover flex min-w-0 cursor-pointer items-center overflow-hidden rounded px-2 py-1 transition-colors ${
+        className={`hover:bg-hover flex min-w-0 cursor-pointer items-center overflow-hidden px-2 py-1 transition-colors ${
           selectedFiles.has(file.path)
             ? 'bg-muted-foreground/20 border-muted-foreground/40 border'
             : 'text-foreground border border-transparent'
@@ -94,7 +94,7 @@ const TreeView = ({
         <div className="flex min-w-0 flex-1 items-center space-x-1">
           {file.is_dir && (
             <button
-              className="hover:bg-hover active:bg-pressed flex-shrink-0 rounded p-0.5 active:transition-none"
+              className="hover:bg-hover active:bg-pressed flex-shrink-0 p-0.5 active:transition-none"
               onClick={(e) => {
                 e.stopPropagation();
                 toggleFolder(file.path);

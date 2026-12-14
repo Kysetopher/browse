@@ -5,7 +5,7 @@ const NotFound = () => {
 
   return (
     <div className="bg-surface flex min-h-screen w-full items-center justify-center">
-      <div className="bg-surface-dim border-border mx-4 w-full max-w-md rounded-lg border p-6">
+      <div className="bg-surface-dim border-border mx-4 w-full max-w-md border p-6">
         <div className="mb-4 flex items-center gap-2">
           <span className="text-2xl" role="img" aria-label="error">
             !

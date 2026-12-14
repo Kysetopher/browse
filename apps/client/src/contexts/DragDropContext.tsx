@@ -336,21 +336,16 @@ const DragOverlay = ({
         alignItems: 'center',
         gap: '6px',
         padding: '4px 10px',
-        borderRadius: '6px',
         fontSize: '12px',
         fontWeight: 500,
         fontFamily: 'inherit',
         whiteSpace: 'nowrap',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
         background: isCopy
           ? 'color-mix(in srgb, var(--color-good) 15%, transparent)'
           : 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
         border: `1px solid ${isCopy ? 'var(--color-muted-foreground)' : 'var(--color-foreground)'}`,
         color: isCopy ? 'var(--color-muted-foreground)' : 'var(--color-foreground)',
-        boxShadow: isCopy
-          ? '0 2px 12px color-mix(in srgb, var(--color-good) 25%, transparent)'
-          : '0 2px 12px color-mix(in srgb, var(--color-primary) 25%, transparent)',
+        boxShadow: 'var(--shadow-popup)',
       }}
     >
       <span style={{ fontSize: '14px' }}>{isCopy ? '+' : '\u2192'}</span>

@@ -73,7 +73,6 @@ export const SizeDistributionChart = React.memo(({ files }: SizeDistributionChar
           display: 'flex',
           width: 80,
           height: 6,
-          borderRadius: 3,
           overflow: 'hidden',
           border: '1px solid var(--color-border)',
           cursor: 'default',

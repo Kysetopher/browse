@@ -2,16 +2,11 @@
    SYSTEM LOOK (browse)
    All colours come from the shared tokens (@chris/tokens/theme.css), switched system-wide with
    `ui-theme <name>` (the theme name is followed at runtime, see lib/system-theme.ts).
-   Flat and square: no radii, glow or blur. Shadows only on popups (menus, popovers, dialogs: shadow-popup).
+   Flat and square, from the shared components and the theme's tokens (no overrides). Shadows only on popups.
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
   color-scheme: dark;
-  --radius: 0px;
-  --glow-blue: none;
-  --glow-purple: none;
-  --glow-pink: none;
-  --glow-green: none;
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -24,23 +19,15 @@ body {
   font-family: var(--font-sans);
 }
 
-/* square, flat, no blur (shadows: popups only, from the components) */
-*,
-*::before,
-*::after {
-  border-radius: 0 !important;
-  text-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+/* No overrides: the look (square corners, flat, shadows on popups only) comes from the shared components and the
+   theme's tokens (--radius-*, --shadow-popup), as in the other apps. A colour field's swatch is drawn by the browser:
+   its corners follow the theme too. */
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
 }
-
-/* …except switches and radio dots, which stay round like in the other apps (@chris/ui) */
-[role="switch"],
-[role="switch"] *,
-[role="radio"],
-[role="radio"] *,
-input[type="radio"] {
-  border-radius: 9999px !important;
+input[type="color"]::-webkit-color-swatch {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 ::selection {
