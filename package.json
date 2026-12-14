@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@chris/tokens": "https://github.com/Kysetopher/design-system/archive/aa9b4f0a6a8c787426284027e33bb27e46b296bb.tar.gz",
-    "@chris/ui": "https://github.com/Kysetopher/ui/archive/03724a2.tar.gz",
+    "@chris/ui": "https://github.com/Kysetopher/ui/archive/599c5d9.tar.gz",
     "@crabnebula/tauri-plugin-drag": "^2.1.0",
     "@tanstack/react-query": "^5.60.5",
     "@tanstack/react-virtual": "^3.13.19",
