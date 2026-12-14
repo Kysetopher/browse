@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  Badge,
   Button,
   EmptyState,
   PageHeader,
@@ -7,7 +8,6 @@ import {
   SectionCard,
   SettingRow,
   StatusDot,
-  Tag,
   ScrollArea,
 } from '@chris/ui';
 import { TauriAPI } from '@/lib/tauri-api';
@@ -142,8 +142,8 @@ export default function DriveHealthPage({ device, onMounted }: Props) {
         <div className="mx-auto flex max-w-3xl flex-col gap-4">
           <PageHeader title={label}>
             <div className="flex items-center gap-2">
-              <Tag label={mounted ? 'Mounted' : 'Not mounted'} compact />
-              <Tag label={v.label} color={v.color} compact />
+              <Badge>{mounted ? 'Mounted' : 'Not mounted'}</Badge>
+              <Badge tone={v.tone}>{v.label}</Badge>
               {!mounted && p.fstype ? (
                 <Button onClick={mount} disabled={mounting}>
                   {mounting ? 'Mounting…' : 'Mount and open'}
