@@ -139,7 +139,7 @@ const TreeView = ({
               ?.map((childFile) => renderFileItem(childFile, depth + 1))
           ) : (
             <div
-              className="text-text-dim flex items-center py-1 text-xs"
+              className="text-muted-foreground flex items-center py-1 text-xs"
               style={{ paddingLeft: `${(depth + 1) * 20 + 8}px` }}
             >
               <svg className="mr-2 h-3 w-3 animate-spin" fill="currentColor" viewBox="0 0 20 20">

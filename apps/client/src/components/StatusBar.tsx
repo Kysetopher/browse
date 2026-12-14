@@ -74,7 +74,7 @@ const badgeStyle: React.CSSProperties = {
   padding: '1px 6px',
   borderRadius: '3px',
   background: 'var(--color-hover)',
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
   fontSize: '11px',
   lineHeight: '16px',
   cursor: 'default',

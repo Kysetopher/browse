@@ -24,7 +24,7 @@ const TokenizerStatusIndicator = () => {
   if (!stats || !stats.total_files) return null;
 
   return (
-    <div className="text-text-dim flex items-center gap-1 text-xs" title="Search index">
+    <div className="text-muted-foreground flex items-center gap-1 text-xs" title="Search index">
       <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
         <path
           fillRule="evenodd"

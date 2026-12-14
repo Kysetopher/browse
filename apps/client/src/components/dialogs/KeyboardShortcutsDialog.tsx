@@ -53,7 +53,7 @@ const KeyBadge = ({ combo }: { combo: string }) => {
       {parts.map((part, i) => (
         // eslint-disable-next-line react/no-array-index-key
         <span key={i} className="inline-flex items-center gap-1">
-          {i > 0 && <span className="text-text-dim text-xs">+</span>}
+          {i > 0 && <span className="text-muted-foreground text-xs">+</span>}
           <Kbd>{part}</Kbd>
         </span>
       ))}
@@ -192,7 +192,9 @@ const KeyboardShortcutsDialog = ({
                   <div className="text-muted-foreground flex items-center gap-2 pt-3 pb-1 text-xs font-semibold tracking-wide uppercase">
                     <span className={`size-1.5 shrink-0 ${def.dot}`} />
                     <span>{def.label}</span>
-                    <span className="text-text-dim ml-auto font-normal">{items.length}</span>
+                    <span className="text-muted-foreground ml-auto font-normal">
+                      {items.length}
+                    </span>
                   </div>
 
                   {items.map((shortcut) => (

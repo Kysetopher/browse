@@ -62,7 +62,7 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
     <div className="flex h-full flex-col">
       {(loading || !pdfLib) && (
         <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
-          <div className="text-text-dim text-center">
+          <div className="text-muted-foreground text-center">
             <div className="animate-pulse">
               <div className="bg-surface mx-auto mb-2 h-20 w-16 rounded" />
               <p className="text-xs">Loading PDF...</p>
@@ -73,7 +73,7 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
 
       {error ? (
         <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
-          <div className="text-text-dim text-center">
+          <div className="text-muted-foreground text-center">
             <svg className="mx-auto mb-2 h-12 w-12" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"
@@ -116,7 +116,7 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 Previous
               </button>
 
-              <span className="text-text-dim">
+              <span className="text-muted-foreground">
                 Page {pageNumber} of {numPages}
               </span>
 

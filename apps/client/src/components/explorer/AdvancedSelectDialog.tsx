@@ -347,7 +347,7 @@ const AdvancedSelectDialog = ({
           <div className="space-y-5">
             {/* Selection Mode */}
             <div>
-              <h3 className="text-text-dim mb-2 text-sm font-medium">
+              <h3 className="text-muted-foreground mb-2 text-sm font-medium">
                 {t('explorer.advancedSelect.selectionMode')}
               </h3>
               <Segmented
@@ -416,7 +416,9 @@ const AdvancedSelectDialog = ({
                         >
                           .{ext}
                           {extensionCounts.get(ext) !== undefined && (
-                            <span className="text-text-dim">({extensionCounts.get(ext)})</span>
+                            <span className="text-muted-foreground">
+                              ({extensionCounts.get(ext)})
+                            </span>
                           )}
                         </Badge>
                       ))}
@@ -438,7 +440,7 @@ const AdvancedSelectDialog = ({
                   onToggle={setSizeEnabled}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-text-dim w-8 text-xs">
+                    <span className="text-muted-foreground w-8 text-xs">
                       {t('explorer.advancedSelect.min')}
                     </span>
                     <Input
@@ -459,7 +461,7 @@ const AdvancedSelectDialog = ({
                     />
                   </div>
                   <div className="mt-2 flex items-center gap-2">
-                    <span className="text-text-dim w-8 text-xs">
+                    <span className="text-muted-foreground w-8 text-xs">
                       {t('explorer.advancedSelect.max')}
                     </span>
                     <Input
@@ -489,7 +491,10 @@ const AdvancedSelectDialog = ({
                 >
                   <div className="mb-3 grid grid-cols-2 gap-3">
                     <div className="flex flex-col gap-1">
-                      <Label htmlFor="advanced-select-after" className="text-text-dim text-xs">
+                      <Label
+                        htmlFor="advanced-select-after"
+                        className="text-muted-foreground text-xs"
+                      >
                         {t('explorer.advancedSelect.modifiedAfter')}
                       </Label>
                       <Input
@@ -500,7 +505,10 @@ const AdvancedSelectDialog = ({
                       />
                     </div>
                     <div className="flex flex-col gap-1">
-                      <Label htmlFor="advanced-select-before" className="text-text-dim text-xs">
+                      <Label
+                        htmlFor="advanced-select-before"
+                        className="text-muted-foreground text-xs"
+                      >
                         {t('explorer.advancedSelect.modifiedBefore')}
                       </Label>
                       <Input
@@ -584,7 +592,7 @@ const AdvancedSelectDialog = ({
           </span>
           <span className="text-foreground text-lg font-semibold">
             {matchCount}{' '}
-            <span className="text-text-dim text-sm font-normal">
+            <span className="text-muted-foreground text-sm font-normal">
               {t('explorer.advancedSelect.ofTotal', { total: files.length })}
             </span>
           </span>

@@ -103,7 +103,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base">
             {/* "tag" is not in @chris/ui's icon set. */}
-            <Tag className="size-icon text-text-dim" />
+            <Tag className="size-icon text-muted-foreground" />
             {t('dialogs.tags.title')}
           </DialogTitle>
           <DialogDescription className="truncate text-xs" title={filePath}>
@@ -113,15 +113,17 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
 
         {/* Current tags */}
         <div>
-          <p className="text-text-dim mb-2 text-xs font-medium tracking-wide uppercase">
+          <p className="text-muted-foreground mb-2 text-xs font-medium tracking-wide uppercase">
             {t('dialogs.tags.currentTags')}
           </p>
           {(() => {
             if (loading) {
-              return <p className="text-text-dim text-sm">{t('common.loading')}</p>;
+              return <p className="text-muted-foreground text-sm">{t('common.loading')}</p>;
             }
             if (tags.length === 0) {
-              return <p className="text-text-dim text-sm italic">{t('dialogs.tags.empty')}</p>;
+              return (
+                <p className="text-muted-foreground text-sm italic">{t('dialogs.tags.empty')}</p>
+              );
             }
             return (
               <div className="flex flex-wrap gap-1.5">
@@ -137,7 +139,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
                     <button
                       type="button"
                       onClick={() => handleRemoveTag(idx)}
-                      className="hover:bg-hover text-text-dim hover:text-foreground flex items-center p-0.5 transition-colors"
+                      className="hover:bg-hover text-muted-foreground hover:text-foreground flex items-center p-0.5 transition-colors"
                       title={t('dialogs.tags.removeTag', { name: tag.name })}
                       aria-label={t('dialogs.tags.removeTagAria', { name: tag.name })}
                     >
@@ -152,7 +154,7 @@ const FileTagsDialog = ({ isOpen, onClose, filePath, onSaved }: FileTagsDialogPr
 
         {/* Add new tag */}
         <div className="border-border border-t pt-4">
-          <p className="text-text-dim mb-2 text-xs font-medium tracking-wide uppercase">
+          <p className="text-muted-foreground mb-2 text-xs font-medium tracking-wide uppercase">
             {t('dialogs.tags.addTag')}
           </p>
 

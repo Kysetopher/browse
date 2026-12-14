@@ -133,7 +133,7 @@ const CreateSymlinkDialog = ({
 
         {/* Target file info */}
         <div className="bg-surface p-3">
-          <div className="text-text-dim mb-1 text-xs tracking-wide uppercase">
+          <div className="text-muted-foreground mb-1 text-xs tracking-wide uppercase">
             {t('dialogs.symlink.targetLabel')}
           </div>
           <div className="text-foreground truncate text-sm font-medium" title={targetPath}>
@@ -186,7 +186,7 @@ const CreateSymlinkDialog = ({
         {processing && (
           <div className="flex items-center justify-center gap-3 py-2">
             <Spinner />
-            <span className="text-text-dim text-sm">{t('dialogs.symlink.creating')}</span>
+            <span className="text-muted-foreground text-sm">{t('dialogs.symlink.creating')}</span>
           </div>
         )}
 

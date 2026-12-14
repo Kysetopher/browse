@@ -140,7 +140,7 @@ const FileOperationProgressDialog = () => {
                 {isActive && (
                   <button
                     onClick={() => cancelOperation(op.operation_id)}
-                    className="text-text-dim hover:text-bad p-0.5 transition-colors"
+                    className="text-muted-foreground hover:text-bad p-0.5 transition-colors"
                     title={t('dialogs.fileOp.cancelOperation')}
                   >
                     <Square size={10} />
@@ -148,7 +148,7 @@ const FileOperationProgressDialog = () => {
                 )}
                 <button
                   onClick={() => dismiss(op.operation_id)}
-                  className="text-text-dim hover:text-foreground p-0.5 transition-colors"
+                  className="text-muted-foreground hover:text-foreground p-0.5 transition-colors"
                 >
                   <X size={12} />
                 </button>
@@ -156,7 +156,10 @@ const FileOperationProgressDialog = () => {
             </div>
 
             {/* Current file */}
-            <div className="text-text-dim mb-1.5 truncate text-[11px]" title={op.current_file}>
+            <div
+              className="text-muted-foreground mb-1.5 truncate text-[11px]"
+              title={op.current_file}
+            >
               {fileName}
             </div>
 
@@ -169,7 +172,7 @@ const FileOperationProgressDialog = () => {
             </div>
 
             {/* Stats */}
-            <div className="text-text-dim flex items-center justify-between text-[10px]">
+            <div className="text-muted-foreground flex items-center justify-between text-[10px]">
               <span>
                 {getStatusLabel(op, t)}
                 {isActive &&

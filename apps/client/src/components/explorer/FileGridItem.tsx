@@ -287,7 +287,7 @@ const InlineRenameInput = React.memo(
               color: (() => {
                 if (validation.warning) return 'var(--color-muted-foreground)';
                 if (!validation.valid) return 'var(--color-bad)';
-                return 'var(--color-text-dim)';
+                return 'var(--color-muted-foreground)';
               })(),
               background: 'var(--color-surface-dim)',
               border: '1px solid var(--color-border)',
@@ -457,7 +457,7 @@ const FileGridItem = React.memo(
           )}
           {isGridView && !isRenaming && <TagDots tags={tags} />}
           {!isGridView && !isListView && !isRenaming && (
-            <div className="text-text-dim flex items-center space-x-4 text-xs">
+            <div className="text-muted-foreground flex items-center space-x-4 text-xs">
               <span>
                 {file.is_dir
                   ? formatFolderSize(getFolderSize(file.path), isCalculatingSize(file.path))
@@ -469,7 +469,7 @@ const FileGridItem = React.memo(
             </div>
           )}
           {viewMode === 'content' && !isRenaming && (
-            <div className="text-text-dim mt-1 text-xs">
+            <div className="text-muted-foreground mt-1 text-xs">
               <div>
                 {file.is_dir
                   ? formatFolderSize(getFolderSize(file.path), isCalculatingSize(file.path))

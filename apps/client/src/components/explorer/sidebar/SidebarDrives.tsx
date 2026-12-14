@@ -139,7 +139,7 @@ const SidebarDrives = ({
                   return (
                     <KindIcon
                       size={15}
-                      className="text-text-dim mr-2.5 flex-shrink-0"
+                      className="text-muted-foreground mr-2.5 flex-shrink-0"
                       aria-hidden="true"
                     />
                   );
@@ -148,10 +148,12 @@ const SidebarDrives = ({
                   {drive.letter ? `${drive.letter}:` : drive.label}
                 </span>
                 {drive.mounted && totalGB > 0 && (
-                  <span className="text-text-dim ml-2 flex-shrink-0 pr-5">{freeGB} GB free</span>
+                  <span className="text-muted-foreground ml-2 flex-shrink-0 pr-5">
+                    {freeGB} GB free
+                  </span>
                 )}
                 {!drive.mounted && (
-                  <span className="text-text-dim ml-2 flex-shrink-0 pr-1">
+                  <span className="text-muted-foreground ml-2 flex-shrink-0 pr-1">
                     {totalGB} GB · not mounted
                   </span>
                 )}
@@ -171,7 +173,7 @@ const SidebarDrives = ({
               drive.path !== 'C:\\' &&
               !/^\/(boot|home|nix|var|usr)(\/|$)/.test(drive.path) && (
                 <button
-                  className="text-text-dim hover:text-foreground hover:bg-hover absolute top-1/2 right-1 -translate-y-1/2 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100"
+                  className="text-muted-foreground hover:text-foreground hover:bg-hover absolute top-1/2 right-1 -translate-y-1/2 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100"
                   onClick={(e) => handleEjectVolume(drive.path, e)}
                   title={t('drives.eject')}
                   aria-label={t('drives.eject')}

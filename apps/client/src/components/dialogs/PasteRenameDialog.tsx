@@ -286,7 +286,7 @@ const PasteRenameDialog = React.memo(
     };
 
     const arrowColor = (newName: string | null, isUnchanged: boolean, hasError: boolean) => {
-      if (!newName || isUnchanged) return 'text-text-dim';
+      if (!newName || isUnchanged) return 'text-muted-foreground';
       if (hasError) return 'text-bad';
       return 'text-foreground';
     };
@@ -432,7 +432,7 @@ const PasteRenameDialog = React.memo(
                             className={`border-border grid cursor-grab grid-cols-[32px_1fr_28px_1fr] items-center border-b px-3 py-1.5 text-xs transition-colors ${rowBg(hasError, hasWarning, isDragOver)} ${drag.dragIndex === index ? 'opacity-50' : ''}`}
                           >
                             {/* Row number / drag handle */}
-                            <span className="text-text-dim flex items-center gap-0.5 text-xs">
+                            <span className="text-muted-foreground flex items-center gap-0.5 text-xs">
                               {/* "grip-vertical" is not in @chris/ui's icon set. */}
                               <GripVertical className="size-icon-sm opacity-40" aria-hidden />
                               {index + 1}
@@ -477,7 +477,7 @@ const PasteRenameDialog = React.memo(
                                   )}
                                 </div>
                               ) : (
-                                <span className="text-text-dim text-xs italic">
+                                <span className="text-muted-foreground text-xs italic">
                                   (no name provided)
                                 </span>
                               )}
@@ -494,7 +494,7 @@ const PasteRenameDialog = React.memo(
 
           {/* Footer */}
           <DialogFooter className="items-center justify-between">
-            <div className="text-text-dim flex gap-2 text-xs">
+            <div className="text-muted-foreground flex gap-2 text-xs">
               {errorCount > 0 && <span className="text-bad">{errorCount} error(s)</span>}
               {warningCount > 0 && (
                 <span className="text-muted-foreground">{warningCount} warning(s)</span>

@@ -97,7 +97,7 @@ export const SelectByDateDialog = ({
         <DialogBody>
           <div className="space-y-4">
             {/* File Date Info */}
-            <div className="bg-surface text-text-dim p-3 text-sm">
+            <div className="bg-surface text-muted-foreground p-3 text-sm">
               <div className="flex justify-between">
                 <span>Oldest file:</span>
                 <span>{dateRange.oldest.toLocaleDateString()}</span>
@@ -110,7 +110,7 @@ export const SelectByDateDialog = ({
 
             {/* Presets */}
             <div>
-              <h3 className="text-text-dim mb-2 text-sm font-medium">Quick Select</h3>
+              <h3 className="text-muted-foreground mb-2 text-sm font-medium">Quick Select</h3>
               <div className="grid grid-cols-2 gap-2">
                 {DATE_RANGE_PRESETS.map((preset) => (
                   <Button
@@ -127,10 +127,10 @@ export const SelectByDateDialog = ({
 
             {/* Custom Date Range */}
             <div>
-              <h3 className="text-text-dim mb-2 text-sm font-medium">Custom Range</h3>
+              <h3 className="text-muted-foreground mb-2 text-sm font-medium">Custom Range</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1">
-                  <Label htmlFor="select-by-date-from" className="text-text-dim text-xs">
+                  <Label htmlFor="select-by-date-from" className="text-muted-foreground text-xs">
                     From
                   </Label>
                   <Input
@@ -145,7 +145,7 @@ export const SelectByDateDialog = ({
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <Label htmlFor="select-by-date-to" className="text-text-dim text-xs">
+                  <Label htmlFor="select-by-date-to" className="text-muted-foreground text-xs">
                     To
                   </Label>
                   <Input

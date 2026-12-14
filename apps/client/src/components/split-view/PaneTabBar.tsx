@@ -188,7 +188,7 @@ const TabContextMenu = ({
 
   const disabledStyle: React.CSSProperties = {
     ...itemBaseStyle,
-    color: 'var(--color-text-dim)',
+    color: 'var(--color-muted-foreground)',
     cursor: 'default',
     opacity: 0.5,
   };
@@ -603,7 +603,7 @@ const PaneTabBar = ({
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
-                    color: 'var(--color-text-dim)',
+                    color: 'var(--color-muted-foreground)',
                     opacity: 0,
                     transition: 'opacity 0.1s',
                   }}
@@ -615,7 +615,7 @@ const PaneTabBar = ({
                   }}
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLElement).style.background = 'transparent';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--color-muted-foreground)';
                   }}
                 >
                   <X size={12} />
@@ -638,7 +638,7 @@ const PaneTabBar = ({
             border: 'none',
             background: 'transparent',
             cursor: 'pointer',
-            color: 'var(--color-text-dim)',
+            color: 'var(--color-muted-foreground)',
             display: 'flex',
             alignItems: 'center',
           }}
@@ -648,7 +648,7 @@ const PaneTabBar = ({
           }}
           onMouseLeave={(e) => {
             (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-muted-foreground)';
           }}
           title={t('splitView.newTab')}
         >
@@ -673,7 +673,7 @@ const PaneTabBar = ({
                 ? 'color-mix(in srgb, var(--color-foreground) 15%, transparent)'
                 : 'transparent',
               cursor: 'pointer',
-              color: paneSyncEnabled ? 'var(--color-foreground)' : 'var(--color-text-dim)',
+              color: paneSyncEnabled ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
               display: 'flex',
               alignItems: 'center',
               position: 'relative',
@@ -690,7 +690,7 @@ const PaneTabBar = ({
                 : 'transparent';
               (e.currentTarget as HTMLElement).style.color = paneSyncEnabled
                 ? 'var(--color-foreground)'
-                : 'var(--color-text-dim)';
+                : 'var(--color-muted-foreground)';
             }}
             title={
               paneSyncEnabled
@@ -715,7 +715,7 @@ const PaneTabBar = ({
               border: 'none',
               background: 'transparent',
               cursor: 'pointer',
-              color: isMaximized ? 'var(--color-foreground)' : 'var(--color-text-dim)',
+              color: isMaximized ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
               display: 'flex',
               alignItems: 'center',
             }}
@@ -727,7 +727,7 @@ const PaneTabBar = ({
               (e.currentTarget as HTMLElement).style.background = 'transparent';
               (e.currentTarget as HTMLElement).style.color = isMaximized
                 ? 'var(--color-foreground)'
-                : 'var(--color-text-dim)';
+                : 'var(--color-muted-foreground)';
             }}
             title={isMaximized ? t('splitView.restorePane') : t('splitView.maximizePane')}
           >
@@ -743,7 +743,7 @@ const PaneTabBar = ({
               border: 'none',
               background: 'transparent',
               cursor: 'pointer',
-              color: 'var(--color-text-dim)',
+              color: 'var(--color-muted-foreground)',
               display: 'flex',
               alignItems: 'center',
             }}
@@ -754,7 +754,7 @@ const PaneTabBar = ({
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.background = 'transparent';
-              (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
+              (e.currentTarget as HTMLElement).style.color = 'var(--color-muted-foreground)';
             }}
             title={t('splitView.closePane')}
           >

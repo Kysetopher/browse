@@ -31,7 +31,9 @@ export type ActiveTab = 'tags' | 'notes';
 
 export const SectionHeader = ({ label }: { label: string }) => {
   return (
-    <p className="text-text-dim mb-1.5 text-xs font-semibold tracking-wider uppercase">{label}</p>
+    <p className="text-muted-foreground mb-1.5 text-xs font-semibold tracking-wider uppercase">
+      {label}
+    </p>
   );
 };
 
@@ -213,7 +215,9 @@ export const TagsPanel = ({
       {removableTags.length > 0 && (
         <div>
           <SectionHeader label={t('dialogs.batchMetadata.removeFromAll')} />
-          <p className="text-text-dim mb-1.5 text-xs">{t('dialogs.batchMetadata.clickToRemove')}</p>
+          <p className="text-muted-foreground mb-1.5 text-xs">
+            {t('dialogs.batchMetadata.clickToRemove')}
+          </p>
           <div className="flex flex-wrap gap-1">
             {removableTags.map((tag) => (
               <button
@@ -236,13 +240,13 @@ export const TagsPanel = ({
               {pendingTagsToRemove.map((name) => (
                 <span
                   key={name}
-                  className="border-bad/30 bg-bad/15 text-text-dim inline-flex items-center gap-1 border px-2 py-0.5 text-xs font-medium line-through"
+                  className="border-bad/30 bg-bad/15 text-muted-foreground inline-flex items-center gap-1 border px-2 py-0.5 text-xs font-medium line-through"
                 >
                   {name}
                   <button
                     type="button"
                     onClick={() => handleUndoRemove(name)}
-                    className="text-text-dim hover:text-foreground text-xs no-underline"
+                    className="text-muted-foreground hover:text-foreground text-xs no-underline"
                     title={t('dialogs.batchMetadata.undoRemove')}
                   >
                     {t('dialogs.batchMetadata.undo')}
@@ -258,7 +262,7 @@ export const TagsPanel = ({
       {availableSystemTags.length > 0 && (
         <div>
           <SectionHeader label={t('dialogs.batchMetadata.availableTags')} />
-          <p className="text-text-dim mb-1.5 text-xs">
+          <p className="text-muted-foreground mb-1.5 text-xs">
             {t('dialogs.batchMetadata.clickToAddToAll')}
           </p>
           <div className="flex flex-wrap gap-1">
@@ -322,7 +326,7 @@ export const NotesPanel = ({
             { value: 'replace', label: t('dialogs.batchMetadata.noteModeReplace') },
           ]}
         />
-        <p className="text-text-dim mt-1 text-xs">
+        <p className="text-muted-foreground mt-1 text-xs">
           {noteMode === 'append'
             ? t('dialogs.batchMetadata.noteModeAppendDesc')
             : t('dialogs.batchMetadata.noteModeReplaceDesc')}
@@ -361,14 +365,14 @@ export const NotesPanel = ({
             return (
               <div key={file.path} className="border-border border-b px-2.5 py-1.5 text-xs">
                 <div className="text-foreground flex items-center gap-1 font-medium">
-                  <Icon name="file-text" size="sm" className="text-text-dim" />
+                  <Icon name="file-text" size="sm" className="text-muted-foreground" />
                   {file.name}
-                  <span className="text-text-dim font-normal">
+                  <span className="text-muted-foreground font-normal">
                     {t('dialogs.batchMetadata.noteCount', { count: notes.length })}
                   </span>
                 </div>
                 {notes.length > 0 && (
-                  <div className="text-text-dim mt-0.5 truncate">
+                  <div className="text-muted-foreground mt-0.5 truncate">
                     {notes.map((n) => n.title).join(', ')}
                   </div>
                 )}

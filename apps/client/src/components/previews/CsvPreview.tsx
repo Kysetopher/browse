@@ -68,16 +68,16 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
   return (
     <div className="mt-4">
       <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-text-dim text-xs font-medium">CSV Preview</h4>
+        <h4 className="text-muted-foreground text-xs font-medium">CSV Preview</h4>
         {meta && (
-          <span className="text-text-dim text-xs">
+          <span className="text-muted-foreground text-xs">
             {meta.rowCount} rows • delimiter: "{meta.delimiter}"
           </span>
         )}
       </div>
 
       {loading && (
-        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
           <div className="animate-pulse">
             <div className="bg-surface mb-2 h-48 w-full rounded" />
             <p className="text-xs">Loading CSV...</p>
@@ -86,7 +86,7 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
       )}
 
       {error ? (
-        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
           <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -139,14 +139,14 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
           </div>
 
           {data.length >= 99 && (
-            <p className="text-text-dim mt-2 text-center text-xs">
+            <p className="text-muted-foreground mt-2 text-center text-xs">
               Showing first 100 rows. Double-click to open full file.
             </p>
           )}
         </>
       )}
       {!error && data.length === 0 && (
-        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
           <p className="text-xs">No data found in CSV file</p>
         </div>
       )}

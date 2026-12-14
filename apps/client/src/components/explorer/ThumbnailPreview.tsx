@@ -107,7 +107,7 @@ const ThumbnailPreview = React.memo(
 
     const metaStyle: React.CSSProperties = {
       fontSize: 10,
-      color: 'var(--color-text-dim)',
+      color: 'var(--color-muted-foreground)',
       display: 'flex',
       gap: 8,
     };

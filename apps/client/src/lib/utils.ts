@@ -52,7 +52,7 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
     case 'txt':
     case 'md':
     case 'log':
-      return icon(FileText, 'text-text-dim');
+      return icon(FileText, 'text-muted-foreground');
     case 'js':
     case 'ts':
     case 'jsx':
@@ -121,7 +121,7 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
     case 'msi':
     case 'dmg':
     case 'app':
-      return icon(Settings, 'text-text-dim');
+      return icon(Settings, 'text-muted-foreground');
     case 'sh':
     case 'bash':
     case 'zsh':
@@ -129,7 +129,7 @@ export const getFileIcon = (fileEntry: FileEntry): React.ReactNode => {
     case 'cmd':
       return icon(Zap, 'text-muted-foreground');
     default:
-      return icon(FileIcon, 'text-text-dim');
+      return icon(FileIcon, 'text-muted-foreground');
   }
 };
 

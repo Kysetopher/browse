@@ -271,7 +271,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                           padding: '1px 5px',
                           borderRadius: '3px',
                           background: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
-                          color: 'var(--color-text-dim)',
+                          color: 'var(--color-muted-foreground)',
                         }}
                       >
                         {term}
@@ -342,7 +342,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                 justifyContent: 'center',
                 padding: '32px 16px',
                 gap: '8px',
-                color: 'var(--color-text-dim)',
+                color: 'var(--color-muted-foreground)',
               }}
             >
               <Spinner />
@@ -362,7 +362,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                     padding: '4px 8px',
                     fontSize: '10px',
                     fontWeight: 600,
-                    color: 'var(--color-text-dim)',
+                    color: 'var(--color-muted-foreground)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.5px',
                   }}
@@ -515,7 +515,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                 justifyContent: 'center',
                 padding: '32px 16px',
                 gap: '8px',
-                color: 'var(--color-text-dim)',
+                color: 'var(--color-muted-foreground)',
               }}
             >
               <Spinner />
@@ -537,7 +537,7 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
                   justifyContent: 'center',
                   padding: '24px 16px',
                   gap: '4px',
-                  color: 'var(--color-text-dim)',
+                  color: 'var(--color-muted-foreground)',
                 }}
               >
                 <span style={{ fontSize: '12px' }}>
@@ -601,7 +601,7 @@ const SearchStatusBar = ({
     style={{
       padding: '4px 8px',
       fontSize: '10px',
-      color: 'var(--color-text-dim)',
+      color: 'var(--color-muted-foreground)',
       borderBottom: '1px solid var(--color-border)',
       display: 'flex',
       alignItems: 'center',
@@ -621,7 +621,7 @@ const EmptyState = ({ searchMode }: { searchMode: SearchMode }) => (
       justifyContent: 'center',
       padding: '32px 16px',
       gap: '12px',
-      color: 'var(--color-text-dim)',
+      color: 'var(--color-muted-foreground)',
     }}
   >
     {searchMode === 'local' ? (
@@ -702,7 +702,7 @@ const NoResultsState = ({
       justifyContent: 'center',
       padding: '32px 16px',
       gap: '8px',
-      color: 'var(--color-text-dim)',
+      color: 'var(--color-muted-foreground)',
     }}
   >
     <svg
@@ -830,7 +830,7 @@ const ContentSearchResults = ({
           padding: '6px 8px',
           fontSize: '10px',
           fontWeight: 600,
-          color: 'var(--color-text-dim)',
+          color: 'var(--color-muted-foreground)',
           textTransform: 'uppercase',
           letterSpacing: '0.05em',
           borderBottom: '1px solid var(--color-border)',
@@ -906,7 +906,7 @@ const ContentSearchResults = ({
             >
               <span
                 style={{
-                  color: 'var(--color-text-dim)',
+                  color: 'var(--color-muted-foreground)',
                   fontSize: '10px',
                   minWidth: '32px',
                   textAlign: 'right',

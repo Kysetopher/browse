@@ -59,13 +59,13 @@ const MetadataRow = ({
 }) => {
   return (
     <div className="grid grid-cols-[80px_1fr_20px_1fr] items-center gap-1 text-xs">
-      <span className="text-text-dim">{label}</span>
+      <span className="text-muted-foreground">{label}</span>
       <span
         className={`truncate ${highlight === 'source' ? 'text-muted-foreground font-medium' : 'text-foreground'}`}
       >
         {sourceVal}
       </span>
-      <Icon name="arrow-right" size="sm" className="text-text-dim mx-auto" />
+      <Icon name="arrow-right" size="sm" className="text-muted-foreground mx-auto" />
       <span
         className={`truncate ${highlight === 'dest' ? 'text-muted-foreground font-medium' : 'text-foreground'}`}
       >
@@ -98,7 +98,7 @@ const ResolutionOption = ({
     {icon}
     <div>
       <div className="text-foreground font-medium">{title}</div>
-      <div className="text-text-dim text-xs">{detail}</div>
+      <div className="text-muted-foreground text-xs">{detail}</div>
     </div>
   </button>
 );
@@ -148,7 +148,7 @@ export const FileConflictDialog = ({
         <div className="bg-hover border-border flex items-center gap-2 border px-3 py-2.5">
           <Icon
             name={isDir ? 'folder' : 'file'}
-            className={isDir ? 'text-foreground' : 'text-text-dim'}
+            className={isDir ? 'text-foreground' : 'text-muted-foreground'}
           />
           <span className="text-foreground truncate text-sm font-medium">{fileName}</span>
         </div>
@@ -156,7 +156,7 @@ export const FileConflictDialog = ({
         {/* Metadata comparison */}
         {hasMetadata && (
           <div className="bg-hover border-border space-y-1.5 border px-3 py-2.5">
-            <div className="text-text-dim mb-1 grid grid-cols-[80px_1fr_20px_1fr] items-center gap-1 text-xs font-medium">
+            <div className="text-muted-foreground mb-1 grid grid-cols-[80px_1fr_20px_1fr] items-center gap-1 text-xs font-medium">
               <span />
               <span>Source</span>
               <span />
@@ -200,7 +200,7 @@ export const FileConflictDialog = ({
             onClick={() => onResolve('skip', false)}
             className="hover:bg-surface-dim"
             aria-label="Skip this file"
-            icon={<Icon name="x" className="text-text-dim" />}
+            icon={<Icon name="x" className="text-muted-foreground" />}
             title="Skip"
             detail={`Don't paste this ${kind}`}
           />
@@ -209,7 +209,7 @@ export const FileConflictDialog = ({
         {/* Apply to all -- only show when there are more conflicts */}
         {remaining > 0 && (
           <DialogFooter className="flex-col items-stretch gap-2">
-            <p className="text-text-dim text-xs">
+            <p className="text-muted-foreground text-xs">
               {remaining} more conflict{remaining > 1 ? 's' : ''} remaining
             </p>
             <div className="flex gap-2">

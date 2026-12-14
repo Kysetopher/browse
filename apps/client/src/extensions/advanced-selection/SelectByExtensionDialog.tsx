@@ -105,7 +105,7 @@ export const SelectByExtensionDialog = ({
             {/* Quick Categories */}
             {relevantFileTypes.length > 0 && (
               <div>
-                <h3 className="text-text-dim mb-2 text-sm font-medium">Quick Select</h3>
+                <h3 className="text-muted-foreground mb-2 text-sm font-medium">Quick Select</h3>
                 <div className="flex flex-wrap gap-2">
                   {relevantFileTypes.map((type) => (
                     <Button key={type.label} onClick={() => selectCategory(type.extensions)}>
@@ -118,7 +118,7 @@ export const SelectByExtensionDialog = ({
 
             {/* Available Extensions */}
             <div>
-              <h3 className="text-text-dim mb-2 text-sm font-medium">
+              <h3 className="text-muted-foreground mb-2 text-sm font-medium">
                 Extensions in this folder ({availableExtensions.length})
               </h3>
               <ScrollArea className="max-h-48">
@@ -137,7 +137,7 @@ export const SelectByExtensionDialog = ({
                         onCheckedChange={() => toggleExtension(ext)}
                       />
                       <span className="text-sm">.{ext}</span>
-                      <span className="text-text-dim ml-auto text-xs">
+                      <span className="text-muted-foreground ml-auto text-xs">
                         ({extensionCounts.get(ext) || 0})
                       </span>
                     </label>
@@ -148,7 +148,7 @@ export const SelectByExtensionDialog = ({
 
             {/* Custom Extension */}
             <div>
-              <h3 className="text-text-dim mb-2 text-sm font-medium">Custom Extension</h3>
+              <h3 className="text-muted-foreground mb-2 text-sm font-medium">Custom Extension</h3>
               <div className="flex gap-2">
                 <Input
                   type="text"
@@ -173,7 +173,7 @@ export const SelectByExtensionDialog = ({
             {selectedExtensions.size > 0 && (
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <h3 className="text-text-dim text-sm font-medium">
+                  <h3 className="text-muted-foreground text-sm font-medium">
                     Selected ({selectedExtensions.size})
                   </h3>
                   <Button variant="ghost" className="h-6 px-2 text-xs" onClick={clearSelection}>

@@ -278,16 +278,16 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
             if (isLoading) {
               return (
                 <div className="flex h-full items-center justify-center">
-                  <div className="text-text-dim">{t('pages.trash.loading')}</div>
+                  <div className="text-muted-foreground">{t('pages.trash.loading')}</div>
                 </div>
               );
             }
             if (trashItems.length === 0) {
               return (
                 <div className="flex h-full items-center justify-center">
-                  <div className="text-text-dim text-center">
+                  <div className="text-muted-foreground text-center">
                     <div className="mb-4 text-4xl">
-                      <Trash2 size="1em" className="text-text-dim inline-block" />
+                      <Trash2 size="1em" className="text-muted-foreground inline-block" />
                     </div>
                     <div className="text-lg">{t('pages.trash.empty')}</div>
                     <div className="mt-2 text-sm">{t('pages.trash.emptyHint')}</div>
@@ -319,12 +319,14 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-foreground truncate font-medium">{item.name}</div>
-                        <div className="text-text-dim truncate text-sm">{item.original_path}</div>
+                        <div className="text-muted-foreground truncate text-sm">
+                          {item.original_path}
+                        </div>
                       </div>
-                      <div className="text-text-dim ml-4 text-sm">
+                      <div className="text-muted-foreground ml-4 text-sm">
                         {!item.is_dir && formatFileSize(item.size)}
                       </div>
-                      <div className="text-text-dim ml-4 text-sm">
+                      <div className="text-muted-foreground ml-4 text-sm">
                         {formatDate(item.deletion_date * 1000)}
                       </div>
                       <div className="ml-4 flex space-x-2">
@@ -359,7 +361,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
       </ScrollArea>
 
       {/* Footer */}
-      <div className="border-border text-text-dim border-t p-4 text-sm">
+      <div className="border-border text-muted-foreground border-t p-4 text-sm">
         {t('pages.trash.footer', {
           count: trashItems.length,
           defaultValue: `${trashItems.length} item${trashItems.length !== 1 ? 's' : ''} in recycle bin`,

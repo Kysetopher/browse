@@ -60,7 +60,7 @@ export const SizeDistributionChart = React.memo(({ files }: SizeDistributionChar
     >
       <span
         style={{
-          color: 'var(--color-text-dim)',
+          color: 'var(--color-muted-foreground)',
           fontSize: 11,
           whiteSpace: 'nowrap',
         }}

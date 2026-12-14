@@ -40,7 +40,7 @@ const RenamePreviewList = ({
           style={{
             fontSize: 12,
             fontWeight: 500,
-            color: 'var(--color-text-dim)',
+            color: 'var(--color-muted-foreground)',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
           }}
@@ -53,7 +53,7 @@ const RenamePreviewList = ({
             alignItems: 'center',
             gap: 12,
             fontSize: 11,
-            color: 'var(--color-text-dim)',
+            color: 'var(--color-muted-foreground)',
           }}
         >
           {hasConflicts && (
@@ -96,7 +96,7 @@ const RenamePreviewList = ({
                   style={{
                     textAlign: 'left',
                     padding: '8px 10px',
-                    color: 'var(--color-text-dim)',
+                    color: 'var(--color-muted-foreground)',
                     fontWeight: 500,
                     fontSize: 11,
                     borderBottom: '1px solid var(--color-border)',
@@ -109,7 +109,7 @@ const RenamePreviewList = ({
                   style={{
                     textAlign: 'center',
                     padding: '8px 4px',
-                    color: 'var(--color-text-dim)',
+                    color: 'var(--color-muted-foreground)',
                     fontWeight: 500,
                     fontSize: 11,
                     borderBottom: '1px solid var(--color-border)',
@@ -120,7 +120,7 @@ const RenamePreviewList = ({
                   style={{
                     textAlign: 'left',
                     padding: '8px 10px',
-                    color: 'var(--color-text-dim)',
+                    color: 'var(--color-muted-foreground)',
                     fontWeight: 500,
                     fontSize: 11,
                     borderBottom: '1px solid var(--color-border)',
@@ -133,7 +133,7 @@ const RenamePreviewList = ({
                   style={{
                     textAlign: 'center',
                     padding: '8px 10px',
-                    color: 'var(--color-text-dim)',
+                    color: 'var(--color-muted-foreground)',
                     fontWeight: 500,
                     fontSize: 11,
                     borderBottom: '1px solid var(--color-border)',
@@ -322,7 +322,7 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
         style={{
           padding: '6px 4px',
           textAlign: 'center',
-          color: nameChanged ? 'var(--color-foreground)' : 'var(--color-text-dim)',
+          color: nameChanged ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
           fontSize: 14,
         }}
       >
@@ -335,7 +335,7 @@ const PreviewRow = ({ item, index, totalCount, isConflict, isResult }: PreviewRo
           padding: '6px 10px',
           fontFamily: 'monospace',
           fontSize: 12,
-          color: nameChanged ? 'var(--color-foreground)' : 'var(--color-text-dim)',
+          color: nameChanged ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
           maxWidth: 0,
           overflow: 'hidden',
           textOverflow: 'ellipsis',

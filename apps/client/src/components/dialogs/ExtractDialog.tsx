@@ -286,7 +286,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
           {loading ? (
             <div className="flex items-center justify-center gap-3 py-12">
               <Spinner />
-              <span className="text-text-dim">{t('dialogs.extract.analyzing')}</span>
+              <span className="text-muted-foreground">{t('dialogs.extract.analyzing')}</span>
             </div>
           ) : error ? (
             <div className="flex flex-col items-center gap-2 py-12 text-center">
@@ -294,7 +294,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
               <h3 className="text-foreground text-lg font-medium">
                 {t('dialogs.extract.errorAnalyzingTitle')}
               </h3>
-              <p className="text-text-dim mb-2">{error}</p>
+              <p className="text-muted-foreground mb-2">{error}</p>
               <Button onClick={loadArchiveInfo}>{t('dialogs.extract.tryAgain')}</Button>
             </div>
           ) : (
@@ -308,7 +308,7 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
                       <h3 className="text-foreground text-sm font-medium">
                         {archivePath.split(/[/\\]/).pop()}
                       </h3>
-                      <p className="text-text-dim text-sm">
+                      <p className="text-muted-foreground text-sm">
                         {t('dialogs.extract.archiveFormat', { format: archiveInfo.format })}
                         {archiveInfo.is_encrypted && (
                           <span className="text-warn ml-2 inline-flex items-center gap-1">
@@ -321,25 +321,31 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
 
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <span className="text-text-dim">{t('dialogs.extract.files')}</span>
+                      <span className="text-muted-foreground">{t('dialogs.extract.files')}</span>
                       <span className="text-foreground ml-2">
                         {archiveInfo.total_files.toLocaleString()}
                       </span>
                     </div>
                     <div>
-                      <span className="text-text-dim">{t('dialogs.extract.directories')}</span>
+                      <span className="text-muted-foreground">
+                        {t('dialogs.extract.directories')}
+                      </span>
                       <span className="text-foreground ml-2">
                         {archiveInfo.total_directories.toLocaleString()}
                       </span>
                     </div>
                     <div>
-                      <span className="text-text-dim">{t('dialogs.extract.compressedSize')}</span>
+                      <span className="text-muted-foreground">
+                        {t('dialogs.extract.compressedSize')}
+                      </span>
                       <span className="text-foreground ml-2">
                         {formatFileSize(archiveInfo.compressed_size)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-text-dim">{t('dialogs.extract.uncompressedSize')}</span>
+                      <span className="text-muted-foreground">
+                        {t('dialogs.extract.uncompressedSize')}
+                      </span>
                       <span className="text-foreground ml-2">
                         {formatFileSize(archiveInfo.total_size)}
                         <span className="text-muted-foreground ml-1 text-xs">
@@ -464,11 +470,11 @@ const ExtractDialog = ({ isOpen, onClose, onComplete, archivePath }: ExtractDial
                           onClick={(e) => e.stopPropagation()}
                           aria-label={file.path}
                         />
-                        <span className="text-text-dim flex shrink-0">
+                        <span className="text-muted-foreground flex shrink-0">
                           <Icon name={file.is_directory ? 'folder' : 'file'} size="sm" />
                         </span>
                         <span className="text-foreground flex-1 truncate">{file.path}</span>
-                        <span className="text-text-dim shrink-0">
+                        <span className="text-muted-foreground shrink-0">
                           {file.is_directory ? '' : formatFileSize(file.size)}
                         </span>
                       </div>

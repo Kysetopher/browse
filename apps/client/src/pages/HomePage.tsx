@@ -366,7 +366,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                   onClick={() => handleNavigate(folder.path)}
                   className="bg-surface-dim/50 border-border hover:border-text-dim hover:bg-surface-dim group flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 transition-all duration-150"
                 >
-                  <Icon className="text-text-dim h-4 w-4 flex-shrink-0" />
+                  <Icon className="text-muted-foreground h-4 w-4 flex-shrink-0" />
                   <span className="text-foreground text-sm font-medium">{folder.name}</span>
                 </button>
               );
@@ -386,7 +386,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                     title={path}
                   >
                     <FolderIcon className="text-foreground h-3 w-3 flex-shrink-0" />
-                    <span className="text-text-dim group-hover:text-foreground max-w-[140px] truncate">
+                    <span className="text-muted-foreground group-hover:text-foreground max-w-[140px] truncate">
                       {name}
                     </span>
                   </button>
@@ -406,7 +406,7 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
               </div>
               <button
                 onClick={handleClearRecentFiles}
-                className="text-text-dim hover:text-bad text-[11px] transition-colors"
+                className="text-muted-foreground hover:text-bad text-[11px] transition-colors"
               >
                 {t('home.clearAll')}
               </button>
@@ -439,14 +439,14 @@ const HomePage = ({ onNavigate, theme: _theme, setTheme }: HomePageProps) => {
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-foreground truncate text-sm font-medium">{file.name}</p>
-                      <p className="text-text-dim text-[10px]">
+                      <p className="text-muted-foreground text-[10px]">
                         {relativeTime(file.accessed_at, t)}
                       </p>
                     </div>
                     {/* Remove button on hover */}
                     <button
                       onClick={(e) => handleRemoveRecentFile(e, file.path)}
-                      className="hover:bg-bad/20 text-text-dim hover:text-bad absolute top-1 right-1 rounded p-0.5 opacity-0 transition-all group-hover:opacity-100"
+                      className="hover:bg-bad/20 text-muted-foreground hover:text-bad absolute top-1 right-1 rounded p-0.5 opacity-0 transition-all group-hover:opacity-100"
                       title={t('home.removeFromRecent')}
                     >
                       <svg

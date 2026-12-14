@@ -116,7 +116,7 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
   return (
     <div className="mt-4">
       <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-text-dim text-xs font-medium">JSON Preview</h4>
+        <h4 className="text-muted-foreground text-xs font-medium">JSON Preview</h4>
         <div className="flex space-x-1">
           <button
             onClick={() => setViewMode('formatted')}
@@ -142,7 +142,7 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
       </div>
 
       {loading && (
-        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
           <div className="animate-pulse">
             <div className="bg-surface mb-2 h-48 w-full rounded" />
             <p className="text-xs">Loading JSON...</p>
@@ -151,7 +151,7 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
       )}
 
       {error ? (
-        <div className="bg-surface-dim border-border text-text-dim rounded border p-4 text-center">
+        <div className="bg-surface-dim border-border text-muted-foreground rounded border p-4 text-center">
           <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"

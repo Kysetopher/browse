@@ -157,7 +157,7 @@ export const SystemIntegrationSettings = () => {
   }, [isWindows]);
 
   if (!isWindows) return null;
-  if (loading) return <div className="text-text-dim px-4 py-2 text-sm">Loading...</div>;
+  if (loading) return <div className="text-muted-foreground px-4 py-2 text-sm">Loading...</div>;
 
   return (
     <>

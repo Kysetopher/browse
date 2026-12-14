@@ -113,7 +113,7 @@ const FileRow = React.memo(
         <div className="col-span-5 min-w-0">
           <div className="truncate font-medium">{file.name}</div>
         </div>
-        <div className="text-text-dim col-span-2 text-right text-xs">
+        <div className="text-muted-foreground col-span-2 text-right text-xs">
           {(() => {
             if (!file.is_dir) return formatFileSize(file.size);
             if (getFolderSize(file.path) || isCalculatingSize(file.path)) {
@@ -121,7 +121,7 @@ const FileRow = React.memo(
             }
             return (
               <button
-                className="text-text-dim hover:text-foreground underline decoration-dotted transition-colors"
+                className="text-muted-foreground hover:text-foreground underline decoration-dotted transition-colors"
                 onClick={handleCalculateClick}
                 title={t('explorer.details.calculateTitle')}
               >
@@ -130,12 +130,12 @@ const FileRow = React.memo(
             );
           })()}
         </div>
-        <div className="text-text-dim col-span-2 text-center text-xs">
+        <div className="text-muted-foreground col-span-2 text-center text-xs">
           <span className="bg-surface-dim inline-block rounded px-2 py-1 font-mono text-xs capitalize">
             {file.is_dir ? t('common.folder') : file.file_type}
           </span>
         </div>
-        <div className="text-text-dim col-span-2 text-right font-mono text-xs">
+        <div className="text-muted-foreground col-span-2 text-right font-mono text-xs">
           {formatDate(file.modified)}
         </div>
       </div>
@@ -151,7 +151,7 @@ const GroupHeader = React.memo(({ name, count }: { name: string; count: number }
     <span className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
       {name}
     </span>
-    <span className="text-text-dim ml-2 text-xs">({count})</span>
+    <span className="text-muted-foreground ml-2 text-xs">({count})</span>
   </div>
 ));
 
@@ -261,7 +261,7 @@ const DetailsView = (props: DetailsViewProps) => {
 
   const header = (
     <div className="bg-surface-dim border-border sticky top-0 z-20 border-b" role="row">
-      <div className="text-text-dim grid grid-cols-12 items-center gap-3 px-3 py-3 text-xs font-medium">
+      <div className="text-muted-foreground grid grid-cols-12 items-center gap-3 px-3 py-3 text-xs font-medium">
         <div
           className="col-span-1"
           role="columnheader"

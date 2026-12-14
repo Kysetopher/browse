@@ -134,7 +134,7 @@ const OperationBar = ({
           <div className="relative">
             <button
               onClick={() => setIsSortDropdownOpen(!isSortDropdownOpen)}
-              className="text-text-dim hover:text-foreground hover:bg-hover flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
               aria-label={t('operationBar.sortBy', {
                 name: sortOptions?.[sortBy]?.name || 'Name',
                 order: sortOrder === 'asc' ? 'ascending' : 'descending',
@@ -206,7 +206,7 @@ const OperationBar = ({
           <div className="relative flex items-center gap-1">
             <button
               onClick={() => setIsViewDropdownOpen(!isViewDropdownOpen)}
-              className="text-text-dim hover:text-foreground hover:bg-hover flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
               aria-label={t('operationBar.viewMode', {
                 name: viewModes[viewMode]?.name || 'Medium Icons',
               })}
@@ -241,7 +241,7 @@ const OperationBar = ({
             <button
               onClick={onCopy}
               disabled={selectedFiles.size === 0}
-              className="text-text-dim hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.copy')}
             >
               <Copy size={15} />
@@ -251,7 +251,7 @@ const OperationBar = ({
             <button
               onClick={onCut}
               disabled={selectedFiles.size === 0}
-              className="text-text-dim hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.cut')}
             >
               <Scissors size={15} />
@@ -261,7 +261,7 @@ const OperationBar = ({
             <button
               onClick={onPaste}
               disabled={!hasClipboard}
-              className="text-text-dim hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
               title={t('contextMenu.paste')}
             >
               <Clipboard size={15} />
@@ -270,7 +270,7 @@ const OperationBar = ({
           <button
             onClick={handleDelete}
             disabled={selectedFiles.size === 0}
-            className="text-text-dim hover:text-bad hover:bg-bad/10 rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
+            className="text-muted-foreground hover:text-bad hover:bg-bad/10 rounded p-1 transition-colors disabled:pointer-events-none disabled:opacity-30"
             title={t('contextMenu.delete')}
           >
             <Trash2 size={15} />

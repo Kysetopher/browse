@@ -156,7 +156,7 @@ export const sectionHeaderStyle: React.CSSProperties = {
   fontWeight: 600,
   textTransform: 'uppercase',
   letterSpacing: '0.05em',
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
 };
 
 export const itemBaseStyle: React.CSSProperties = {
@@ -193,7 +193,7 @@ export const iconWrapStyle: React.CSSProperties = {
 export const shortcutStyle: React.CSSProperties = {
   flexShrink: 0,
   fontSize: '11px',
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
   fontFamily: 'monospace',
   backgroundColor: 'color-mix(in srgb, var(--color-background) 50%, transparent)',
   padding: '2px 6px',
@@ -204,7 +204,7 @@ export const shortcutStyle: React.CSSProperties = {
 export const timestampStyle: React.CSSProperties = {
   flexShrink: 0,
   fontSize: '10px',
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
 };
 
 export const starBtnBaseStyle: React.CSSProperties = {
@@ -251,7 +251,7 @@ export const fileNameStyle: React.CSSProperties = {
 export const filePathStyle: React.CSSProperties = {
   display: 'block',
   fontSize: '10px',
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
@@ -294,7 +294,7 @@ export const searchIconStyle: React.CSSProperties = {
   width: '16px',
   height: '16px',
   flexShrink: 0,
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
 };
 
 export const inputStyle: React.CSSProperties = {
@@ -311,7 +311,7 @@ export const clearBtnStyle: React.CSSProperties = {
   background: 'transparent',
   border: 'none',
   cursor: 'pointer',
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
 };
 
 export const clearIconStyle: React.CSSProperties = {
@@ -322,7 +322,7 @@ export const clearIconStyle: React.CSSProperties = {
 export const emptyStateStyle: React.CSSProperties = {
   padding: '32px 16px',
   textAlign: 'center',
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
   fontSize: '14px',
 };
 
@@ -331,7 +331,7 @@ export const loadingContainerStyle: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   gap: '8px',
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
   fontSize: '12px',
 };
 
@@ -348,7 +348,7 @@ export const footerStyle: React.CSSProperties = {
   padding: '8px 16px',
   borderTop: '1px solid var(--color-border)',
   fontSize: '11px',
-  color: 'var(--color-text-dim)',
+  color: 'var(--color-muted-foreground)',
   display: 'flex',
   alignItems: 'center',
   gap: '16px',

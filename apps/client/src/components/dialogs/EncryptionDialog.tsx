@@ -159,7 +159,9 @@ const EncryptionDialog = ({
         <form onSubmit={onFormSubmit} className="flex flex-col gap-4">
           {/* File info */}
           <div className="bg-surface p-3">
-            <div className="text-text-dim mb-1 text-sm">{t('dialogs.encryption.fileLabel')}</div>
+            <div className="text-muted-foreground mb-1 text-sm">
+              {t('dialogs.encryption.fileLabel')}
+            </div>
             <div className="text-foreground truncate text-sm font-medium" title={filePath}>
               {fileName}
             </div>
@@ -216,7 +218,7 @@ const EncryptionDialog = ({
           {processing && (
             <div className="flex items-center justify-center gap-3 py-2">
               <Spinner />
-              <span className="text-text-dim text-sm">
+              <span className="text-muted-foreground text-sm">
                 {isEncrypt
                   ? t('dialogs.encryption.encrypting')
                   : t('dialogs.encryption.decrypting')}

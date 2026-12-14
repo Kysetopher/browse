@@ -232,7 +232,7 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
           {loading ? (
             <div className="flex items-center justify-center gap-3 py-12">
               <Spinner />
-              <span className="text-text-dim">{t('dialogs.compress.analyzing')}</span>
+              <span className="text-muted-foreground">{t('dialogs.compress.analyzing')}</span>
             </div>
           ) : error ? (
             <div className="flex flex-col items-center gap-2 py-12 text-center">
@@ -240,7 +240,7 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
               <h3 className="text-foreground text-lg font-medium">
                 {t('dialogs.compress.errorAnalyzingTitle')}
               </h3>
-              <p className="text-text-dim mb-2">{error}</p>
+              <p className="text-muted-foreground mb-2">{error}</p>
               <Button onClick={loadCompressionInfo}>{t('dialogs.compress.tryAgain')}</Button>
             </div>
           ) : (
@@ -253,25 +253,31 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
                   </h3>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <span className="text-text-dim">{t('dialogs.compress.files')}</span>
+                      <span className="text-muted-foreground">{t('dialogs.compress.files')}</span>
                       <span className="text-foreground ml-2">
                         {compressionInfo.total_files.toLocaleString()}
                       </span>
                     </div>
                     <div>
-                      <span className="text-text-dim">{t('dialogs.compress.directories')}</span>
+                      <span className="text-muted-foreground">
+                        {t('dialogs.compress.directories')}
+                      </span>
                       <span className="text-foreground ml-2">
                         {compressionInfo.total_directories.toLocaleString()}
                       </span>
                     </div>
                     <div>
-                      <span className="text-text-dim">{t('dialogs.compress.totalSize')}</span>
+                      <span className="text-muted-foreground">
+                        {t('dialogs.compress.totalSize')}
+                      </span>
                       <span className="text-foreground ml-2">
                         {formatFileSize(compressionInfo.total_size)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-text-dim">{t('dialogs.compress.estimatedSize')}</span>
+                      <span className="text-muted-foreground">
+                        {t('dialogs.compress.estimatedSize')}
+                      </span>
                       <span className="text-foreground ml-2">
                         {formatFileSize(compressionInfo.estimated_compressed_size)}
                         <span className="text-muted-foreground ml-1 text-xs">
@@ -336,7 +342,7 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
                   max={9}
                   label={t('dialogs.compress.level', { level: compressionLevel })}
                 />
-                <div className="text-text-dim flex justify-between text-xs">
+                <div className="text-muted-foreground flex justify-between text-xs">
                   <span>{t('dialogs.compress.levelFastest')}</span>
                   <span>{t('dialogs.compress.levelBest')}</span>
                 </div>
@@ -353,7 +359,9 @@ const CompressDialog = ({ isOpen, onClose, onComplete, files }: CompressDialogPr
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t('dialogs.compress.passwordPlaceholder')}
                 />
-                <p className="text-text-dim text-xs">{t('dialogs.compress.passwordNote')}</p>
+                <p className="text-muted-foreground text-xs">
+                  {t('dialogs.compress.passwordNote')}
+                </p>
               </div>
 
               {/* Options */}

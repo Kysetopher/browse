@@ -220,7 +220,7 @@ const GalleryView = ({
       >
         {(() => {
           if (!displayFile) {
-            return <div className="text-text-dim text-sm">No files</div>;
+            return <div className="text-muted-foreground text-sm">No files</div>;
           }
           if (isDisplayImage && !previewError) {
             return (
@@ -260,7 +260,7 @@ const GalleryView = ({
             );
           }
           return (
-            <div className="text-text-dim flex flex-col items-center gap-3">
+            <div className="text-muted-foreground flex flex-col items-center gap-3">
               <span className="text-7xl opacity-50">{getFileIcon(displayFile)}</span>
               <span className="text-sm font-medium">{displayFile.name}</span>
               <span className="text-xs">

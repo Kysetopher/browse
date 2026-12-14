@@ -148,7 +148,7 @@ export const SelectBySizeDialog = ({
         <DialogBody>
           <div className="space-y-4">
             {/* File Size Info */}
-            <div className="bg-surface text-text-dim space-y-1 p-3 text-sm">
+            <div className="bg-surface text-muted-foreground space-y-1 p-3 text-sm">
               <div className="flex justify-between">
                 <span>Total files:</span>
                 <span>{totalFileCount}</span>
@@ -169,7 +169,7 @@ export const SelectBySizeDialog = ({
 
             {/* Presets */}
             <div>
-              <h3 className="text-text-dim mb-2 text-sm font-medium">Quick Select</h3>
+              <h3 className="text-muted-foreground mb-2 text-sm font-medium">Quick Select</h3>
               <div className="grid grid-cols-2 gap-2">
                 {SIZE_RANGE_PRESETS.map((preset) => (
                   <Button
@@ -187,11 +187,11 @@ export const SelectBySizeDialog = ({
 
             {/* Custom Size Range */}
             <div>
-              <h3 className="text-text-dim mb-2 text-sm font-medium">Custom Range</h3>
+              <h3 className="text-muted-foreground mb-2 text-sm font-medium">Custom Range</h3>
               <div className="space-y-3">
                 {/* Min Size */}
                 <div className="flex items-center gap-2">
-                  <span className="text-text-dim w-12 text-sm">Min:</span>
+                  <span className="text-muted-foreground w-12 text-sm">Min:</span>
                   <Input
                     type="number"
                     value={minValue}
@@ -215,7 +215,7 @@ export const SelectBySizeDialog = ({
 
                 {/* Max Size */}
                 <div className="flex items-center gap-2">
-                  <span className="text-text-dim w-12 text-sm">Max:</span>
+                  <span className="text-muted-foreground w-12 text-sm">Max:</span>
                   <Input
                     type="number"
                     value={maxValue}
@@ -251,7 +251,7 @@ export const SelectBySizeDialog = ({
                       }
                     }}
                   />
-                  <span className="text-text-dim text-sm">No maximum limit</span>
+                  <span className="text-muted-foreground text-sm">No maximum limit</span>
                 </label>
               </div>
             </div>

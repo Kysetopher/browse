@@ -476,7 +476,7 @@ const EditorGroupPane = ({
         <div className="flex flex-1 flex-col overflow-hidden">
           <React.Suspense
             fallback={
-              <div className="text-text-dim flex h-full items-center justify-center">
+              <div className="text-muted-foreground flex h-full items-center justify-center">
                 Loading editor...
               </div>
             }

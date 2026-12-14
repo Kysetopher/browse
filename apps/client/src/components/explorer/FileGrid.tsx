@@ -530,7 +530,7 @@ const FileGrid = ({
             />
           </svg>
           <p>{t('fileGrid.emptyFolder')}</p>
-          <p className="text-text-dim mt-2 text-xs">{t('fileGrid.emptyFolderHint')}</p>
+          <p className="text-muted-foreground mt-2 text-xs">{t('fileGrid.emptyFolderHint')}</p>
         </div>
       </div>
     );
@@ -669,10 +669,10 @@ const FileGrid = ({
           {fileGroups.map((group) => (
             <div key={group.group}>
               <div className="bg-surface-dim/80 border-border sticky top-0 z-10 border-b px-3 py-2 backdrop-blur-sm">
-                <span className="text-text-dim text-xs font-semibold tracking-wide uppercase">
+                <span className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
                   {group.group}
                 </span>
-                <span className="text-text-dim ml-2 text-xs">({group.files.length})</span>
+                <span className="text-muted-foreground ml-2 text-xs">({group.files.length})</span>
               </div>
               <div className={`${getGridLayout()} p-2`}>{group.files.map(renderFileItem)}</div>
             </div>

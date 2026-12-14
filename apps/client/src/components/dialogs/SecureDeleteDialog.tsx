@@ -172,7 +172,7 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
 
         {/* File info */}
         <div className="bg-surface p-3">
-          <div className="text-text-dim mb-1 text-sm">
+          <div className="text-muted-foreground mb-1 text-sm">
             {fileCount === 1
               ? t('dialogs.secureDelete.fileLabel')
               : t('dialogs.secureDelete.filesLabel', { count: fileCount })}
@@ -201,7 +201,7 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
                 { value: '7', label: t('dialogs.secureDelete.passes7') },
               ]}
             />
-            <span className="text-text-dim text-xs">
+            <span className="text-muted-foreground text-xs">
               {passes === 1 && t('dialogs.secureDelete.passesDesc1')}
               {passes === 3 && t('dialogs.secureDelete.passesDesc3')}
               {passes === 7 && t('dialogs.secureDelete.passesDesc7')}
@@ -210,7 +210,7 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
         </div>
 
         {/* Overwrite method description */}
-        <div className="text-text-dim bg-surface space-y-1 p-3 text-xs">
+        <div className="text-muted-foreground bg-surface space-y-1 p-3 text-xs">
           <div className="text-foreground mb-1 font-medium">
             {t('dialogs.secureDelete.overwritePatternTitle')}
           </div>
@@ -256,7 +256,7 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
         {/* Progress indicator */}
         {processing && progress && (
           <div className="space-y-2">
-            <div className="text-text-dim flex items-center justify-between text-sm">
+            <div className="text-muted-foreground flex items-center justify-between text-sm">
               <span className="max-w-[260px] truncate" title={progress.file}>
                 {progress.file}
               </span>
@@ -275,7 +275,9 @@ const SecureDeleteDialog = ({ isOpen, onClose, onComplete, files }: SecureDelete
         {processing && !progress && (
           <div className="flex items-center justify-center gap-3 py-2">
             <Spinner />
-            <span className="text-text-dim text-sm">{t('dialogs.secureDelete.preparing')}</span>
+            <span className="text-muted-foreground text-sm">
+              {t('dialogs.secureDelete.preparing')}
+            </span>
           </div>
         )}
 

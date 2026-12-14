@@ -178,7 +178,7 @@ const DiffRowEnhanced = ({
   let bgColor = 'transparent';
   let gutterBg = 'transparent';
   let gutterMarker = ' ';
-  let gutterColor = 'var(--color-text-dim)';
+  let gutterColor = 'var(--color-muted-foreground)';
 
   if (row.type === 'removed') {
     if (side === 'left') {
@@ -277,7 +277,7 @@ const UnifiedDiffRow = ({
   let bgColor = 'transparent';
   let gutterBg = 'transparent';
   let marker = ' ';
-  let markerColor = 'var(--color-text-dim)';
+  let markerColor = 'var(--color-muted-foreground)';
   let content = '';
 
   if (row.type === 'removed') {
@@ -317,7 +317,7 @@ const UnifiedDiffRow = ({
           textAlign: 'right',
           paddingRight: 4,
           userSelect: 'none',
-          color: 'var(--color-text-dim)',
+          color: 'var(--color-muted-foreground)',
           backgroundColor: gutterBg,
           fontSize: 11,
           opacity: row.lineLeft != null ? 1 : 0.3,
@@ -333,7 +333,7 @@ const UnifiedDiffRow = ({
           textAlign: 'right',
           paddingRight: 8,
           userSelect: 'none',
-          color: 'var(--color-text-dim)',
+          color: 'var(--color-muted-foreground)',
           backgroundColor: gutterBg,
           fontSize: 11,
           opacity: row.lineRight != null ? 1 : 0.3,

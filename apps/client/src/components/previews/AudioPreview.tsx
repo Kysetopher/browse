@@ -56,7 +56,7 @@ const AudioPreview = ({ file, onError, onLoad }: PreviewProps) => {
 
   if (failed) {
     return (
-      <div className="text-text-dim flex h-full flex-col items-center justify-center p-4 text-center">
+      <div className="text-muted-foreground flex h-full flex-col items-center justify-center p-4 text-center">
         <p className="text-sm">{t('previews.audio.cannotPreview')}</p>
         <p className="mt-1 text-xs opacity-70">{t('previews.audio.formatNotSupported')}</p>
       </div>

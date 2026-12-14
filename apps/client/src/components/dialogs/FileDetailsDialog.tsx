@@ -74,7 +74,10 @@ const FileDetailsDialog = ({
           <Icon name="file-text" className="text-foreground" />
           <div className="flex min-w-0 flex-col gap-0.5">
             <DialogTitle className="text-sm">File Details</DialogTitle>
-            <DialogDescription className="text-text-dim max-w-72 truncate text-xs" title={filePath}>
+            <DialogDescription
+              className="text-muted-foreground max-w-72 truncate text-xs"
+              title={filePath}
+            >
               {fileName}
             </DialogDescription>
           </div>
@@ -265,9 +268,9 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
         <div className="space-y-3 px-4 py-3">
           {/* eslint-disable-next-line no-nested-ternary */}
           {loading ? (
-            <p className="text-text-dim text-sm">Loading...</p>
+            <p className="text-muted-foreground text-sm">Loading...</p>
           ) : notes.length === 0 && !showAddForm ? (
-            <p className="text-text-dim text-sm italic">No notes yet — add one below.</p>
+            <p className="text-muted-foreground text-sm italic">No notes yet — add one below.</p>
           ) : (
             notes.map((note) => (
               <div key={note.id} className="border-border border">
@@ -280,7 +283,7 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                     <Icon
                       name={expandedNoteId === note.id ? 'chevron-down' : 'chevron-right'}
                       size="sm"
-                      className="text-text-dim"
+                      className="text-muted-foreground"
                     />
                     <span className="text-foreground truncate text-sm font-medium">
                       {note.title}
@@ -344,9 +347,11 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
                     ) : (
                       <div className="pt-2">
                         <p className="text-foreground text-sm whitespace-pre-wrap">
-                          {note.content || <span className="text-text-dim italic">No content</span>}
+                          {note.content || (
+                            <span className="text-muted-foreground italic">No content</span>
+                          )}
                         </p>
-                        <p className="text-text-dim mt-2 text-xs">
+                        <p className="text-muted-foreground mt-2 text-xs">
                           Updated {new Date(note.updated_at).toLocaleString()}
                         </p>
                       </div>
@@ -404,7 +409,7 @@ const NotesTab = ({ filePath }: { filePath: string }) => {
 
       {/* Footer */}
       <div className="border-border flex shrink-0 items-center justify-between border-t px-4 py-3">
-        <span className="text-text-dim text-xs">
+        <span className="text-muted-foreground text-xs">
           {notes.length} note{notes.length !== 1 ? 's' : ''}
         </span>
         {!showAddForm && (
@@ -489,10 +494,12 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
       <ScrollArea className="min-h-0 flex-1">
         <div className="space-y-3 px-4 py-3">
           {(() => {
-            if (loading) return <p className="text-text-dim text-sm">Loading...</p>;
+            if (loading) return <p className="text-muted-foreground text-sm">Loading...</p>;
             if (annotations.length === 0) {
               return (
-                <p className="text-text-dim text-sm italic">No annotations yet — add one below.</p>
+                <p className="text-muted-foreground text-sm italic">
+                  No annotations yet — add one below.
+                </p>
               );
             }
             return (
@@ -507,7 +514,7 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                         <button
                           type="button"
                           onClick={() => handleToggleResolved(a.id)}
-                          className="text-text-dim hover:text-good mt-0.5 shrink-0 transition-colors"
+                          className="text-muted-foreground hover:text-good mt-0.5 shrink-0 transition-colors"
                           title="Mark as resolved"
                           aria-label="Mark as resolved"
                         >
@@ -515,7 +522,7 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                         </button>
                         <div className="min-w-0 flex-1">
                           <p className="text-foreground text-sm">{a.text}</p>
-                          <p className="text-text-dim mt-0.5 text-xs">
+                          <p className="text-muted-foreground mt-0.5 text-xs">
                             {a.author} &middot; {new Date(a.created_at).toLocaleString()}
                           </p>
                         </div>
@@ -536,7 +543,7 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
 
                 {resolvedAnnotations.length > 0 && (
                   <div className="space-y-1">
-                    <p className="text-text-dim pt-1 text-xs font-medium tracking-wide uppercase">
+                    <p className="text-muted-foreground pt-1 text-xs font-medium tracking-wide uppercase">
                       Resolved ({resolvedAnnotations.length})
                     </p>
                     {resolvedAnnotations.map((a) => (
@@ -547,7 +554,7 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                         <button
                           type="button"
                           onClick={() => handleToggleResolved(a.id)}
-                          className="hover:text-text-dim text-good mt-0.5 shrink-0 transition-colors"
+                          className="hover:text-muted-foreground text-good mt-0.5 shrink-0 transition-colors"
                           title="Unresolve"
                           aria-label="Unresolve"
                         >
@@ -555,7 +562,7 @@ const AnnotationsTab = ({ filePath }: { filePath: string }) => {
                         </button>
                         <div className="min-w-0 flex-1">
                           <p className="text-foreground text-sm line-through">{a.text}</p>
-                          <p className="text-text-dim mt-0.5 text-xs">
+                          <p className="text-muted-foreground mt-0.5 text-xs">
                             {a.author} &middot; {new Date(a.created_at).toLocaleString()}
                           </p>
                         </div>
@@ -715,10 +722,10 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
       <ScrollArea className="flex-1">
         <div className="space-y-2 px-4 py-3">
           {(() => {
-            if (loading) return <p className="text-text-dim text-sm">Loading...</p>;
+            if (loading) return <p className="text-muted-foreground text-sm">Loading...</p>;
             if (fields.length === 0) {
               return (
-                <p className="text-text-dim text-sm italic">
+                <p className="text-muted-foreground text-sm italic">
                   No metadata fields — click Add Field below.
                 </p>
               );
@@ -726,13 +733,13 @@ const MetadataTab = ({ filePath, onClose }: { filePath: string; onClose: () => v
             return (
               <>
                 <div className="grid grid-cols-[1fr_1fr_90px_28px] gap-2 px-1">
-                  <span className="text-text-dim text-xs font-medium tracking-wide uppercase">
+                  <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
                     Key
                   </span>
-                  <span className="text-text-dim text-xs font-medium tracking-wide uppercase">
+                  <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
                     Value
                   </span>
-                  <span className="text-text-dim text-xs font-medium tracking-wide uppercase">
+                  <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
                     Type
                   </span>
                   <span />

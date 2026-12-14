@@ -135,7 +135,7 @@ const RenameFooter = ({
 
   return (
     <DialogFooter className="items-center justify-between">
-      <div className="text-text-dim text-xs">
+      <div className="text-muted-foreground text-xs">
         {displayDataLength > 0 && !results && hasChanges && (
           <span>
             {t('dialogs.bulkRename.willBeRenamed', { count: changedCount })}

@@ -16,10 +16,12 @@ export const formatTime = (seconds: number): string => {
  */
 export const sizeBadgeColor = (bytes: number): string => {
   if (bytes >= 1024 * 1024 * 100) return 'bg-bad/20 text-bad border-bad/30';
-  if (bytes >= 1024 * 1024 * 10)
-    {return 'bg-muted-foreground/20 text-muted-foreground border-muted-foreground/30';}
-  if (bytes >= 1024 * 1024)
-    {return 'bg-muted-foreground/20 text-muted-foreground border-muted-foreground/30';}
+  if (bytes >= 1024 * 1024 * 10) {
+    return 'bg-muted-foreground/20 text-muted-foreground border-muted-foreground/30';
+  }
+  if (bytes >= 1024 * 1024) {
+    return 'bg-muted-foreground/20 text-muted-foreground border-muted-foreground/30';
+  }
   if (bytes >= 1024 * 100) return 'bg-selection/20 text-foreground border-foreground/30';
-  return 'bg-surface-dim text-text-dim border-border';
+  return 'bg-surface-dim text-muted-foreground border-border';
 };

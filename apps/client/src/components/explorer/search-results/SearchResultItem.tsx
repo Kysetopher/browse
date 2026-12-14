@@ -91,7 +91,7 @@ export const ResultRow = React.memo(
             style={{
               flexShrink: 0,
               fontSize: '10px',
-              color: 'var(--color-text-dim)',
+              color: 'var(--color-muted-foreground)',
               marginLeft: '4px',
             }}
           >
@@ -197,7 +197,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
       <div
         style={{
           fontSize: '10px',
-          color: 'var(--color-text-dim)',
+          color: 'var(--color-muted-foreground)',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
@@ -231,7 +231,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
                 padding: '0 4px',
                 borderRadius: '3px',
                 backgroundColor: 'color-mix(in srgb, var(--color-warn) 15%, transparent)',
-                color: 'var(--color-text-dim)',
+                color: 'var(--color-muted-foreground)',
               }}
             >
               {match.token}
@@ -239,7 +239,7 @@ export const AIResultRow = React.memo(({ result, query, onSelect }: AIResultRowP
             </span>
           ))}
           {result.matches.length > 3 && (
-            <span style={{ fontSize: '9px', color: 'var(--color-text-dim)' }}>
+            <span style={{ fontSize: '9px', color: 'var(--color-muted-foreground)' }}>
               +{result.matches.length - 3}
             </span>
           )}
@@ -279,7 +279,7 @@ export const GroupHeader = React.memo(({ parentDir, basePath }: GroupHeaderProps
         letterSpacing: '0.03em',
         gap: '4px',
         marginTop: '4px',
-        color: 'var(--color-text-dim)',
+        color: 'var(--color-muted-foreground)',
       }}
     >
       {/* Folder icon inline SVG */}

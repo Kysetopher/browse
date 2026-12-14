@@ -87,7 +87,7 @@ const STATUS: Record<ResultRow['status'], { key: string; tone: BadgeTone; row: s
 };
 
 const TH =
-  'bg-card border-border text-text-dim sticky top-0 z-[1] border-b px-2.5 py-2 text-left font-semibold';
+  'bg-card border-border text-muted-foreground sticky top-0 z-[1] border-b px-2.5 py-2 text-left font-semibold';
 const TD = 'border-border text-foreground border-b px-2.5 py-1.5 align-middle';
 
 // ── Component ────────────────────────────────────────────────────────────────
@@ -356,7 +356,7 @@ const FolderCompareDialog = ({
     const setValue = side === 'left' ? setLeftPath : setRightPath;
     return (
       <div className="flex flex-1 flex-col gap-1">
-        <Label htmlFor={`folder-compare-${side}`} className="text-text-dim text-xs">
+        <Label htmlFor={`folder-compare-${side}`} className="text-muted-foreground text-xs">
           {t(
             side === 'left'
               ? 'dialogs.folderCompare.leftFolder'
@@ -440,7 +440,7 @@ const FolderCompareDialog = ({
 
         {/* Comparing spinner (standalone, before any results) */}
         {comparing && !result && (
-          <div className="text-text-dim flex items-center justify-center gap-2.5 py-12 text-sm">
+          <div className="text-muted-foreground flex items-center justify-center gap-2.5 py-12 text-sm">
             <Spinner />
             {t('dialogs.folderCompare.comparingFolders')}
           </div>
@@ -450,7 +450,7 @@ const FolderCompareDialog = ({
         {result && !comparing && (
           <>
             {/* Summary bar */}
-            <div className="bg-surface text-text-dim flex flex-wrap gap-4 px-3.5 py-2.5 text-xs">
+            <div className="bg-surface text-muted-foreground flex flex-wrap gap-4 px-3.5 py-2.5 text-xs">
               <span>
                 {t('dialogs.folderCompare.summaryLeft')}{' '}
                 <strong className="text-foreground">{result.summary.totalLeft}</strong>{' '}
@@ -528,7 +528,7 @@ const FolderCompareDialog = ({
                 <tbody>
                   {filteredRows.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className={`${TD} text-text-dim p-6 text-center`}>
+                      <td colSpan={8} className={`${TD} text-muted-foreground p-6 text-center`}>
                         {t('dialogs.folderCompare.noFilesMatchFilter')}
                       </td>
                     </tr>

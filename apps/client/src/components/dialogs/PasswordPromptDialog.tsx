@@ -87,7 +87,7 @@ export const PasswordPromptDialog = ({
           <DialogTitle>{displayTitle}</DialogTitle>
           {/* Legacy SSH connection details for backward compatibility */}
           {connectionName && username && host && (
-            <div className="text-text-dim text-sm">
+            <div className="text-muted-foreground text-sm">
               <p>
                 <strong>Connection:</strong> {connectionName}
               </p>
@@ -127,7 +127,7 @@ export const PasswordPromptDialog = ({
                 onCheckedChange={(v) => setRemember(v === true)}
                 disabled={isLoading}
               />
-              <label htmlFor="remember" className="text-text-dim text-sm">
+              <label htmlFor="remember" className="text-muted-foreground text-sm">
                 Remember password for this session
               </label>
             </div>

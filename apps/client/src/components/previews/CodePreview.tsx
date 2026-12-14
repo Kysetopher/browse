@@ -160,7 +160,7 @@ const CodePreview = ({ file, onError, onLoad }: PreviewProps) => {
 
       {error ? (
         <div className="bg-surface-dim border-border flex flex-1 items-center justify-center rounded border">
-          <div className="text-text-dim text-center">
+          <div className="text-muted-foreground text-center">
             <svg className="mx-auto mb-2 h-12 w-12" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"
@@ -176,7 +176,9 @@ const CodePreview = ({ file, onError, onLoad }: PreviewProps) => {
       {!error && content && (
         <div className="flex flex-1 flex-col">
           <div className="mb-2 flex items-center justify-between px-2">
-            <span className="text-text-dim bg-surface rounded px-2 py-1 text-xs">{language}</span>
+            <span className="text-muted-foreground bg-surface rounded px-2 py-1 text-xs">
+              {language}
+            </span>
           </div>
           <div className="bg-surface-dim border-border flex-1 overflow-hidden rounded border">
             <Suspense fallback={<PreviewSkeleton />}>

@@ -322,10 +322,10 @@ const BatchMetadataDialog = React.memo(
           <DialogHeader>
             <div className="flex items-center gap-2">
               {/* "tag" is not in @chris/ui's icon set. */}
-              <Tag className="size-icon text-text-dim" aria-hidden />
+              <Tag className="size-icon text-muted-foreground" aria-hidden />
               <div>
                 <DialogTitle className="text-base">{t('dialogs.batchMetadata.title')}</DialogTitle>
-                <DialogDescription className="text-text-dim text-xs">
+                <DialogDescription className="text-muted-foreground text-xs">
                   {t('dialogs.batchMetadata.filesSelected', { count: files.length })}
                 </DialogDescription>
               </div>
@@ -335,7 +335,7 @@ const BatchMetadataDialog = React.memo(
           <div className="flex min-h-0 flex-1">
             {/* Left: File list */}
             <div className="border-border w-[200px] shrink-0 overflow-y-auto border-r py-2 pr-2">
-              <p className="text-text-dim mb-1 px-1 text-xs font-semibold tracking-wider uppercase">
+              <p className="text-muted-foreground mb-1 px-1 text-xs font-semibold tracking-wider uppercase">
                 {t('dialogs.batchMetadata.selectedFiles')}
               </p>
               {files.map((file) => {
@@ -361,7 +361,9 @@ const BatchMetadataDialog = React.memo(
                             />
                           ))}
                           {currentTags.length > 3 && (
-                            <span className="text-text-dim text-xs">+{currentTags.length - 3}</span>
+                            <span className="text-muted-foreground text-xs">
+                              +{currentTags.length - 3}
+                            </span>
                           )}
                         </div>
                       )}
@@ -390,7 +392,7 @@ const BatchMetadataDialog = React.memo(
               {/* Tab content */}
               <div className="flex-1 overflow-auto pt-3">
                 {loading ? (
-                  <div className="text-text-dim flex h-full items-center justify-center gap-2 text-sm">
+                  <div className="text-muted-foreground flex h-full items-center justify-center gap-2 text-sm">
                     <Spinner />
                     {t('dialogs.batchMetadata.loadingMetadata')}
                   </div>
@@ -406,7 +408,7 @@ const BatchMetadataDialog = React.memo(
 
           <DialogFooter className="items-center gap-3">
             {/* Change summary */}
-            <p className="text-text-dim min-w-0 flex-1 truncate text-xs">{changeSummary}</p>
+            <p className="text-muted-foreground min-w-0 flex-1 truncate text-xs">{changeSummary}</p>
 
             {/* Progress bar (when applying) */}
             {applying && <ProgressBar thin value={progress} max={100} className="w-32 shrink-0" />}

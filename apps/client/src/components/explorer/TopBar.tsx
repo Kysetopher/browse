@@ -93,7 +93,7 @@ const TopBar = React.memo(
                     })}
               </span>
 
-              <span style={{ color: 'var(--color-text-dim)', fontSize: 11 }}>
+              <span style={{ color: 'var(--color-muted-foreground)', fontSize: 11 }}>
                 {t('topBar.crossTabHint')}
               </span>
 
@@ -155,7 +155,7 @@ const TopBar = React.memo(
                     borderRadius: 5,
                     border: '1px solid var(--color-border)',
                     background: 'var(--color-hover)',
-                    color: 'var(--color-text-dim)',
+                    color: 'var(--color-muted-foreground)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -168,7 +168,7 @@ const TopBar = React.memo(
                   }}
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLElement).style.background = 'var(--color-hover)';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--color-text-dim)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--color-muted-foreground)';
                   }}
                   title={t('topBar.clearSelectionDesc')}
                 >

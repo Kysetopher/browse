@@ -212,14 +212,14 @@ const PathBookmarksDialog = React.memo(
                           <span className="text-foreground max-w-full truncate text-xs font-medium">
                             {displayLabel}
                           </span>
-                          <span className="text-text-dim max-w-full truncate text-xs">
+                          <span className="text-muted-foreground max-w-full truncate text-xs">
                             {bm.path}
                           </span>
                         </>
                       )}
                     </>
                   ) : (
-                    <span className="text-text-dim text-xs">Empty</span>
+                    <span className="text-muted-foreground text-xs">Empty</span>
                   )}
                 </div>
               );
@@ -230,7 +230,7 @@ const PathBookmarksDialog = React.memo(
             <span className="flex flex-wrap items-center gap-1">
               <Kbd>Ctrl</Kbd>+<Kbd>1-9</Kbd>
               <span>navigate</span>
-              <span className="text-text-dim mx-1">|</span>
+              <span className="text-muted-foreground mx-1">|</span>
               <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>1-9</Kbd>
               <span>assign</span>
             </span>

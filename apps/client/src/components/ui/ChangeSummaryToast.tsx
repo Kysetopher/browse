@@ -91,7 +91,7 @@ const ChangeSummaryToast = React.memo(
 
     const subtitleStyle: React.CSSProperties = {
       fontSize: 11,
-      color: 'var(--color-text-dim)',
+      color: 'var(--color-muted-foreground)',
       display: 'flex',
       alignItems: 'center',
       gap: 8,
@@ -129,13 +129,13 @@ const ChangeSummaryToast = React.memo(
     const expandBtnStyle: React.CSSProperties = {
       ...btnBase,
       background: 'var(--color-hover)',
-      color: 'var(--color-text-dim)',
+      color: 'var(--color-muted-foreground)',
     };
 
     const dismissBtnStyle: React.CSSProperties = {
       ...btnBase,
       background: 'transparent',
-      color: 'var(--color-text-dim)',
+      color: 'var(--color-muted-foreground)',
     };
 
     const listStyle: React.CSSProperties = {
@@ -230,7 +230,9 @@ const ChangeSummaryToast = React.memo(
                 >
                   {change.name}
                 </span>
-                <span style={{ fontSize: 10, color: 'var(--color-text-dim)' }}>{change.type}</span>
+                <span style={{ fontSize: 10, color: 'var(--color-muted-foreground)' }}>
+                  {change.type}
+                </span>
               </div>
             ))}
           </div>

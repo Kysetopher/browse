@@ -51,7 +51,7 @@ export const StatsHeader = ({
 
   let sizeTextColor: string;
   if (sizeDiff === 0) {
-    sizeTextColor = 'var(--color-text-dim)';
+    sizeTextColor = 'var(--color-muted-foreground)';
   } else if (sizeDiff > 0) {
     sizeTextColor = 'var(--color-muted-foreground)';
   } else {
@@ -110,7 +110,7 @@ export const StatsHeader = ({
         }}
       >
         <span>{formatSize(file1.size)}</span>
-        <span style={{ color: 'var(--color-text-dim)' }}>{t('comparison.vs')}</span>
+        <span style={{ color: 'var(--color-muted-foreground)' }}>{t('comparison.vs')}</span>
         <span>{formatSize(file2.size)}</span>
         <span
           style={{
@@ -147,7 +147,7 @@ export const StatsHeader = ({
           display: 'flex',
           alignItems: 'center',
           gap: 4,
-          color: 'var(--color-text-dim)',
+          color: 'var(--color-muted-foreground)',
           marginLeft: 'auto',
         }}
       >
@@ -332,8 +332,8 @@ export const FileNameBar = ({
         <span style={{ color: 'var(--color-foreground)', fontWeight: 500 }} title={file1.path}>
           {file1.name}
         </span>
-        <span style={{ color: 'var(--color-text-dim)' }}>{formatSize(file1.size)}</span>
-        <span style={{ color: 'var(--color-text-dim)', margin: '0 4px' }}>
+        <span style={{ color: 'var(--color-muted-foreground)' }}>{formatSize(file1.size)}</span>
+        <span style={{ color: 'var(--color-muted-foreground)', margin: '0 4px' }}>
           {t('comparison.vs')}
         </span>
         <FileIcon
@@ -342,7 +342,7 @@ export const FileNameBar = ({
         <span style={{ color: 'var(--color-foreground)', fontWeight: 500 }} title={file2.path}>
           {file2.name}
         </span>
-        <span style={{ color: 'var(--color-text-dim)' }}>{formatSize(file2.size)}</span>
+        <span style={{ color: 'var(--color-muted-foreground)' }}>{formatSize(file2.size)}</span>
       </div>
     );
   }
@@ -382,7 +382,7 @@ export const FileNameBar = ({
         >
           {file1.name}
         </span>
-        <span style={{ color: 'var(--color-text-dim)', flexShrink: 0, fontSize: 11 }}>
+        <span style={{ color: 'var(--color-muted-foreground)', flexShrink: 0, fontSize: 11 }}>
           {formatSize(file1.size)}
         </span>
       </div>
@@ -412,7 +412,7 @@ export const FileNameBar = ({
         >
           {file2.name}
         </span>
-        <span style={{ color: 'var(--color-text-dim)', flexShrink: 0, fontSize: 11 }}>
+        <span style={{ color: 'var(--color-muted-foreground)', flexShrink: 0, fontSize: 11 }}>
           {formatSize(file2.size)}
         </span>
       </div>

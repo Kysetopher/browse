@@ -155,7 +155,7 @@ const CrossTabOperationsDialog = ({
       >
         <DialogHeader>
           <DialogTitle className="text-base">{t('dialogs.crossTab.title')}</DialogTitle>
-          <DialogDescription className="text-text-dim text-xs">
+          <DialogDescription className="text-muted-foreground text-xs">
             {t('dialogs.crossTab.subtitle', {
               fileCount: totalSelectedCount,
               tabCount: selectedTabCount,
@@ -170,7 +170,7 @@ const CrossTabOperationsDialog = ({
               <div className="text-muted-foreground flex items-center gap-1.5 py-1.5 text-xs font-semibold">
                 <Icon name="folder" size="sm" />
                 <span>{sel.tabPath}</span>
-                <span className="text-text-dim font-normal">
+                <span className="text-muted-foreground font-normal">
                   ({t('dialogs.crossTab.fileCount', { count: sel.files.length })})
                 </span>
               </div>
@@ -182,11 +182,11 @@ const CrossTabOperationsDialog = ({
                   <Icon
                     name={file.is_dir ? 'folder' : 'file'}
                     size="sm"
-                    className={file.is_dir ? 'text-muted-foreground' : 'text-text-dim'}
+                    className={file.is_dir ? 'text-muted-foreground' : 'text-muted-foreground'}
                   />
                   <span className="truncate">{file.name}</span>
                   {!file.is_dir && file.size > 0 && (
-                    <span className="text-text-dim ml-auto shrink-0 text-xs">
+                    <span className="text-muted-foreground ml-auto shrink-0 text-xs">
                       {formatSize(file.size)}
                     </span>
                   )}
@@ -198,7 +198,10 @@ const CrossTabOperationsDialog = ({
 
         {/* Destination input */}
         <div className="border-border flex flex-col gap-1.5 border-t pt-3">
-          <Label htmlFor="cross-tab-destination" className="text-text-dim text-xs font-normal">
+          <Label
+            htmlFor="cross-tab-destination"
+            className="text-muted-foreground text-xs font-normal"
+          >
             {t('dialogs.crossTab.destinationLabel')}
           </Label>
           <div className="flex items-center gap-2">
@@ -219,7 +222,9 @@ const CrossTabOperationsDialog = ({
           {isProcessing && (
             <>
               <ProgressBar thin value={progress} max={100} className="mt-2" />
-              {statusMessage && <div className="text-text-dim text-xs">{statusMessage}</div>}
+              {statusMessage && (
+                <div className="text-muted-foreground text-xs">{statusMessage}</div>
+              )}
             </>
           )}
           {/* An error leaves processing off but keeps its message visible. */}

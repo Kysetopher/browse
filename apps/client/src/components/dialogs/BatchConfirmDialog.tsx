@@ -153,7 +153,9 @@ const BatchConfirmDialog = ({
           <div className="bg-secondary border-border flex shrink-0 items-center gap-2 border p-3">
             <Icon name="arrow-right" className="text-foreground" />
             <div className="min-w-0">
-              <div className="text-text-dim text-xs">{t('dialogs.batchConfirm.destination')}</div>
+              <div className="text-muted-foreground text-xs">
+                {t('dialogs.batchConfirm.destination')}
+              </div>
               <div className="text-foreground truncate text-sm" title={destination}>
                 {destination}
               </div>
@@ -163,7 +165,7 @@ const BatchConfirmDialog = ({
 
         {/* File list */}
         <div className="min-h-0">
-          <div className="text-text-dim mb-2 text-xs font-medium tracking-wide uppercase">
+          <div className="text-muted-foreground mb-2 text-xs font-medium tracking-wide uppercase">
             {t('dialogs.batchConfirm.affectedItems')}
           </div>
           <ScrollArea className="border-border bg-surface max-h-[280px] border">
@@ -178,7 +180,7 @@ const BatchConfirmDialog = ({
                 {file.is_dir ? (
                   <Icon name="folder" className="text-foreground" />
                 ) : (
-                  <Icon name="file" className="text-text-dim" />
+                  <Icon name="file" className="text-muted-foreground" />
                 )}
 
                 {/* Name + path */}
@@ -186,18 +188,18 @@ const BatchConfirmDialog = ({
                   <div className="text-foreground truncate" title={file.name}>
                     {file.name}
                   </div>
-                  <div className="text-text-dim truncate text-xs" title={file.path}>
+                  <div className="text-muted-foreground truncate text-xs" title={file.path}>
                     {file.path}
                   </div>
                 </div>
 
                 {/* Type */}
-                <div className="text-text-dim w-12 shrink-0 text-right text-xs">
+                <div className="text-muted-foreground w-12 shrink-0 text-right text-xs">
                   {file.is_dir ? t('common.folder') : getExtension(file.name) || t('common.file')}
                 </div>
 
                 {/* Size */}
-                <div className="text-text-dim w-16 shrink-0 text-right text-xs">
+                <div className="text-muted-foreground w-16 shrink-0 text-right text-xs">
                   {file.is_dir ? '--' : formatFileSize(file.size)}
                 </div>
               </div>
