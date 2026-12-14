@@ -9,6 +9,7 @@ import {
   setVimLearningModeSetting,
 } from '@/hooks/use-vim-mode';
 import { Toggle, SettingRow, SectionTitle, Divider } from './shared';
+import { Kbd } from '@chris/ui';
 
 const ShortcutsSettingsPanel = () => {
   const { t } = useTranslation();
@@ -55,78 +56,58 @@ const ShortcutsSettingsPanel = () => {
             </div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-0.5">
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">j</kbd> /{' '}
-                <kbd className="bg-surface rounded px-1 font-mono">k</kbd>{' '}
-                {t('settings.shortcuts.vimMoveUpDown')}
+                <Kbd>j</Kbd> / <Kbd>k</Kbd> {t('settings.shortcuts.vimMoveUpDown')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">h</kbd>{' '}
-                {t('settings.shortcuts.vimGoParent')}
+                <Kbd>h</Kbd> {t('settings.shortcuts.vimGoParent')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">l</kbd> /{' '}
-                <kbd className="bg-surface rounded px-1 font-mono">Enter</kbd>{' '}
-                {t('settings.shortcuts.vimOpenEnter')}
+                <Kbd>l</Kbd> / <Kbd>Enter</Kbd> {t('settings.shortcuts.vimOpenEnter')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">gg</kbd>{' '}
-                {t('settings.shortcuts.vimFirstFile')}
+                <Kbd>gg</Kbd> {t('settings.shortcuts.vimFirstFile')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">G</kbd>{' '}
-                {t('settings.shortcuts.vimLastFile')}
+                <Kbd>G</Kbd> {t('settings.shortcuts.vimLastFile')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">/</kbd>{' '}
-                {t('settings.shortcuts.vimFocusSearch')}
+                <Kbd>/</Kbd> {t('settings.shortcuts.vimFocusSearch')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">:</kbd>{' '}
-                {t('settings.shortcuts.vimCommandPalette')}
+                <Kbd>:</Kbd> {t('settings.shortcuts.vimCommandPalette')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">i</kbd>{' '}
-                {t('settings.shortcuts.vimInsertMode')}
+                <Kbd>i</Kbd> {t('settings.shortcuts.vimInsertMode')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">dd</kbd>{' '}
-                {t('settings.shortcuts.vimDelete')}
+                <Kbd>dd</Kbd> {t('settings.shortcuts.vimDelete')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">yy</kbd>{' '}
-                {t('settings.shortcuts.vimCopy')}
+                <Kbd>yy</Kbd> {t('settings.shortcuts.vimCopy')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">p</kbd>{' '}
-                {t('settings.shortcuts.vimPaste')}
+                <Kbd>p</Kbd> {t('settings.shortcuts.vimPaste')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">v</kbd>{' '}
-                {t('settings.shortcuts.vimVisualMode')}
+                <Kbd>v</Kbd> {t('settings.shortcuts.vimVisualMode')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">V</kbd>{' '}
-                {t('settings.shortcuts.vimSelectRange')}
+                <Kbd>V</Kbd> {t('settings.shortcuts.vimSelectRange')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">o</kbd>{' '}
-                {t('settings.shortcuts.vimOpenDefault')}
+                <Kbd>o</Kbd> {t('settings.shortcuts.vimOpenDefault')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">r</kbd>{' '}
-                {t('settings.shortcuts.vimRename')}
+                <Kbd>r</Kbd> {t('settings.shortcuts.vimRename')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">m</kbd>{' '}
-                {t('settings.shortcuts.vimBookmark')}
+                <Kbd>m</Kbd> {t('settings.shortcuts.vimBookmark')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">.</kbd>{' '}
-                {t('settings.shortcuts.vimRepeatLast')}
+                <Kbd>.</Kbd> {t('settings.shortcuts.vimRepeatLast')}
               </span>
               <span>
-                <kbd className="bg-surface rounded px-1 font-mono">Esc</kbd>{' '}
-                {t('settings.shortcuts.vimClearExit')}
+                <Kbd>Esc</Kbd> {t('settings.shortcuts.vimClearExit')}
               </span>
             </div>
           </div>

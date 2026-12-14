@@ -1,4 +1,4 @@
-import { SearchField } from '@chris/ui';
+import { SearchField, Spinner } from '@chris/ui';
 import { useState, useEffect, useCallback } from 'react';
 import { TauriAPI, ShortcutBinding } from '@/lib/tauri-api';
 import {
@@ -188,7 +188,7 @@ const KeyboardShortcutsSettings = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center p-12">
-        <div className="border-foreground h-6 w-6 animate-spin rounded-full border-b-2" />
+        <Spinner />
       </div>
     );
   }

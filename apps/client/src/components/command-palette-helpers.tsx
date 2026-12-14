@@ -219,15 +219,6 @@ export const starBtnBaseStyle: React.CSSProperties = {
   transition: 'opacity 0.15s',
 };
 
-export const kbdStyle: React.CSSProperties = {
-  padding: '2px 4px',
-  backgroundColor: 'color-mix(in srgb, var(--color-background) 50%, transparent)',
-  borderRadius: '3px',
-  border: '1px solid color-mix(in srgb, var(--color-border) 50%, transparent)',
-  fontSize: '10px',
-  fontFamily: 'monospace',
-};
-
 export const textEllipsisStyle: React.CSSProperties = {
   flex: 1,
   overflow: 'hidden',

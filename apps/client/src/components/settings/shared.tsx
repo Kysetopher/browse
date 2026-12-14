@@ -9,7 +9,7 @@ import {
   SelectItem,
 } from '@/components/ui/select';
 import { TauriAPI } from '@/lib/tauri-api';
-import { Switch } from '@chris/ui';
+import { Input, Switch } from '@chris/ui';
 
 /** A toggle switch: the shared @chris/ui Switch. */
 export const Toggle = ({
@@ -108,14 +108,14 @@ export const ColorField = ({
       className="h-8 w-8 shrink-0 cursor-pointer rounded border-none bg-transparent p-0"
       style={{ WebkitAppearance: 'none' }}
     />
-    <input
-      type="text"
+    <Input
       value={value}
       onChange={(e) => {
         const v = e.target.value;
         if (/^#[0-9a-fA-F]{0,6}$/.test(v) || v === '') onChange(v || '#000000');
       }}
-      className="border-border bg-surface text-foreground w-[90px] rounded border px-2 py-1 font-mono text-xs"
+      aria-label={`${label} (hex)`}
+      className="w-[90px] font-mono text-xs"
     />
   </div>
 );

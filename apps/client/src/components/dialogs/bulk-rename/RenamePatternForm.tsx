@@ -1,4 +1,6 @@
 import React from 'react';
+import { Input } from '@chris/ui';
+import { cn } from '@/lib/utils';
 import {
   PRESETS,
   PATTERN_TEMPLATES,
@@ -173,31 +175,12 @@ const RenamePatternForm = ({
       >
         Pattern (Regex)
       </label>
-      <input
+      <Input
         ref={patternInputRef as React.RefObject<HTMLInputElement>}
-        type="text"
         value={pattern}
         onChange={(e) => onPatternChange(e.target.value)}
         disabled={renaming}
-        style={{
-          width: '100%',
-          padding: '8px 12px',
-          border: `1px solid ${patternError ? 'var(--color-bad)' : 'var(--color-border)'}`,
-          borderRadius: 8,
-          backgroundColor: 'var(--color-surface)',
-          color: 'var(--color-foreground)',
-          fontFamily: 'monospace',
-          fontSize: 13,
-          outline: 'none',
-          boxSizing: 'border-box',
-          transition: 'border-color 0.15s',
-        }}
-        onFocus={(e) => {
-          if (!patternError) e.currentTarget.style.borderColor = 'var(--color-foreground)';
-        }}
-        onBlur={(e) => {
-          if (!patternError) e.currentTarget.style.borderColor = 'var(--color-border)';
-        }}
+        className={cn('font-mono', patternError && 'border-bad')}
         placeholder="e.g. ^(.+)\.txt$ or find_this"
       />
       {patternError && (
@@ -223,30 +206,11 @@ const RenamePatternForm = ({
       >
         Replacement
       </label>
-      <input
-        type="text"
+      <Input
         value={replacement}
         onChange={(e) => onReplacementChange(e.target.value)}
         disabled={renaming}
-        style={{
-          width: '100%',
-          padding: '8px 12px',
-          border: '1px solid var(--color-border)',
-          borderRadius: 8,
-          backgroundColor: 'var(--color-surface)',
-          color: 'var(--color-foreground)',
-          fontFamily: 'monospace',
-          fontSize: 13,
-          outline: 'none',
-          boxSizing: 'border-box',
-          transition: 'border-color 0.15s',
-        }}
-        onFocus={(e) => {
-          e.currentTarget.style.borderColor = 'var(--color-foreground)';
-        }}
-        onBlur={(e) => {
-          e.currentTarget.style.borderColor = 'var(--color-border)';
-        }}
+        className="font-mono"
         placeholder="e.g. $1_renamed.txt or new_name"
       />
       <p style={{ fontSize: 11, color: 'var(--color-muted-foreground)', marginTop: 4 }}>

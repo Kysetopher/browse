@@ -3,6 +3,7 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { TauriAPI, SearchResult, RecentFile } from '@/lib/tauri-api';
 import { File, Folder } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Kbd } from '@chris/ui';
 import {
   loadHistory,
   addToHistory,
@@ -21,7 +22,6 @@ import {
   shortcutStyle,
   timestampStyle,
   starBtnBaseStyle,
-  kbdStyle,
   textEllipsisStyle,
   fileNameContainerStyle,
   fileNameStyle,
@@ -736,13 +736,13 @@ const CommandPaletteInner = ({
         {/* Footer hint */}
         <div style={footerStyle}>
           <span>
-            <kbd style={kbdStyle}>&#8593;&#8595;</kbd> {t('commandPalette.navigate')}
+            <Kbd>&#8593;&#8595;</Kbd> {t('commandPalette.navigate')}
           </span>
           <span>
-            <kbd style={kbdStyle}>Enter</kbd> {t('commandPalette.selectAction')}
+            <Kbd>Enter</Kbd> {t('commandPalette.selectAction')}
           </span>
           <span>
-            <kbd style={kbdStyle}>Esc</kbd> {t('commandPalette.closeAction')}
+            <Kbd>Esc</Kbd> {t('commandPalette.closeAction')}
           </span>
           <span style={{ marginLeft: 'auto' }}>
             <StarIcon filled={false} size={11} /> {t('commandPalette.favorite')}

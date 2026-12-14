@@ -104,8 +104,8 @@ describe('VideoPreview', () => {
       fireEvent.loadedData(videoElement);
 
       expect(screen.getByTitle('Play')).toBeInTheDocument();
-      expect(screen.getByDisplayValue('0')).toBeInTheDocument(); // Progress bar
-      expect(screen.getByDisplayValue('1')).toBeInTheDocument(); // Volume slider
+      expect(screen.getByRole('slider', { name: 'Position' })).toBeInTheDocument();
+      expect(screen.getByRole('slider', { name: 'Volume' })).toBeInTheDocument();
     });
 
     it('formats time correctly', () => {
@@ -158,9 +158,8 @@ describe('VideoPreview', () => {
       const videoElement = getVideoElement();
       fireEvent.error(videoElement);
 
-      const errorIcon = document.querySelector('svg.w-12.h-12');
-      expect(errorIcon).toBeInTheDocument();
-      expect(errorIcon).toHaveAttribute('viewBox', '0 0 20 20');
+      expect(screen.getByText('Cannot preview video')).toBeInTheDocument();
+      expect(document.querySelector('.size-12')).toBeInTheDocument(); // the alert icon
     });
   });
 
@@ -207,10 +206,10 @@ describe('VideoPreview', () => {
       const videoElement = getVideoElement();
       fireEvent.loadedData(videoElement);
 
-      const progressBar = screen.getByDisplayValue('0');
-      fireEvent.change(progressBar, { target: { value: '60' } });
+      const progressBar = screen.getByRole('slider', { name: 'Position' });
+      fireEvent.keyDown(progressBar, { key: 'End' });
 
-      expect((videoElement as HTMLVideoElement).currentTime).toBe(60);
+      expect((videoElement as HTMLVideoElement).currentTime).toBe(120);
     });
 
     it('handles volume changes', () => {
@@ -219,10 +218,10 @@ describe('VideoPreview', () => {
       const videoElement = getVideoElement();
       fireEvent.loadedData(videoElement);
 
-      const volumeSlider = screen.getByDisplayValue('1');
-      fireEvent.change(volumeSlider, { target: { value: '0.3' } });
+      const volumeSlider = screen.getByRole('slider', { name: 'Volume' });
+      fireEvent.keyDown(volumeSlider, { key: 'Home' });
 
-      expect((videoElement as HTMLVideoElement).volume).toBe(0.3);
+      expect((videoElement as HTMLVideoElement).volume).toBe(0);
     });
 
     it('updates current time display', () => {
@@ -266,15 +265,16 @@ describe('VideoPreview', () => {
   });
 
   describe('Volume Control', () => {
-    it('shows correct volume icons based on volume level', () => {
+    it('starts at full volume and can be muted', () => {
       render(<VideoPreview {...mockProps} />);
 
       const videoElement = getVideoElement();
       fireEvent.loadedData(videoElement);
 
-      // Full volume should show multiple paths in the volume SVG
-      const volumeIcons = document.querySelectorAll('.flex.items-center.space-x-1 svg path');
-      expect(volumeIcons.length).toBeGreaterThan(1); // Should have multiple volume level indicators
+      const volumeSlider = screen.getByRole('slider', { name: 'Volume' });
+      expect(volumeSlider).toHaveAttribute('aria-valuenow', '1');
+      fireEvent.keyDown(volumeSlider, { key: 'Home' });
+      expect(volumeSlider).toHaveAttribute('aria-valuenow', '0');
     });
 
     it('handles volume slider changes', () => {
@@ -283,12 +283,10 @@ describe('VideoPreview', () => {
       const videoElement = getVideoElement();
       fireEvent.loadedData(videoElement);
 
-      const volumeSlider = screen.getByDisplayValue('1');
+      const volumeSlider = screen.getByRole('slider', { name: 'Volume' });
 
-      expect(volumeSlider).toHaveAttribute('type', 'range');
-      expect(volumeSlider).toHaveAttribute('min', '0');
-      expect(volumeSlider).toHaveAttribute('max', '1');
-      expect(volumeSlider).toHaveAttribute('step', '0.1');
+      expect(volumeSlider).toHaveAttribute('aria-valuemin', '0');
+      expect(volumeSlider).toHaveAttribute('aria-valuemax', '1');
     });
   });
 
@@ -391,21 +389,19 @@ describe('VideoPreview', () => {
       expect(screen.getByTitle('Play')).toBeInTheDocument();
     });
 
-    it('has proper range input attributes', () => {
+    it('has proper slider ranges', () => {
       render(<VideoPreview {...mockProps} />);
 
       const videoElement = getVideoElement();
       fireEvent.loadedData(videoElement);
 
-      const progressBar = screen.getByDisplayValue('0');
-      const volumeSlider = screen.getByDisplayValue('1');
+      const progressBar = screen.getByRole('slider', { name: 'Position' });
+      const volumeSlider = screen.getByRole('slider', { name: 'Volume' });
 
-      expect(progressBar).toHaveAttribute('type', 'range');
-      expect(volumeSlider).toHaveAttribute('type', 'range');
-
+      expect(volumeSlider).toHaveAttribute('aria-valuemax', '1');
       // Progress bar should have dynamic max based on duration
-      expect(progressBar).toHaveAttribute('max', '120');
-      expect(progressBar).toHaveAttribute('min', '0');
+      expect(progressBar).toHaveAttribute('aria-valuemax', '120');
+      expect(progressBar).toHaveAttribute('aria-valuemin', '0');
     });
   });
 
@@ -458,8 +454,8 @@ describe('VideoPreview', () => {
       const timeDisplays = screen.getAllByText('0:00');
       expect(timeDisplays.length).toBeGreaterThanOrEqual(1);
 
-      const progressBar = screen.getByDisplayValue('0');
-      expect(progressBar).toHaveAttribute('max', '0');
+      const progressBar = screen.getByRole('slider', { name: 'Position' });
+      expect(progressBar).toHaveAttribute('aria-valuemax', '0');
     });
 
     it('handles very long videos', () => {
@@ -479,8 +475,8 @@ describe('VideoPreview', () => {
       Object.defineProperty(videoElement, 'duration', { value: NaN });
       fireEvent.loadedData(videoElement);
 
-      const progressBar = screen.getByDisplayValue('0');
-      expect(progressBar).toHaveAttribute('max', '0');
+      const progressBar = screen.getByRole('slider', { name: 'Position' });
+      expect(progressBar).toHaveAttribute('aria-valuemax', '0');
     });
   });
 });
