@@ -91,6 +91,7 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
               <tbody>
                 {data.map((row, rowIndex) => (
                   <tr
+                    // eslint-disable-next-line react/no-array-index-key -- a static preview's rows have no ids
                     key={rowIndex}
                     className="hover:bg-surface active:bg-pressed active:transition-none"
                   >

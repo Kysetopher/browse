@@ -97,7 +97,7 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
           >
             <video
               ref={videoRef}
-              src={videoSrc}
+              src={videoSrc || undefined}
               preload="metadata"
               className="max-h-full max-w-full object-contain"
               onLoadedData={handleLoadedData}

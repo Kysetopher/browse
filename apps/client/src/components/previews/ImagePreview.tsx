@@ -37,7 +37,7 @@ const ImagePreview = ({ file, onError, onLoad }: PreviewProps) => {
           className={`flex min-h-0 flex-1 items-center justify-center overflow-hidden ${loading ? 'hidden' : ''}`}
         >
           <img
-            src={imageSrc}
+            src={imageSrc || undefined}
             alt={file.name}
             className="max-h-full max-w-full object-contain"
             onLoad={handleImageLoad}
