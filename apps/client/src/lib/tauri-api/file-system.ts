@@ -16,6 +16,10 @@ import type {
 
 // ── File read / metadata ────────────────────────────────────────────────────
 
+/** A video's thumbnail: the path of a cached frame (made the first time), or null when none can be read. */
+export const videoThumbnail = async (path: string): Promise<string | null> =>
+  await transport('video_thumbnail', { path });
+
 export const readDirectory = async (path: string): Promise<FileEntry[]> =>
   await transport('read_directory', { path });
 

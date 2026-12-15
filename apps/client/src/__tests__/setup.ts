@@ -51,6 +51,7 @@ vi.mock('@/lib/tauri-api', () => ({
   TauriAPI: {
     readDirectory: vi.fn(() => Promise.resolve([])),
     findFiles: vi.fn(() => Promise.resolve([])),
+    videoThumbnail: vi.fn(() => Promise.resolve(null)),
     grepSearch: vi.fn(() => Promise.resolve([])),
     getFileIcon: vi.fn(() => '📄'),
     formatFileSize: vi.fn(() => '1 KB'),
@@ -131,6 +132,7 @@ vi.mock('@/lib/utils', () => ({
   cn: vi.fn((...classes: unknown[]) => classes.filter(Boolean).join(' ')),
   applyFontSize: vi.fn(),
   loadFontSize: vi.fn(),
+  isVideoFile: vi.fn((name: string) => /\.(mp4|webm|mkv|avi|mov|m4v|ogv)$/i.test(name)),
 }));
 
 // jsdom doesn't implement scrollIntoView

@@ -17,6 +17,7 @@ pub mod trash_ops;
 pub mod types;
 pub mod ui_tokens_ops;
 pub mod undo_redo;
+pub mod video_thumbnail_ops;
 
 pub use accelerated_ops::*;
 pub use agent_ops::*;
@@ -30,6 +31,7 @@ pub use folder_ops::FolderSizeInfo;
 pub use metadata_ops::*;
 pub use progress::*;
 pub use properties_ops::*;
+pub use video_thumbnail_ops::*;
 pub use secure_delete_ops::*;
 pub use shell_integration_ops::*;
 pub use system_ops::*;

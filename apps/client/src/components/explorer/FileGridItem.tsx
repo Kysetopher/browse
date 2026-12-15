@@ -7,6 +7,15 @@ import { FileGridItemProps, SizeBadgeInfo } from './FileGridTypes';
 import { formatFileSize } from '@/lib/utils';
 import { validateFileName } from '@/lib/validate-filename';
 import ThumbnailPreview from './ThumbnailPreview';
+import { FileThumb, hasThumb } from './FileThumb';
+
+// the picture box in the icon views, per icon size
+const THUMB_BOX: Record<string, string> = {
+  small: 'h-6',
+  medium: 'h-10',
+  large: 'h-16',
+  tiles: 'h-10',
+};
 
 // ─── Chat file display name helper ───────────────────────────────────────────
 
@@ -393,7 +402,25 @@ const FileGridItem = React.memo(
       >
         {showSizeBadge && sizeBadgeInfo && <SizeBadge file={file} info={sizeBadgeInfo} />}
         <div className={`${itemSize} ${isGridView ? 'mb-2' : ''} flex-shrink-0`}>
-          {getFileIcon(file)}
+          {isGridView ? (
+            // icon views: one box height for every item (names line up); images and videos fill it with their picture
+            <div
+              className={`${THUMB_BOX[viewMode] ?? 'h-10'} flex w-full items-center justify-center overflow-hidden`}
+            >
+              {hasThumb(file) ? (
+                <FileThumb
+                  file={file}
+                  imageUrl={thumbnailUrl}
+                  fallback={getFileIcon(file)}
+                  className="max-h-full max-w-full object-contain"
+                />
+              ) : (
+                getFileIcon(file)
+              )}
+            </div>
+          ) : (
+            getFileIcon(file)
+          )}
         </div>
         <div className={`${isGridView ? 'w-full min-w-0' : 'min-w-0 flex-1'} select-none`}>
           <div

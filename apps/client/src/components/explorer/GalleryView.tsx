@@ -5,6 +5,7 @@ import { useDraggable } from '@/hooks/use-draggable';
 import { useDroppable } from '@/hooks/use-droppable';
 import { useThumbnailCache } from '@/hooks/use-thumbnail-cache';
 import { isImageFile } from './FileGridHelpers';
+import { FileThumb } from './FileThumb';
 import { ViewComponentProps } from './FileGridTypes';
 
 // Filmstrip thumbnail item
@@ -76,9 +77,16 @@ const GalleryStripThumb = React.memo(
             )}
           </>
         ) : (
-          <div className="bg-hover flex h-full w-full items-center justify-center">
-            <span className="text-xl opacity-60">{getFileIcon(file)}</span>
-          </div>
+          // a video shows a frame of itself (cached by the backend); anything else its icon
+          <FileThumb
+            file={file}
+            className="h-full w-full object-cover"
+            fallback={
+              <div className="bg-hover flex h-full w-full items-center justify-center">
+                <span className="text-xl opacity-60">{getFileIcon(file)}</span>
+              </div>
+            }
+          />
         )}
       </div>
     );

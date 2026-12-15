@@ -29,6 +29,7 @@ export * from './picker';
 export class TauriAPI {
   // ── File system ─────────────────────────────────────────────────────────
   static readDirectory = fileSystem.readDirectory;
+  static videoThumbnail = fileSystem.videoThumbnail;
   static getFileProperties = fileSystem.getFileProperties;
   static setFilePermissions = fileSystem.setFilePermissions;
   static compressFiles = fileSystem.compressFiles;

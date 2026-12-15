@@ -203,6 +203,7 @@ fn main() {
             operations::open_in_terminal,
             operations::execute_command,
             operations::find_files,
+            operations::video_thumbnail,
             operations::grep_search,
             operations::list_drives,
             operations::drive_health,
