@@ -67,7 +67,7 @@ describe('VideoPreview', () => {
     it('shows loading state initially', () => {
       render(<VideoPreview {...mockProps} />);
 
-      expect(screen.getByText('Loading video...')).toBeInTheDocument();
+      expect(screen.getByText('Loading video…')).toBeInTheDocument();
     });
 
     it('creates video element with correct src', () => {
@@ -93,7 +93,7 @@ describe('VideoPreview', () => {
       const videoElement = getVideoElement();
       fireEvent.loadedData(videoElement);
 
-      expect(screen.queryByText('Loading video...')).not.toBeInTheDocument();
+      expect(screen.queryByText('Loading video…')).not.toBeInTheDocument();
       expect(mockProps.onLoad).toHaveBeenCalled();
     });
 
@@ -127,7 +127,9 @@ describe('VideoPreview', () => {
       expect(videoElement).toHaveClass('max-w-full', 'max-h-full');
 
       const container = videoElement.closest('div');
-      expect(container).toHaveClass('flex-1', 'flex', 'items-center', 'justify-center', 'bg-black');
+      // Quick Look shows only the content: no frame or tinted box of its own
+      expect(container).toHaveClass('flex-1', 'min-h-0', 'flex', 'items-center', 'justify-center');
+      expect(container).not.toHaveClass('border', 'bg-surface-dim', 'bg-black');
     });
   });
 
@@ -149,7 +151,7 @@ describe('VideoPreview', () => {
       const videoElement = getVideoElement();
       fireEvent.error(videoElement);
 
-      expect(screen.queryByText('Loading video...')).not.toBeInTheDocument();
+      expect(screen.queryByText('Loading video…')).not.toBeInTheDocument();
     });
 
     it('shows error icon in error state', () => {
@@ -159,7 +161,9 @@ describe('VideoPreview', () => {
       fireEvent.error(videoElement);
 
       expect(screen.getByText('Cannot preview video')).toBeInTheDocument();
-      expect(document.querySelector('.size-12')).toBeInTheDocument(); // the alert icon
+      // a quiet line in the middle of the panel, not a bordered box
+      expect(screen.getByText('Cannot preview video').parentElement).toHaveClass('m-auto');
+      expect(screen.getByText('Cannot preview video').parentElement).not.toHaveClass('border');
     });
   });
 
@@ -296,13 +300,13 @@ describe('VideoPreview', () => {
 
       const videoElement = getVideoElement();
       fireEvent.loadedData(videoElement);
-      expect(screen.queryByText('Loading video...')).not.toBeInTheDocument();
+      expect(screen.queryByText('Loading video…')).not.toBeInTheDocument();
 
       // Change file
       const updatedFile = { ...mockFile, path: 'C:\\Users\\Test\\new.mp4' };
       rerender(<VideoPreview {...mockProps} file={updatedFile} />);
 
-      expect(screen.getByText('Loading video...')).toBeInTheDocument();
+      expect(screen.getByText('Loading video…')).toBeInTheDocument();
     });
 
     it('updates video src when file changes', () => {
@@ -349,14 +353,14 @@ describe('VideoPreview', () => {
       const { container } = render(<VideoPreview {...mockProps} />);
 
       const rootDiv = container.firstChild;
-      expect(rootDiv).toHaveClass('h-full', 'flex', 'flex-col');
+      expect(rootDiv).toHaveClass('flex', 'min-h-0', 'flex-1', 'flex-col');
     });
 
     it('maintains consistent layout across states', () => {
       render(<VideoPreview {...mockProps} />);
 
       // Loading state
-      expect(screen.getByText('Loading video...')).toBeInTheDocument();
+      expect(screen.getByText('Loading video…')).toBeInTheDocument();
 
       // Success state
       const videoElement = getVideoElement();
@@ -368,14 +372,14 @@ describe('VideoPreview', () => {
       expect(screen.getByText('Cannot preview video')).toBeInTheDocument();
     });
 
-    it('video container has black background', () => {
+    it('puts the controls in the bottom bar', () => {
       render(<VideoPreview {...mockProps} />);
 
       const videoElement = getVideoElement();
       fireEvent.loadedData(videoElement);
 
-      const videoContainer = videoElement.closest('div');
-      expect(videoContainer).toHaveClass('bg-black');
+      const play = screen.getByRole('button', { name: 'Play' });
+      expect(play.parentElement).toHaveClass('border-t');
     });
   });
 

@@ -38,7 +38,7 @@ describe('JsonPreview', () => {
 
       render(<JsonPreview {...mockProps} />);
 
-      expect(screen.getByText('Loading JSON...')).toBeInTheDocument();
+      expect(screen.getByText('Loading JSON…')).toBeInTheDocument();
     });
   });
 
@@ -117,12 +117,13 @@ describe('JsonPreview', () => {
       });
     });
 
-    it('displays preview title', async () => {
+    it('shows no title of its own (Quick Look shows only the content)', async () => {
       vi.mocked(TauriAPI.readTextFile).mockResolvedValue('{"test": true}');
 
       render(<JsonPreview {...mockProps} />);
 
-      expect(screen.getByText('JSON Preview')).toBeInTheDocument();
+      await waitFor(() => expect(mockProps.onLoad).toHaveBeenCalled());
+      expect(screen.queryByText('JSON Preview')).not.toBeInTheDocument();
     });
   });
 

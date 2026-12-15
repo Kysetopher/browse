@@ -1,7 +1,8 @@
 import { Button } from '@chris/ui';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { PreviewProps } from '@/lib/preview-factory';
 import { convertAssetUrl } from '@/lib/transport';
+import { PreviewBar, PreviewRoot, PreviewState } from './PreviewParts';
 
 type ReactPdfModule = typeof import('react-pdf');
 
@@ -59,72 +60,70 @@ const PdfPreview = ({ file, onError, onLoad }: PreviewProps) => {
 
   const { Document, Page } = pdfLib ?? {};
 
-  return (
-    <div className="flex h-full flex-col">
-      {(loading || !pdfLib) && (
-        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center border">
-          <div className="text-muted-foreground text-center">
-            <div className="animate-pulse">
-              <div className="bg-surface mx-auto mb-2 h-20 w-16" />
-              <p className="text-xs">Loading PDF...</p>
-            </div>
-          </div>
-        </div>
-      )}
+  // the panel's width, so the page fills it
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [pdfLib, error]);
 
-      {error ? (
-        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center border">
-          <div className="text-muted-foreground text-center">
-            <svg className="mx-auto mb-2 h-12 w-12" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                fillRule="evenodd"
-                d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
-                clipRule="evenodd"
-              />
-            </svg>
-            <p className="text-sm">Cannot preview PDF</p>
-            <p className="mt-1 text-xs opacity-70">{error}</p>
-          </div>
-        </div>
-      ) : null}
+  return (
+    <PreviewRoot>
+      {(loading || !pdfLib) && !error && <PreviewState loading title="Loading PDF…" />}
+      {error && <PreviewState title="Cannot preview PDF" detail={error} />}
 
       {!error && pdfLib && Document && Page && (
-        <div className="flex flex-1 flex-col">
-          <div className="bg-surface-dim border-border flex flex-1 items-center justify-center overflow-hidden border">
+        <>
+          {/* the page as wide as the panel; a tall page scrolls */}
+          <div ref={boxRef} className="min-h-0 flex-1 overflow-auto">
             <Document
               file={pdfSrc}
               onLoadSuccess={onDocumentLoadSuccess}
               onLoadError={onDocumentLoadError}
               loading={null}
             >
-              <Page
-                pageNumber={pageNumber}
-                width={Math.min(400, window.innerWidth - 100)}
-                loading={null}
-                renderTextLayer={false}
-                renderAnnotationLayer={false}
-              />
+              {width > 0 && (
+                <Page
+                  pageNumber={pageNumber}
+                  width={width}
+                  loading={null}
+                  renderTextLayer={false}
+                  renderAnnotationLayer={false}
+                />
+              )}
             </Document>
           </div>
 
-          {numPages > 0 && (
-            <div className="bg-surface border-border mt-2 flex items-center justify-between border px-2 py-1 text-xs">
-              <Button variant="default" onClick={goToPrevPage} disabled={pageNumber <= 1}>
-                Previous
-              </Button>
-
-              <span className="text-muted-foreground">
+          {numPages > 1 && (
+            <PreviewBar>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Previous page"
+                icon="chevron-left"
+                onClick={goToPrevPage}
+                disabled={pageNumber <= 1}
+              />
+              <span className="flex-1 text-center">
                 Page {pageNumber} of {numPages}
               </span>
-
-              <Button variant="default" onClick={goToNextPage} disabled={pageNumber >= numPages}>
-                Next
-              </Button>
-            </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Next page"
+                icon="chevron-right"
+                onClick={goToNextPage}
+                disabled={pageNumber >= numPages}
+              />
+            </PreviewBar>
           )}
-        </div>
+        </>
       )}
-    </div>
+    </PreviewRoot>
   );
 };
 

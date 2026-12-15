@@ -3,6 +3,7 @@ import { PreviewProps } from '@/lib/preview-factory';
 import { convertAssetUrl } from '@/lib/transport';
 import { formatTime } from '@/lib/format-utils';
 import { Button, Icon, Slider } from '@chris/ui';
+import { PreviewBar, PreviewRoot, PreviewState } from './PreviewParts';
 
 const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const [videoError, setVideoError] = useState(false);
@@ -87,21 +88,12 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const safeDuration = isNaN(duration) ? 0 : duration;
 
   return (
-    <div className="flex h-full flex-col">
-      {loading && (
-        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center border">
-          <div className="text-muted-foreground text-center">
-            <div className="animate-pulse">
-              <div className="bg-surface mx-auto mb-2 h-16 w-16" />
-              <p className="text-xs">Loading video...</p>
-            </div>
-          </div>
-        </div>
-      )}
+    <PreviewRoot>
+      {loading && !videoError && <PreviewState loading title="Loading video…" />}
       {!videoError && (
         <>
           <div
-            className={`flex flex-1 items-center justify-center overflow-hidden bg-black ${loading ? 'hidden' : ''}`}
+            className={`flex min-h-0 flex-1 items-center justify-center overflow-hidden ${loading ? 'hidden' : ''}`}
           >
             <video
               ref={videoRef}
@@ -114,64 +106,45 @@ const VideoPreview = ({ file, onError, onLoad }: PreviewProps) => {
               onEnded={handleEnded}
             />
           </div>
-          {/* Custom Controls */}
           {!loading && (
-            <div className="bg-surface-dim border-border space-y-2 border-t px-3 py-2">
-              {/* Progress bar */}
-              <div className="text-foreground flex items-center space-x-2 text-xs">
-                <span>{formatTime(currentTime)}</span>
-                <Slider
-                  value={currentTime}
-                  min={0}
-                  max={safeDuration}
-                  step={0.1}
-                  onChange={handleProgressChange}
-                  label="Position"
-                  className="flex-1"
-                />
-                <span>{formatTime(safeDuration)}</span>
-              </div>
-              {/* Play/Pause + Volume */}
-              <div className="flex items-center justify-between">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  icon={isPlaying ? 'pause' : 'play'}
-                  onClick={togglePlay}
-                  title={isPlaying ? 'Pause' : 'Play'}
-                  aria-label={isPlaying ? 'Pause' : 'Play'}
-                />
-                <div className="flex items-center space-x-1">
-                  <Icon
-                    name={volume > 0 ? 'volume-2' : 'volume-x'}
-                    size="sm"
-                    className="text-foreground"
-                  />
-                  <Slider
-                    value={volume}
-                    min={0}
-                    max={1}
-                    step={0.1}
-                    onChange={handleVolumeChange}
-                    label="Volume"
-                    className="w-20"
-                  />
-                </div>
-              </div>
-            </div>
+            <PreviewBar>
+              <Button
+                variant="ghost"
+                size="icon"
+                icon={isPlaying ? 'pause' : 'play'}
+                onClick={togglePlay}
+                title={isPlaying ? 'Pause' : 'Play'}
+                aria-label={isPlaying ? 'Pause' : 'Play'}
+              />
+              <span className="tabular-nums">{formatTime(currentTime)}</span>
+              <Slider
+                value={currentTime}
+                min={0}
+                max={safeDuration}
+                step={0.1}
+                onChange={handleProgressChange}
+                label="Position"
+                className="flex-1"
+              />
+              <span className="tabular-nums">{formatTime(safeDuration)}</span>
+              <Icon name={volume > 0 ? 'volume-2' : 'volume-x'} size="sm" />
+              <Slider
+                value={volume}
+                min={0}
+                max={1}
+                step={0.1}
+                onChange={handleVolumeChange}
+                label="Volume"
+                className="w-20"
+              />
+            </PreviewBar>
           )}
         </>
       )}
       {videoError && (
-        <div className="bg-surface-dim border-border flex flex-1 items-center justify-center border">
-          <div className="text-muted-foreground text-center">
-            <Icon name="circle-alert" className="mx-auto mb-2 size-12" />
-            <p className="text-sm">Cannot preview video</p>
-            <p className="mt-1 text-xs opacity-70">The video format may not be supported</p>
-          </div>
-        </div>
+        <PreviewState title="Cannot preview video" detail="The video format may not be supported" />
       )}
-    </div>
+    </PreviewRoot>
   );
 };
 

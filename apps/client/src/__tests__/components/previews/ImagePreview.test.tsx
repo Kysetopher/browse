@@ -84,16 +84,16 @@ describe('ImagePreview', () => {
       fireEvent.load(image);
 
       const container = image.closest('div');
+      // Quick Look shows only the content: no frame or tinted box of its own
       expect(container).toHaveClass(
         'flex-1',
+        'min-h-0',
         'flex',
         'items-center',
         'justify-center',
-        'bg-surface-dim',
-        'border',
-        'border-border',
         'overflow-hidden',
       );
+      expect(container).not.toHaveClass('border', 'bg-surface-dim');
     });
   });
 
@@ -118,16 +118,14 @@ describe('ImagePreview', () => {
       expect(screen.queryByRole('status', { name: 'Loading preview' })).not.toBeInTheDocument();
     });
 
-    it('shows error icon in error state', () => {
+    it('shows the error as a quiet line, without a drawn picture', () => {
       render(<ImagePreview {...mockProps} />);
 
       const image = screen.getByRole('img');
       fireEvent.error(image);
 
-      const errorIcon = document.querySelector('svg.w-12.h-12');
-      expect(errorIcon).toBeInTheDocument();
-      expect(errorIcon).toHaveAttribute('viewBox', '0 0 20 20');
-      expect(errorIcon).toHaveClass('w-12', 'h-12', 'mx-auto', 'mb-2');
+      expect(screen.getByText('Cannot preview image')).toBeInTheDocument();
+      expect(document.querySelector('svg[viewBox="0 0 20 20"]')).not.toBeInTheDocument();
     });
 
     it('applies correct container classes for error state', () => {
@@ -136,16 +134,9 @@ describe('ImagePreview', () => {
       const image = screen.getByRole('img');
       fireEvent.error(image);
 
-      const errorContainer = screen.getByText('Cannot preview image').parentElement?.parentElement;
-      expect(errorContainer).toHaveClass(
-        'flex-1',
-        'flex',
-        'items-center',
-        'justify-center',
-        'bg-surface-dim',
-        'border',
-        'border-border',
-      );
+      const errorContainer = screen.getByText('Cannot preview image').parentElement;
+      expect(errorContainer).toHaveClass('m-auto', 'flex', 'flex-col', 'items-center');
+      expect(errorContainer).not.toHaveClass('border', 'bg-surface-dim');
     });
   });
 
@@ -192,7 +183,7 @@ describe('ImagePreview', () => {
       const { container } = render(<ImagePreview {...mockProps} />);
 
       const rootDiv = container.firstChild;
-      expect(rootDiv).toHaveClass('h-full', 'flex', 'flex-col');
+      expect(rootDiv).toHaveClass('flex', 'min-h-0', 'flex-1', 'flex-col');
     });
 
     it('maintains consistent layout structure across states', () => {

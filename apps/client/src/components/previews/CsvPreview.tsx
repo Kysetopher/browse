@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { PreviewProps } from '@/lib/preview-factory';
+import { PreviewBar, PreviewRoot, PreviewState } from './PreviewParts';
 import { TauriAPI } from '@/lib/tauri-api';
 
 type PapaModule = typeof import('papaparse');
@@ -66,93 +67,60 @@ const CsvPreview = ({ file, onError, onLoad }: PreviewProps) => {
   }, [file.path, file.size]);
 
   return (
-    <div className="mt-4">
-      <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-muted-foreground text-xs font-medium">CSV Preview</h4>
-        {meta && (
-          <span className="text-muted-foreground text-xs">
-            {meta.rowCount} rows • delimiter: "{meta.delimiter}"
-          </span>
-        )}
-      </div>
-
-      {loading && (
-        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
-          <div className="animate-pulse">
-            <div className="bg-surface mb-2 h-48 w-full" />
-            <p className="text-xs">Loading CSV...</p>
-          </div>
-        </div>
-      )}
-
-      {error ? (
-        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
-          <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              fillRule="evenodd"
-              d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
-              clipRule="evenodd"
-            />
-          </svg>
-          <p className="text-xs">Cannot preview CSV</p>
-          <p className="mt-1 text-xs opacity-70">{error}</p>
-        </div>
-      ) : null}
-      {!error && data.length > 0 && (
+    <PreviewRoot>
+      {loading && <PreviewState loading title="Loading CSV…" />}
+      {error && <PreviewState title="Cannot preview CSV" detail={error} />}
+      {!loading && !error && data.length > 0 && (
         <>
-          <div className="bg-surface-dim border-border overflow-hidden border">
-            <div className="max-h-64 overflow-auto">
-              <table className="w-full text-xs">
-                <thead className="bg-surface sticky top-0">
-                  <tr>
-                    {headers.map((header, index) => (
-                      <th
+          <div className="min-h-0 flex-1 overflow-auto">
+            <table className="w-full text-xs">
+              <thead className="bg-surface sticky top-0">
+                <tr>
+                  {headers.map((header, index) => (
+                    <th
+                      // eslint-disable-next-line react/no-array-index-key
+                      key={index}
+                      className="border-border text-foreground truncate border-r border-b px-2 py-1 text-left font-medium"
+                      title={header}
+                    >
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((row, rowIndex) => (
+                  <tr
+                    key={rowIndex}
+                    className="hover:bg-surface active:bg-pressed active:transition-none"
+                  >
+                    {row.map((cell, cellIndex) => (
+                      <td
                         // eslint-disable-next-line react/no-array-index-key
-                        key={index}
-                        className="border-border text-foreground truncate border-r border-b px-2 py-1 text-left font-medium"
-                        title={header}
+                        key={cellIndex}
+                        className="border-border text-foreground max-w-32 truncate border-r border-b px-2 py-1"
+                        title={cell}
                       >
-                        {header}
-                      </th>
+                        {cell}
+                      </td>
                     ))}
                   </tr>
-                </thead>
-                <tbody>
-                  {data.map((row, rowIndex) => (
-                    <tr
-                      key={rowIndex}
-                      className="hover:bg-surface active:bg-pressed active:transition-none"
-                    >
-                      {row.map((cell, cellIndex) => (
-                        <td
-                          // eslint-disable-next-line react/no-array-index-key
-                          key={cellIndex}
-                          className="border-border text-foreground max-w-32 truncate border-r border-b px-2 py-1"
-                          title={cell}
-                        >
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-
           {data.length >= 99 && (
-            <p className="text-muted-foreground mt-2 text-center text-xs">
-              Showing first 100 rows. Double-click to open full file.
-            </p>
+            <PreviewBar>
+              Showing the first 100{meta ? ` of ${meta.rowCount}` : ''} rows. Double-click the file
+              to open all of it.
+            </PreviewBar>
           )}
         </>
       )}
-      {!error && data.length === 0 && (
-        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
-          <p className="text-xs">No data found in CSV file</p>
-        </div>
+      {!loading && !error && data.length === 0 && (
+        <PreviewState title="No data found in CSV file" />
       )}
-    </div>
+    </PreviewRoot>
   );
 };
 

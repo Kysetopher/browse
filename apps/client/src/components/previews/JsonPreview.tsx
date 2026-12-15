@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { PreviewProps } from '@/lib/preview-factory';
 import { TauriAPI } from '@/lib/tauri-api';
-import { ScrollArea, Segmented } from '@chris/ui';
+import { Segmented } from '@chris/ui';
+import { PreviewBar, PreviewRoot, PreviewScroll, PreviewState } from './PreviewParts';
 
 const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const [jsonData, setJsonData] = useState<unknown>(null);
@@ -114,44 +115,12 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
   };
 
   return (
-    <div className="mt-4">
-      <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-muted-foreground text-xs font-medium">JSON Preview</h4>
-        <Segmented
-          value={viewMode}
-          onChange={setViewMode}
-          options={[
-            { value: 'formatted', label: 'Formatted' },
-            { value: 'raw', label: 'Raw' },
-          ]}
-        />
-      </div>
-
-      {loading && (
-        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
-          <div className="animate-pulse">
-            <div className="bg-surface mb-2 h-48 w-full" />
-            <p className="text-xs">Loading JSON...</p>
-          </div>
-        </div>
-      )}
-
-      {error ? (
-        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
-          <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              fillRule="evenodd"
-              d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
-              clipRule="evenodd"
-            />
-          </svg>
-          <p className="text-xs">Cannot preview JSON</p>
-          <p className="mt-1 text-xs opacity-70">{error}</p>
-        </div>
-      ) : null}
+    <PreviewRoot>
+      {loading && <PreviewState loading title="Loading JSON…" />}
+      {error && <PreviewState title="Cannot preview JSON" detail={error} />}
       {!error && jsonData !== null && (
-        <ScrollArea className="bg-surface-dim border-border max-h-64 border">
-          <div className="p-3">
+        <>
+          <PreviewScroll>
             {viewMode === 'formatted' ? (
               <div className="text-foreground font-mono text-xs">{renderJsonValue(jsonData)}</div>
             ) : (
@@ -159,10 +128,20 @@ const JsonPreview = ({ file, onError, onLoad }: PreviewProps) => {
                 {rawContent}
               </pre>
             )}
-          </div>
-        </ScrollArea>
+          </PreviewScroll>
+          <PreviewBar>
+            <Segmented
+              value={viewMode}
+              onChange={setViewMode}
+              options={[
+                { value: 'formatted', label: 'Formatted' },
+                { value: 'raw', label: 'Raw' },
+              ]}
+            />
+          </PreviewBar>
+        </>
       )}
-    </div>
+    </PreviewRoot>
   );
 };
 

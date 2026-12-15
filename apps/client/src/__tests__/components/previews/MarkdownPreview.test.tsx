@@ -48,7 +48,7 @@ describe('MarkdownPreview', () => {
 
       render(<MarkdownPreview {...mockProps} />);
 
-      expect(screen.getByText('Loading markdown...')).toBeInTheDocument();
+      expect(screen.getByText('Loading markdown…')).toBeInTheDocument();
     });
 
     it('shows animated loading placeholder', () => {
@@ -56,7 +56,7 @@ describe('MarkdownPreview', () => {
 
       render(<MarkdownPreview {...mockProps} />);
 
-      expect(document.querySelector('.animate-pulse')).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: 'Loading preview' })).toBeInTheDocument();
     });
   });
 
@@ -67,7 +67,7 @@ describe('MarkdownPreview', () => {
       render(<MarkdownPreview {...mockProps} />);
 
       await waitFor(() => {
-        expect(screen.getByText('Markdown Preview')).toBeInTheDocument();
+        expect(document.body.textContent).toContain('Hello World');
       });
     });
 
@@ -360,14 +360,13 @@ describe('MarkdownPreview', () => {
   });
 
   describe('Component Structure', () => {
-    it('renders correct heading', async () => {
+    it('shows no heading of its own (Quick Look shows only the content)', async () => {
       vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('content');
 
       render(<MarkdownPreview {...mockProps} />);
 
-      await waitFor(() => {
-        expect(screen.getByText('Markdown Preview')).toBeInTheDocument();
-      });
+      await waitFor(() => expect(mockProps.onLoad).toHaveBeenCalled());
+      expect(screen.queryByText('Markdown Preview')).not.toBeInTheDocument();
     });
   });
 

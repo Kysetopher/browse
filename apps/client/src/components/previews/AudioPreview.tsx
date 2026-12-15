@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AudioPlayer } from '@chris/ui/audio';
 import { PreviewProps, WAVEFORM_MAX_BYTES } from '@/lib/preview-factory';
 import { convertAssetUrl } from '@/lib/transport';
+import { PreviewRoot, PreviewState } from './PreviewParts';
 
 /**
  * Audio preview: `@chris/ui/audio`'s AudioPlayer with the real, zoomable waveform (click to seek, drag across to
@@ -56,16 +57,18 @@ const AudioPreview = ({ file, onError, onLoad }: PreviewProps) => {
 
   if (failed) {
     return (
-      <div className="text-muted-foreground flex h-full flex-col items-center justify-center p-4 text-center">
-        <p className="text-sm">{t('previews.audio.cannotPreview')}</p>
-        <p className="mt-1 text-xs opacity-70">{t('previews.audio.formatNotSupported')}</p>
-      </div>
+      <PreviewRoot>
+        <PreviewState
+          title={t('previews.audio.cannotPreview')}
+          detail={t('previews.audio.formatNotSupported')}
+        />
+      </PreviewRoot>
     );
   }
 
   if (!src) return null;
   return (
-    <div className="flex h-full flex-col justify-center p-4">
+    <div className="flex min-h-0 flex-1 flex-col justify-center p-4">
       <AudioPlayer
         key={src}
         src={src}

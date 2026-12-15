@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import DOMPurify from 'dompurify';
 import { PreviewProps } from '@/lib/preview-factory';
 import { TauriAPI } from '@/lib/tauri-api';
-import { ScrollArea, Segmented } from '@chris/ui';
+import { Segmented } from '@chris/ui';
+import { PreviewBar, PreviewRoot, PreviewScroll, PreviewState } from './PreviewParts';
 
 const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const [content, setContent] = useState<string>('');
@@ -94,60 +95,36 @@ const MarkdownPreview = ({ file, onError, onLoad }: PreviewProps) => {
   };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden">
-      <div className="flex flex-shrink-0 items-center justify-between px-3 py-2">
-        <h4 className="text-muted-foreground text-xs font-medium">Markdown Preview</h4>
-        <Segmented
-          value={viewMode}
-          onChange={setViewMode}
-          options={[
-            { value: 'rendered', label: 'Rendered' },
-            { value: 'raw', label: 'Raw' },
-          ]}
-        />
-      </div>
-
-      <ScrollArea className="min-h-0 flex-1">
-        <div className="px-3 pb-3">
-          {loading && (
-            <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
-              <div className="animate-pulse">
-                <div className="bg-surface mb-2 h-48 w-full" />
-                <p className="text-xs">Loading markdown...</p>
-              </div>
-            </div>
-          )}
-
-          {error ? (
-            <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
-              <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fillRule="evenodd"
-                  d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              <p className="text-xs">Cannot preview markdown</p>
-              <p className="mt-1 text-xs opacity-70">{error}</p>
-            </div>
-          ) : null}
-          {!error && content && (
-            <div className="bg-surface-dim border-border border p-3">
-              {viewMode === 'rendered' ? (
-                <div
-                  className="text-foreground prose-sm text-xs"
-                  dangerouslySetInnerHTML={{ __html: htmlContent }}
-                />
-              ) : (
-                <pre className="text-foreground font-mono text-xs break-words whitespace-pre-wrap">
-                  {content}
-                </pre>
-              )}
-            </div>
-          )}
-        </div>
-      </ScrollArea>
-    </div>
+    <PreviewRoot>
+      {loading && <PreviewState loading title="Loading markdown…" />}
+      {error && <PreviewState title="Cannot preview markdown" detail={error} />}
+      {!error && content && (
+        <>
+          <PreviewScroll>
+            {viewMode === 'rendered' ? (
+              <div
+                className="text-foreground prose-sm text-xs"
+                dangerouslySetInnerHTML={{ __html: htmlContent }}
+              />
+            ) : (
+              <pre className="text-foreground font-mono text-xs break-words whitespace-pre-wrap">
+                {content}
+              </pre>
+            )}
+          </PreviewScroll>
+          <PreviewBar>
+            <Segmented
+              value={viewMode}
+              onChange={setViewMode}
+              options={[
+                { value: 'rendered', label: 'Rendered' },
+                { value: 'raw', label: 'Raw' },
+              ]}
+            />
+          </PreviewBar>
+        </>
+      )}
+    </PreviewRoot>
   );
 };
 

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PreviewProps } from '@/lib/preview-factory';
+import { Segmented } from '@chris/ui';
+import { PreviewBar, PreviewRoot, PreviewState } from './PreviewParts';
 import { TauriAPI } from '@/lib/tauri-api';
 
 const SpreadsheetPreview = ({ file, onError, onLoad }: PreviewProps) => {
@@ -80,85 +82,53 @@ const SpreadsheetPreview = ({ file, onError, onLoad }: PreviewProps) => {
   const currentSheet = sheets[activeSheet];
 
   return (
-    <div className="mt-4">
-      <h4 className="text-muted-foreground mb-2 text-xs font-medium">Spreadsheet Preview</h4>
-
-      {loading && (
-        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
-          <div className="animate-pulse">
-            <div className="bg-surface mb-2 h-48 w-full" />
-            <p className="text-xs">Loading spreadsheet...</p>
-          </div>
-        </div>
-      )}
-
-      {error ? (
-        <div className="bg-surface-dim border-border text-muted-foreground border p-4 text-center">
-          <svg className="mx-auto mb-2 h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              fillRule="evenodd"
-              d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
-              clipRule="evenodd"
-            />
-          </svg>
-          <p className="text-xs">Cannot preview spreadsheet</p>
-          <p className="mt-1 text-xs opacity-70">{error}</p>
-        </div>
-      ) : null}
+    <PreviewRoot>
+      {loading && <PreviewState loading title="Loading spreadsheet…" />}
+      {error && <PreviewState title="Cannot preview spreadsheet" detail={error} />}
       {!error && sheets.length > 0 && (
         <>
-          {/* Sheet tabs */}
-          {sheets.length > 1 && (
-            <div className="mb-2 flex space-x-1 overflow-x-auto">
-              {sheets.map((sheet) => (
-                <button
-                  key={sheet.name}
-                  onClick={() => setActiveSheet(sheets.indexOf(sheet))}
-                  className={`px-2 py-1 text-xs whitespace-nowrap ${
-                    sheets.indexOf(sheet) === activeSheet
-                      ? 'bg-selection text-foreground'
-                      : 'bg-surface border-border hover:bg-hover active:bg-pressed border active:transition-none'
-                  }`}
-                >
-                  {sheet.name}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Table */}
-          <div className="bg-surface-dim border-border overflow-hidden border">
-            <div className="max-h-64 overflow-auto">
-              <table className="w-full text-xs">
-                <tbody>
-                  {currentSheet?.data.map((row, rowIndex) => (
-                    // eslint-disable-next-line react/no-array-index-key
-                    <tr key={rowIndex} className={rowIndex === 0 ? 'bg-surface font-medium' : ''}>
-                      {row.map((cell, cellIndex) => (
-                        <td
-                          // eslint-disable-next-line react/no-array-index-key
-                          key={cellIndex}
-                          className="border-border text-foreground max-w-20 truncate border-r border-b px-2 py-1"
-                          title={String(cell)}
-                        >
-                          {String(cell)}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <div className="min-h-0 flex-1 overflow-auto">
+            <table className="w-full text-xs">
+              <tbody>
+                {currentSheet?.data.map((row, rowIndex) => (
+                  // eslint-disable-next-line react/no-array-index-key
+                  <tr key={rowIndex} className={rowIndex === 0 ? 'bg-surface font-medium' : ''}>
+                    {row.map((cell, cellIndex) => (
+                      <td
+                        // eslint-disable-next-line react/no-array-index-key
+                        key={cellIndex}
+                        className="border-border text-foreground max-w-20 truncate border-r border-b px-2 py-1"
+                        title={String(cell)}
+                      >
+                        {String(cell)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-
-          {currentSheet?.data.length >= 50 && (
-            <p className="text-muted-foreground mt-2 text-center text-xs">
-              Showing first 50 rows. Double-click to open full file.
-            </p>
+          {(sheets.length > 1 || currentSheet?.data.length >= 50) && (
+            <PreviewBar>
+              {sheets.length > 1 && (
+                <div className="min-w-0 overflow-x-auto">
+                  <Segmented
+                    value={String(activeSheet)}
+                    onChange={(v) => setActiveSheet(Number(v))}
+                    options={sheets.map((sheet, i) => ({ value: String(i), label: sheet.name }))}
+                  />
+                </div>
+              )}
+              {currentSheet?.data.length >= 50 && (
+                <span className="ml-auto shrink-0">
+                  Showing the first 50 rows. Double-click the file to open all of it.
+                </span>
+              )}
+            </PreviewBar>
           )}
         </>
       )}
-    </div>
+    </PreviewRoot>
   );
 };
 
