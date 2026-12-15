@@ -4,16 +4,6 @@ import '@testing-library/jest-dom';
 import MarkdownPreview from '@/components/previews/MarkdownPreview';
 import { FileEntry, TauriAPI } from '@/lib/tauri-api';
 
-// Mock DOMPurify
-vi.mock('dompurify', () => ({
-  default: {
-    sanitize: vi.fn((html: string, _options?: Record<string, unknown>) => {
-      // Strip script tags to simulate sanitization
-      return html.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
-    }),
-  },
-}));
-
 // Extend TauriAPI mock
 vi.mock('@/lib/tauri-api', () => ({
   TauriAPI: {
@@ -151,119 +141,73 @@ describe('MarkdownPreview', () => {
     });
   });
 
-  describe('Markdown to HTML Conversion', () => {
-    it('converts markdown headers', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('# Main Title');
-
+  describe('Rendering (the library Markdown)', () => {
+    const renderWith = async (md: string) => {
+      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce(md);
       render(<MarkdownPreview {...mockProps} />);
+      await waitFor(() => expect(mockProps.onLoad).toHaveBeenCalled());
+    };
 
-      await waitFor(() => {
-        // In rendered mode, HTML should contain h1 tag content
-        const container =
-          document.querySelector('[dangerouslySetInnerHTML]') ||
-          document.querySelector('.prose-sm.text-xs');
-        expect(container).toBeInTheDocument();
-      });
+    it('renders headings as headings', async () => {
+      await renderWith('# Main Title');
+      expect(
+        await screen.findByRole('heading', { level: 1, name: 'Main Title' }),
+      ).toBeInTheDocument();
     });
 
-    it('converts bold text', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('**bold text**');
-
-      render(<MarkdownPreview {...mockProps} />);
-
-      await waitFor(() => {
-        const rendered = document.querySelector('.prose-sm.text-xs');
-        if (rendered) {
-          expect(rendered.innerHTML).toContain('<strong');
-        }
-      });
+    it('renders bold and italic text', async () => {
+      await renderWith('**bold text** and *italic text*');
+      expect((await screen.findByText('bold text')).tagName).toBe('STRONG');
+      expect(screen.getByText('italic text').tagName).toBe('EM');
     });
 
-    it('converts italic text', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('*italic text*');
-
-      render(<MarkdownPreview {...mockProps} />);
-
-      await waitFor(() => {
-        const rendered = document.querySelector('.prose-sm.text-xs');
-        if (rendered) {
-          expect(rendered.innerHTML).toContain('<em');
-        }
-      });
+    it('renders a list with one bullet per item (no extra "•")', async () => {
+      await renderWith('- one\n- two');
+      const items = await screen.findAllByRole('listitem');
+      expect(items).toHaveLength(2);
+      expect(items[0].closest('ul')).toBeInTheDocument();
+      expect(document.body.textContent).not.toContain('•');
     });
 
-    it('converts inline code', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('Use `code` here');
-
-      render(<MarkdownPreview {...mockProps} />);
-
-      await waitFor(() => {
-        const rendered = document.querySelector('.prose-sm.text-xs');
-        if (rendered) {
-          expect(rendered.innerHTML).toContain('<code');
-        }
-      });
+    it('renders GitHub-flavoured tables', async () => {
+      await renderWith('| a | b |\n|---|---|\n| 1 | 2 |');
+      expect(await screen.findByRole('table')).toBeInTheDocument();
+      expect(screen.getByRole('cell', { name: '2' })).toBeInTheDocument();
     });
 
-    it('converts links', async () => {
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('[Click here](https://example.com)');
+    it('renders code blocks', async () => {
+      await renderWith('```ts\nconst x = 1;\n```');
+      expect(await screen.findByText('const x = 1;')).toBeInTheDocument();
+    });
 
-      render(<MarkdownPreview {...mockProps} />);
-
-      await waitFor(() => {
-        const rendered = document.querySelector('.prose-sm.text-xs');
-        if (rendered) {
-          expect(rendered.innerHTML).toContain('href="https://example.com"');
-          expect(rendered.innerHTML).toContain('Click here');
-        }
-      });
+    it('keeps a clicked link from navigating the window', async () => {
+      await renderWith('[site](https://example.com)');
+      const link = await screen.findByRole('link', { name: 'site' });
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+      link.dispatchEvent(click);
+      expect(click.defaultPrevented).toBe(true);
     });
   });
 
-  describe('HTML Sanitization', () => {
-    it('calls DOMPurify.sanitize on converted HTML', async () => {
-      const DOMPurify = (await import('dompurify')).default;
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('# Safe Content');
-
-      render(<MarkdownPreview {...mockProps} />);
-
-      await waitFor(() => {
-        expect(DOMPurify.sanitize).toHaveBeenCalled();
-      });
-    });
-
-    it('strips script tags from content', async () => {
+  describe('Raw HTML in the file', () => {
+    it('never renders script tags or their code', async () => {
       vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce(
-        '<script>alert("xss")</script>Normal text',
+        '<script>alert("xss")</script>\n\nNormal text',
       );
-
       render(<MarkdownPreview {...mockProps} />);
-
-      await waitFor(() => {
-        const rendered = document.querySelector('.prose-sm.text-xs');
-        if (rendered) {
-          expect(rendered.innerHTML).not.toContain('<script');
-          expect(rendered.innerHTML).not.toContain('alert');
-        }
-      });
+      expect(await screen.findByText('Normal text')).toBeInTheDocument();
+      // raw HTML is shown as plain text, never turned into elements
+      expect(document.querySelector('script')).not.toBeInTheDocument();
+      expect(document.body.innerHTML).not.toContain('<script');
     });
 
-    it('sanitizes with correct forbidden tags', async () => {
-      const DOMPurify = (await import('dompurify')).default;
-      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce('content');
-
+    it('never renders raw HTML elements with handlers', async () => {
+      vi.mocked(TauriAPI.readTextFile).mockResolvedValueOnce(
+        '<img src="x" onerror="alert(1)">\n\ntext',
+      );
       render(<MarkdownPreview {...mockProps} />);
-
-      await waitFor(() => {
-        expect(DOMPurify.sanitize).toHaveBeenCalledWith(
-          expect.any(String),
-          expect.objectContaining({
-            FORBID_TAGS: ['style', 'script', 'iframe', 'object', 'embed', 'form'],
-            FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover', 'style'],
-            ALLOW_DATA_ATTR: false,
-          }),
-        );
-      });
+      expect(await screen.findByText('text')).toBeInTheDocument();
+      expect(document.querySelector('img[onerror]')).not.toBeInTheDocument();
     });
   });
 
