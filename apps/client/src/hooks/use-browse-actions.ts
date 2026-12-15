@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { opensInPreview } from '@/lib/open-in-preview';
+import { showUndoToast } from '@/lib/undo-toast';
 import { TauriAPI, type FileEntry, type ConflictFileInfo } from '@/lib/tauri-api';
 import { PATH_SEPARATOR } from '@/lib/constants';
 import { formatError } from '@/lib/file-operation-helpers';
@@ -210,12 +211,10 @@ export const useXplorerActions = (deps: BrowseActionsDeps) => {
         });
         if (!confirmed) return;
         try {
-          for (const fp of Array.from(_selectedFiles)) await TauriAPI.moveToTrash(fp);
+          // one action (one Ctrl+Z), to the system trash
+          const result = await TauriAPI.trashPaths(Array.from(_selectedFiles));
           refetchFn();
-          toastRef.current({
-            title: 'Moved to Recycle Bin',
-            description: `Moved ${_selectedFiles.size} item(s)`,
-          });
+          showUndoToast(result, refetchFn);
         } catch (err) {
           toastRef.current({
             variant: 'destructive',

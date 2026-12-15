@@ -44,8 +44,9 @@ export class TauriAPI {
   static moveFile = fileSystem.moveFile;
   static rename = fileSystem.rename;
   static bulkRename = fileSystem.bulkRename;
-  static removeFile = fileSystem.removeFile;
   static moveToTrash = fileSystem.moveToTrash;
+  static trashPaths = fileSystem.trashPaths;
+  static transfer = fileSystem.transfer;
   static openRecycleBin = fileSystem.openRecycleBin;
   static getTrashItems = fileSystem.getTrashItems;
   static restoreFromTrash = fileSystem.restoreFromTrash;
@@ -64,10 +65,14 @@ export class TauriAPI {
   static getCachedFolderSizes = fileSystem.getCachedFolderSizes;
   static clearFolderSizeCache = fileSystem.clearFolderSizeCache;
   static undoOperation = fileSystem.undoOperation;
+  static fileHistory = fileSystem.fileHistory;
+  static undoFileAction = fileSystem.undoFileAction;
+  static redoFileAction = fileSystem.redoFileAction;
   static redoOperation = fileSystem.redoOperation;
   static checkConflicts = fileSystem.checkConflicts;
   static getRenameDest = fileSystem.getRenameDest;
   static copyWithProgress = fileSystem.copyWithProgress;
+  static transferWithProgress = fileSystem.transferWithProgress;
   static moveWithProgress = fileSystem.moveWithProgress;
   static cancelFileOperation = fileSystem.cancelFileOperation;
   static acceleratedCopyFile = fileSystem.acceleratedCopyFile;

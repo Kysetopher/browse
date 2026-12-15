@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
-import { TauriAPI, type TrashItem } from '@/lib/tauri-api';
+import { TauriAPI } from '@/lib/tauri-api';
 import { useToast } from '@/hooks/use-toast';
 import { getFileIcon, formatFileSize, formatDate } from '@/lib/utils';
 import { showConfirmationToast } from '@/components/ui/Toast';
@@ -39,32 +39,26 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
     }
   }, [error, toast, t]);
 
-  const handleSelectItem = (original_path: string, event?: React.MouseEvent) => {
+  const handleSelectItem = (itemId: string, event?: React.MouseEvent) => {
     if (event && (event.ctrlKey || event.metaKey)) {
       // Ctrl+click for multi-select
       setSelectedItems((prev) => {
         const newSet = new Set(prev);
-        if (newSet.has(original_path)) {
-          newSet.delete(original_path);
+        if (newSet.has(itemId)) {
+          newSet.delete(itemId);
         } else {
-          newSet.add(original_path);
+          newSet.add(itemId);
         }
         return newSet;
       });
     } else {
       // Single select
-      setSelectedItems(new Set([original_path]));
+      setSelectedItems(new Set([itemId]));
     }
   };
 
   const handleRestore = async (itemPath?: string) => {
-    // For restoration, we need to use the actual trash item path, not the original path
-    const trashItemsToRestore = itemPath
-      ? [itemPath]
-      : Array.from(selectedItems).map((original_path) => {
-          const item = trashItems.find((t) => t.original_path === original_path);
-          return item ? getTrashItemPath(item) : original_path;
-        });
+    const trashItemsToRestore = itemPath ? [itemPath] : Array.from(selectedItems);
 
     if (trashItemsToRestore.length === 0) {
       toast({
@@ -110,23 +104,9 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
     }
   };
 
-  // Helper function to get the actual trash item path (this might need adjustment based on the TrashItem structure)
-  const getTrashItemPath = (item: TrashItem): string => {
-    // If the item has a specific trash path, use it; otherwise use original path as fallback
-    return 'trashPath' in item &&
-      typeof (item as TrashItem & { trashPath?: string }).trashPath === 'string'
-      ? (item as TrashItem & { trashPath: string }).trashPath
-      : item.original_path;
-  };
-
-  const handlePermanentDelete = async (original_path?: string) => {
-    // For permanent deletion, we need to use the actual trash item paths
-    const trashItemsToDelete = original_path
-      ? [original_path]
-      : Array.from(selectedItems).map((original_path) => {
-          const item = trashItems.find((t) => t.original_path === original_path);
-          return item ? getTrashItemPath(item) : original_path;
-        });
+  const handlePermanentDelete = async (itemId?: string) => {
+    // selection and actions use each trash entry's id (two deletes of one path are two entries)
+    const trashItemsToDelete = itemId ? [itemId] : Array.from(selectedItems);
 
     if (trashItemsToDelete.length === 0) {
       toast({
@@ -211,7 +191,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
     if (selectedItems.size === trashItems.length) {
       setSelectedItems(new Set());
     } else {
-      setSelectedItems(new Set(trashItems.map((item) => item.original_path)));
+      setSelectedItems(new Set(trashItems.map((item) => item.id)));
     }
   };
 
@@ -298,10 +278,10 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
               <div className="grid grid-cols-1 gap-2">
                 {trashItems.map((item) => (
                   <div
-                    key={item.original_path}
-                    onClick={(e) => handleSelectItem(item.original_path, e)}
+                    key={item.id}
+                    onClick={(e) => handleSelectItem(item.id, e)}
                     className={`hover:bg-surface-dim flex cursor-pointer items-center p-3 ${
-                      selectedItems.has(item.original_path) ? 'bg-foreground bg-opacity-20' : ''
+                      selectedItems.has(item.id) ? 'bg-foreground bg-opacity-20' : ''
                     }`}
                   >
                     <div className="flex min-w-0 flex-1 items-center">
@@ -333,7 +313,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                           variant="default"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleRestore(item.original_path);
+                            handleRestore(item.id);
                           }}
                           aria-label={t('pages.trash.ariaRestoreItem', { name: item.name })}
                         >
@@ -343,7 +323,7 @@ const RecycleBin = ({ onClose }: RecycleBinProps) => {
                           variant="danger"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handlePermanentDelete(item.original_path);
+                            handlePermanentDelete(item.id);
                           }}
                           aria-label={t('pages.trash.ariaDeleteItem', { name: item.name })}
                         >

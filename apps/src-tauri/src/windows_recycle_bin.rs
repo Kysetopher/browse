@@ -42,6 +42,7 @@ mod inner {
             // If still empty, provide a helpful message
             if items.is_empty() {
                 return Ok(vec![TrashItem {
+                    id: String::new(),
                     name: "🗑️ Recycle Bin".to_string(),
                     original_path: "Note: Direct recycle bin access may require administrator privileges. Files moved to trash using browse will still be properly deleted.".to_string(),
                     deletion_date: SystemTime::now()
@@ -140,6 +141,7 @@ mod inner {
                     });
 
                 items.push(TrashItem {
+                    id: String::new(),
                     name: original_name,
                     original_path,
                     deletion_date: modified,
@@ -193,6 +195,7 @@ mod inner {
                                         .as_secs();
 
                                     items.push(TrashItem {
+                                        id: String::new(),
                                         name: name.clone(),
                                         original_path: entry.path().to_string_lossy().to_string(),
                                         deletion_date: modified,

@@ -31,6 +31,8 @@ pub struct FileProperties {
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct TrashItem {
+    /// The trash entry's id (its .trashinfo path): what restore and delete take.
+    pub id: String,
     pub name: String,
     pub original_path: String,
     pub deletion_date: u64,
@@ -258,6 +260,7 @@ mod tests {
     #[test]
     fn test_trash_item_serialization() {
         let item = TrashItem {
+            id: String::new(),
             name: "deleted.txt".to_string(),
             original_path: "/home/user/deleted.txt".to_string(),
             deletion_date: 1_700_000_000,

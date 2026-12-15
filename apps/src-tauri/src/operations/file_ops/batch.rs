@@ -3,7 +3,6 @@ use chrono::Local;
 use regex::RegexBuilder;
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
-use std::fs;
 use std::path::Path;
 use std::sync::OnceLock;
 use tauri::command;
@@ -153,22 +152,18 @@ pub async fn bulk_rename(
         }
     }
 
-    // Perform the actual renames
-    for result in results.iter_mut() {
-        if !result.success {
-            continue;
-        }
-        // Skip if name didn't change
-        if result.original_path == result.new_path {
-            continue;
-        }
-        match fs::rename(&result.original_path, &result.new_path) {
-            Ok(_) => {
-                result.success = true;
-            }
-            Err(e) => {
-                result.success = false;
-                result.error = Some(format!("Rename failed: {}", e));
+    // Perform the renames: one action through the system's fileop (one Ctrl+Z; never overwrites, so a chain such as
+    // a → b, b → c is refused instead of losing a file)
+    let pairs: Vec<(String, String)> = results
+        .iter()
+        .filter(|r| r.success && r.original_path != r.new_path)
+        .map(|r| (r.original_path.clone(), r.new_path.clone()))
+        .collect();
+    if !pairs.is_empty() {
+        if let Err(e) = crate::operations::fileop_bridge::rename_pairs(&pairs) {
+            for r in results.iter_mut().filter(|r| r.success && r.original_path != r.new_path) {
+                r.success = false;
+                r.error = Some(format!("Rename failed: {e}"));
             }
         }
     }
@@ -275,6 +270,8 @@ mod tests {
 
     #[tokio::test]
     async fn test_bulk_rename_actual() {
+        // the renames run through fileop: keep them out of the real shared history
+        std::env::set_var("FILEOP_JOURNAL", std::env::temp_dir().join("browse-tests-fileop.jsonl"));
         let temp = tempdir().expect("Failed to create temp dir");
         let file1 = temp.path().join("old_a.txt");
         let file2 = temp.path().join("old_b.txt");
@@ -296,6 +293,9 @@ mod tests {
         assert!(result.is_ok(), "bulk_rename should succeed");
         let results = result.unwrap();
         assert_eq!(results.len(), 2);
+        for r in &results {
+            assert!(r.success, "{:?}", r.error);
+        }
 
         // Original files should be gone
         assert!(!file1.exists(), "old file1 should be renamed");

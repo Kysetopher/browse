@@ -64,7 +64,9 @@
     "drives": "DRIVES",
     "volumes": "VOLUMES",
     "fileTree": "FILE TREE",
-    "navigateTo": "Navigate to {{label}} folder"
+    "navigateTo": "Navigate to {{label}} folder",
+    "history": "History",
+    "trash": "Trash"
   },
   "topBar": {
     "appTitle": "browse",
@@ -603,7 +605,8 @@
     "pathExists": "Path exists",
     "pathNotFound": "Path not found",
     "checking": "Checking...",
-    "navigateTo": "Navigate to {{name}}"
+    "navigateTo": "Navigate to {{name}}",
+    "history": "History"
   },
   "dialogs": {
     "confirmDelete": "Delete {{count}} item?",

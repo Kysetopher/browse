@@ -7,6 +7,7 @@ const {
   mockMoveFile,
   mockRename,
   mockMoveToTrash,
+  mockTrashPaths,
   mockFileExists,
   mockCreateDirRecursive,
   mockCreateFile,
@@ -15,6 +16,9 @@ const {
   mockMoveFile: vi.fn(() => Promise.resolve()),
   mockRename: vi.fn(() => Promise.resolve()),
   mockMoveToTrash: vi.fn(() => Promise.resolve()),
+  mockTrashPaths: vi.fn(() =>
+    Promise.resolve({ summary: 'Moved 2 items to trash', id: 'h1', errors: [] }),
+  ),
   mockFileExists: vi.fn(() => Promise.resolve(false)),
   mockCreateDirRecursive: vi.fn(() => Promise.resolve()),
   mockCreateFile: vi.fn(() => Promise.resolve()),
@@ -31,6 +35,10 @@ vi.mock('@/lib/tauri-api', () => ({
     moveFile: mockMoveFile,
     rename: mockRename,
     moveToTrash: mockMoveToTrash,
+    trashPaths: mockTrashPaths,
+    undoFileAction: vi.fn(() =>
+      Promise.resolve({ success: true, message: 'Undid', operation_type: 'trash' }),
+    ),
     fileExists: mockFileExists,
     createDirRecursive: mockCreateDirRecursive,
     createFile: mockCreateFile,
@@ -307,9 +315,12 @@ describe('File Operations Integration', () => {
         expect.any(Function),
       );
 
-      expect(mockMoveToTrash).toHaveBeenCalledTimes(2);
-      expect(mockMoveToTrash).toHaveBeenCalledWith('C:\\Users\\Test\\document.txt');
-      expect(mockMoveToTrash).toHaveBeenCalledWith('C:\\Users\\Test\\image.png');
+      // one action (one history entry, one Ctrl+Z) for both files
+      expect(mockTrashPaths).toHaveBeenCalledTimes(1);
+      expect(mockTrashPaths).toHaveBeenCalledWith([
+        'C:\\Users\\Test\\document.txt',
+        'C:\\Users\\Test\\image.png',
+      ]);
       expect(setSelectedFiles).toHaveBeenCalledWith(new Set());
     });
 
@@ -324,12 +335,12 @@ describe('File Operations Integration', () => {
         await result.current.contextMenuActions.delete([files[0]]);
       });
 
-      expect(mockMoveToTrash).not.toHaveBeenCalled();
+      expect(mockTrashPaths).not.toHaveBeenCalled();
     });
 
     it('handles delete errors gracefully', async () => {
       mockShowConfirmationToast.mockResolvedValueOnce(true);
-      mockMoveToTrash.mockRejectedValueOnce(new Error('Permission denied'));
+      mockTrashPaths.mockRejectedValueOnce(new Error('Permission denied'));
 
       const toastFn = vi.fn();
       const deps = createDeps({ toast: toastFn });

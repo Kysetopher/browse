@@ -16,7 +16,7 @@ pub mod system_ops;
 pub mod trash_ops;
 pub mod types;
 pub mod ui_tokens_ops;
-pub mod undo_redo;
+pub mod fileop_bridge;
 pub mod video_thumbnail_ops;
 
 pub use accelerated_ops::*;
@@ -38,7 +38,7 @@ pub use system_ops::*;
 pub use ui_tokens_ops::*;
 pub use trash_ops::*;
 pub use types::*;
-// Note: undo_redo items are accessed directly via operations::undo_redo::*
+pub use fileop_bridge::*; // copy, move, rename, trash and undo: the system's fileop
 // in main.rs, so no glob re-export is needed here.
 
 // ─── Shared helpers ─────────────────────────────────────────────────────────

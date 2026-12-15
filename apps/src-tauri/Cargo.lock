@@ -265,6 +265,7 @@ dependencies = [
  "ignore",
  "jwalk",
  "keyring",
+ "libc",
  "memmap2",
  "moka",
  "notify",

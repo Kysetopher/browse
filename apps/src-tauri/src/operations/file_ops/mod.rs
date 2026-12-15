@@ -1,13 +1,10 @@
 pub mod batch;
 pub mod copy_move;
-pub mod delete;
 pub mod read;
 pub mod write;
 
 pub use batch::*;
-pub(crate) use copy_move::copy_dir_recursive;
 pub use copy_move::*;
-pub use delete::*;
 pub use read::*;
 pub use write::*;
 

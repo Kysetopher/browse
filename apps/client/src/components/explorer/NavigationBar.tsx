@@ -25,6 +25,7 @@ const SPECIAL_PATHS_CONFIG: Record<
 > = {
   'browse://home': { labelKey: 'navigation.home', icon: <Icon name="home" size="sm" /> },
   'browse://trash': { labelKey: 'navigation.trash', icon: <Icon name="trash-2" size="sm" /> },
+  'browse://history': { labelKey: 'navigation.history', icon: <Icon name="history" size="sm" /> },
 };
 
 const AUTOCOMPLETE_DEBOUNCE_MS = 200;

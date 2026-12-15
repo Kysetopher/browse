@@ -22,6 +22,7 @@ import { useFolderViewSettings } from '@/hooks/use-folder-view-settings';
 import HomePage from '@/pages/HomePage';
 import DriveHealthPage from '@/pages/DriveHealthPage';
 import TrashPage from '@/components/TrashPage';
+import HistoryPage from '@/components/HistoryPage';
 import Settings, { settingsSectionOf } from '@/pages/settings';
 import FileComparisonPage from '@/pages/FileComparisonPage';
 import PaneFileExplorer from './PaneFileExplorer';
@@ -196,6 +197,7 @@ const EditorGroupPane = ({
       activeTab?.type !== 'editor' &&
       currentPath !== 'browse://home' &&
       currentPath !== 'browse://trash' &&
+      currentPath !== 'browse://history' &&
       !currentPath.startsWith('browse://drive/') &&
       !currentPath.startsWith('browse://settings') &&
       !currentPath.startsWith('comparison://'),
@@ -440,6 +442,10 @@ const EditorGroupPane = ({
           />
         </div>
       );
+    }
+
+    if (currentPath === 'browse://history') {
+      return <HistoryPage />;
     }
 
     if (currentPath === 'browse://trash') {

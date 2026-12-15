@@ -121,6 +121,8 @@ export interface ArchiveFileEntry {
 // ── Directory / Trash types ──────────────────────────────────────────────────
 
 export interface TrashItem {
+  /** The trash entry's id (what restore and delete take). */
+  id: string;
   name: string;
   original_path: string;
   deletion_date: number;

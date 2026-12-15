@@ -5,7 +5,6 @@
 
 import { TauriAPI, type FileEntry, type ConflictFileInfo } from '@/lib/tauri-api';
 import { detectSep } from '@/lib/constants';
-import { toast as rawToast } from '@/hooks/use-toast';
 import type { ConflictResolution } from '@/components/dialogs/FileConflictDialog';
 import { formatError } from '@/lib/file-operation-helpers';
 
@@ -41,7 +40,7 @@ export interface PasteResult {
 
 /**
  * Execute the paste operation for the given files into `targetPath`.
- * Handles conflict detection, progress toast, and per-file copy/move.
+ * Handles conflict detection, then one copy/move for everything (one history entry, one Ctrl+Z).
  *
  * Returns a summary so the caller can update clipboard state and show toasts.
  */
@@ -49,7 +48,6 @@ export const executePaste = async (ctx: PasteContext): Promise<PasteResult> => {
   const { files, operation, targetPath, resolveConflict, emitFileActivity, emitFilesChanged } = ctx;
   const total = files.length;
   const isCut = operation === 'cut';
-  const verb = isCut ? 'Moving' : 'Copying';
 
   // Pre-check conflicts to get metadata for source vs destination comparison
   const conflictMap = new Map<string, { source: ConflictFileInfo; dest: ConflictFileInfo }>();
@@ -63,14 +61,15 @@ export const executePaste = async (ctx: PasteContext): Promise<PasteResult> => {
     // If pre-check fails, fall back to per-file existence check
   }
 
-  const progressToast =
-    total > 1 ? rawToast({ title: `${verb}...`, description: `0 / ${total} items` }) : null;
-
   let succeeded = 0;
   const errors: string[] = [];
   let applyToAllRes: ConflictResolution | null = null;
   const sep = detectSep(targetPath);
 
+  // 1. Where each item goes (name clashes resolved first: skip, keep both, or replace)
+  const pairs: [string, string][] = [];
+  const replaced: string[] = [];
+  const moved: FileEntry[] = [];
   for (let i = 0; i < total; i++) {
     const file = files[i];
     try {
@@ -105,38 +104,34 @@ export const executePaste = async (ctx: PasteContext): Promise<PasteResult> => {
         if (resolution === 'keep-both') {
           destination = await TauriAPI.getRenameDest(targetPath, file.name);
         }
-        if (resolution === 'replace') {
-          try {
-            await TauriAPI.removeFile(destination);
-          } catch {
-            // Destination may not exist anymore — continue
-          }
-        }
+        // "replace": the existing item goes to the trash (recoverable), never deleted for good
+        if (resolution === 'replace') replaced.push(destination);
       }
-
-      if (isCut) {
-        await TauriAPI.moveWithProgress(file.path, destination);
-        emitFileActivity('modified', destination, file.name, file.path);
-      } else {
-        await TauriAPI.copyWithProgress(file.path, destination);
-        emitFileActivity('create', destination, file.name);
-      }
-      succeeded++;
+      pairs.push([file.path, destination]);
+      moved.push(file);
     } catch (error) {
-      const msg = `${file.name}: ${formatError(error)}`;
-      errors.push(msg);
-      console.error(`Paste failed for ${file.name}:`, error);
-    }
-    if (progressToast) {
-      progressToast.update({
-        id: progressToast.id,
-        title: `${verb}...`,
-        description: `${i + 1} / ${total} items`,
-      });
+      errors.push(`${file.name}: ${formatError(error)}`);
     }
   }
 
-  if (progressToast) progressToast.dismiss();
+  // 2. Replaced items to the trash (one action), 3. everything copied or moved as one action (one Ctrl+Z), in the
+  // background with the progress dialog
+  try {
+    if (replaced.length) await TauriAPI.trashPaths(replaced);
+    if (pairs.length) {
+      await TauriAPI.transferWithProgress(pairs, isCut);
+      pairs.forEach(([from, to], i) =>
+        isCut
+          ? emitFileActivity('modified', to, moved[i].name, from)
+          : emitFileActivity('create', to, moved[i].name),
+      );
+      succeeded += pairs.length;
+    }
+  } catch (error) {
+    errors.push(formatError(error));
+    console.error('Paste failed:', error);
+  }
+
   emitFilesChanged();
 
   return { succeeded, errors, isCut };

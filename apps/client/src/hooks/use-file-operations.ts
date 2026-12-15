@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo, useRef } from 'react';
 import { opensInPreview } from '@/lib/open-in-preview';
 import { useTranslation } from 'react-i18next';
+import { showUndoToast } from '@/lib/undo-toast';
 import { TauriAPI, type FileEntry, type ConflictFileInfo } from '@/lib/tauri-api';
 import { PATH_SEPARATOR, detectSep } from '@/lib/constants';
 import { showConfirmationToast, showInputToast } from '@/components/ui/Toast';
@@ -296,16 +297,14 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
       delete: async (filesToDelete: FileEntry[]) => {
         const doDelete = async () => {
           try {
+            // one action (one Ctrl+Z), to the system trash
+            const result = await TauriAPI.trashPaths(filesToDelete.map((f) => f.path));
             for (const file of filesToDelete) {
-              await TauriAPI.moveToTrash(file.path);
               emitFileActivityRef.current('remove', file.path, file.name);
             }
             setSelectedFilesRef.current(new Set());
             emitFilesChangedRef.current();
-            toastRef.current({
-              title: 'Deleted',
-              description: `${filesToDelete.length} item${filesToDelete.length > 1 ? 's' : ''} deleted successfully`,
-            });
+            showUndoToast(result, () => emitFilesChangedRef.current());
           } catch (error) {
             console.error('Delete operation failed:', error);
             toastRef.current({
@@ -531,29 +530,23 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
         dialogsRef.current.openSecureDeleteDialog(filesToDelete);
       },
       duplicateFiles: async (filesToDuplicate: FileEntry[]) => {
-        let duplicated = 0;
-        for (const file of filesToDuplicate) {
-          try {
+        // every copy as one action (one Ctrl+Z) through the system's fileop; folders too
+        try {
+          const pairs: [string, string][] = [];
+          for (const file of filesToDuplicate) {
             const sep = detectSep(file.path);
-            const lastSepIdx = file.path.lastIndexOf(sep);
-            const parentDir = file.path.substring(0, lastSepIdx);
-            const dest = await findCopyName(parentDir, file.name, sep);
-            await TauriAPI.acceleratedCopyFile(file.path, dest);
-            emitFileActivityRef.current('create', dest);
-            duplicated++;
-          } catch (error) {
-            toastRef.current({
-              title: 'Duplicate failed',
-              description: `Failed to duplicate "${file.name}": ${formatError(error)}`,
-              variant: 'destructive',
-            });
+            const parentDir = file.path.substring(0, file.path.lastIndexOf(sep));
+            pairs.push([file.path, await findCopyName(parentDir, file.name, sep)]);
           }
-        }
-        if (duplicated > 0) {
+          const result = await TauriAPI.transfer(pairs, false);
+          for (const [, dest] of pairs) emitFileActivityRef.current('create', dest);
           emitFilesChangedRef.current();
+          showUndoToast(result, () => emitFilesChangedRef.current());
+        } catch (error) {
           toastRef.current({
-            title: 'Duplicated',
-            description: `Duplicated ${duplicated} item${duplicated > 1 ? 's' : ''}`,
+            title: 'Duplicate failed',
+            description: formatError(error),
+            variant: 'destructive',
           });
         }
       },
@@ -734,16 +727,13 @@ export const useFileOperations = (deps: UseFileOperationsDeps) => {
 
     const doDelete = async () => {
       try {
-        for (const filePath of Array.from(selectedFiles)) {
-          await TauriAPI.moveToTrash(filePath);
-          emitFileActivity('remove', filePath);
-        }
+        // one action (one Ctrl+Z), to the system trash
+        const paths = Array.from(selectedFiles);
+        const result = await TauriAPI.trashPaths(paths);
+        for (const filePath of paths) emitFileActivity('remove', filePath);
         setSelectedFiles(new Set());
         emitFilesChanged();
-        toast({
-          title: t('toast.movedToTrash'),
-          description: t('toast.movedToTrashDesc', { count: selectedFiles.size }),
-        });
+        showUndoToast(result, emitFilesChanged);
       } catch (error) {
         console.error('Failed to move files to trash:', error);
         toast({

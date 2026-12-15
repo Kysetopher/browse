@@ -78,6 +78,25 @@ export const secureDelete = async (
   await transport('secure_delete', { paths, passes });
 
 // ── Copy / Move / Rename / Delete ───────────────────────────────────────────
+// All of these run through the system's `fileop` (one shared history with agents; delete = the system trash;
+// everything can be undone). Several items in one call are one action: one Ctrl+Z.
+
+/** What an action did: its one-line summary, its history id (for Undo) and any items that couldn't be done. */
+export interface FileActionResult {
+  summary: string;
+  id: string;
+  errors: string[];
+}
+
+/** Copy (or move) each [source, destination] pair as one action, and wait for it (no progress dialog). */
+export const transfer = async (
+  pairs: [string, string][],
+  isMove: boolean,
+): Promise<FileActionResult> => await transport('transfer', { pairs, isMove });
+
+/** Move several items to the trash as one action. */
+export const trashPaths = async (paths: string[]): Promise<FileActionResult> =>
+  await transport('trash_paths', { paths });
 
 export const copy = async (source: string, destination: string): Promise<void> =>
   await transport('copy', { source, destination });
@@ -95,9 +114,6 @@ export const bulkRename = async (
   previewOnly: boolean,
 ): Promise<BulkRenameResult[]> =>
   await transport('bulk_rename', { files, pattern, replacement, previewOnly });
-
-export const removeFile = async (path: string): Promise<void> =>
-  await transport('remove_file', { path });
 
 // ── Trash / Recycle Bin ─────────────────────────────────────────────────────
 
@@ -161,6 +177,32 @@ export const clearFolderSizeCache = async (): Promise<void> =>
 
 // ── Undo / Redo ─────────────────────────────────────────────────────────────
 
+/** One action in the shared history (fileop), newest first: who did it, what, and its items' state. */
+export interface FileHistoryEntry {
+  id: string;
+  at: string;
+  by: string;
+  op: 'copy' | 'move' | 'rename' | 'trash' | 'restore' | 'empty';
+  items: { from: string; to?: string; trash?: string }[];
+  states: { done: boolean; trash?: string | null }[];
+  last_at: string;
+}
+
+export const fileHistory = async (limit = 100): Promise<FileHistoryEntry[]> =>
+  await transport('file_history', { limit });
+
+/** Undo one action from the history, whoever did it. */
+export const undoFileAction = async (
+  id: string,
+): Promise<{ success: boolean; message: string; operation_type: string }> =>
+  await transport('undo_file_action', { id });
+
+export const redoFileAction = async (
+  id: string,
+): Promise<{ success: boolean; message: string; operation_type: string }> =>
+  await transport('redo_file_action', { id });
+
+/** Ctrl+Z: Browse's own last action. */
 export const undoOperation = async (): Promise<{
   success: boolean;
   message: string;
@@ -190,6 +232,12 @@ export const copyWithProgress = async (source: string, destination: string): Pro
 
 export const moveWithProgress = async (source: string, destination: string): Promise<string> =>
   await transport('move_with_progress', { source, destination });
+
+/** Copy (or move) several items as one action, in the background with progress; returns the progress id. */
+export const transferWithProgress = async (
+  pairs: [string, string][],
+  isMove: boolean,
+): Promise<string> => await transport('transfer_with_progress', { pairs, isMove });
 
 export const cancelFileOperation = async (operationId: string): Promise<boolean> =>
   await transport('cancel_file_operation', { operationId });

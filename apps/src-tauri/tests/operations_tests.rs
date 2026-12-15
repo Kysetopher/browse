@@ -64,8 +64,14 @@ async fn test_get_file_properties_directory() {
     assert!(properties.is_dir);
 }
 
+/// Copy, move and rename run through the system's `fileop` (on PATH): keep the tests' actions out of the real
+/// shared history.
+fn test_history() {
+    std::env::set_var("FILEOP_JOURNAL", std::env::temp_dir().join("browse-tests-fileop.jsonl"));
+}
+
 #[tokio::test]
-async fn test_create_and_remove_file() {
+async fn test_create_file() {
     let temp_dir = tempdir().expect("Failed to create temp directory");
     let test_file = temp_dir.path().join("new_file.txt");
     let file_path = test_file.to_string_lossy().to_string();
@@ -75,10 +81,7 @@ async fn test_create_and_remove_file() {
     assert!(create_result.is_ok());
     assert!(test_file.exists());
 
-    // Remove file
-    let remove_result = remove_file(file_path).await;
-    assert!(remove_result.is_ok());
-    assert!(!test_file.exists());
+    // (deleting goes to the system trash through fileop: fileop's own tests cover it on real drives)
 }
 
 #[tokio::test]
@@ -102,6 +105,7 @@ async fn test_copy_file() {
     let mut file = File::create(&source_file).expect("Failed to create source file");
     writeln!(file, "Test content").expect("Failed to write to source file");
 
+    test_history();
     let copy_result = copy(
         source_file.to_string_lossy().to_string(),
         dest_file.to_string_lossy().to_string(),
@@ -126,6 +130,7 @@ async fn test_move_file() {
     let mut file = File::create(&source_file).expect("Failed to create source file");
     writeln!(file, "Test content").expect("Failed to write to source file");
 
+    test_history();
     let move_result = move_file(
         source_file.to_string_lossy().to_string(),
         dest_file.to_string_lossy().to_string(),
@@ -146,6 +151,7 @@ async fn test_rename() {
     // Create file with old name
     File::create(&old_file).expect("Failed to create file");
 
+    test_history();
     let rename_result = rename(
         old_file.to_string_lossy().to_string(),
         new_file.to_string_lossy().to_string(),

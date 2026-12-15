@@ -110,6 +110,7 @@ export const ARCHIVE_PREVIEW_LIMIT = 20;
 export const ROUTES = {
   HOME: 'browse://home',
   TRASH: 'browse://trash',
+  HISTORY: 'browse://history',
   SETTINGS: 'browse://settings',
 } as const;
 

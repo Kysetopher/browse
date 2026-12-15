@@ -102,6 +102,23 @@ const SidebarQuickAccess = ({ currentPath, navigateToPath }: SidebarQuickAccessP
           {t('sidebar.icloudDrive')}
         </NavItem>
       )}
+      {/* the shared file history (undo anyone's action) and every drive's trash */}
+      <NavItem
+        icon="history"
+        active={currentPath === 'browse://history'}
+        onClick={() => navigateToPath('browse://history')}
+        aria-label={t('sidebar.navigateTo', { label: t('sidebar.history', 'History') })}
+      >
+        {t('sidebar.history', 'History')}
+      </NavItem>
+      <NavItem
+        icon="trash-2"
+        active={currentPath === 'browse://trash'}
+        onClick={() => navigateToPath('browse://trash')}
+        aria-label={t('sidebar.navigateTo', { label: t('sidebar.trash', 'Trash') })}
+      >
+        {t('sidebar.trash', 'Trash')}
+      </NavItem>
       <SidebarGroup
         icon="settings"
         label={t('sidebar.settings', 'Settings')}

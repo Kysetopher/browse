@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useWindowEvent } from '@/hooks/use-window-event';
+import { showUndoToast } from '@/lib/undo-toast';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
 import { getPicker, isPicker } from '@/lib/picker';
@@ -230,33 +231,26 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
         if (selectedFiles.size === 0 || !currentPath || currentPath.startsWith('browse://')) {
           return;
         }
-        const filesToDuplicate = Array.from(selectedFiles);
-        let duplicated = 0;
-        for (const filePath of filesToDuplicate) {
-          try {
-            const sep = filePath.includes('/') ? '/' : '\\';
-            const lastSepIdx = filePath.lastIndexOf(sep);
-            const parentDir = filePath.substring(0, lastSepIdx);
-            const fileName = filePath.substring(lastSepIdx + 1);
-            const dotIdx = fileName.lastIndexOf('.');
-            const baseName = dotIdx > 0 ? fileName.substring(0, dotIdx) : fileName;
-            const ext = dotIdx > 0 ? fileName.substring(dotIdx) : '';
-            const destPath = `${parentDir}${sep}${baseName} - Copy${ext}`;
-            await TauriAPI.acceleratedCopyFile(filePath, destPath);
-            duplicated++;
-          } catch (err) {
-            toast({
-              variant: 'destructive',
-              title: 'Duplicate Failed',
-              description: formatError(err),
-            });
-          }
-        }
-        if (duplicated > 0) {
+        // every copy as one action (one Ctrl+Z) through the system's fileop; folders too
+        const pairs = Array.from(selectedFiles).map((filePath) => {
+          const sep = filePath.includes('/') ? '/' : '\\';
+          const lastSepIdx = filePath.lastIndexOf(sep);
+          const parentDir = filePath.substring(0, lastSepIdx);
+          const fileName = filePath.substring(lastSepIdx + 1);
+          const dotIdx = fileName.lastIndexOf('.');
+          const baseName = dotIdx > 0 ? fileName.substring(0, dotIdx) : fileName;
+          const ext = dotIdx > 0 ? fileName.substring(dotIdx) : '';
+          return [filePath, `${parentDir}${sep}${baseName} - Copy${ext}`] as [string, string];
+        });
+        try {
+          const result = await TauriAPI.transfer(pairs, false);
           refetch();
+          showUndoToast(result, refetch);
+        } catch (err) {
           toast({
-            title: 'Duplicated',
-            description: `Duplicated ${duplicated} item${duplicated > 1 ? 's' : ''}`,
+            variant: 'destructive',
+            title: 'Duplicate Failed',
+            description: formatError(err),
           });
         }
       },
@@ -366,9 +360,16 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
         e.preventDefault();
         TauriAPI.undoOperation()
           .then((result) => {
+            // Browse's own last action (fileop); say why when it can't, stay quiet when there's nothing to undo
             if (result.success) {
-              toast({ title: 'Undo', description: result.message });
+              toast({ title: result.message });
               refetch();
+            } else if (!/nothing to undo/.test(result.message)) {
+              toast({
+                variant: 'destructive',
+                title: "Couldn't undo",
+                description: result.message,
+              });
             }
           })
           .catch((err) => {
@@ -381,9 +382,16 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
         e.preventDefault();
         TauriAPI.redoOperation()
           .then((result) => {
+            // Browse's own last action (fileop); say why when it can't, stay quiet when there's nothing to redo
             if (result.success) {
-              toast({ title: 'Redo', description: result.message });
+              toast({ title: result.message });
               refetch();
+            } else if (!/nothing to redo/.test(result.message)) {
+              toast({
+                variant: 'destructive',
+                title: "Couldn't redo",
+                description: result.message,
+              });
             }
           })
           .catch((err) => {

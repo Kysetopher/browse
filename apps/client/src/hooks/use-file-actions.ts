@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { showUndoToast } from '@/lib/undo-toast';
 import { TauriAPI, type FileEntry } from '@/lib/tauri-api';
 import { formatError } from '@/lib/file-operation-helpers';
 import { isPicker, PICK_FILE_EVENT } from '@/lib/picker';
@@ -178,28 +179,20 @@ export const useFileActions = (deps: FileActionsDeps) => {
   const handleCrossTabMoveAll = useCallback(
     async (destination: string) => {
       const allFiles = crossTabSelection.getAllSelectedFiles();
-      let moved = 0;
-      for (const { file } of allFiles) {
-        try {
-          const sep = destination.includes('/') ? '/' : '\\';
-          const destPath = `${destination}${sep}${file.name}`;
-          await TauriAPI.moveFile(file.path, destPath);
-          moved++;
-        } catch (err) {
-          toast({
-            variant: 'destructive',
-            title: 'Move Failed',
-            description: `Failed to move "${file.name}": ${formatError(err)}`,
-          });
-        }
-      }
-      if (moved > 0) {
-        toast({
-          title: 'Moved',
-          description: `Moved ${moved} file${moved !== 1 ? 's' : ''} to ${destination}`,
-        });
+      const sep = destination.includes('/') ? '/' : '\\';
+      try {
+        // one action (one Ctrl+Z) through the system's fileop
+        const result = await TauriAPI.transfer(
+          allFiles.map(
+            ({ file }) => [file.path, `${destination}${sep}${file.name}`] as [string, string],
+          ),
+          true,
+        );
         crossTabSelection.clearAll();
         refetch();
+        showUndoToast(result, refetch);
+      } catch (err) {
+        toast({ variant: 'destructive', title: 'Move Failed', description: formatError(err) });
       }
     },
     [crossTabSelection, toast, refetch],
@@ -208,32 +201,19 @@ export const useFileActions = (deps: FileActionsDeps) => {
   const handleCrossTabCopyAll = useCallback(
     async (destination: string) => {
       const allFiles = crossTabSelection.getAllSelectedFiles();
-      let copied = 0;
-      for (const { file } of allFiles) {
-        try {
-          const sep = destination.includes('/') ? '/' : '\\';
-          const destPath = `${destination}${sep}${file.name}`;
-          if (file.is_dir) {
-            await TauriAPI.acceleratedCopyDirectory(file.path, destPath);
-          } else {
-            await TauriAPI.acceleratedCopyFile(file.path, destPath);
-          }
-          copied++;
-        } catch (err) {
-          toast({
-            variant: 'destructive',
-            title: 'Copy Failed',
-            description: `Failed to copy "${file.name}": ${formatError(err)}`,
-          });
-        }
-      }
-      if (copied > 0) {
-        toast({
-          title: 'Copied',
-          description: `Copied ${copied} file${copied !== 1 ? 's' : ''} to ${destination}`,
-        });
+      const sep = destination.includes('/') ? '/' : '\\';
+      try {
+        const result = await TauriAPI.transfer(
+          allFiles.map(
+            ({ file }) => [file.path, `${destination}${sep}${file.name}`] as [string, string],
+          ),
+          false,
+        );
         crossTabSelection.clearAll();
         refetch();
+        showUndoToast(result, refetch);
+      } catch (err) {
+        toast({ variant: 'destructive', title: 'Copy Failed', description: formatError(err) });
       }
     },
     [crossTabSelection, toast, refetch],
@@ -280,26 +260,13 @@ export const useFileActions = (deps: FileActionsDeps) => {
       cancelText: 'Cancel',
     });
     if (!confirmed) return;
-    let deleted = 0;
-    for (const { file } of allFiles) {
-      try {
-        await TauriAPI.moveToTrash(file.path);
-        deleted++;
-      } catch (err) {
-        toast({
-          variant: 'destructive',
-          title: 'Delete Failed',
-          description: `Failed to delete "${file.name}": ${formatError(err)}`,
-        });
-      }
-    }
-    if (deleted > 0) {
-      toast({
-        title: 'Deleted',
-        description: `Moved ${deleted} file${deleted !== 1 ? 's' : ''} to recycle bin`,
-      });
+    try {
+      const result = await TauriAPI.trashPaths(allFiles.map(({ file }) => file.path));
       crossTabSelection.clearAll();
       refetch();
+      showUndoToast(result, refetch);
+    } catch (err) {
+      toast({ variant: 'destructive', title: 'Delete Failed', description: formatError(err) });
     }
   }, [crossTabSelection, toast, refetch]);
 

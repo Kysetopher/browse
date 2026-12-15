@@ -40,6 +40,11 @@ Do NOT run the full test suite unless asked. Prefer running single test files fo
 
 - **TauriAPI facade**: `apps/client/src/lib/tauri-api.ts` (domain modules in `lib/tauri-api/`, built on `lib/transport.ts`). Add new Tauri commands there, NEVER call `invoke()` directly from components.
 - **Rust commands**: Register in `apps/src-tauri/src/main.rs`. Logic goes in `apps/src-tauri/src/operations/` modules.
+- **File operations go through the system's `fileop`** (`operations/fileop_bridge.rs`; ~/system/docs/fileop.md): copy,
+  move, rename, delete (always the system trash) and undo/redo are never done with `std::fs` directly, so every action
+  lands in the shared history and can be undone, whoever did it. Several items = one call (`transfer`, `trash_paths`,
+  `transfer_with_progress`) = one Ctrl+Z. Tests that run them set `FILEOP_JOURNAL` to a temp file; `FILEOP_BIN` picks
+  a fileop build (e.g. `~/src/fileop/target/debug/fileop`) when the installed one is older.
 - **Context menus**: Define in `apps/client/src/lib/context-menu-factory.ts` using `i18n.t()` for labels.
 - **State**: React hooks + localStorage (`xplorer:settings` key). No Redux/Zustand.
 - **Routing**: wouter (not react-router). Protocol URLs: `xplorer://home`, `xplorer://trash`, etc.

@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { isTauri } from '@/lib/transport';
+import { showUndoToast } from '@/lib/undo-toast';
 import { TauriAPI } from '@/lib/tauri-api';
 import { validateDrop, buildDestinationPath } from '@/lib/drag-utils';
 
@@ -219,15 +220,18 @@ export const DragDropProvider = ({ children }: { children: React.ReactNode }) =>
                   // Execute the drop
                   (async () => {
                     try {
-                      for (const sourcePath of paths) {
-                        const dest = buildDestinationPath(sourcePath, target.path);
-                        if (op === 'copy' || stateRef.current.dragSource === 'external') {
-                          await TauriAPI.copy(sourcePath, dest);
-                        } else {
-                          await TauriAPI.moveFile(sourcePath, dest);
-                        }
-                      }
+                      // one action (one Ctrl+Z) through the system's fileop
+                      const isMove = !(op === 'copy' || stateRef.current.dragSource === 'external');
+                      const result = await TauriAPI.transfer(
+                        paths.map(
+                          (p) => [p, buildDestinationPath(p, target.path)] as [string, string],
+                        ),
+                        isMove,
+                      );
                       window.dispatchEvent(new CustomEvent('files-changed'));
+                      showUndoToast(result, () =>
+                        window.dispatchEvent(new CustomEvent('files-changed')),
+                      );
                     } catch (error) {
                       window.dispatchEvent(
                         new CustomEvent('drag-drop-error', {

@@ -12,7 +12,17 @@ export const Toaster = () => {
           <ToastCard
             key={t.id}
             title={t.title}
-            body={t.description}
+            body={
+              t.action ? (
+                // a toast's action (e.g. Undo) sits under its text
+                <div className="flex flex-col items-start gap-1">
+                  {t.description}
+                  {t.action}
+                </div>
+              ) : (
+                t.description
+              )
+            }
             tone={t.variant === 'destructive' ? 'bad' : 'info'}
             onClose={() => {
               dismiss(t.id);
