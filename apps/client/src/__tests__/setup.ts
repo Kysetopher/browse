@@ -53,6 +53,7 @@ vi.mock('@/lib/tauri-api', () => ({
     findFiles: vi.fn(() => Promise.resolve([])),
     videoThumbnail: vi.fn(() => Promise.resolve(null)),
     // file actions through the system's fileop (one history entry each)
+    openInVSCode: vi.fn(() => Promise.resolve()),
     trashPaths: vi.fn(() => Promise.resolve({ summary: 'Moved to trash', id: 'h1', errors: [] })),
     transfer: vi.fn(() => Promise.resolve({ summary: 'Copied', id: 'h2', errors: [] })),
     transferWithProgress: vi.fn(() => Promise.resolve('op-1')),

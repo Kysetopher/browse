@@ -194,6 +194,7 @@ fn main() {
             operations::agent_write_file_with_permission,
             operations::is_dir,
             operations::open_file,
+            operations::open_in_vscode,
             operations::file_exist,
             operations::create_dir_recursive,
             operations::create_file,

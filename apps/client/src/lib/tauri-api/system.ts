@@ -24,6 +24,10 @@ export const listenToEvent = async <T>(
 
 // ── Window / App operations ─────────────────────────────────────────────────
 
+/** Open in VS Code: a folder as its workspace, a file in its folder's window. */
+export const openInVSCode = async (path: string): Promise<void> =>
+  await transport('open_in_vscode', { path });
+
 export const openNewWindow = async (path?: string): Promise<void> =>
   await transport('open_new_window', { path: path ?? null });
 export const readSystemTheme = async (): Promise<string> => await transport('read_system_theme');

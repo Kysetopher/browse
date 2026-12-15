@@ -188,7 +188,8 @@
     "pinToSidebar": "Pin to Sidebar",
     "lockFile": "Lock File",
     "unlockFile": "Unlock File",
-    "openInDefaultApp": "Open in default app"
+    "openInDefaultApp": "Open in default app",
+    "openInVSCode": "Open in VS Code"
   },
   "drives": {
     "eject": "Eject",

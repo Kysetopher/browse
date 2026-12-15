@@ -92,11 +92,9 @@ export const useFileActions = (deps: FileActionsDeps) => {
           case 'browse-editor':
             openPreview(file);
             break;
-          case 'vscode': {
-            const dir = file.path.replace(/[/\\][^/\\]*$/, '');
-            await TauriAPI.executeCommand(`code "${file.path}"`, dir);
+          case 'vscode':
+            await TauriAPI.openInVSCode(file.path);
             break;
-          }
           case 'system':
             await TauriAPI.openFile(file.path);
             break;

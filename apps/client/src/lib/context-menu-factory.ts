@@ -228,6 +228,22 @@ export class ContextMenuFactory {
         });
       }
 
+      // VS Code: a folder opens as its workspace, a file in its folder's window
+      items.push({
+        id: 'open-in-vscode',
+        label: i18n.t('contextMenu.openInVSCode'),
+        icon: mi('code'),
+        action: () => {
+          TauriAPI.openInVSCode(file.path).catch((error) =>
+            toast({
+              variant: 'destructive',
+              title: 'Couldn’t open VS Code',
+              description: String(error),
+            }),
+          );
+        },
+      });
+
       items.push({ id: 'sep1', label: '', separator: true });
     }
 

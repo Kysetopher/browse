@@ -137,6 +137,7 @@ export class TauriAPI {
   static pickerFinish = picker.pickerFinish;
   static readThemeOverrides = system.readThemeOverrides;
   static openNewWindow = system.openNewWindow;
+  static openInVSCode = system.openInVSCode;
   static getSystemInfo = system.getSystemInfo;
   static getUserDirectories = system.getUserDirectories;
   static getRecentFolders = system.getRecentFolders;

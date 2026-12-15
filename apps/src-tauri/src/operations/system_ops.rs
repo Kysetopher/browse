@@ -667,6 +667,34 @@ pub async fn open_in_terminal(path: String) -> Result<(), String> {
 // access including pipes, chaining, and subshells. Access control should be enforced
 // at the Tauri permission layer (capabilities) to restrict which frontends can invoke
 // this command. Do NOT expose this to untrusted or sandboxed extension contexts.
+/// Open in VS Code: a folder as its workspace, a file in its folder's window (`code <folder> <file>`; VS Code reuses
+/// a window that already has the folder). The path is passed as an argument, never through a shell, so any name
+/// works (quotes, `$`, `&`, spaces).
+#[command]
+pub async fn open_in_vscode(path: String) -> Result<(), String> {
+    validate_file_path(&path)?;
+    let p = std::path::Path::new(&path);
+    if !p.exists() {
+        return Err("Path does not exist".to_string());
+    }
+    let mut cmd = std::process::Command::new("code");
+    if p.is_dir() {
+        cmd.arg(p);
+    } else {
+        cmd.arg(p.parent().unwrap_or(std::path::Path::new("/"))).arg(p);
+    }
+    let mut child = cmd
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .map_err(|e| format!("Couldn't start VS Code (`code`): {e}"))?;
+    std::thread::spawn(move || {
+        let _ = child.wait(); // reap it; the launcher exits once VS Code has the window
+    });
+    Ok(())
+}
+
 #[command]
 pub async fn execute_command(
     command: String,
