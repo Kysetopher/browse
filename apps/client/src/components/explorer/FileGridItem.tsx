@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useDraggable } from '@/hooks/use-draggable';
 import { useDroppable } from '@/hooks/use-droppable';
-import { TagDots, GitStatusDot, LockBadge, isImageFile } from './FileGridHelpers';
+import { TagDots, GitBadge, LockBadge, isImageFile } from './FileGridHelpers';
 import { FileGridItemProps, SizeBadgeInfo } from './FileGridTypes';
 import { formatFileSize } from '@/lib/utils';
 import { validateFileName } from '@/lib/validate-filename';
@@ -352,7 +352,7 @@ const FileGridItem = React.memo(
             {file.name.endsWith('.chat') ? getChatDisplayName(file.name) : file.name}
           </span>
           <LockBadge isReadonly={file.is_readonly} />
-          <GitStatusDot status={gitStatus} />
+          <GitBadge status={gitStatus} path={file.path} />
         </>
       );
     };

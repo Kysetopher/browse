@@ -102,8 +102,11 @@ const FileGrid = ({
   useEffect(() => {
     const bump = () => setGitRefetchCounter((c) => c + 1);
     window.addEventListener('files-changed', bump);
+    // back to browse: a commit made elsewhere (a terminal) only changes .git, which the folder watcher doesn't see
+    window.addEventListener('focus', bump);
     return () => {
       window.removeEventListener('files-changed', bump);
+      window.removeEventListener('focus', bump);
     };
   }, []);
 

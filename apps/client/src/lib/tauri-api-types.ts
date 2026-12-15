@@ -1,5 +1,14 @@
 // ── Core file types ──────────────────────────────────────────────────────────
 
+/** The last commit that touched a path (git_last_commit): full id, message, ISO time, repo name, its GitHub page. */
+export interface GitLastCommit {
+  sha: string;
+  subject: string;
+  date: string;
+  repo: string;
+  href: string | null;
+}
+
 /** A file whose name matched a search (find_files): its size, and when it changed (seconds). */
 export interface FoundFile {
   path: string;

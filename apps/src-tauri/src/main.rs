@@ -298,6 +298,7 @@ fn main() {
             file_watcher::unwatch_directory,
             // Git integration (consolidated into git module)
             git::status::get_git_status,
+            git::status::git_last_commit,
             // Shell integration operations (Windows registry)
             operations::set_default_folder_handler,
             operations::add_context_menu_entry,

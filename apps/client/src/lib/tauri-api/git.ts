@@ -1,5 +1,5 @@
 import { transport } from '../transport';
-import type { GitRepositoryInfo, GitFileStatus } from '../tauri-api-types';
+import type { GitRepositoryInfo, GitFileStatus, GitLastCommit } from '../tauri-api-types';
 
 // ── Git history operations ──────────────────────────────────────────────────
 
@@ -13,3 +13,7 @@ export const getRepositoryInfo = async (repoPath: string): Promise<GitRepository
 
 export const getGitStatus = async (directory: string): Promise<GitFileStatus[]> =>
   await transport('get_git_status', { directory });
+
+/** The last commit that touched a file or folder (its git badge's card); null when it was never committed. */
+export const gitLastCommit = async (path: string): Promise<GitLastCommit | null> =>
+  await transport('git_last_commit', { path });

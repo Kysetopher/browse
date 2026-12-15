@@ -435,6 +435,8 @@ export const useXplorerEffects = (deps: BrowseEffectsDeps) => {
       debounceTimer = setTimeout(() => {
         debounceTimer = null;
         refetch();
+        // a file saved here (by any app): its git badge may have changed too
+        window.dispatchEvent(new CustomEvent('files-changed'));
       }, 1000);
     };
     (async () => {

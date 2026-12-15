@@ -99,6 +99,7 @@ export class TauriAPI {
   static findGitRepository = git.findGitRepository;
   static getRepositoryInfo = git.getRepositoryInfo;
   static getGitStatus = git.getGitStatus;
+  static gitLastCommit = git.gitLastCommit;
 
   // ── Storage ─────────────────────────────────────────────────────────────
   static addBookmark = storage.addBookmark;
