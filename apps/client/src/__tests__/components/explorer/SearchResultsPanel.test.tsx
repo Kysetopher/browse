@@ -59,6 +59,22 @@ describe('SearchResultsPanel', () => {
   });
 
   describe('Empty state', () => {
+    it('focuses its input when it appears', async () => {
+      render(<SearchResultsPanel {...defaultProps} />);
+      await new Promise((r) => setTimeout(r, 80));
+      expect(document.activeElement?.tagName).toBe('INPUT');
+    });
+
+    it('leaves focus in a field that already has it (a Save dialog name field)', async () => {
+      const name = document.createElement('input');
+      document.body.appendChild(name);
+      name.focus();
+      render(<SearchResultsPanel {...defaultProps} />);
+      await new Promise((r) => setTimeout(r, 80));
+      expect(document.activeElement).toBe(name);
+      name.remove();
+    });
+
     it('shows placeholder text when no query', () => {
       render(<SearchResultsPanel {...defaultProps} />);
       expect(screen.getByText('Type to search files and folders')).toBeInTheDocument();

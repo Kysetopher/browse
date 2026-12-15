@@ -125,9 +125,15 @@ const SearchResultsPanel = React.forwardRef<SearchResultsPanelHandle, SearchResu
       overscan: 10,
     });
 
-    // Focus input on mount
+    // Focus input on mount, unless a text field already has focus (a Save dialog's name field: typing goes there)
     useEffect(() => {
-      const timer = setTimeout(() => inputRef.current?.focus(), 50);
+      const timer = setTimeout(() => {
+        const active = document.activeElement as HTMLElement | null;
+        const typing =
+          !!active &&
+          (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
+        if (!typing || active === inputRef.current) inputRef.current?.focus();
+      }, 50);
       return () => clearTimeout(timer);
     }, []);
 

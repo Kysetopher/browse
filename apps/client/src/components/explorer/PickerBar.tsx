@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Input, SelectField, confirm } from '@chris/ui';
 import type { FileEntry } from '@/lib/tauri-api';
@@ -36,6 +36,18 @@ const PickerBar = ({ currentPath, files, selectedFiles, navigateTo }: PickerBarP
 
   const mode = req?.mode ?? 'open';
   const saving = mode === 'save';
+
+  // Save: the name field has focus when the dialog opens, its name selected up to the extension ("Untitled|.txt"),
+  // so typing replaces the name and keeps the type, as in other apps' Save dialogs
+  const nameRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const el = nameRef.current;
+    if (!saving || !el) return;
+    el.focus();
+    const dot = el.value.lastIndexOf('.');
+    el.setSelectionRange(0, dot > 0 ? dot : el.value.length);
+  }, [saving]);
+
   const pickingFolder = mode === 'save_files' || (mode === 'open' && !!req?.directory);
 
   const selected = useMemo(
@@ -146,7 +158,7 @@ const PickerBar = ({ currentPath, files, selectedFiles, navigateTo }: PickerBarP
     <div className="bg-surface-dim border-border flex flex-shrink-0 items-center gap-2 border-t px-3 py-2 select-none">
       {saving ? (
         <Input
-          autoFocus
+          ref={nameRef}
           className="max-w-md flex-1"
           aria-label={t('picker.fileName')}
           placeholder={t('picker.fileName')}
