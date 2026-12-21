@@ -80,3 +80,11 @@ winreg = "0.55"
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]
+
+# Dev builds: keep line numbers for backtraces, drop the rest of the debug info
+# (smaller target/, faster link). Dependencies get none.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
