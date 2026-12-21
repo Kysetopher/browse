@@ -1,9 +1,0 @@
-# Security-critical files require maintainer review
-apps/src-tauri/tauri.conf.json @kimlimjustin
-apps/src-tauri/Cargo.toml @kimlimjustin
-
-# AI agent and security-sensitive operations
-apps/src-tauri/src/agent/ @kimlimjustin
-apps/src-tauri/src/operations/encryption_ops.rs @kimlimjustin
-apps/src-tauri/src/operations/secure_delete_ops.rs @kimlimjustin
-
