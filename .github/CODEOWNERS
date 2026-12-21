@@ -1,5 +1,4 @@
 # Security-critical files require maintainer review
-.github/workflows/ @kimlimjustin
 apps/src-tauri/tauri.conf.json @kimlimjustin
 apps/src-tauri/Cargo.toml @kimlimjustin
 
