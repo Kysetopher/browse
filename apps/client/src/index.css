@@ -48,6 +48,12 @@ html.font-xl {
   }
 }
 
+/* Glass (glasshost window): ui.css's unlayered body{background:surface} would beat the layered Tailwind rule below and
+   paint the whole window opaque; the page background is the see-through bottom layer of the elevation ladder. */
+:root[data-glass] body {
+  background: var(--color-background);
+}
+
 @layer base {
   * {
     @apply border-border;
