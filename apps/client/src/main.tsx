@@ -10,6 +10,10 @@ import { installSystemTheme } from './lib/system-theme';
 import { loadPicker } from './lib/picker';
 installSystemTheme();
 
+// Glass: browse's window is glasshost's (a transparent GTK 4 window; Linux) and the layers of the elevation ladder are
+// see-through (tokens [glass]); the picker dialog and any other host keep the opaque look.
+if ((window as unknown as { __GLASSHOST__?: boolean }).__GLASSHOST__) document.documentElement.setAttribute('data-glass', '');
+
 window.addEventListener('unhandledrejection', (event) => {
   console.error('[Unhandled Promise Rejection]', event.reason);
 });

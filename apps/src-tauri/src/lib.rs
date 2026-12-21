@@ -10,12 +10,22 @@ pub mod mcp_server;
 pub mod operations;
 pub mod picker;
 #[cfg(target_os = "linux")]
+pub mod relay;
+#[cfg(target_os = "linux")]
 pub mod portal;
 pub mod search;
 pub mod secure_credentials;
 pub mod shortcuts;
 pub mod storage;
 pub mod user_info;
+
+/// The relay's state (managed always, so the relay commands can be registered unconditionally on Linux).
+#[cfg(target_os = "linux")]
+pub fn relay_state() -> relay::Relay {
+    relay::Relay::default()
+}
+#[cfg(not(target_os = "linux"))]
+pub fn relay_state() {}
 
 #[cfg(windows)]
 pub mod windows_recycle_bin;

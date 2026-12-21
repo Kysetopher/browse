@@ -73,12 +73,59 @@ fn main() {
         glib::set_prgname(Some("browse-picker"));
     }
 
+    // Glass mode (Linux): the window is glasshost's, not Tauri's (a transparent Tauri window cannot paint here). This
+    // process keeps a hidden window and relays the page's commands to it (src/relay.rs). Picker mode (a dialog for another
+    // app) keeps the normal opaque Tauri window. BROWSE_GLASSHOST is set by the package's wrapper.
+    #[cfg(target_os = "linux")]
+    let glass = picker::request().is_none() && std::env::var_os("BROWSE_GLASSHOST").is_some() && std::env::var_os("BROWSE_NO_GLASS").is_none();
+    #[cfg(not(target_os = "linux"))]
+    let glass = false;
+
     tauri::Builder::default()
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_drag::init())
-        .setup(|app| {
+        .manage(browse::relay_state())
+        .setup(move |app| {
+            // The window is created here (tauri.conf.json: "create": false): the normal one, or in glass mode the hidden
+            // relay window that carries the commands for glasshost's page.
+            #[cfg(target_os = "linux")]
+            if glass {
+                tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("relay.html".into()))
+                    .title("browse relay")
+                    .visible(false)
+                    .build()?;
+                let run_dir = std::env::var_os("XDG_RUNTIME_DIR").map(std::path::PathBuf::from).unwrap_or_else(std::env::temp_dir);
+                let sock = run_dir.join(format!("browse-{}.sock", std::process::id()));
+                browse::relay::serve(app.handle().clone(), sock.clone())?;
+                let host = std::env::var("BROWSE_GLASSHOST").unwrap_or_default();
+                let bundle = std::env::var("BROWSE_BUNDLE").unwrap_or_default();
+                let home = std::env::var("HOME").unwrap_or_default();
+                let handle = app.handle().clone();
+                match std::process::Command::new(&host)
+                    .args(["--bundle", &bundle, "--relay-sock"])
+                    .arg(&sock)
+                    .args(["--title", "browse", "--class", "browse", "--size", "1200x800", "--asset-root", &home])
+                    .spawn()
+                {
+                    Ok(mut child) => {
+                        // the window closed: browse is done
+                        std::thread::spawn(move || {
+                            let _ = child.wait();
+                            file_watcher::stop_all_watchers();
+                            handle.exit(0);
+                        });
+                    }
+                    Err(e) => {
+                        eprintln!("browse: cannot start the glass window ({host}): {e}");
+                        std::process::exit(1);
+                    }
+                }
+            }
+            if !glass {
+                tauri::WebviewWindowBuilder::from_config(app.handle(), &app.config().app.windows[0])?.build()?;
+            }
             // Initialize progress manager
             let progress_manager =
                 operations::ProgressManager::new().with_app_handle(app.handle().clone());
@@ -164,6 +211,12 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            #[cfg(target_os = "linux")]
+            browse::relay::relay_reply,
+            #[cfg(target_os = "linux")]
+            browse::relay::relay_event,
+            #[cfg(target_os = "linux")]
+            browse::relay::relay_ready,
             picker::picker_request,
             picker::picker_finish,
             operations::read_system_theme,
