@@ -32,7 +32,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@chris/tokens": "https://github.com/Kysetopher/design-system/archive/582b76fbf1506619784409a7ad6d75c860b40f5a.tar.gz",
+    "@chris/tokens": "https://github.com/Kysetopher/design-system/archive/740f51d2e6918f16922f255d1c6bfb95b15ca9e3.tar.gz",
     "@chris/ui": "https://github.com/Kysetopher/ui/archive/33cc91a.tar.gz",
     "@crabnebula/tauri-plugin-drag": "^2.1.0",
     "@tanstack/react-query": "^5.60.5",
