@@ -314,11 +314,12 @@ describe('CompressDialog', () => {
     it('calls compressFiles when Compress is clicked', async () => {
       render(<CompressDialog {...mockProps} />);
 
-      await waitFor(() => {
-        expect(screen.getByText('Compress')).toBeInTheDocument();
-      });
+      // The button is disabled while compression info loads; clicking a disabled button is
+      // a silent no-op, so wait until it is enabled (this is what flaked under load).
+      const button = await screen.findByRole('button', { name: 'Compress' });
+      await waitFor(() => expect(button).toBeEnabled());
 
-      fireEvent.click(screen.getByText('Compress'));
+      fireEvent.click(button);
 
       await waitFor(() => {
         expect(TauriAPI.compressFiles).toHaveBeenCalled();

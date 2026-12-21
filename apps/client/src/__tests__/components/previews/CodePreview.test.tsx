@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import CodePreview from '@/components/previews/CodePreview';
@@ -61,6 +61,19 @@ describe('CodePreview', () => {
     onError: vi.fn(),
     onLoad: vi.fn(),
   };
+
+  // CodePreview lazy-imports prism-light plus 18 language modules. Cold, that takes longer
+  // than waitFor's 1s default when the full suite loads every core, so warm the module cache
+  // once here (with a generous timeout) instead of racing it inside a test.
+  beforeAll(async () => {
+    await import('react-syntax-highlighter/dist/esm/prism-light');
+    await Promise.all(
+      [
+        'typescript', 'javascript', 'jsx', 'tsx', 'python', 'rust', 'go', 'java', 'c', 'cpp',
+        'json', 'yaml', 'toml', 'bash', 'css', 'markup', 'sql', 'markdown',
+      ].map((l) => import(`react-syntax-highlighter/dist/esm/languages/prism/${l}`)),
+    );
+  }, 60_000);
 
   beforeEach(() => {
     vi.clearAllMocks();
