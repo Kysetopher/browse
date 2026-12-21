@@ -55,6 +55,15 @@ html.font-xl {
   background: var(--color-background);
 }
 
+/* Browse paints its panes with surface / surface-dim: in glass they are the two lowest layers of the ladder (the same
+   see-through colours the tokens give background and muted), so panes stack like the other glass apps. */
+:root[data-glass] .bg-surface {
+  background-color: var(--color-background);
+}
+:root[data-glass] .bg-surface-dim {
+  background-color: var(--color-muted);
+}
+
 @layer base {
   * {
     @apply border-border;
