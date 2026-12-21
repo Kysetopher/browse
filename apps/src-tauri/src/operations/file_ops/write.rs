@@ -51,6 +51,27 @@ pub async fn create_file_with_content(path: String, content: String) -> Result<(
     .map_err(|e| e.to_string())?
 }
 
+/// Save a text file (the file editor): overwrites it, creating parent directories.
+#[command]
+pub async fn write_text_file(file_path: String, content: String) -> Result<(), String> {
+    validate_file_path(&file_path)?;
+
+    tokio::task::spawn_blocking(move || {
+        let path = Path::new(&file_path);
+
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent)
+                .map_err(|e| format!("Failed to create directory: {}", e))?;
+        }
+
+        fs::write(path, content).map_err(|e| format!("Failed to write file: {}", e))?;
+
+        Ok(())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 // ─── Symbolic Link Creation ──────────────────────────────────────────────────
 
 #[command]

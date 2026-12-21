@@ -190,8 +190,7 @@ fn main() {
             operations::permanently_delete_trash_item,
             // Properties operations
             operations::set_file_permissions,
-            // AI Agent operations
-            operations::agent_write_file_with_permission,
+            operations::write_text_file,
             operations::is_dir,
             operations::open_file,
             operations::open_in_vscode,

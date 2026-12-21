@@ -120,7 +120,7 @@ describe('FileEditorView', () => {
       });
 
       expect(mockTransport).toHaveBeenCalledWith(
-        'agent_write_file_with_permission',
+        'write_text_file',
         expect.objectContaining({
           content: 'Edited',
         }),

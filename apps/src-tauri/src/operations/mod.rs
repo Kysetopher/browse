@@ -1,5 +1,4 @@
 pub mod accelerated_ops;
-pub mod agent_ops;
 pub mod analytics_ops;
 pub mod comparison_ops;
 pub mod compression;
@@ -20,7 +19,6 @@ pub mod fileop_bridge;
 pub mod video_thumbnail_ops;
 
 pub use accelerated_ops::*;
-pub use agent_ops::*;
 pub(crate) use analytics_ops::get_disk_space;
 pub use comparison_ops::*;
 pub use compression::*;
@@ -95,7 +93,7 @@ fn normalize_path_for_validation(path: &str) -> std::path::PathBuf {
 
 /// Validate that a file path does not target critical system directories.
 ///
-/// This is a lighter-weight check than the agent path validation -- it blocks
+/// This is a light check: it blocks
 /// obvious system directories and null-byte injection but does NOT block
 /// normal user directories such as Desktop, Documents, or Downloads.
 pub fn validate_file_path(path: &str) -> Result<(), String> {
