@@ -1,3 +1,0 @@
-# mold: much faster linking (installed in nixos/configuration.nix)
-[target.x86_64-unknown-linux-gnu]
-rustflags = ["-C", "link-arg=-fuse-ld=mold"]
