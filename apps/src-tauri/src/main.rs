@@ -104,6 +104,9 @@ fn main() {
                 let home = std::env::var("HOME").unwrap_or_default();
                 let handle = app.handle().clone();
                 match std::process::Command::new(&host)
+                    // this process runs with DMABUF off (Tauri's GTK 3 window needs that); glasshost's GTK 4 window needs it ON,
+                    // or repainted regions come out with a different alpha than static ones (a flicker on hover and scroll)
+                    .env("WEBKIT_DISABLE_DMABUF_RENDERER", "0")
                     .args(["--bundle", &bundle, "--relay-sock"])
                     .arg(&sock)
                     .args(["--title", "browse", "--class", "browse", "--size", "1200x800", "--asset-root", &home])
