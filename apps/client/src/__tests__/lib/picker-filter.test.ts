@@ -23,6 +23,17 @@ describe('passesFilter', () => {
     expect(passesFilter(file('a.tar.gz'), filter(['*.tar.*']))).toBe(true);
   });
 
+  it('matches bracket classes, as Electron/Chromium and GTK send them', () => {
+    const chromium = filter(['*.[jJ][pP][gG]', '*.[pP][nN][gG]', '*.[wW][eE][bB][pP]']);
+    expect(passesFilter(file('world-music-discord-icon.png'), chromium)).toBe(true);
+    expect(passesFilter(file('2026-12-06_21-35-41.PNG'), chromium)).toBe(true);
+    expect(passesFilter(file('clip.mp4'), chromium)).toBe(false);
+    expect(passesFilter(file('a1.txt'), filter(['a[0-9].txt']))).toBe(true);
+    expect(passesFilter(file('ab.txt'), filter(['a[!0-9].txt']))).toBe(true);
+    expect(passesFilter(file('a1.txt'), filter(['a[!0-9].txt']))).toBe(false);
+    expect(passesFilter(file('a[.txt'), filter(['a[.txt']))).toBe(true);
+  });
+
   it('matches mime families and exact types by extension', () => {
     expect(passesFilter(file('x.webp'), filter([], ['image/*']))).toBe(true);
     expect(passesFilter(file('x.pdf'), filter([], ['image/*']))).toBe(false);

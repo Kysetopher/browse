@@ -59,12 +59,32 @@ export const finishPick = (paths: string[]): void => {
 
 // ── Filter matching ─────────────────────────────────────────────────────────
 
+const escapeRe = (ch: string) => ch.replace(/[.+^${}()|[\]\\*?]/g, '\\$&');
+
+/**
+ * Shell glob → RegExp: `*`, `?` and `[...]` classes. Electron/Chromium and GTK apps send their extensions as
+ * `*.[pP][nN][gG]`; without classes no file passed and the picker showed every folder empty.
+ */
 const globToRegExp = (glob: string): RegExp => {
   let re = '';
-  for (const ch of glob) {
+  for (let i = 0; i < glob.length; i++) {
+    const ch = glob[i];
     if (ch === '*') re += '.*';
     else if (ch === '?') re += '.';
-    else re += ch.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+    else if (ch === '[') {
+      const end = glob.indexOf(']', i + 2);
+      if (end === -1) {
+        re += '\\[';
+        continue;
+      }
+      let body = glob.slice(i + 1, end);
+      const negate = body.startsWith('!') || body.startsWith('^');
+      if (negate) body = body.slice(1);
+      // keep ranges (a-z), escape everything else
+      const cls = body.replace(/[\\\]^[]/g, '\\$&');
+      re += `[${negate ? '^' : ''}${cls}]`;
+      i = end;
+    } else re += escapeRe(ch);
   }
   return new RegExp(`^${re}$`, 'i');
 };

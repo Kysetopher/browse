@@ -116,6 +116,10 @@ fn build_request(method: &str, title: String, opts: &VariantDict, out: PathBuf) 
             current_name = p.file_name().map(|n| n.to_string_lossy().to_string());
         }
     }
+    // No folder asked for (Electron/Chromium never sends one): start in the home folder.
+    if current_folder.is_none() {
+        current_folder = Some(glib::home_dir().to_string_lossy().to_string());
+    }
     let files: Vec<String> = opts
         .lookup_value("files", None)
         .map(|v| v.iter().filter_map(|b| bytes_path(&b)).collect())

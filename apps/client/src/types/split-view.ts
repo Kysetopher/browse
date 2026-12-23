@@ -99,28 +99,29 @@ export const generateGroupId = (): string => {
   return `group-${Date.now()}-${_nextId++}`;
 };
 
-export const createDefaultGroup = (id?: string): EditorGroup => {
+export const createDefaultGroup = (id?: string, path = 'browse://home'): EditorGroup => {
   const groupId = id ?? generateGroupId();
   const homeTab: TabItem = {
     id: `tab-home-${groupId}`,
-    name: 'Home',
-    path: 'browse://home',
+    name: path === 'browse://home' ? 'Home' : path.split(/[/\\]/).filter(Boolean).pop() || path,
+    path,
     type: 'folder',
-    pathHistory: ['browse://home'],
+    pathHistory: [path],
     historyIndex: 0,
   };
   return {
     id: groupId,
     tabs: [homeTab],
     activeTabId: homeTab.id,
-    currentPath: 'browse://home',
-    pathHistory: ['browse://home'],
+    currentPath: path,
+    pathHistory: [path],
     historyIndex: 0,
   };
 };
 
-export const createDefaultLayout = (): SplitLayoutState => {
-  const group = createDefaultGroup('default');
+/** One group with one tab; `path` = where that tab starts (the Home page unless given). */
+export const createDefaultLayout = (path?: string): SplitLayoutState => {
+  const group = createDefaultGroup('default', path);
   return {
     rootNode: { type: 'leaf', groupId: group.id },
     groups: { [group.id]: group },

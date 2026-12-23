@@ -11,7 +11,7 @@ import {
   type TabItem,
 } from '@/types/split-view';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
-import { isPicker } from '@/lib/picker';
+import { getPicker, isPicker } from '@/lib/picker';
 import { fromLegacyPath } from '@/lib/legacy-names';
 
 // ── Persistence ──────────────────────────────────────────────────────────────
@@ -41,7 +41,8 @@ const dropLegacyTabPaths = (tab: TabItem): void => {
 
 const loadLayout = (): SplitLayoutState => {
   // A picker (another app's file dialog) starts with one fresh tab and leaves browse's own layout alone.
-  if (isPicker()) return createDefaultLayout();
+  // Its tab opens straight on the start folder: navigating there after mount raced the first render.
+  if (isPicker()) return createDefaultLayout(getPicker()?.current_folder ?? undefined);
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
