@@ -1,7 +1,7 @@
 {
   "productName": "browse",
   "version": "0.99.1",
-  "identifier": "com.chris.browse",
+  "identifier": "app.vessel.browse",
   "build": {
     "beforeBuildCommand": "npm run frontend:build",
     "frontendDist": "../client/dist",

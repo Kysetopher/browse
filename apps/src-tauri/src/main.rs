@@ -23,7 +23,7 @@ use tracing::warn;
 fn migrate_xplorer_dirs() {
     let Some(base) = dirs::data_local_dir() else { return };
     for (old, new) in [
-        ("com.xplorer.app", "com.chris.browse"),
+        ("com.xplorer.app", "app.vessel.browse"),
         ("xplorer", "browse"),
         (".xplorer_trash", ".browse_trash"),
     ] {
