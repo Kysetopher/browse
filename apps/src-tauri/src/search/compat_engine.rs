@@ -14,7 +14,6 @@ use std::sync::{Arc, LazyLock, Mutex, OnceLock, RwLock};
 use std::thread;
 use std::time::UNIX_EPOCH;
 
-use jwalk::WalkDir;
 use tracing::info;
 
 use super::index::SearchIndex;
@@ -369,10 +368,7 @@ impl SearchEngine {
             return;
         }
 
-        for entry in WalkDir::new(root)
-            .sort(false)
-            .max_depth(10)
-            .follow_links(false)
+        for entry in super::walk::index_walk(root, Some(10))
             .into_iter()
             .filter_map(|e| e.ok())
         {
@@ -798,7 +794,11 @@ pub fn get_search_engine() -> Arc<SearchEngine> {
     GLOBAL_ENGINE
         .get_or_init(|| {
             let engine = Arc::new(SearchEngine::new());
-            engine.start();
+            // A picker (another app's file dialog) lives for one pick: no 250 MB index load, no walk of the
+            // whitelisted folders competing with the folders being listed.
+            if crate::picker::request().is_none() {
+                engine.start();
+            }
             engine
         })
         .clone()

@@ -1,6 +1,7 @@
 import { useCallback, useRef } from 'react';
 import { TauriAPI } from '@/lib/tauri-api';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
+import { isPicker } from '@/lib/picker';
 import { PATH_SEPARATOR } from '@/lib/constants';
 import type { TabItem, EditorGroup } from '@/types/split-view';
 import type { SplitLayoutHook } from '@/hooks/use-split-layout';
@@ -35,7 +36,8 @@ export const useNavigationActions = (deps: NavigationActionsDeps) => {
 
       sl.navigate(ag.id, newPath, newPath.split(/[/\\]/).pop() || newPath);
 
-      if (!newPath.startsWith('browse://') && !newPath.startsWith('comparison://')) {
+      // A picker (another app's file dialog) only lists: no search context, indexing or whitelisting.
+      if (!isPicker() && !newPath.startsWith('browse://') && !newPath.startsWith('comparison://')) {
         TauriAPI.setSearchContext(newPath).catch((err) =>
           console.error('Failed to set search context:', err),
         );

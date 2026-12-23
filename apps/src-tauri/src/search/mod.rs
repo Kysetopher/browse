@@ -21,6 +21,7 @@ pub mod search_pipeline;
 pub mod stemmer;
 pub mod synonyms;
 pub mod watcher;
+pub(crate) mod walk;
 
 // Re-export main public types
 pub use bm25f::Bm25fScorer;

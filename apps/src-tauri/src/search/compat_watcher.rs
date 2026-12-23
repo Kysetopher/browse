@@ -7,7 +7,6 @@ use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, RwLock};
 
-use jwalk::WalkDir;
 use rayon::prelude::*;
 use tracing::{info, warn};
 
@@ -46,9 +45,7 @@ impl SearchEngine {
                 continue;
             }
 
-            for entry in WalkDir::new(root_path)
-                .sort(false)
-                .follow_links(false)
+            for entry in super::walk::index_walk(root_path, None)
                 .into_iter()
                 .filter_map(|e| e.ok())
             {
@@ -178,9 +175,7 @@ impl SearchEngine {
                 continue;
             }
 
-            for entry in WalkDir::new(root_path)
-                .sort(false)
-                .follow_links(false)
+            for entry in super::walk::index_walk(root_path, None)
                 .into_iter()
                 .filter_map(|e| e.ok())
             {
@@ -357,10 +352,7 @@ impl SearchEngine {
         let mut files_to_index: Vec<PathBuf> = Vec::new();
         let mut dirs_to_index: Vec<PathBuf> = Vec::new();
 
-        for entry in WalkDir::new(root)
-            .sort(false)
-            .max_depth(depth as usize)
-            .follow_links(false)
+        for entry in super::walk::index_walk(root, Some(depth as usize))
             .into_iter()
             .filter_map(|e| e.ok())
         {

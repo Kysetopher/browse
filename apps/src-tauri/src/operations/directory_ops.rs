@@ -1,6 +1,5 @@
 use crate::operations::types::*;
 use crate::operations::validate_file_path;
-use rayon::prelude::*;
 use std::fs;
 use std::path::Path;
 use std::sync::LazyLock;
@@ -32,8 +31,10 @@ pub async fn read_directory(path: String) -> Result<Vec<FileEntry>, String> {
             .filter_map(|e| e.ok())
             .collect();
 
+        // Sequential on purpose: rayon's global pool is shared with long-running work (it once held every
+        // listing behind a search-index walk); one folder's entries are stat'ed fast enough in a row.
         let mut files: Vec<FileEntry> = raw_entries
-            .par_iter()
+            .iter()
             .filter_map(|entry| {
                 let path = entry.path();
                 let metadata = entry.metadata().ok()?;
