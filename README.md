@@ -1,10 +1,15 @@
 # browse
 
 The file explorer of a personal NixOS + Hyprland desktop: a Tauri 2 (Rust) + React app, Linux only. It is also the
-desktop's file chooser (an xdg-desktop-portal backend, `browse --portal`). Private until v1.
+desktop's file chooser (an xdg-desktop-portal backend, `browse --portal`).
 
 browse is a fork of [Xplorer](https://github.com/kimlimjustin/xplorer) by Justin Maximillian Kimlim, under the same
 license, [AGPL-3.0](LICENSE).
+
+**Changes from upstream** (AGPL-3.0 §5: this is a modified version, changed from 2026): renamed from Xplorer to browse; the
+app is Linux-only and built for this desktop (Tauri 2, a Wayland/Hyprland setup, an xdg-desktop-portal file-chooser backend,
+the `@chris/ui` component library); the history of the changes is this repository's commit log, which keeps Xplorer's
+original history and authors. The original copyright notices and the licence are unchanged.
 
 ## Build and run
 
