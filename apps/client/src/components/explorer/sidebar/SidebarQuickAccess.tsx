@@ -25,18 +25,12 @@ const SidebarQuickAccess = ({ currentPath, navigateToPath }: SidebarQuickAccessP
   const { t } = useTranslation();
   const [userDirectories, setUserDirectories] = useState<UserDirectories | null>(null);
   const [iCloudPath, setICloudPath] = useState<string | null>(null);
-  // ~/Drive, shown once `drive connect` has mounted it (docs/apps.md → Drive in the system repo)
-  const [drivePath, setDrivePath] = useState<string | null>(null);
 
   useEffect(() => {
     const load = async () => {
       try {
         const userDirs = await TauriAPI.getUserDirectories();
         setUserDirectories(userDirs);
-        if (!isWindows && !isMac) {
-          const drive = `${userDirs.home}${PATH_SEPARATOR}Drive`;
-          setDrivePath((await TauriAPI.fileExists(drive)) ? drive : null);
-        }
         if (isMac) {
           const cloudDocsPath = `${userDirs.home}/Library/Mobile Documents/com~apple~CloudDocs`;
           const exists = await TauriAPI.fileExists(cloudDocsPath);
@@ -98,16 +92,6 @@ const SidebarQuickAccess = ({ currentPath, navigateToPath }: SidebarQuickAccessP
           {label}
         </NavItem>
       ))}
-      {drivePath && (
-        <NavItem
-          icon="cloud"
-          active={currentPath === drivePath || currentPath.startsWith(drivePath + PATH_SEPARATOR)}
-          onClick={() => navigateToPath(drivePath)}
-          aria-label={t('sidebar.navigateTo', { label: 'Drive' })}
-        >
-          Drive
-        </NavItem>
-      )}
       {iCloudPath && (
         <NavItem
           icon="cloud"
