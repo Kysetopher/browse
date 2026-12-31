@@ -50,7 +50,7 @@ export const listDirectory = defineTool({
   name: "listDirectory",
   description: "List the entries of a folder.",
   tier: "read",
-  api: "read_directory",
+  api: "invoke read_directory { path }",
   surfaces: ["explorer"],
 });
 
@@ -58,7 +58,7 @@ export const getFileProperties = defineTool({
   name: "getFileProperties",
   description: "Size, dates, permissions and type of one file or folder.",
   tier: "read",
-  api: "get_file_properties",
+  api: "invoke get_file_properties { path }",
   surfaces: ["explorer"],
 });
 
@@ -66,7 +66,7 @@ export const findFiles = defineTool({
   name: "findFiles",
   description: "Find files by name under a folder.",
   tier: "read",
-  api: "find_files",
+  api: "invoke find_files { pattern, search_path }",
   surfaces: ["explorer"],
 });
 
@@ -74,7 +74,7 @@ export const searchFileContents = defineTool({
   name: "searchFileContents",
   description: "Search the text inside files under a folder.",
   tier: "read",
-  api: "grep_search",
+  api: "invoke grep_search { query, search_path }",
   surfaces: ["explorer"],
 });
 
@@ -82,7 +82,7 @@ export const listDrives = defineTool({
   name: "listDrives",
   description: "List the drives and mounted volumes.",
   tier: "read",
-  api: "list_drives",
+  api: "invoke list_drives {}",
   surfaces: ["explorer"],
 });
 
@@ -90,7 +90,7 @@ export const copyFile = defineTool({
   name: "copyFile",
   description: "Copy a file or folder to another folder.",
   tier: "do",
-  api: "copy",
+  api: "invoke copy { source, destination }",
   surfaces: ["explorer"],
 });
 
@@ -98,7 +98,7 @@ export const moveFile = defineTool({
   name: "moveFile",
   description: "Move a file or folder to another folder.",
   tier: "do",
-  api: "move_file",
+  api: "invoke move_file { source, destination }",
   surfaces: ["explorer"],
 });
 
@@ -106,7 +106,7 @@ export const renameFile = defineTool({
   name: "renameFile",
   description: "Rename a file or folder in place.",
   tier: "do",
-  api: "rename",
+  api: "invoke rename { old_path, new_path }",
   surfaces: ["explorer"],
 });
 
@@ -114,7 +114,7 @@ export const createFolder = defineTool({
   name: "createFolder",
   description: "Create a folder, with its parents if needed.",
   tier: "do",
-  api: "create_dir_recursive",
+  api: "invoke create_dir_recursive { path }",
   surfaces: ["explorer"],
 });
 
@@ -122,7 +122,7 @@ export const createFile = defineTool({
   name: "createFile",
   description: "Create an empty file.",
   tier: "do",
-  api: "create_file",
+  api: "window only: create_file",
   surfaces: ["explorer"],
 });
 
@@ -130,7 +130,7 @@ export const openFile = defineTool({
   name: "openFile",
   description: "Open a file in the app that handles it.",
   tier: "show",
-  api: "open_file",
+  api: "invoke open_file { path }",
   surfaces: ["explorer"],
 });
 
@@ -138,7 +138,7 @@ export const trashFiles = defineTool({
   name: "trashFiles",
   description: "Move files to the trash. They can be restored from the trash.",
   tier: "do",
-  api: "trash_paths",
+  api: "invoke trash_paths { paths }",
   surfaces: ["explorer"],
 });
 
@@ -146,7 +146,7 @@ export const undoLastAction = defineTool({
   name: "undoLastAction",
   description: "Undo the last file operation.",
   tier: "do",
-  api: "undo_operation",
+  api: "invoke undo_operation {}",
   surfaces: ["explorer"],
 });
 
@@ -154,7 +154,7 @@ export const redoLastAction = defineTool({
   name: "redoLastAction",
   description: "Redo the last undone file operation.",
   tier: "do",
-  api: "redo_operation",
+  api: "invoke redo_operation {}",
   surfaces: ["explorer"],
 });
 
@@ -162,7 +162,7 @@ export const restoreFromTrash = defineTool({
   name: "restoreFromTrash",
   description: "Put a trashed item back where it was.",
   tier: "do",
-  api: "restore_trash_item",
+  api: "invoke restore_trash_item { item_path }",
   surfaces: ["explorer"],
 });
 
@@ -170,7 +170,7 @@ export const emptyTrash = defineTool({
   name: "emptyTrash",
   description: "Permanently empty the trash. Cannot be undone.",
   tier: "apply",
-  api: "empty_recycle_bin",
+  api: "invoke empty_recycle_bin {}",
   surfaces: ["explorer"],
 });
 
@@ -178,7 +178,7 @@ export const deleteForever = defineTool({
   name: "deleteForever",
   description: "Permanently delete one trashed item. Cannot be undone.",
   tier: "apply",
-  api: "permanently_delete_trash_item",
+  api: "invoke permanently_delete_trash_item { item_path }",
   surfaces: ["explorer"],
 });
 
@@ -186,6 +186,6 @@ export const runCommand = defineTool({
   name: "runCommand",
   description: "Run a shell command in a folder. It can change anything the user can, so the agent asks first.",
   tier: "apply",
-  api: "execute_command",
+  api: "invoke execute_command { command, working_dir }",
   surfaces: ["explorer"],
 });

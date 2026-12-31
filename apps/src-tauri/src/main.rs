@@ -36,7 +36,17 @@ fn migrate_xplorer_dirs() {
     }
 }
 
+mod door;
+
 fn main() {
+    // `browse --invoke COMMAND [JSON]`: the outside door (door.rs). Before anything else: no window, no logging, no storage.
+    let args: Vec<String> = std::env::args().collect();
+    if let [_, flag, cmd, rest @ ..] = args.as_slice() {
+        if flag == "--invoke" {
+            door::main_invoke(cmd, rest);
+        }
+    }
+
     migrate_xplorer_dirs();
 
     // Load environment variables from .env file
