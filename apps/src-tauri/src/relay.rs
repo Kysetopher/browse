@@ -16,7 +16,7 @@ use std::io::{BufRead, BufReader, Write};
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::PathBuf;
 use std::sync::Mutex;
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, Emitter, Manager, State};
 
 #[derive(Default)]
 pub struct Relay {
@@ -107,6 +107,40 @@ pub fn serve(app: AppHandle, path: PathBuf) -> std::io::Result<()> {
         app.exit(0);
     });
     Ok(())
+}
+
+/// The outside door into this window: a second socket, `browse-door-<pid>.sock`, one JSON line per request.
+/// glasshost keeps the relay's one connection, so `browse --invoke navigate_to` comes here instead.
+pub fn serve_door(app: AppHandle, path: PathBuf) -> std::io::Result<()> {
+    let _ = std::fs::remove_file(&path);
+    let listener = UnixListener::bind(&path)?;
+    std::thread::spawn(move || {
+        for conn in listener.incoming().flatten() {
+            let mut line = String::new();
+            let reply = match BufReader::new(&conn).read_line(&mut line) {
+                Ok(_) => door_request(&app, &line),
+                Err(e) => json!({ "error": e.to_string() }),
+            };
+            let mut out = &conn;
+            let _ = writeln!(out, "{reply}");
+        }
+    });
+    Ok(())
+}
+
+/// One request: {"cmd":"navigate","path":"..."} moves the open window to that folder, as if the user had opened it.
+fn door_request(app: &AppHandle, line: &str) -> Value {
+    let Ok(m) = serde_json::from_str::<Value>(line) else {
+        return json!({ "error": "a request is one JSON line" });
+    };
+    match (m["cmd"].as_str(), m["path"].as_str()) {
+        (Some("navigate"), Some(p)) if std::path::Path::new(p).is_dir() => match app.emit("folder-opened", p.to_string()) {
+            Ok(()) => json!({ "ok": true }),
+            Err(e) => json!({ "error": e.to_string() }),
+        },
+        (Some("navigate"), Some(p)) => json!({ "error": format!("not a folder: {p}") }),
+        _ => json!({ "error": "unknown request" }),
+    }
 }
 
 trait ManageRelayQueue {

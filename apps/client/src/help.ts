@@ -16,6 +16,7 @@ export const explorerHelp = defineHelp({
   ],
   actions: [
     "listDirectory",
+    "navigateTo",
     "getFileProperties",
     "findFiles",
     "searchFileContents",
@@ -51,6 +52,14 @@ export const listDirectory = defineTool({
   description: "List the entries of a folder.",
   tier: "read",
   api: "invoke read_directory { path }",
+  surfaces: ["explorer"],
+});
+
+export const navigateTo = defineTool({
+  name: "navigateTo",
+  description: "Show a folder in the open Browse window: the window moves to it, with history.",
+  tier: "show",
+  api: "invoke navigate_to { path }",
   surfaces: ["explorer"],
 });
 

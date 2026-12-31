@@ -109,6 +109,7 @@ fn main() {
                 let run_dir = std::env::var_os("XDG_RUNTIME_DIR").map(std::path::PathBuf::from).unwrap_or_else(std::env::temp_dir);
                 let sock = run_dir.join(format!("browse-{}.sock", std::process::id()));
                 browse::relay::serve(app.handle().clone(), sock.clone())?;
+                browse::relay::serve_door(app.handle().clone(), run_dir.join(format!("browse-door-{}.sock", std::process::id())))?;
                 let host = std::env::var("BROWSE_GLASSHOST").unwrap_or_default();
                 let bundle = std::env::var("BROWSE_BUNDLE").unwrap_or_default();
                 let home = std::env::var("HOME").unwrap_or_default();

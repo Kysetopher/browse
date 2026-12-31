@@ -50,11 +50,45 @@ pub fn run(cmd: &str, a: &Value) -> Result<Value, String> {
         "rename" => done(block_on(op::rename(text(a, "old_path")?, text(a, "new_path")?)).map(|_| true)),
         "trash_paths" => done(block_on(op::trash_paths(list(a, "paths")?))),
         "open_file" => done(block_on(op::open_file(text(a, "path")?)).map(|_| true)),
+        // the window's own action (show tier): moves the open window; needs a running window (relay.rs serve_door)
+        "navigate_to" => navigate_to(a),
         // permanent, or running a command: the agent's gate asks first (tier apply)
         "empty_recycle_bin" => done(block_on(op::empty_recycle_bin())),
         "permanently_delete_trash_item" => done(block_on(op::permanently_delete_trash_item(text(a, "item_path")?)).map(|_| true)),
         _ => Err(format!("no such door command: {cmd}")),
     }
+}
+
+/// `navigate_to`: send {"cmd":"navigate","path":...} to the newest open Browse window's door socket. The window moves to
+/// that folder (its page handles the event). Returns an error when no window is open.
+fn navigate_to(a: &Value) -> Result<Value, String> {
+    use std::io::{BufRead, BufReader, Write};
+    use std::os::unix::net::UnixStream;
+    // absolute here, against the caller's directory: the window would resolve a relative path against its own
+    let path = std::path::absolute(text(a, "path")?).map_err(|e| e.to_string())?.to_string_lossy().into_owned();
+    let dir = std::env::var_os("XDG_RUNTIME_DIR").map(std::path::PathBuf::from).unwrap_or_else(std::env::temp_dir);
+    let mut socks: Vec<std::path::PathBuf> = std::fs::read_dir(&dir)
+        .map_err(|e| e.to_string())?
+        .filter_map(Result::ok)
+        .map(|e| e.path())
+        .filter(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("browse-door-") && n.ends_with(".sock")))
+        .collect();
+    socks.sort_by_key(|p| std::cmp::Reverse(std::fs::metadata(p).and_then(|m| m.modified()).ok()));
+    for sock in socks {
+        let Ok(mut conn) = UnixStream::connect(&sock) else {
+            let _ = std::fs::remove_file(&sock); // left behind by a window that has closed
+            continue;
+        };
+        writeln!(conn, "{}", json!({ "cmd": "navigate", "path": path })).map_err(|e| e.to_string())?;
+        let mut reply = String::new();
+        BufReader::new(&conn).read_line(&mut reply).map_err(|e| e.to_string())?;
+        let v: Value = serde_json::from_str(&reply).map_err(|e| e.to_string())?;
+        return match v.get("error").and_then(Value::as_str) {
+            Some(err) => Err(err.to_string()),
+            None => Ok(json!(true)),
+        };
+    }
+    Err("no Browse window is open".to_string())
 }
 
 /// `browse --invoke COMMAND [JSON]`: print the result as one JSON line and exit with 0, or 1 on an error.
