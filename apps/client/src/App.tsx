@@ -5,6 +5,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import ExplorerUnified from '@/pages/browse';
 import NotFound from '@/pages/not-found';
+import { useControlsSnapshot } from '@/hooks/use-controls-snapshot';
 
 // Lazy-loaded pages -- Settings is only needed when navigating to /settings
 const Settings = React.lazy(() => import('@/pages/settings'));
@@ -31,6 +32,7 @@ const Router = () => {
 };
 
 const App = () => {
+  useControlsSnapshot();
   useEffect(() => {
     // Signal to the Rust backend that the frontend is ready to receive events.
     // The backend defers CLI-triggered events (folder-opened)

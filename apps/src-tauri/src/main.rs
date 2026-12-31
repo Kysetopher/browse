@@ -109,7 +109,7 @@ fn main() {
                     .env("WEBKIT_DISABLE_DMABUF_RENDERER", "0")
                     .args(["--bundle", &bundle, "--relay-sock"])
                     .arg(&sock)
-                    .args(["--title", "browse", "--class", "browse", "--size", "1200x800", "--asset-root", &home])
+                    .args(["--title", "browse", "--class", "browse", "--size", "1200x800", "--asset-root", &home, "--controls", "browse"])
                     .spawn()
                 {
                     Ok(mut child) => {
