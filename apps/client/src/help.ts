@@ -1,0 +1,191 @@
+// Browse's map: its views and the actions an agent can take, compiled by `ui-map-app` (from @chris/ui) into
+// share/ui-map/browse.json and merged into the system map (~/system/docs/system-map.md → App maps).
+// Plain literals only: the compiler reads this file, it never runs it. Tools name the Tauri command they call.
+import { defineHelp, defineTool } from "@chris/ui/help";
+
+// ---- views (one per route; the page area carries `data-help` where it is set)
+
+export const explorerHelp = defineHelp({
+  id: "explorer",
+  kind: "view",
+  title: "Explorer",
+  description: "Browse folders and drives: list, open, copy, move, rename and trash files, with undo.",
+  howTo: [
+    "Double-click a folder to open it, or a file to open it in its app",
+    "Select files, then copy, move or trash them from the toolbar or the right-click menu",
+  ],
+  actions: [
+    "listDirectory",
+    "getFileProperties",
+    "findFiles",
+    "searchFileContents",
+    "listDrives",
+    "copyFile",
+    "moveFile",
+    "renameFile",
+    "createFolder",
+    "createFile",
+    "openFile",
+    "trashFiles",
+    "undoLastAction",
+    "redoLastAction",
+    "restoreFromTrash",
+    "emptyTrash",
+    "deleteForever",
+    "runCommand",
+  ],
+});
+
+export const settingsHelp = defineHelp({
+  id: "settings",
+  kind: "view",
+  title: "Settings",
+  description: "Browse's own settings: search, appearance and behaviour.",
+  actions: [],
+});
+
+// ---- actions
+
+export const listDirectory = defineTool({
+  name: "listDirectory",
+  description: "List the entries of a folder.",
+  tier: "read",
+  api: "read_directory",
+  surfaces: ["explorer"],
+});
+
+export const getFileProperties = defineTool({
+  name: "getFileProperties",
+  description: "Size, dates, permissions and type of one file or folder.",
+  tier: "read",
+  api: "get_file_properties",
+  surfaces: ["explorer"],
+});
+
+export const findFiles = defineTool({
+  name: "findFiles",
+  description: "Find files by name under a folder.",
+  tier: "read",
+  api: "find_files",
+  surfaces: ["explorer"],
+});
+
+export const searchFileContents = defineTool({
+  name: "searchFileContents",
+  description: "Search the text inside files under a folder.",
+  tier: "read",
+  api: "grep_search",
+  surfaces: ["explorer"],
+});
+
+export const listDrives = defineTool({
+  name: "listDrives",
+  description: "List the drives and mounted volumes.",
+  tier: "read",
+  api: "list_drives",
+  surfaces: ["explorer"],
+});
+
+export const copyFile = defineTool({
+  name: "copyFile",
+  description: "Copy a file or folder to another folder.",
+  tier: "do",
+  api: "copy",
+  surfaces: ["explorer"],
+});
+
+export const moveFile = defineTool({
+  name: "moveFile",
+  description: "Move a file or folder to another folder.",
+  tier: "do",
+  api: "move_file",
+  surfaces: ["explorer"],
+});
+
+export const renameFile = defineTool({
+  name: "renameFile",
+  description: "Rename a file or folder in place.",
+  tier: "do",
+  api: "rename",
+  surfaces: ["explorer"],
+});
+
+export const createFolder = defineTool({
+  name: "createFolder",
+  description: "Create a folder, with its parents if needed.",
+  tier: "do",
+  api: "create_dir_recursive",
+  surfaces: ["explorer"],
+});
+
+export const createFile = defineTool({
+  name: "createFile",
+  description: "Create an empty file.",
+  tier: "do",
+  api: "create_file",
+  surfaces: ["explorer"],
+});
+
+export const openFile = defineTool({
+  name: "openFile",
+  description: "Open a file in the app that handles it.",
+  tier: "show",
+  api: "open_file",
+  surfaces: ["explorer"],
+});
+
+export const trashFiles = defineTool({
+  name: "trashFiles",
+  description: "Move files to the trash. They can be restored from the trash.",
+  tier: "do",
+  api: "trash_paths",
+  surfaces: ["explorer"],
+});
+
+export const undoLastAction = defineTool({
+  name: "undoLastAction",
+  description: "Undo the last file operation.",
+  tier: "do",
+  api: "undo_operation",
+  surfaces: ["explorer"],
+});
+
+export const redoLastAction = defineTool({
+  name: "redoLastAction",
+  description: "Redo the last undone file operation.",
+  tier: "do",
+  api: "redo_operation",
+  surfaces: ["explorer"],
+});
+
+export const restoreFromTrash = defineTool({
+  name: "restoreFromTrash",
+  description: "Put a trashed item back where it was.",
+  tier: "do",
+  api: "restore_trash_item",
+  surfaces: ["explorer"],
+});
+
+export const emptyTrash = defineTool({
+  name: "emptyTrash",
+  description: "Permanently empty the trash. Cannot be undone.",
+  tier: "apply",
+  api: "empty_recycle_bin",
+  surfaces: ["explorer"],
+});
+
+export const deleteForever = defineTool({
+  name: "deleteForever",
+  description: "Permanently delete one trashed item. Cannot be undone.",
+  tier: "apply",
+  api: "permanently_delete_trash_item",
+  surfaces: ["explorer"],
+});
+
+export const runCommand = defineTool({
+  name: "runCommand",
+  description: "Run a shell command in a folder. It can change anything the user can, so the agent asks first.",
+  tier: "apply",
+  api: "execute_command",
+  surfaces: ["explorer"],
+});
